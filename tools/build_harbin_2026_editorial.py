@@ -64,16 +64,25 @@ def em(text):
     return ''.join(pieces)
 
 
+def prepare_previews(meta):
+    """Build the 1600px website and clipboard images from the published originals."""
+    previews = ASSET / 'preview'
+    previews.mkdir(parents=True, exist_ok=True)
+    for photo in meta:
+        key = photo['id'][1:]
+        with Image.open(ASSET / 'photos' / photo['name']) as original:
+            image = ImageOps.exif_transpose(original).convert('RGB')
+            image.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+            image.save(previews / (key + '.webp'), format='WEBP', quality=85, method=6)
+
+
 def prepare_assets():
  ASSET.mkdir(exist_ok=True);(ASSET/'photos').mkdir(exist_ok=True);(ASSET/'preview').mkdir(exist_ok=True)
  meta=json.loads((ROOT/'tmp/harbin-2026/photo-index.json').read_text(encoding='utf-8'))
  for p in meta:
-  key=p['id'][1:];src=ROOT/'tmp/harbin-2026/photos'/p['name'];dst=ASSET/'photos'/p['name']
+  src=ROOT/'tmp/harbin-2026/photos'/p['name'];dst=ASSET/'photos'/p['name']
   if not dst.exists():shutil.copyfile(src,dst)
-  preview=ASSET/'preview'/f'{key}.jpg'
-  if not preview.exists():
-   with Image.open(src) as im:
-    im=ImageOps.exif_transpose(im).convert('RGB');im.thumbnail((1600,1600));im.save(preview,quality=92)
+ prepare_previews(meta)
  (DATA/'harbin-2026-photos.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf-8')
  import build_remaining_series_editorials as series
  series.SELECT[SLUG]={'light':'#753d99','dark':'#d0a4ed'};series.mountain_intro(SLUG)
@@ -142,8 +151,10 @@ def render():
    images=[];credits=[]
    for key in keys:
     p=meta[key];credit='官方摄影' if key in official else 'Arsenan';credits.append(credit)
-    src='/assets/runcn-harbin-2026/photos/'+p['name'];preview='/assets/runcn-harbin-2026/preview/'+key+'.jpg'
-    images.append(f'<img data-copy-bytes="{copy_bytes(src)}" data-display-bytes="{copy_bytes(preview)}" src="{src}" srcset="{preview} 1600w" sizes="(max-width:677px) calc(100vw - 40px), 637px" data-copy-src="{src}" data-photo-id="{key}" alt="{escape(caps[key])}" width="{p["width"]}" height="{p["height"]}" loading="lazy" decoding="async">')
+    src='/assets/runcn-harbin-2026/photos/'+p['name'];preview='/assets/runcn-harbin-2026/preview/'+key+'.webp'
+    with Image.open(ROOT / preview.lstrip('/')) as display_image:
+     display_width = display_image.width
+    images.append(f'<img data-copy-bytes="{copy_bytes(src)}" data-display-bytes="{copy_bytes(preview)}" src="{src}" srcset="{preview} {display_width}w" sizes="(max-width:677px) calc(100vw - 40px), 637px" data-copy-src="{src}" data-photo-id="{key}" alt="{escape(caps[key])}" width="{p["width"]}" height="{p["height"]}" loading="lazy" decoding="async">')
    if len(set(credits))==1:caption='；'.join(caps[k] for k in keys)+' · 摄影 / '+credits[0]
    else:caption='；'.join(caps[k]+' · 摄影 / '+c for k,c in zip(keys,credits))
    out.append('<figure class="photo-strip">'+''.join(images)+'<figcaption>'+escape(caption)+'</figcaption></figure>');blocks.append({'kind':'photos','ids':keys,'credits':credits})
@@ -163,4 +174,6 @@ def render():
 
 if __name__=='__main__':
  if '--assets' in sys.argv:prepare_assets()
+ elif '--previews' in sys.argv:
+  prepare_previews(json.loads((DATA/'harbin-2026-photos.json').read_text(encoding='utf-8')))
  render()
