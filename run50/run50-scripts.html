@@ -1310,6 +1310,7 @@
             }
         }
     </style>
+<link rel="stylesheet" href="voice-editions.css">
 </head>
 <body>
 
@@ -3341,7 +3342,7 @@
                 card.className = 'race-card placeholder runcn-story-card';
                 card.dataset.storyFile = story.slug;
                 card.style.cssText = `border-top:3px solid ${story.color};cursor:pointer`;
-                card.addEventListener('click', () => { window.location.href = story.href; });
+                card.addEventListener('click', () => { if (!card.dataset.voiceRace) window.location.href = story.href; });
                 addCell(card, 'rc-num', story.num, story.num, story.color);
                 addCell(card, 'rc-emoji', story.emoji);
                 addCell(card, 'rc-state', story.state, story.stateEn);
@@ -3901,6 +3902,10 @@ function _clearRaceCardHighlights() {
 
 function _focusRaceCard(card) {
   if (!card) return;
+  if (card.hidden) {
+    const filter = document.getElementById("voice-edition-filter");
+    if (filter) { filter.value = "all"; filter.dispatchEvent(new Event("change")); }
+  }
   const welcome = document.getElementById('welcome');
   if (welcome && card.closest('#welcome') && !welcome.classList.contains('active')) {
     showWelcome();
@@ -3919,7 +3924,7 @@ function _handleStateClick(abbr) {
   _hideCityTooltip();
   const races = _STATE_RACES[abbr];
   if (races && races.length > 0) {
-    const card = document.getElementById(races[0].cardId);
+    const card = races.map(r => document.getElementById(r.cardId)).find(c => c && !c.hidden) || document.getElementById(races[0].cardId);
     _focusRaceCard(card);
   }
 }
@@ -5335,6 +5340,8 @@ function _injectMap(scriptId) {
 <section data-zz-comments></section>
 <script src="https://zhennanzhang.com/assets/zz-comments.js"></script>
   <script src="../assets/zz-home-button.js?v=20260703-home" defer></script>
+<script src="voice-cr7.js"></script>
+<script src="voice-editions.js"></script>
 </body>
 </html>
 

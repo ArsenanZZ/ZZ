@@ -165,6 +165,7 @@
     }
     const version = render(race, chosen);
     oldOpen(version.id);
+    window.scrollTo({ top: 0, behavior: 'instant' });
     picker.value = race.id;
   }
   window.switchScript = id => {
