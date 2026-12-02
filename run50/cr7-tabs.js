@@ -19,7 +19,7 @@
     .cr7-nav {display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:0 0 12px}
     .header-banner.cr7-actions {display:flow-root;padding-top:12px}
     .cr7-nav>a,.cr7-nav>button {position:static!important;display:inline-flex;align-items:center;justify-content:center;
-      margin:0;min-height:29px;box-sizing:border-box;padding:5px 10px;border:0;border-radius:6px;font:700 13px/1.4 inherit;
+      margin:0;min-height:29px;box-sizing:border-box;padding:5px 10px;border:0;border-radius:6px;
       font-family:inherit;font-size:13px;font-weight:700;line-height:1.4;color:white;background:rgba(255,255,255,.2);text-decoration:none;white-space:nowrap;cursor:pointer}
     .cr7-nav>a[data-edition] {color:#182638;background:#f2f4f8}
     .cr7-nav>a[aria-current="page"] {background:#ffe2aa;color:#292219;box-shadow:inset 0 -2px 0 #c37b19}
@@ -66,7 +66,9 @@
 
   function createPanel(race, edition) {
     const script = edition === 'cr7' ? entries.get(race.key) : et.get(race.key);
-    const panel = el('article', (race.original?.className || 'container theme-nh').replace(/\bactive\b/g,'') + ' cr7-record');
+    const template = race.original || document.getElementById(race.id + '-et');
+    const panel = el('article', (template?.className || 'container theme-nh').replace(/\bactive\b/g,'') + ' cr7-record');
+    if (template) panel.style.cssText = template.style.cssText;
     panel.id = race.versions[edition];
     panel.lang = 'zh-CN';
     const header = el('div','header-banner');
@@ -75,17 +77,17 @@
     header.append(el('div','header-tag',series + ' 挑战计划'),
       el('h1','',race.place + '｜' + script.title),
       el('div','header-subtitle','博主：阿森男　|　' + race.event));
-    const english = race.original?.querySelector('a[href*="english-practice"]');
+    const english = template?.querySelector('a[href*="english-practice"]');
     if (english) header.append(english.cloneNode(true));
     headerTabs(header,race,edition);
     panel.append(header);
-    const originalDash = race.original?.querySelector('.dashboard-section');
+    const originalDash = template?.querySelector('.dashboard-section');
     if (originalDash) {
       const dashboard = originalDash.cloneNode(true);
       dashboard.querySelector('[data-map-slot]')?.replaceChildren();
       dashboard.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
       panel.append(dashboard);
-      if (typeof _SC_STATE !== 'undefined' && _SC_STATE[race.id]) _SC_STATE[panel.id] = _SC_STATE[race.id];
+      if (typeof _SC_STATE !== 'undefined' && _SC_STATE[template.id]) _SC_STATE[panel.id] = _SC_STATE[template.id];
     } else {
       const dash = el('div','dashboard-section'), table = el('div','stats-table');
       for (const [name,val] of [['站点',race.place],['城市',race.city],['年份',race.year]]) {
