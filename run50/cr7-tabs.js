@@ -134,9 +134,10 @@
     picker.value = race.id;
     window.scrollTo({top:0,behavior:'instant'});
   }
-  for (const card of welcome.querySelectorAll('.race-card')) {
-    const key = card.getAttribute('onclick')?.match(/switchScript\('([^']+)'\)/)?.[1] || card.dataset.storyFile;
-    if (!entries.has(key)) continue;
+  function registerCard(card) {
+    const cardTarget = card.getAttribute('onclick')?.match(/switchScript\('([^']+)'\)/)?.[1];
+    const key = cardTarget?.replace(/--g4$/, '') || card.dataset.storyFile;
+    if (!entries.has(key)) return;
     const id = key.endsWith('.html') ? 'script-cn-' + key.slice(0,-5) : key;
     const value = cls => card.querySelector('.' + cls)?.textContent.trim() || '';
     const original = document.getElementById(id);
@@ -169,12 +170,35 @@
           event.stopPropagation();
           if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); open(race,'cr7'); }
         });
-        // Early RunCN cards originally navigate to the story from a listener on the card.
-        badge.replaceWith(a);
+        if (cardTarget?.endsWith('--g4')) {
+          const other = el('a',badge.className,badge.textContent);
+          other.href = '#' + cardTarget;
+          other.dataset.en = badge.dataset.en || badge.textContent;
+          other.addEventListener('click',event => {
+            event.stopPropagation();
+            if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+              event.preventDefault();
+              window.switchScript(cardTarget);
+            }
+          });
+          badge.replaceWith(a,document.createTextNode(' '),other);
+        } else {
+          badge.replaceWith(a);
+        }
       }
       if (![...picker.options].some(o => o.value === id)) picker.add(new Option(race.year + ' · ' + race.city + ' · ' + race.event,id));
     }
   }
+  welcome.querySelectorAll('.race-card').forEach(registerCard);
+  // Editions may append a new season's race cards after the initial timeline has loaded.
+  const grid = welcome.querySelector('.race-grid');
+  if (grid) new MutationObserver(changes => {
+    let added = false;
+    for (const change of changes) for (const node of change.addedNodes) {
+      if (node.matches?.('.race-card')) { registerCard(node); added = true; }
+    }
+    if (added && routes.has(location.hash.slice(1))) restore();
+  }).observe(grid,{childList:true});
   picker.onchange = () => {
     const target = cardDefaults.get(picker.value);
     if (target) open(target.race,target.edition);
