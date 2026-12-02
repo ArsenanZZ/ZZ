@@ -123,14 +123,18 @@
   `;
   document.head.append(css);
 
+  // 其他版本的 tab 名以页面上已有的为准（别的 agent 改名时自动跟上）
+  const labelOf = (edition, fallback) =>
+    document.querySelector('.cr7-nav a[data-edition="' + edition + '"]')?.textContent.trim() || fallback;
+
   function versionsOf(race) {
     const list = [];
     const id = race.id;
-    if (cr7Keys.has(race.key)) list.push(['cr7', 'CR7口播', id + '--cr7']);
-    if (document.getElementById(id)?.classList.contains('container')) list.push(['original', '阿森男原稿', id]);
+    if (cr7Keys.has(race.key)) list.push(['cr7', labelOf('cr7', 'CR7口播'), id + '--cr7']);
+    if (document.getElementById(id)?.classList.contains('container')) list.push(['original', labelOf('original', '阿森男原稿'), id]);
     const etNative = document.getElementById(id + '-et');
-    if (etNative) list.push(['et', 'E.T.中文口播', etNative.id]);
-    else if (etKeys.has(race.key)) list.push(['et', 'E.T.中文口播', id + '--et']);
+    if (etNative) list.push(['et', labelOf('et', 'E.T.中文口播'), etNative.id]);
+    else if (etKeys.has(race.key)) list.push(['et', labelOf('et', 'E.T.中文口播'), id + '--et']);
     list.push(['claude', 'Claude口播', id + SUFFIX]);
     return list;
   }
