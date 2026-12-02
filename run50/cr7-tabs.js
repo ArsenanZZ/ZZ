@@ -7,6 +7,15 @@
   const entries = new Map(window.run50CR7.map(entry => [entry.id, entry]));
   const et = new Map((window.run50VoiceEditions?.find(e => e.id === 'et')?.scripts || []).map(s => [s.id, s]));
   const routes = new Map();
+  const cardDefaults = new Map();
+  const editionLabel = 'CR7';
+  // Other editions can add their own navigation when first opened.
+  new MutationObserver(changes => {
+    for (const change of changes) for (const panel of change.addedNodes) {
+      const tab = panel.querySelector?.('.cr7-nav [data-edition="cr7"]');
+      if (tab && tab.textContent !== editionLabel) tab.textContent = editionLabel;
+    }
+  }).observe(root,{childList:true});
   const preferred = new URL(location.href).searchParams.get('agent') || document.documentElement.dataset.defaultEdition;
   const el = (tag, cls, value) => {
     const node = document.createElement(tag);
@@ -44,7 +53,7 @@
     nav.classList.add('cr7-nav');
     nav.setAttribute('aria-label','本场口播版本与导航');
     for (const [key, id] of Object.entries(race.versions)) {
-      const label = {original:'阿森男原稿',et:'E.T.中文口播',cr7:'CR7口播'}[key];
+      const label = {original:'阿森男原稿',et:'E.T.中文口播',cr7:editionLabel}[key];
       const tab = el('a','',label);
       tab.href = '#' + id;
       tab.dataset.edition = key;
@@ -100,7 +109,8 @@
     const body = el('div','content-body');
     if (script.guide) {
       const guide = el('div','info-callout');
-      guide.append(el('strong','','💡 创作者录制指南：'),document.createTextNode(' ' + script.guide));
+      const duration = script.durationLabel ? '　预计口播 ' + script.durationLabel + '。' : '';
+      guide.append(el('strong','','💡 创作者录制指南：'),document.createTextNode(' ' + script.guide + duration));
       body.append(guide);
     }
     let block;
@@ -138,7 +148,8 @@
     if (original && !root.contains(original)) root.append(original);
     headerTabs(original?.querySelector('.header-banner'),race,'original');
     headerTabs(etNative?.querySelector('.header-banner'),race,'et');
-    const defaultVersion = versions[preferred] ? preferred : original ? 'original' : 'cr7';
+    const defaultVersion = versions[preferred] ? preferred : 'cr7';
+    cardDefaults.set(id,{race,edition:defaultVersion});
     for (const [edition, target] of Object.entries(versions)) routes.set(target,{race,edition});
     if (!original) routes.set(id,{race,edition:defaultVersion});
     // Native card and selector entries use the race ID, while header links name an exact edition.
@@ -151,9 +162,9 @@
       card.classList.remove('placeholder');
       const badge = card.querySelector('.rc-soon');
       if (badge) {
-        const a = el('a','rc-soon','CR7口播');
+        const a = el('a','rc-soon','CR7');
         a.href = '#' + versions.cr7;
-        a.dataset.en = 'CR7口播';
+        a.dataset.en = 'CR7';
         a.addEventListener('click',event => {
           event.stopPropagation();
           if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) { event.preventDefault(); open(race,'cr7'); }
@@ -164,6 +175,11 @@
       if (![...picker.options].some(o => o.value === id)) picker.add(new Option(race.year + ' · ' + race.city + ' · ' + race.event,id));
     }
   }
+  picker.onchange = () => {
+    const target = cardDefaults.get(picker.value);
+    if (target) open(target.race,target.edition);
+    else window.switchScript(picker.value);
+  };
   window.switchScript = id => {
     if (id === 'welcome') { window.showWelcome(); history.replaceState(null,'','#welcome'); return; }
     const route = routes.get(id);
