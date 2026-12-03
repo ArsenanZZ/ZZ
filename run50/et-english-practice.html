@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英文跟读 · E.T.</title>
+<style>
+:root{color-scheme:light dark;--bg:#f1f4f4;--paper:white;--ink:#1e332d;--muted:#50645c;--line:#cbd6d2;--accent:#20543d}
+@media(prefers-color-scheme:dark){:root{--bg:#18221e;--paper:#202f28;--ink:#e7efe8;--muted:#b6cbbf;--line:#42594e;--accent:#a1dcaf}}
+*{box-sizing:border-box}body{max-width:51rem;margin:0 auto;padding:1.5rem 1.1rem 5rem;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:var(--accent);text-underline-offset:3px}header{padding:1rem 0}h1{line-height:1.25;margin:.65rem 0}#kind,#status{color:var(--muted)}.tools{position:sticky;top:0;z-index:1;display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;background:var(--bg);padding:.5rem 0;border-bottom:1px solid var(--line)}button,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:.4rem;padding:.35rem .7rem;cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.line{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:.8rem;margin:.4rem 0;padding:.7rem .85rem;border-radius:.45rem;background:var(--paper)}.line.active{box-shadow:inset 3px 0 var(--accent)}.line p{font-size:1.08rem;margin:0}.line button{line-height:1.3}.line button:disabled{opacity:.5}#source{margin-left:1em}#rows{list-style:none;padding:0}
+</style>
+<a id="back" href="run50.html">← 返回本场中文口播</a>
+<header><h1 id="title">英文跟读</h1><div><span id="kind"></span><a id="source" hidden>阅读英文原文</a></div></header>
+<div class="tools"><button id="play" disabled>连续播放</button><button id="stop" disabled>停止</button><label>语速 <select id="rate"><option value=".85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label></div>
+<p id="status" role="status">正在载入跟读内容…</p><ol id="rows" lang="en"></ol>
+<script>
+'use strict';
+const find=id=>document.getElementById(id), rows=find('rows'), statusText=find('status'), play=find('play'), stop=find('stop');
+const synth=window.speechSynthesis, canSpeak=!!(synth && window.SpeechSynthesisUtterance);
+let sentences=[], current=-1, sequence=0, activeUtterance;
+function finish(){
+  sequence++; if(synth)synth.cancel();
+  rows.children[current]?.classList.remove('active');
+  current=-1;stop.disabled=true;activeUtterance=null;
+}
+function speak(index,continuous){
+  if(index>=sentences.length){finish();statusText.textContent='播放完毕';return;}
+  finish();
+  const seq=sequence;
+  current=index; stop.disabled=false;
+  rows.children[index].classList.add('active');
+  const utterance=new SpeechSynthesisUtterance(sentences[index]);
+  activeUtterance=utterance;
+  const voices=synth.getVoices().filter(v=>/^en(?:-|_)/i.test(v.lang));
+  utterance.lang='en-US';utterance.voice=voices.find(v=>v.lang==='en-US')||voices[0]||null;
+  utterance.rate=Number(find('rate').value);
+  statusText.textContent='第 '+(index+1)+' 句，共 '+sentences.length+' 句';
+  utterance.onend=()=>{if(sequence===seq){if(continuous)speak(index+1,true);else{finish();statusText.textContent='可以重听这一句，或选择下一句。';}}};
+  utterance.onerror=event=>{if(sequence===seq){finish();statusText.textContent='设备未能朗读这句。请检查浏览器的英语语音后重试。';}};
+  synth.speak(utterance);
+}
+async function load(){
+ const id=new URLSearchParams(location.search).get('race');
+ const manifest=await fetch('et-practice-index.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+ const record=manifest.find(r=>r.id===id);if(!record)throw Error('race');
+ find('back').href='run50.html#'+record.route;find('title').textContent=record.title+' · 英文跟读';
+ if(record.excerpt){
+   find('kind').textContent='E.T. 中文口播选段 · 英语跟读';sentences=record.excerpt;
+ }else{
+   const source=find('source');source.href=record.english;source.hidden=false;
+   find('kind').textContent='阿森男英文游记 · 逐句跟读';
+   const response=await fetch(record.english);if(!response.ok)throw Error(response.status);
+   const doc=new DOMParser().parseFromString(await response.text(),'text/html');
+   const paragraphs=[...doc.querySelectorAll('article p,main p')].filter(p=>!p.closest('figure,nav,header,footer')&&!p.matches('.place,.caption')&&p.textContent.trim().length>30);
+   const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('en',{granularity:'sentence'}):null;
+   for(const p of paragraphs){
+     const line=p.textContent.trim();
+     sentences.push(...(segmenter?[...segmenter.segment(line)].map(s=>s.segment.trim()):(line.match(/[^.!?]+[.!?]+(?:["”’']|$)?|[^.!?]+$/g)||[line]).map(s=>s.trim())));
+   }
+ }
+ if(!sentences.length)throw Error('empty');
+ const fragment=document.createDocumentFragment();
+ sentences.forEach((sentence,i)=>{
+   const row=document.createElement('li'), b=document.createElement('button'), p=document.createElement('p');
+   row.className='line';b.textContent='▶';b.lang='zh-CN';b.setAttribute('aria-label','播放第 '+(i+1)+' 句');b.disabled=!canSpeak;
+   b.onclick=()=>speak(i,false);p.textContent=sentence;row.append(b,p);fragment.append(row);
+ });
+ rows.append(fragment);
+ if(synth)synth.getVoices();
+ play.disabled=!canSpeak;play.onclick=()=>speak(current<0?0:current,true);
+ stop.onclick=()=>{finish();statusText.textContent='已停止';};
+ statusText.textContent=canSpeak?'点一句可单独跟读，共 '+sentences.length+' 句。':'共 '+sentences.length+' 句。可在支持语音合成的浏览器中播放。';
+}
+window.addEventListener('pagehide',finish);
+load().catch(()=>{statusText.textContent='这场的内容暂时无法载入，请刷新重试。';});
+</script></html>

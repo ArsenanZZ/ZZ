@@ -1,0 +1,525 @@
+[
+  {
+    "id": "script-az",
+    "route": "script-az--et",
+    "title": "巴克艾",
+    "english": "wechat-en/arizona-phoenix-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-de",
+    "route": "script-de--et",
+    "title": "威尔明顿",
+    "english": "wechat-en/delaware-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-mn",
+    "route": "script-mn--et",
+    "title": "罗切斯特",
+    "english": "wechat-en/minnesota-med-city-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-mm-ct",
+    "route": "script-mm-ct--et",
+    "title": "辛斯伯里",
+    "excerpt": [
+      "On the first morning in Simsbury, the announcer introduced a man who'd come out five hundred times.",
+      "Five hundred marathons?",
+      "Not quite. He was a volunteer.",
+      "Everybody clapped.",
+      "I was on day one, trying to work out how I was going to get through six states in six days."
+    ]
+  },
+  {
+    "id": "script-mm-ri",
+    "route": "script-mm-ri--et",
+    "title": "伍恩索克特",
+    "excerpt": [
+      "In Rhode Island, the smallest state in the country, our race took sixteen laps.",
+      "Someone had made an orange sign with my name on it.",
+      "Every time I came around, there it was.",
+      "I caught the first line on one lap.",
+      "The rest could wait until the next one."
+    ]
+  },
+  {
+    "id": "script-mm-ma",
+    "route": "script-mm-ma--et",
+    "title": "霍利奥克",
+    "excerpt": [
+      "There was a lake on my left and water on my right.",
+      "For a moment I thought I was back on the East Lake trail in Wuhan.",
+      "Then I heard the gravel crunch and somebody shouted, Ronaldo!",
+      "Of course. I was wearing Portugal's number seven shirt.",
+      "This was Holyoke, Massachusetts."
+    ]
+  },
+  {
+    "id": "script-mm-me",
+    "route": "script-mm-me--et",
+    "title": "桑福德",
+    "excerpt": [
+      "Maine is famous for lobster. So why were all these hot dogs running toward me?",
+      "One runner had a hot dog on his head.",
+      "Another had climbed right inside a costume.",
+      "The guy in yellow gave me a fist bump every time we met.",
+      "After a few laps I could spot that hot dog before I recognized his face."
+    ]
+  },
+  {
+    "id": "script-la",
+    "route": "script-la-et",
+    "title": "巴吞鲁日",
+    "english": "wechat-en/louisiana-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-va",
+    "route": "script-va-et",
+    "title": "蓝岭山马拉松",
+    "english": "wechat-en/blue-ridge-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ky-50",
+    "route": "script-ky-50-et",
+    "title": "路易斯维尔",
+    "english": "wechat-en/kentucky-derby-marathon-2025-modern-rail.html"
+  },
+  {
+    "id": "script-nd",
+    "route": "script-nd-et",
+    "title": "法戈",
+    "english": "wechat-en/fargo-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ks",
+    "route": "script-ks--et",
+    "title": "埃尔多拉多",
+    "english": "wechat-en/hell-on-gravel-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-vt",
+    "route": "script-vt--et",
+    "title": "疯河谷",
+    "english": "wechat-en/mad-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-mx",
+    "route": "script-mx--et",
+    "title": "墨西哥城",
+    "english": "wechat-en/mexico-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-cn-xy",
+    "route": "script-cn-xy--et",
+    "title": "襄阳",
+    "english": "wechat-en/xiangyang-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-cn-gl",
+    "route": "script-cn-gl--et",
+    "title": "桂林",
+    "english": "wechat-en/guilin-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-hk",
+    "route": "script-hk--et",
+    "title": "香港",
+    "english": "wechat-en/hong-kong-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-al",
+    "route": "script-al--et",
+    "title": "亨茨维尔",
+    "english": "wechat-en/rocket-city-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-it",
+    "route": "script-it--et",
+    "title": "比萨",
+    "english": "wechat-en/pisa-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-fl-d-run",
+    "route": "script-fl-d-run--et",
+    "title": "奥兰多上集",
+    "english": "wechat-en/disney-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-fl-disney",
+    "route": "script-fl-disney--et",
+    "title": "奥兰多下集",
+    "english": "wechat-en/disney-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ky-2020",
+    "route": "script-ky-2020--et",
+    "title": "路易斯维尔",
+    "english": "wechat-en/louisville-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ky-d2021",
+    "route": "script-ky-d2021--et",
+    "title": "路易斯维尔德比首跑",
+    "english": "wechat-en/kentucky-derby-marathon-2021-modern-rail.html"
+  },
+  {
+    "id": "script-oh-cle",
+    "route": "script-oh-cle--et",
+    "title": "克利夫兰",
+    "english": "wechat-en/cleveland-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ny",
+    "route": "script-ny--et",
+    "title": "纽约",
+    "english": "wechat-en/new-york-city-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ca",
+    "route": "script-ca--et",
+    "title": "旧金山",
+    "english": "wechat-en/san-francisco-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-in",
+    "route": "script-in--et",
+    "title": "印第安纳波利斯",
+    "english": "wechat-en/indianapolis-monumental-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-hi-hon",
+    "route": "script-hi-hon--et",
+    "title": "檀香山",
+    "english": "wechat-en/honolulu-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ga",
+    "route": "script-ga--et",
+    "title": "亚特兰大",
+    "english": "wechat-en/atlanta-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ky-d2022",
+    "route": "script-ky-d2022--et",
+    "title": "肯塔基德比二刷",
+    "excerpt": [
+      "My second Kentucky Derby Marathon was in 2022.",
+      "That year the men's winner raised a cocktail at the finish.",
+      "That's the race report's story.",
+      "For my own memories of Louisville, I'm looking back through the account I wrote in 2023.",
+      "What I remember from training camp is the chocolate milk."
+    ]
+  },
+  {
+    "id": "script-ky-d2023",
+    "route": "script-ky-d2023--et",
+    "title": "肯塔基德比三刷",
+    "english": "wechat-en/kentucky-derby-marathon-2023-modern-rail.html"
+  },
+  {
+    "id": "script-oh-pig",
+    "route": "script-oh-pig--et",
+    "title": "辛辛那提",
+    "english": "wechat-en/cincinnati-flying-pig-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-co",
+    "route": "script-co--et",
+    "title": "丹佛",
+    "english": "wechat-en/denver-colfax-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ak",
+    "route": "script-ak--et",
+    "title": "安克雷奇",
+    "english": "wechat-en/anchorage-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-mo",
+    "route": "script-mo--et",
+    "title": "圣约瑟夫",
+    "english": "wechat-en/st-joseph-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-il",
+    "route": "script-il--et",
+    "title": "芝加哥",
+    "english": "wechat-en/chicago-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-tn",
+    "route": "script-tn--et",
+    "title": "纳什维尔",
+    "english": "wechat-en/nashville-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-wv",
+    "route": "script-wv--et",
+    "title": "亨廷顿",
+    "english": "wechat-en/west-virginia-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-tx-sa",
+    "route": "script-tx-sa--et",
+    "title": "圣安东尼奥",
+    "english": "wechat-en/san-antonio-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ne",
+    "route": "script-ne--et",
+    "title": "奥马哈",
+    "excerpt": [
+      "Had the volunteers in Omaha put out two mile fifteen signs?",
+      "I could have sworn I'd passed one already.",
+      "It wasn't until I checked my watch afterward that I figured out what had happened.",
+      "I'd wanted a small race after two months back in China.",
+      "This was definitely one way to spend a little extra time on the course."
+    ]
+  },
+  {
+    "id": "script-md",
+    "route": "script-md--et",
+    "title": "巴尔的摩",
+    "excerpt": [
+      "I was already back at the car in Baltimore, changing out of my running clothes.",
+      "A local runner asked which distance I'd done.",
+      "The full marathon, I said. He'd run it too.",
+      "Then he looked at the gold crab around my neck.",
+      "Did I know the medal opened up?",
+      "I'd worn it all the way to the car without figuring that out."
+    ]
+  },
+  {
+    "id": "script-nj",
+    "route": "script-nj--et",
+    "title": "大西洋城",
+    "excerpt": [
+      "There was a line inside the casino in Atlantic City.",
+      "Everybody in it seemed to be holding a race bib.",
+      "So who came to town first, the marathon runners or the casinos?",
+      "We finally found packet pickup on the sixth floor at Bally's.",
+      "Just the day before we'd been picking up our numbers in Maryland."
+    ]
+  },
+  {
+    "id": "script-pa",
+    "route": "script-pa--et",
+    "title": "匹兹堡",
+    "english": "wechat-en/pittsburgh-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ky-derby",
+    "route": "script-ky-derby--et",
+    "title": "路易斯维尔德比四刷",
+    "english": "wechat-en/kentucky-derby-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ky-grad",
+    "route": "script-ky-grad-et",
+    "title": "路易斯维尔",
+    "english": "wechat-en/louisville-marathon-2024-modern-rail.html"
+  },
+  {
+    "id": "script-nh",
+    "route": "script-nh-et",
+    "title": "基恩",
+    "english": "wechat-en/new-hampshire-clarence-demar-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-mi",
+    "route": "script-mi-et",
+    "title": "大急流城",
+    "english": "wechat-en/michigan-meadows-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ky",
+    "route": "script-ky-et",
+    "title": "东肯塔基",
+    "english": "wechat-en/hatfield-mccoy-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-wi",
+    "route": "script-wi--et",
+    "title": "绿湾",
+    "english": "wechat-en/green-bay-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-fl",
+    "route": "script-fl--et",
+    "title": "迈阿密",
+    "english": "wechat-en/miami-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-nc",
+    "route": "script-nc--et",
+    "title": "橡树岛",
+    "english": "wechat-en/north-carolina-oak-island-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-ar",
+    "route": "script-ar--et",
+    "title": "小石城",
+    "english": "wechat-en/little-rock-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-sc",
+    "route": "script-sc--et",
+    "title": "格里尔",
+    "english": "wechat-en/south-carolina-marathon-modern-rail.html"
+  },
+  {
+    "id": "steel-tank-story.html",
+    "route": "script-cn-steel-tank-story--et",
+    "title": "从珞珈山到哈尔滨",
+    "english": "wechat-en/steel-tank-story-modern-rail.html"
+  },
+  {
+    "id": "three-city-pilgrimage.html",
+    "route": "script-cn-three-city-pilgrimage--et",
+    "title": "广安、宜昌、长沙",
+    "english": "wechat-en/three-city-pilgrimage-modern-rail.html"
+  },
+  {
+    "id": "xiamen-marathon.html",
+    "route": "script-cn-xiamen-marathon--et",
+    "title": "厦门",
+    "english": "wechat-en/xiamen-marathon-modern-rail.html"
+  },
+  {
+    "id": "wuhan-wuxi-marathon-notes.html",
+    "route": "script-cn-wuhan-wuxi-marathon-notes--et",
+    "title": "武汉、无锡",
+    "english": "wechat-en/wuhan-wuxi-marathon-notes-modern-rail.html"
+  },
+  {
+    "id": "wuhan-marathon-2018.html",
+    "route": "script-cn-wuhan-marathon-2018--et",
+    "title": "武汉二〇一八",
+    "english": "wechat-en/wuhan-marathon-2018-modern-rail.html"
+  },
+  {
+    "id": "xian-city-wall-marathon.html",
+    "route": "script-cn-xian-city-wall-marathon--et",
+    "title": "西安",
+    "english": "wechat-en/xian-city-wall-marathon-modern-rail.html"
+  },
+  {
+    "id": "lanzhou-marathon.html",
+    "route": "script-cn-lanzhou-marathon--et",
+    "title": "兰州",
+    "english": "wechat-en/lanzhou-marathon-modern-rail.html"
+  },
+  {
+    "id": "guiyang-marathon-climb.html",
+    "route": "script-cn-guiyang-marathon-climb--et",
+    "title": "贵阳",
+    "english": "wechat-en/guiyang-marathon-climb-modern-rail.html"
+  },
+  {
+    "id": "haikou-marathon.html",
+    "route": "script-cn-haikou-marathon--et",
+    "title": "海口",
+    "english": "wechat-en/haikou-marathon-modern-rail.html"
+  },
+  {
+    "id": "wuhan-han-marathon.html",
+    "route": "script-cn-wuhan-han-marathon--et",
+    "title": "毕业前的汉马",
+    "english": "wechat-en/wuhan-han-marathon-modern-rail.html"
+  },
+  {
+    "id": "dalian-trail.html",
+    "route": "script-cn-dalian-trail--et",
+    "title": "大连西海岸",
+    "english": "wechat-en/dalian-trail-modern-rail.html"
+  },
+  {
+    "id": "wuhan-graduation.html",
+    "route": "script-cn-wuhan-graduation--et",
+    "title": "武汉毕业、北京凤凰岭",
+    "english": "wechat-en/wuhan-graduation-modern-rail.html"
+  },
+  {
+    "id": "harbin-marathon.html",
+    "route": "script-cn-harbin-marathon--et",
+    "title": "哈尔滨",
+    "english": "wechat-en/harbin-marathon-modern-rail.html"
+  },
+  {
+    "id": "west-lake-half-marathon.html",
+    "route": "script-cn-west-lake-half-marathon--et",
+    "title": "杭州",
+    "english": "wechat-en/west-lake-half-marathon-modern-rail.html"
+  },
+  {
+    "id": "shanghai-vertical-marathon.html",
+    "route": "script-cn-shanghai-vertical-marathon--et",
+    "title": "上海中心",
+    "english": "wechat-en/shanghai-vertical-marathon-modern-rail.html"
+  },
+  {
+    "id": "ningbo-dongqian-lake-marathon.html",
+    "route": "script-cn-ningbo-dongqian-lake-marathon--et",
+    "title": "宁波",
+    "english": "wechat-en/ningbo-dongqian-lake-marathon-modern-rail.html"
+  },
+  {
+    "id": "script-cn-lps",
+    "route": "script-cn-lps--et",
+    "title": "六盘水",
+    "excerpt": [
+      "Near the finish in Liupanshui, a runner from Chengdu held up four fingers.",
+      "I'd been out there more than five hours. He couldn't mean I'd broken four.",
+      "Then look at our shirts. Argentina on his, Spain on mine.",
+      "It was the day of the World Cup final.",
+      "He was counting trophies, not hours."
+    ]
+  },
+  {
+    "id": "script-cn-cx",
+    "route": "script-cn-cx--et",
+    "title": "楚雄",
+    "excerpt": [
+      "The Chuxiong Marathon let me choose my own bib number.",
+      "I picked fifteen thousand.",
+      "A nice round number wasn't enough to make the trip work, though.",
+      "I had a train to catch after the race.",
+      "Once the organizers confirmed a shuttle back from the finish, I bought my ticket."
+    ]
+  },
+  {
+    "id": "script-cn-lhasa",
+    "route": "script-cn-lhasa--et",
+    "title": "拉萨",
+    "excerpt": [
+      "A kid in Lhasa asked if I'd been to see the big house next door.",
+      "Which house did he mean?",
+      "The Potala Palace, of course.",
+      "I'd spent ages checking flights and working out how many days I could take off.",
+      "He'd grown up right next to it. All he had to do was look up."
+    ]
+  },
+  {
+    "id": "script-cn-xn",
+    "route": "script-cn-xn--et",
+    "title": "西宁",
+    "excerpt": [
+      "Thirty kilometers into a race on the Qinghai plateau, I spotted a sign for a barbecue specialty from northeast China.",
+      "How had a trip to Xining started to feel like a trip home?",
+      "Last time I'd only changed trains here on my way to Lhasa.",
+      "This time a friend I'd met in Lhasa persuaded me to stay and run.",
+      "The Huangshui River cuts through Xining, high up in its valley."
+    ]
+  },
+  {
+    "id": "script-cn-hrb26",
+    "route": "script-cn-hrb26--et",
+    "title": "哈尔滨",
+    "excerpt": [
+      "My barber in Harbin guessed I was running the marathon the next day.",
+      "He wished me first place.",
+      "I had a more realistic goal: finish in time to take my family out to eat in old Daowai.",
+      "My flight back to the States was the very next day.",
+      "Before any of that, though, I needed a haircut."
+    ]
+  }
+]
