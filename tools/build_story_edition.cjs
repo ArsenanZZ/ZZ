@@ -91,20 +91,31 @@ function build(slug) {
   head = swap(head, /<h1>[\s\S]*?<\/h1>/, `<h1>${esc(meta.title)}</h1>`, 'h1');
   head = swap(head, /<section class="intro">[\s\S]*?<\/section>/,
     `<section class="intro"><p>${esc(meta.intro)}</p></section>`, 'intro');
+  const attr = s => esc(s).replace(/"/g, '&quot;');
+  head = head.replace(/<(meta|link)\b[^>]*>/g, tag => {
+    const set = (name, v) => tag.replace(new RegExp(`\\b${name}="[^"]*"`), () => `${name}="${attr(v)}"`);
+    if (/"(og:)?description"/.test(tag)) return set('content', meta.intro);
+    if (/"og:title"/.test(tag)) return set('content', meta.title);
+    if (/"og:url"/.test(tag)) return set('content', 'https://zhennanzhang.com/' + outRel);
+    if (/"canonical"/.test(tag)) return set('href', 'https://zhennanzhang.com/' + outRel);
+    return tag;
+  });
   head = head.replace(/<a [^>]*data-story-edition[^>]*>[^<]*<\/a>/g, '');
-  const bar = head.match(/<nav class="copy-tools">([\s\S]*?)(<button[\s\S]*?<\/nav>)/);
+  const bar = head.match(/<nav class="copy-tools"[^>]*>([\s\S]*?)(<button[\s\S]*?<\/nav>)/);
   must(bar, 'unexpected top bar');
   const links = bar[1].replace(/<span>([^<]*)<\/span>/, (m, t) => `<a href="${pageUrl}" style="color:inherit">${t}</a>`) +
     (bar[1].includes('<span>') || bar[1].includes(pageUrl) ? '' : `<a href="${pageUrl}" style="color:inherit">摄影杂志版</a>`);
   head = head.replace(bar[0], () => `<nav class="copy-tools">${links}<span>唠嗑版</span>${bar[2]}`);
+  // Notes on how the original was put together describe that article, not this one.
+  ending = ending.replace(/(?<=[>。；])[^。<>；]*(?:口述|手稿|审核记录)[^。<>]*。/g, '');
   if (meta.closing) ending = ending.replace(/<h2>[^<]*<\/h2>/, `<h2>${esc(meta.closing)}</h2>`);
   fs.writeFileSync(path.join(ROOT, outRel), head + body.join('\n') + '\n' + ending);
 
   // One link in the original's top bar; nothing else in that file changes.
   const link = `<a href="/${outRel}" data-story-edition style="color:inherit">唠嗑版</a>`;
   const clean = page.replace(/<a [^>]*data-story-edition[^>]*>[^<]*<\/a>/g, '');
-  const linked = swap(clean, /(<nav class="copy-tools">[\s\S]*?)(?=<button)/,
-    clean.match(/<nav class="copy-tools">[\s\S]*?(?=<button)/)[0] + link, 'nav');
+  const linked = swap(clean, /(<nav class="copy-tools"[^>]*>[\s\S]*?)(?=<button)/,
+    clean.match(/<nav class="copy-tools"[^>]*>[\s\S]*?(?=<button)/)[0] + link, 'nav');
   if (linked !== page) fs.writeFileSync(pagePath, linked);
 
   const chars = body.filter(b => b.startsWith('<p')).join('').replace(/<[^>]+>/g, '').length;
