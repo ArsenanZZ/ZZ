@@ -106,8 +106,11 @@ function build(slug) {
   const links = bar[1].replace(/<span>([^<]*)<\/span>/, (m, t) => `<a href="${pageUrl}" style="color:inherit">${t}</a>`) +
     (bar[1].includes('<span>') || bar[1].includes(pageUrl) ? '' : `<a href="${pageUrl}" style="color:inherit">摄影杂志版</a>`);
   head = head.replace(bar[0], () => `<nav class="copy-tools">${links}<span>唠嗑版</span>${bar[2]}`);
-  // Notes on how the original was put together describe that article, not this one.
-  ending = ending.replace(/(?<=[>。；])[^。<>；]*(?:口述|手稿|审核记录)[^。<>]*。/g, '');
+  // The reference list belongs to the original article and stays there; keep only how a time was recorded.
+  ending = ending.replace(/\s*<(p|div|section|aside) class="source-note"[^>]*>[\s\S]*?<\/\1>/g, note => {
+    const kept = note.match(/[^。<>]*个人轨迹记录[^。<>]*。/);
+    return kept ? `\n<p class="source-note">${kept[0]}</p>` : '';
+  });
   if (meta.closing) ending = ending.replace(/<h2>[^<]*<\/h2>/, `<h2>${esc(meta.closing)}</h2>`);
   fs.writeFileSync(path.join(ROOT, outRel), head + body.join('\n') + '\n' + ending);
 
