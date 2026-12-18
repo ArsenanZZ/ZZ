@@ -1,0 +1,45 @@
+name: Check ArsenanRunRun uploads
+
+on:
+  schedule:
+    - cron: '23 12 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: journal-video-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.repository == 'ArsenanZZ/ZZ' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.feed.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/journal/refresh.py
+            /journal/updates/latest.js
+      - id: feed
+        run: python3 -B tools/journal/refresh.py --probe
+
+  publish:
+    needs: check
+    if: needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch the existing Pages workflow for a changed feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f ref=main

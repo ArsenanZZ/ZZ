@@ -1,10 +1,20 @@
 <!DOCTYPE html>
 <!-- saved from url=(0055)#score -->
 <html lang="zh-CN"><head>
+<script>
+(function(){
+ const q=new URLSearchParams(location.search)
+ if(window.self!==window.top||q.has('embed')||q.has('original'))return
+ const targets={'run50-series':'run50/','runcn-series':'runcn/','runworld-series':'runworld/',score:'maps/',featured:'stories/','run50-us-card':'maps/us/','runcn-map':'maps/china/'}
+ const key=location.hash.slice(1)
+ const to=Object.hasOwn(targets,key)?targets[key]:''
+ location.replace('/zh/'+to+location.search+(to?'':location.hash))
+})()
+</script>
 <script src="/analytics.js" defer></script><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="canonical" href="https://zhennanzhang.com/CN/">
+  <link rel="canonical" href="https://zhennanzhang.com/zh/">
   <title>Run50 Chinese Stories</title>
   <script>
     try {
@@ -3685,3 +3695,4 @@
 
   <script src="/assets/zz-home-button.js?v=20260703-home" defer></script>
 </body></html>
+

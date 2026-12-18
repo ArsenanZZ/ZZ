@@ -1,0 +1,2929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Run50 - ArsenanZZ Running Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amz-header: #131921;
+    --amz-nav: #232f3e;
+    --amz-orange: #FF9900;
+    --amz-yellow: #FFD814;
+    --amz-teal: #007185;
+    --amz-bg: #EAEDED;
+    --amz-card: #FFFFFF;
+    --amz-border: #D5D9D9;
+    --amz-text: #0F1111;
+    --amz-muted: #565959;
+    --amz-red: #CC0C39;
+    --amz-blue: #1877F2;
+    --paper: #f4f6f7;
+    --surface: #ffffff;
+    --ink: #20242b;
+    --muted: #667085;
+    --line: #dde5ec;
+    --run50: #0b67c2;
+    --runcn: #cc0000;
+    --runworld: #2f855a;
+  }
+
+  body {
+    background: var(--amz-bg);
+    color: var(--amz-text);
+    font-family: Arial, 'Noto Serif SC', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--amz-header);
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-decoration: none;
+    border: 1px solid transparent;
+    padding: 4px 6px;
+    border-radius: 2px;
+  }
+  .header-logo:hover { border-color: white; }
+  .header-logo span { color: var(--amz-orange); }
+
+  .header-search {
+    flex: 1;
+    display: flex;
+    min-width: 0;
+    max-width: 860px;
+  }
+  .header-search select {
+    background: #f3f3f3;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    padding: 0 8px;
+    font-size: 12px;
+    color: #333;
+    cursor: pointer;
+    border-right: 1px solid #cdcdcd;
+    height: 40px;
+  }
+  .header-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    padding: 0 12px;
+    height: 40px;
+    font-size: 14px;
+    outline: none;
+  }
+  .header-search button {
+    background: var(--amz-orange);
+    border: none;
+    width: 46px;
+    height: 40px;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .header-search button:hover { background: #e88a00; }
+
+  .header-links {
+    display: flex;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .header-link {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.3;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    padding: 4px 6px;
+    border-radius: 2px;
+  }
+  .header-link:hover { border-color: white; }
+  .header-link .hl-small { font-size: 11px; color: #ccc; }
+  .header-link .hl-main { font-weight: bold; font-size: 14px; color: white; }
+
+  /* NAV BAR */
+  .nav-bar {
+    background: var(--amz-nav);
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-bar a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 12px;
+    white-space: nowrap;
+    display: block;
+    border: 1px solid transparent;
+  }
+  .nav-bar a:hover, .nav-bar a.active {
+    border-color: white;
+    border-radius: 2px;
+  }
+
+  /* HERO BANNER */
+  .hero {
+    background: linear-gradient(135deg, #1a2a3a 0%, #131921 60%, #0d1b2a 100%);
+    padding: 36px 20px;
+    text-align: center;
+    color: white;
+    border-bottom: 3px solid var(--amz-orange);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '🏃';
+    position: absolute;
+    font-size: 180px;
+    opacity: 0.05;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .hero-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .hero-title span { color: var(--amz-orange); }
+  .hero-sub {
+    font-size: 13px;
+    color: #aaa;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .hero-badges {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--amz-orange);
+    color: #131921;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 5px 16px;
+    border-radius: 20px;
+  }
+  .hero-badges a { text-decoration: none; }
+  .hero-badge-outline {
+    display: inline-block;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+    font-size: 13px;
+    padding: 5px 16px;
+    border-radius: 20px;
+  }
+
+  /* MAIN CONTENT */
+  .content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--amz-orange);
+    padding-bottom: 8px;
+  }
+  .section-title {
+    font-size: 21px;
+    font-weight: bold;
+    color: var(--amz-text);
+  }
+  .section-see-all {
+    font-size: 13px;
+    color: var(--amz-teal);
+    text-decoration: none;
+  }
+  .section-see-all:hover { text-decoration: underline; color: #c7511f; }
+
+  /* RUNNING MAP */
+  .running-map-tab {
+    margin-top: 4px;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+
+  .running-map-tab .section-title {
+    min-width: 0;
+    max-width: 100%;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .running-map-title-break {
+    display: none;
+  }
+
+  .running-map-section {
+    max-width: 980px;
+    margin: 0 auto 34px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 18px 44px rgba(15, 23, 42, .08);
+  }
+
+  .running-map-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .running-map-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .running-map-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: #e2f0d9;
+    color: #2d6a4f;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .running-map-status {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    transition: color .2s ease;
+  }
+
+  .running-map-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .running-map-stat {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f7faf7;
+    padding: 10px 12px;
+  }
+
+  .running-map-stat strong {
+    display: block;
+    font-size: 20px;
+    line-height: 1.1;
+    color: #243642;
+  }
+
+  .running-map-stat span {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .running-map-shell {
+    position: relative;
+  }
+
+  .world-running-map-slot {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1516 / 1033;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .world-running-map-slot.panzoom-ready {
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .world-running-map-slot.panzoom-ready.is-panning {
+    cursor: grabbing;
+  }
+
+  .world-running-map-slot svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .world-map-controls {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 12;
+    display: grid;
+    gap: 6px;
+  }
+
+  .world-map-control {
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(58, 82, 94, .24);
+    border-radius: 8px;
+    background: rgba(250, 253, 251, .90);
+    color: #243642;
+    box-shadow: 0 6px 18px rgba(35, 54, 66, .14);
+    font: 900 17px/1 Arial, Helvetica, sans-serif;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+  }
+
+  .world-map-control:hover {
+    background: #fff;
+    border-color: rgba(38, 80, 96, .42);
+  }
+
+  .world-map-zoom-chip {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 12;
+    padding: 5px 9px;
+    border: 1px solid rgba(58, 82, 94, .18);
+    border-radius: 8px;
+    background: rgba(250, 253, 251, .86);
+    color: #425564;
+    box-shadow: 0 6px 18px rgba(35, 54, 66, .10);
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    backdrop-filter: blur(6px);
+    pointer-events: none;
+  }
+
+  .world-running-map-slot path {
+    transition: fill .2s ease, opacity .2s ease, stroke .2s ease;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .wm-country-run {
+    cursor: pointer;
+  }
+
+  .wm-country-run:hover {
+    opacity: .86;
+    stroke: #fff;
+    stroke-width: 1.8;
+  }
+
+  .world-city-dot {
+    fill: #ff3b30;
+    stroke: #fff;
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition: r .2s ease, fill .2s ease;
+  }
+
+  .world-city-dot:hover {
+    r: 6.5;
+    fill: #ffcc00;
+  }
+
+  .world-city-glow {
+    fill: rgba(255, 59, 48, .35);
+    pointer-events: none;
+    animation: world-dot-pulse 2s infinite alternate;
+  }
+
+  @keyframes world-dot-pulse {
+    0% { opacity: .25; r: 9; }
+    100% { opacity: .65; r: 16; }
+  }
+
+  .world-running-map-tooltip {
+    position: absolute;
+    z-index: 20;
+    display: none;
+    min-width: 230px;
+    max-width: 320px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 8px;
+    background: rgba(26, 37, 47, .95);
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+    backdrop-filter: blur(8px);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .world-running-map-tooltip h4 {
+    margin: 0 0 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, .15);
+    color: #ffb612;
+    font-size: 14px;
+  }
+
+  .world-running-map-tooltip a {
+    display: inline-flex;
+    margin-top: 8px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: #ffb612;
+    color: #1a252f;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .running-map-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .running-map-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .running-map-legend i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 17, 17, .2);
+  }
+
+  .running-map-swatch {
+    background: linear-gradient(135deg,#d4614a 0 25%,#e89838 25% 50%,#5ca860 50% 75%,#3898a8 75%);
+    border-radius: 3px !important;
+  }
+
+  .products.running-map-entry-grid {
+    grid-template-columns: minmax(230px, 330px);
+    margin-bottom: 32px;
+  }
+
+  .running-map-entry-thumb {
+    background:
+      radial-gradient(circle at 32% 52%, #5baad0 0 12%, transparent 13%),
+      radial-gradient(circle at 63% 43%, #d4614a 0 11%, transparent 12%),
+      radial-gradient(circle at 55% 61%, #5ca860 0 5%, transparent 6%),
+      linear-gradient(180deg, #a8d4e8, #c5e1ee);
+  }
+
+  .running-map-entry-icon {
+    font-size: 56px;
+    filter: drop-shadow(0 6px 12px rgba(15, 23, 42, .18));
+  }
+
+  /* PRODUCT GRID */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  /* PRODUCT CARD */
+  .product {
+    background: var(--amz-card);
+    border: 1px solid var(--amz-border);
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s;
+  }
+  .product:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+
+  .product-thumb {
+    background: #f7f8f8;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    border-bottom: 1px solid var(--amz-border);
+    position: relative;
+  }
+
+  .badge-status {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--amz-red);
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .badge-prime {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #00A8E0;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+  .badge-year {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #067D62;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  .product-body {
+    padding: 12px 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .product-category {
+    font-size: 11px;
+    color: var(--amz-teal);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .product-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--amz-text);
+    line-height: 1.3;
+  }
+  .product:hover .product-title { color: #c7511f; }
+
+  .product-subtitle {
+    font-size: 12px;
+    color: var(--amz-muted);
+    font-family: 'Noto Serif SC', serif;
+  }
+
+  .stars {
+    color: var(--amz-orange);
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .stars-count {
+    color: var(--amz-teal);
+    font-size: 12px;
+    text-decoration: none;
+  }
+  .stars-count:hover { text-decoration: underline; }
+
+  .product-desc {
+    font-size: 13px;
+    color: var(--amz-muted);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .product-stat {
+    font-size: 11px;
+    color: var(--amz-muted);
+    border-top: 1px solid #f0f0f0;
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+  .product-stat strong { color: var(--amz-red); font-size: 15px; }
+
+  .btn-view {
+    display: block;
+    background: linear-gradient(to bottom, #FFE082, #FFD814);
+    border: 1px solid #FFA41C;
+    border-bottom-color: #E4902A;
+    border-radius: 20px;
+    text-align: center;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #0F1111;
+    text-decoration: none;
+    margin: 10px 14px 14px;
+    cursor: pointer;
+  }
+  .btn-view:hover { background: linear-gradient(to bottom, #f5d576, #f0c400); }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--amz-border);
+    margin: 8px 0 24px;
+  }
+
+  /* FOOTER */
+  footer { background: #232f3e; color: #DDD; margin-top: 20px; }
+
+  .footer-top {
+    background: #37475A;
+    text-align: center;
+    padding: 14px;
+    font-size: 13px;
+    color: white;
+    cursor: pointer;
+  }
+  .footer-top:hover { background: #485769; }
+
+  .footer-cols {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 24px;
+  }
+  .footer-col h4 {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .footer-col a {
+    display: block;
+    color: #DDD;
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .footer-col a:hover { color: white; text-decoration: underline; }
+
+  .footer-divider {
+    border: none;
+    border-top: 1px solid #3a4553;
+    margin: 0;
+  }
+
+  .footer-bottom {
+    background: #131921;
+    text-align: center;
+    padding: 16px;
+    font-size: 12px;
+    color: #888;
+  }
+  .footer-logo-bottom {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 6px;
+  }
+  .footer-logo-bottom span { color: var(--amz-orange); }
+
+  @media (max-width: 640px) {
+    .header-search select { display: none; }
+    .header-links { display: none; }
+    .content { max-width: 100vw; overflow-x: hidden; }
+    .products { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .running-map-tab,
+    .running-map-section { width: calc(100vw - 32px); max-width: calc(100vw - 32px); }
+    .running-map-section { padding: 16px; }
+    .running-map-tab .section-title { display: block; flex: 0 0 100%; width: calc(100vw - 32px); max-width: calc(100vw - 32px); }
+    .running-map-title-break { display: block; }
+    .running-map-stats { grid-template-columns: 1fr; }
+    .running-map-card-head { display: block; }
+    .running-map-status { display: block; max-width: 100%; margin-top: 8px; overflow-wrap: anywhere; }
+    .world-running-map-slot { aspect-ratio: 1516 / 1033; }
+    .world-running-map-tooltip { min-width: 210px; max-width: calc(100% - 24px); }
+    .hero-title { font-size: 26px; }
+    .hero { padding: 24px 16px; }
+  }
+  @media (max-width: 400px) {
+    .products { grid-template-columns: 1fr; }
+  }
+
+  /* Run50 WeChat-new visual refresh */
+  body {
+    background: linear-gradient(180deg, #10131d 0%, #111524 48%, #0e111a 100%);
+    color: #f5f7fb;
+    font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    min-height: 72px;
+    padding: 0 40px;
+    background: rgba(26, 28, 34, .94);
+    border-bottom: 1px solid rgba(255, 255, 255, .11);
+    backdrop-filter: blur(18px);
+  }
+
+  .header-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 40px;
+    color: #f5f7fb;
+    font-size: 18px;
+    border: 0;
+    padding: 0;
+  }
+
+  .header-logo::before {
+    content: "R";
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #37d67a, #4fc3ff 52%, #ff6f91);
+    color: #081018;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .header-logo span { color: #4fc3ff; }
+  .header-search { max-width: 520px; }
+  .header-search select,
+  .header-search input,
+  .header-search button {
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, .11);
+  }
+  .header-search select,
+  .header-search input {
+    background: #202536;
+    color: #f5f7fb;
+  }
+  .header-search input::placeholder { color: #8f98ad; }
+  .header-search button {
+    background: #30364f;
+    color: #f5f7fb;
+  }
+  .header-search button:hover { background: #3a425f; }
+
+  .header-link {
+    color: #f5f7fb;
+    border: 1px solid rgba(255, 255, 255, .11);
+    border-radius: 8px;
+    background: #30364f;
+    padding: 8px 12px;
+  }
+  .header-link:hover { border-color: rgba(79, 195, 255, .42); }
+  .header-link .hl-small { color: #b9c0d0; }
+
+  .nav-bar {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 18px 24px 0;
+    background: transparent;
+    gap: 10px;
+    scrollbar-width: none;
+  }
+
+  .nav-bar::-webkit-scrollbar { display: none; }
+
+  .nav-bar a {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 15px;
+    border-radius: 8px;
+    background: rgba(37, 43, 63, .78);
+    border: 1px solid rgba(255, 255, 255, .11);
+    color: #dfe6f6;
+    font-weight: 650;
+  }
+
+  .nav-bar a:hover,
+  .nav-bar a.active {
+    border-color: rgba(255, 255, 255, .18);
+    background: #262c42;
+  }
+
+  .hero {
+    width: min(1220px, calc(100% - 48px));
+    margin: 26px auto 0;
+    padding: 30px 32px;
+    text-align: left;
+    color: #f5f7fb;
+    border: 1px solid rgba(255, 255, 255, .11);
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(39, 45, 67, .96), rgba(31, 36, 53, .98));
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .24);
+  }
+
+  .hero::before { content: none; }
+  .hero-title {
+    max-width: 720px;
+    margin-bottom: 10px;
+    color: #fff;
+    font-size: 52px;
+    line-height: 1.04;
+    letter-spacing: 0;
+  }
+  .hero-title span { color: #4fc3ff; }
+  .hero-sub {
+    color: #d2d8e8;
+    font-size: 17px;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-bottom: 22px;
+  }
+  .hero-badges {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+  .hero-badge,
+  .hero-badge-outline {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 8px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, .11);
+  }
+  .hero-badge {
+    background: rgba(55, 214, 122, .14);
+    color: #9ee7c0;
+  }
+  .hero-badge-outline {
+    background: rgba(255, 255, 255, .055);
+    color: #dfe6f6;
+  }
+
+  .hero-copy {
+    max-width: 760px;
+    margin: 0 0 22px;
+    color: #d2d8e8;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .series-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, .11);
+  }
+
+  .series-chip {
+    min-height: 90px;
+    padding: 15px;
+    border: 1px solid rgba(255, 255, 255, .11);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .055);
+  }
+
+  .series-chip strong {
+    display: block;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1.1;
+  }
+
+  .series-chip span {
+    display: block;
+    margin-top: 8px;
+    color: #b9c0d0;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .content {
+    width: min(1220px, calc(100% - 48px));
+    max-width: none;
+    padding: 26px 0 54px;
+  }
+
+  .section-header {
+    border-bottom: 0;
+    margin: 34px 0 16px;
+    padding-bottom: 0;
+  }
+  .section-title {
+    color: #f5f7fb;
+    font-size: 24px;
+  }
+  .section-see-all {
+    color: #f8dc8a;
+    font-weight: 750;
+  }
+  .section-see-all:hover { color: #fff0b4; }
+
+  .running-map-section {
+    max-width: none;
+    margin: 0 0 34px;
+    padding: 18px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(46, 52, 76, .98), rgba(23, 30, 48, .99));
+    border-color: rgba(255, 255, 255, .11);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .24);
+  }
+  .running-map-card-head { margin-bottom: 16px; }
+  .running-map-card-title {
+    color: #f5f7fb;
+    font-size: 24px;
+  }
+  .running-map-pill {
+    background: rgba(55, 214, 122, .14);
+    color: #9ee7c0;
+    border-radius: 8px;
+  }
+  .running-map-status { color: #b9c0d0; }
+  .running-map-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .running-map-stat {
+    border-color: rgba(255, 255, 255, .11);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .055);
+  }
+  .running-map-stat strong { color: #fff; }
+  .running-map-stat span {
+    color: #b9c0d0;
+    letter-spacing: 0;
+  }
+  .world-running-map-slot {
+    background: #111827;
+    border-color: rgba(255, 255, 255, .16);
+    border-radius: 8px;
+  }
+  .running-map-legend {
+    border-top-color: rgba(255, 255, 255, .11);
+    color: #b9c0d0;
+  }
+
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .product {
+    min-height: 100%;
+    background: linear-gradient(180deg, rgba(39, 45, 67, .96), rgba(31, 36, 53, .98));
+    border: 1px solid rgba(255, 255, 255, .11);
+    border-radius: 8px;
+    color: #f5f7fb;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .18);
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+  }
+  .product:hover {
+    transform: translateY(-4px);
+    border-color: rgba(79, 195, 255, .42);
+    box-shadow: 0 18px 50px rgba(0, 0, 0, .24);
+  }
+  .products[data-sortable-products] .product {
+    cursor: grab;
+  }
+  .products[data-sortable-products] .product:active {
+    cursor: grabbing;
+  }
+  .products[data-sortable-products] .product.is-dragging {
+    opacity: .55;
+    transform: scale(.985);
+    border-color: rgba(248, 220, 138, .72);
+  }
+  .products[data-sortable-products].is-reordering {
+    outline: 1px dashed rgba(248, 220, 138, .42);
+    outline-offset: 10px;
+  }
+  .product-thumb {
+    height: auto;
+    aspect-ratio: 16 / 10;
+    background: #171b28;
+    border-bottom-color: rgba(255, 255, 255, .1);
+    color: #f5f7fb !important;
+    letter-spacing: 0 !important;
+    overflow: hidden;
+    font-size: 0 !important;
+    position: relative;
+  }
+  .product-cover {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .product-body { padding: 17px 18px 18px; gap: 10px; }
+  .product-category {
+    color: #9ee7c0;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .product-title {
+    color: #fff;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+  .product:hover .product-title { color: #fff; }
+  .product-subtitle,
+  .product-desc,
+  .product-stat,
+  .stars-count {
+    color: #b9c0d0;
+  }
+  .product-subtitle { font-family: inherit; }
+  .product-desc { font-size: 14px; line-height: 1.65; }
+  .product-stat {
+    border-top-color: rgba(255, 255, 255, .11);
+    font-size: 13px;
+  }
+  .product-stat strong { color: #f8dc8a; }
+  .stars { color: #ffbe4a; letter-spacing: 0; }
+  .badge-status,
+  .badge-prime,
+  .badge-year {
+    border-radius: 8px;
+    letter-spacing: 0;
+    z-index: 1;
+  }
+  .product-thumb .badge-status,
+  .product-thumb .badge-prime,
+  .product-thumb .badge-year {
+    display: none;
+  }
+  .btn-view {
+    margin: auto 18px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #f8dc8a;
+    text-align: left;
+    padding: 0;
+  }
+  .btn-view:hover { background: transparent; color: #fff0b4; }
+
+  footer {
+    width: min(1220px, calc(100% - 48px));
+    margin: 0 auto 48px;
+    background: transparent;
+    color: #8f98ad;
+    text-align: center;
+  }
+  .footer-top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    margin-bottom: 18px;
+    padding: 0 14px;
+    border-radius: 8px;
+    background: #30364f;
+  }
+  .footer-top:hover { background: #3a425f; }
+  .footer-cols,
+  .footer-divider { display: none; }
+  .footer-bottom {
+    background: transparent;
+    color: #8f98ad;
+  }
+  .footer-logo-bottom span { color: #4fc3ff; }
+
+  @media (max-width: 980px) {
+    header { padding: 0 18px; }
+    .header-search { display: none; }
+    .nav-bar,
+    .content,
+    .hero,
+    footer {
+      width: min(100% - 32px, 760px);
+    }
+    .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .running-map-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .series-strip { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 620px) {
+    .header-links { display: none; }
+    .nav-bar,
+    .content,
+    .hero,
+    footer {
+      width: min(100% - 24px, 520px);
+    }
+    .nav-bar { padding-top: 12px; }
+    .hero {
+      margin-top: 18px;
+      padding: 24px 20px;
+    }
+    .hero-title { font-size: 34px; }
+    .hero-sub { font-size: 15px; }
+    .products,
+    .running-map-stats {
+      grid-template-columns: 1fr;
+    }
+    .running-map-section { padding: 16px; }
+  }
+
+  /* Fixed card order from the approved home layout */
+  .product[href="./running-map.html"] { order: 1; }
+  .product[href="../visitors/"] { order: 2; }
+  .product[href="./run50.html"] { order: 3; }
+  .product[href^="./wechat-en/"] { order: 4; }
+  .product[href^="/timer/"] { order: 5; }
+  .product[href^="./stories/english/"] { order: 6; }
+  .product[href^="/CN/"] { order: 7; }
+  .product[href="./videos.html"] { order: 8; }
+  .product[href="./mainly-marathons-new-england-2026-guide.html"] { order: 9; }
+  .product[href="./21day.html"] { order: 10; }
+  .product[href^="./facebook/"] { order: 11; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="header-logo">Arsenan<span>ZZ</span></a>
+
+  <div class="header-search">
+    <select>
+      <option>All</option>
+      <option>Running</option>
+      <option>Stories</option>
+      <option>Trips</option>
+    </select>
+    <input type="text" placeholder="Search stories, races, places...">
+    <button>🔍</button>
+  </div>
+
+  <div class="header-links">
+    <a href="https://zhennanzhang.bio" target="_blank" class="header-link">
+      <div class="hl-small">Hello, Runner</div>
+      <div class="hl-main">My Profile</div>
+    </a>
+    <a href="./run50.html" class="header-link">
+      <div class="hl-small">35 / 50 States</div>
+      <div class="hl-main">Run50</div>
+    </a>
+  </div>
+</header>
+
+<!-- NAV BAR -->
+<nav class="nav-bar">
+  <a href="#" class="active">&#9776; All</a>
+  <a href="./running-map.html">Running Map</a>
+  <a href="../visitors/">Visitor Activity</a>
+  <a href="./run50.html">&#127939; Run50</a>
+  <a href="./videos.html">&#9654; Running Videos</a>
+  <a href="/CN/">Chinese Stories</a>
+  <a href="./stories/english/?v=20260618-addddd">EN English Stories</a>
+  <a href="./wechat-en/?v=20260707-running-blog">Running Blog</a>
+  <a href="./facebook/?v=20260618-addddd">FB Facebook</a>
+  <a href="./mainly-marathons-new-england-2026-guide.html">&#128506; New England 2026</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-title">Arsenan<span>ZZ</span></div>
+  <div class="hero-sub">Running &middot; Reading &middot; Building</div>
+  <p class="hero-copy">Run50 is my running-story front door, following a 2017-2026 timeline across 35 completed U.S. states, 18 China marathon regions, and 6 world race routes beyond the U.S. and China.</p>
+  <div class="hero-badges">
+    <span class="hero-badge">&#127939; 35 / 50 States Completed</span>
+    <span class="hero-badge-outline">18 China Regions</span>
+    <span class="hero-badge-outline">6 World Routes</span>
+    <span class="hero-badge-outline">2017 &ndash; 2026 Timeline</span>
+    <a href="./videos.html" class="hero-badge-outline">&#9654; Watch Running Videos</a>
+  </div>
+  <div class="series-strip" aria-label="Run50 story families">
+    <div class="series-chip">
+      <strong>Run50</strong>
+      <span>U.S. marathon timeline from the Run50 archive, with 35 completed states already on the map.</span>
+    </div>
+    <div class="series-chip">
+      <strong>RunCN</strong>
+      <span>18 China marathon regions and city stories, from Wuhan and Harbin to Guilin, Lanzhou, Hong Kong, and more.</span>
+    </div>
+    <div class="series-chip">
+      <strong>RunWorld</strong>
+      <span>6 world routes beyond the U.S. and China, connected through maps and city stories.</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="content">
+
+  <div class="section-header">
+    <div class="section-title">My Projects &amp; Stories</div>
+    <a href="https://zhennanzhang.bio" target="_blank" class="section-see-all">See all &rsaquo;</a>
+  </div>
+
+  <div class="products">
+
+    <!-- Running Map -->
+    <a href="./running-map.html" class="product" id="running-map">
+      <div class="product-thumb">
+        <img class="product-cover" src="../assets/run50-home-cover-map-ai.png?v=20260702-content-cover-ai-v1" alt="Abstract global running map cover">
+        <span class="badge-year">GLOBAL</span>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Project &middot; Interactive Map</div>
+        <div class="product-title">Running Map</div>
+        <div class="product-subtitle">Run50 / RunCN / RunWorld footprint</div>
+        <div>
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="stars-count"> 64 city dots</span>
+        </div>
+        <div class="product-desc">A global marathon map for completed countries, regions, race cities, and story links.</div>
+        <div class="product-stat"><strong>6</strong> world routes &middot; 35 US states &middot; 18 China regions</div>
+      </div>
+      <span class="btn-view">Open Running Map &rarr;</span>
+    </a>
+
+    <!-- Visitor Activity -->
+    <a href="../visitors/" class="product">
+      <div class="product-thumb">
+        <img class="product-cover" src="../assets/run50-home-cover-visitor-activity-ai.png" alt="Abstract world map showing anonymous visitor activity routes">
+        <span class="badge-status">Live</span>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Dashboard &middot; Live</div>
+        <div class="product-title">Visitor Activity</div>
+        <div class="product-subtitle">Live Run50 reading activity and location maps</div>
+        <div>
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="stars-count"> live updates</span>
+        </div>
+        <div class="product-desc">Follow real-time Run50 story views, the most-read pages, and world, U.S., and China location maps.</div>
+        <div class="product-stat"><strong>Live</strong> reader activity &middot; aggregate locations</div>
+      </div>
+      <span class="btn-view">Open Visitor Activity &rarr;</span>
+    </a>
+
+    <!-- 2026 Daily Tasks · Google Drive Sync -->
+    <a href="/timer/" class="product">
+      <div class="product-thumb" style="background:#07111d;font-size:44px;font-weight:900;color:#65d69b;">
+        <img class="product-cover" src="../assets/run50-home-cover-daily-tasks-drive-ai.jpg?v=20260704-drive-cover-v1" alt="Futuristic encrypted Google Drive daily planner cover">
+        <span class="badge-status">Drive Sync</span>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Planner &middot; Google Drive</div>
+        <div class="product-title">2026 Daily Tasks · Drive Sync</div>
+        <div class="product-subtitle">Daily tasks &middot; focus countdown &middot; Google Drive cloud sync</div>
+        <div>
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="stars-count"> cloud variant</span>
+        </div>
+        <div class="product-desc">A separate comparison version with encrypted Google Drive sync, clearer daily Pomodoro stats, and a large color-changing focus countdown.</div>
+        <div class="product-stat"><strong>Google Drive</strong> appDataFolder &middot; separate from Gist</div>
+      </div>
+      <span class="btn-view">Open Drive Planner &rarr;</span>
+    </a>
+
+    <!-- 21-day challenge -->
+    <a href="./21day.html" class="product">
+      <div class="product-thumb" style="background:#163f2b;font-size:52px;">
+        <img class="product-cover" src="../assets/run50-home-cover-21day-ai.png?v=20260702-content-cover-ai-v1" alt="Abstract 21 day challenge cover">
+        ⏰
+        <span class="badge-status">Active</span>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Challenge &middot; 2026</div>
+        <div class="product-title">4 AM Wake-up &middot; 21 Days</div>
+        <div class="product-subtitle">A 21-day early-morning reset</div>
+        <div>
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="stars-count"> Day 3 / 21</span>
+        </div>
+        <div class="product-desc">A June-to-July challenge with one short voice note and one photo from each early morning.</div>
+        <div class="product-stat"><strong>3</strong> / 21 days &middot; started 2026.06.22</div>
+      </div>
+      <span class="btn-view">View Challenge &rarr;</span>
+    </a>
+
+    <!-- Run50 -->
+    <a href="./run50.html" class="product">
+      <div class="product-thumb">
+        <img class="product-cover" src="../assets/run50-home-cover-run50-ai.png?v=20260702-content-cover-ai-v1" alt="Abstract Run50 cover">
+        &#127939;
+        <span class="badge-status">In Progress</span>
+        <span class="badge-prime">prime</span>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Project &middot; In Progress</div>
+        <div class="product-title">Run50</div>
+        <div class="product-subtitle">A marathon project across all 50 U.S. states</div>
+        <div>
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="stars-count"> 35 states</span>
+        </div>
+        <div class="product-desc">Running one marathon in every U.S. state, with each state turning into a race story, a city memory, and a map pin.</div>
+        <div class="product-stat"><strong>35</strong> / 50 states completed &middot; 2020&ndash;2026</div>
+      </div>
+      <span class="btn-view">View Project &rarr;</span>
+    </a>
+
+    <!-- Chinese Stories -->
+    <a href="/CN/" class="product">
+      <div class="product-thumb" style="font-size:56px;font-family:'Noto Serif SC',serif;font-weight:600;color:#333;">
+        <img class="product-cover" src="../assets/run50-home-cover-chinese-ai.png?v=20260702-content-cover-ai-v1" alt="Chinese Stories cover">
+        CN
+        <span class="badge-prime">prime</span>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Stories &middot; Chinese</div>
+        <div class="product-title">Chinese Stories</div>
+        <div class="product-subtitle">Run50 / RunCN / RunWorld story hub</div>
+        <div>
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="stars-count"> 60 stories</span>
+        </div>
+        <div class="product-desc">The single Chinese story index, using the Chinese Stories cover style and the newer card-and-map layout for Run50, RunCN, and RunWorld.</div>
+        <div class="product-stat"><strong>60</strong> articles &middot; one Chinese story hub</div>
+      </div>
+      <span class="btn-view">Open Chinese Stories &rarr;</span>
+    </a>
+
+    <!-- English Stories -->
+    <a href="./stories/english/?v=20260618-addddd" class="product">
+      <div class="product-thumb" style="font-size:42px;font-weight:bold;font-family:Georgia,serif;color:#333;letter-spacing:-2px;">
+        <img class="product-cover" src="../assets/run50-home-cover-english-ai.png?v=20260702-content-cover-ai-v1" alt="Abstract English stories cover">
+        EN
+      </div>
+      <div class="product-body">
+        <div class="product-category">Stories &middot; English</div>
+        <div class="product-title">English Stories</div>
+        <div class="product-subtitle">Run50 story translations</div>
+        <div>
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="stars-count"> 8 stories</span>
+        </div>
+        <div class="product-desc">Natural English versions of the race stories, from Chicago and Miami to Mexico City, China, and Pisa's Tuscan winter sun.</div>
+        <div class="product-stat"><strong>8</strong> stories &middot; growing</div>
+      </div>
+      <span class="btn-view">Read Stories &rarr;</span>
+    </a>
+
+    <!-- Running Blog -->
+    <a href="./wechat-en/?v=20260707-running-blog" class="product">
+      <div class="product-thumb" style="font-size:38px;font-weight:800;font-family:'Segoe UI',Arial,sans-serif;color:#f5f7fb;letter-spacing:-1px;background:linear-gradient(135deg,#0b1020,#1b2943);">
+        <img class="product-cover" src="../assets/run50-home-cover-running-blog-ai.png?v=20260707-running-blog-map" alt="Running Blog bilingual map cover">
+        BLOG
+        <span class="badge-status">Bilingual</span>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Stories &middot; Running Blog</div>
+        <div class="product-title">Running Blog</div>
+        <div class="product-subtitle">English / Chinese marathon story switch</div>
+        <div>
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="stars-count"> 60 stories</span>
+        </div>
+        <div class="product-desc">A bilingual running blog entry: English for American friends, with a direct switch back to the Chinese story hub.</div>
+        <div class="product-stat"><strong>60</strong> articles &middot; Run50 / RunCN / RunWorld</div>
+      </div>
+      <span class="btn-view">Open Running Blog &rarr;</span>
+    </a>
+
+    <!-- Running Videos -->
+    <a href="./videos.html" class="product">
+      <div class="product-thumb" style="font-size:48px;font-weight:bold;color:#fff;background:linear-gradient(135deg,#111827,#c2410c);">
+        <img class="product-cover" src="../assets/run50-home-cover-videos-ai.png?v=20260702-content-cover-ai-v1" alt="Abstract running videos cover">
+        &#9654;
+        <span class="badge-status">YouTube</span>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Video &middot; YouTube</div>
+        <div class="product-title">Running Videos</div>
+        <div class="product-subtitle">Run50 race clips and marathon vlogs</div>
+        <div>
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="stars-count"> Channel playlist</span>
+        </div>
+        <div class="product-desc">Watch Run50 race highlights, marathon travel clips, photos, and short videos directly from the ArsenanZZ YouTube channel.</div>
+        <div class="product-stat"><strong>9</strong> featured videos &middot; auto playlist</div>
+      </div>
+      <span class="btn-view">Watch Videos &rarr;</span>
+    </a>
+
+    <!-- Facebook -->
+    <a href="./facebook/?v=20260618-addddd" class="product">
+      <div class="product-thumb" style="font-size:42px;font-weight:bold;font-family:Arial,sans-serif;color:#1877F2;letter-spacing:-2px;">
+        <img class="product-cover" src="../assets/run50-home-cover-facebook-ai.png?v=20260702-content-cover-ai-v1" alt="Abstract Facebook stories cover">
+        FB
+      </div>
+      <div class="product-body">
+        <div class="product-category">Stories &middot; Facebook</div>
+        <div class="product-title">Run50 Facebook</div>
+        <div class="product-subtitle">Stories for the feed</div>
+        <div>
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+          <span class="stars-count"> 8 stories</span>
+        </div>
+        <div class="product-desc">Cleaner story pages for Facebook: city, race, photos, comments, views, and proper preview images.</div>
+        <div class="product-stat"><strong>8</strong> stories &middot; live</div>
+      </div>
+      <span class="btn-view">View Stories &rarr;</span>
+    </a>
+
+    <!-- New England -->
+    <a href="./mainly-marathons-new-england-2026-guide.html" class="product">
+      <div class="product-thumb">
+        <img class="product-cover" src="../assets/run50-home-cover-new-england-ai.png?v=20260702-content-cover-ai-v1" alt="Abstract New England series cover">
+        &#128506;
+        <span class="badge-year">2026</span>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Trip &middot; 2026</div>
+        <div class="product-title">New England Series</div>
+        <div class="product-subtitle">Mainly Marathons six-day race guide</div>
+        <div>
+          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span class="stars-count"> 6 races</span>
+        </div>
+        <div class="product-desc">A practical 2026 New England six-state race-trip guide with schedule, lodging, transfers, and recovery strategy.</div>
+        <div class="product-stat"><strong>6</strong> days &middot; 6 states &middot; race trip</div>
+      </div>
+      <span class="btn-view">View Guide &rarr;</span>
+    </a>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#9650; Back to top</div>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h4>Get to Know Me</h4>
+      <a href="https://zhennanzhang.bio" target="_blank">About Me</a>
+      <a href="./run50.html">Run50 Project</a>
+    </div>
+    <div class="footer-col">
+      <h4>Stories</h4>
+      <a href="/CN/">Chinese Stories</a>
+      <a href="./stories/english/?v=20260618-addddd">English Stories</a>
+      <a href="./wechat-en/?v=20260707-running-blog">Running Blog</a>
+      <a href="./videos.html">Running Videos</a>
+      <a href="./facebook/?v=20260618-addddd">Facebook Stories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Trips</h4>
+      <a href="./mainly-marathons-new-england-2026-guide.html">New England 2026</a>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <a href="https://zhennanzhang.bio" target="_blank">zhennanzhang.bio &#8599;</a>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-bottom">
+    <div class="footer-logo-bottom">Arsenan<span>ZZ</span></div>
+    &copy; ArsenanZZ &middot; Running &middot; Reading &middot; Building
+  </div>
+</footer>
+
+<link rel="stylesheet" href="../assets/zz-comments.css">
+<section data-zz-comments></section>
+<script>
+(() => {
+  const grid = document.querySelector('[data-sortable-products]');
+  if (!grid) return;
+  const storageKey = 'arsenanzz-run50-home-card-order';
+  const cards = () => Array.from(grid.querySelectorAll(':scope > .product'));
+  const cardId = card => card.dataset.cardId || card.getAttribute('href') || card.querySelector('.product-title')?.textContent?.trim() || '';
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    if (Array.isArray(saved) && saved.length) {
+      const byId = new Map(cards().map(card => [cardId(card), card]));
+      saved.forEach(id => {
+        const card = byId.get(id);
+        if (card) grid.appendChild(card);
+      });
+      cards().forEach(card => {
+        if (!saved.includes(cardId(card))) grid.appendChild(card);
+      });
+    }
+  } catch (error) {
+    localStorage.removeItem(storageKey);
+  }
+
+  let dragging = null;
+  let moved = false;
+
+  function saveOrder() {
+    localStorage.setItem(storageKey, JSON.stringify(cards().map(cardId)));
+  }
+
+  function insertionTarget(x, y) {
+    return cards()
+      .filter(card => card !== dragging)
+      .reduce((closest, card) => {
+        const box = card.getBoundingClientRect();
+        const beforeY = y < box.top + box.height / 2;
+        const beforeX = y < box.bottom && y > box.top && x < box.left + box.width / 2;
+        if (!beforeY && !beforeX) return closest;
+        const distance = Math.hypot(x - (box.left + box.width / 2), y - (box.top + box.height / 2));
+        return distance < closest.distance ? { distance, card } : closest;
+      }, { distance: Infinity, card: null }).card;
+  }
+
+  cards().forEach(card => {
+    card.draggable = true;
+    card.addEventListener('dragstart', event => {
+      dragging = card;
+      moved = false;
+      grid.classList.add('is-reordering');
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', cardId(card));
+      requestAnimationFrame(() => card.classList.add('is-dragging'));
+    });
+    card.addEventListener('dragend', () => {
+      card.classList.remove('is-dragging');
+      grid.classList.remove('is-reordering');
+      saveOrder();
+      dragging = null;
+      setTimeout(() => { moved = false; }, 0);
+    });
+  });
+
+  grid.addEventListener('dragover', event => {
+    if (!dragging) return;
+    event.preventDefault();
+    const target = insertionTarget(event.clientX, event.clientY);
+    if (target) grid.insertBefore(dragging, target);
+    else grid.appendChild(dragging);
+    moved = true;
+  });
+
+  grid.addEventListener('drop', event => {
+    if (!dragging) return;
+    event.preventDefault();
+    saveOrder();
+  });
+
+  grid.addEventListener('click', event => {
+    if (!moved) return;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
+})();
+</script>
+<script id="global-running-map-renderer">
+(() => {
+  const slot = document.getElementById('world-running-map-slot');
+  const tooltip = document.getElementById('world-running-map-tooltip');
+  const status = document.getElementById('world-running-map-status');
+  const hemisphereSlot = document.getElementById('world-hemisphere-map-slot');
+  const hemisphereTooltip = document.getElementById('world-hemisphere-map-tooltip');
+  const globeSlot = document.getElementById('world-globe-map-slot');
+  const globeCanvas = document.getElementById('world-globe-canvas');
+  const globeTooltip = document.getElementById('world-globe-map-tooltip');
+  if (!slot || !tooltip) return;
+
+  const COLORS = {
+    ocean: '#bddde7',
+    land: '#dce7cc',
+    border: '#46524d',
+    grid: 'rgba(42,64,68,.10)',
+    usa: '#5baad0',
+    china: '#d4614a',
+    runworld: '#5ca860',
+    mexico: '#e89838',
+    italy: '#f4a09a',
+    hongkong: '#9068c0',
+    thailand: '#c490d0',
+    dot: '#ff3b30'
+  };
+
+  const MUTED_LAND_COLORS = ['#dce7cc', '#e6ead2', '#d8e7d8', '#e4e1ca', '#dce4cf', '#e9e4d0', '#d5e3dc'];
+  const DENSE_COAST_IDS = new Set(['wm_usa', 'wm_can', 'wm_chl', 'wm_nor', 'wm_grl', 'wm_idn', 'wm_phl', 'wm_jpn', 'wm_nzl']);
+  const GEO_RUN_COLORS = {
+    usa: COLORS.usa, chn: COLORS.china, twn: COLORS.china, hkg: COLORS.hongkong,
+    sgp: COLORS.runworld, tha: COLORS.thailand, mex: COLORS.mexico, ita: COLORS.italy
+  };
+  const GEO_TO_COUNTRY_KEY = {
+    usa: 'USA', chn: 'CHN', twn: 'CHN', hkg: 'HKG',
+    sgp: 'SGP', tha: 'THA', mex: 'MEX', ita: 'ITA'
+  };
+
+  const countries = [
+    { key:'USA', id:'wm_usa', name:'United States', label:'Run50', color:COLORS.usa, url:'./stories/english/?v=20260618-addddd#run50-series' },
+    { key:'CHN', id:'wm_chn', parts:['wm_chn','wm_twn'], name:'China', label:'RunCN', color:COLORS.china, url:'./stories/english/?v=20260618-addddd#runcn-series' },
+    { key:'HKG', id:'wm_hkg', name:'Hong Kong SAR', label:'RunCN', color:COLORS.hongkong, url:'./stories/english/hong-kong-marathon.html' },
+    { key:'SGP', id:'wm_sgp', name:'Singapore', label:'RunWorld', color:COLORS.runworld, url:'./stories/english/singapore-sundown-marathon.html' },
+    { key:'THA', id:'wm_tha', name:'Thailand', label:'RunWorld', color:COLORS.thailand, url:'./stories/english/bangkok-marathon.html' },
+    { key:'MEX', id:'wm_mex', name:'Mexico', label:'RunWorld', color:COLORS.mexico, url:'./stories/english/mexico-marathon.html' },
+    { key:'ITA', id:'wm_ita', name:'Italy', label:'RunWorld', color:COLORS.italy, url:'./stories/english/pisa-marathon.html' }
+  ];
+
+  const raceDots = [
+    { country:'USA', city:'Louisville, Kentucky', lat:38.2527, lon:-85.7585, races:[
+      ['Louisville Marathon', '2020.11.08', './stories/english/louisville-marathon.html'],
+      ['Kentucky Derby Marathon', '2021.04.24', './stories/english/kentucky-derby-marathon-2021.html'],
+      ['Kentucky Derby Marathon', '2023.04.29', './stories/english/kentucky-derby-marathon-2023.html'],
+      ['Kentucky Derby Marathon', '2024.04.27', './stories/english/kentucky-derby-marathon.html'],
+      ['Louisville Marathon', '2024.11.03', './stories/english/louisville-marathon-2024.html'],
+      ['Kentucky Derby Marathon', '2025.04.26', './stories/english/kentucky-derby-marathon-2025.html']
+    ]},
+    { country:'USA', city:'Cleveland, Ohio', lat:41.4993, lon:-81.6944, races:[['Cleveland Marathon', '2021.10.24', './stories/english/cleveland-marathon.html']] },
+    { country:'USA', city:'New York City, New York', lat:40.7128, lon:-74.0060, races:[['NYC Marathon', '2021.11.07', './stories/english/new-york-city-marathon.html']] },
+    { country:'USA', city:'San Francisco, California', lat:37.7749, lon:-122.4194, races:[['San Francisco Marathon', '2022.07.24', './stories/english/san-francisco-marathon.html']] },
+    { country:'USA', city:'Indianapolis, Indiana', lat:39.7684, lon:-86.1581, races:[['Indianapolis Monumental Marathon', '2022.11.05', './stories/english/indianapolis-monumental-marathon.html']] },
+    { country:'USA', city:'Honolulu, Hawaii', lat:21.3069, lon:-157.8583, races:[['Honolulu Marathon', '2022.12.11', './stories/english/honolulu-marathon.html']] },
+    { country:'USA', city:'Atlanta, Georgia', lat:33.7490, lon:-84.3880, races:[['Atlanta Marathon', '2023.02.26', './stories/english/atlanta-marathon.html']] },
+    { country:'USA', city:'Cincinnati, Ohio', lat:39.1031, lon:-84.5120, races:[['Flying Pig Marathon', '2023.05.07', './stories/english/cincinnati-flying-pig-marathon.html']] },
+    { country:'USA', city:'Denver, Colorado', lat:39.7392, lon:-104.9903, races:[['Denver Colfax Marathon', '2023.05.21', './stories/english/denver-colfax-marathon.html']] },
+    { country:'USA', city:'Anchorage, Alaska', lat:61.2181, lon:-149.9003, races:[['Anchorage Marathon', '2023.06.17', './stories/english/anchorage-marathon.html']] },
+    { country:'USA', city:'St. Joseph, Missouri', lat:39.7675, lon:-94.8466, races:[['St. Joseph Marathon', '2023.09.23', './stories/english/st-joseph-marathon.html']] },
+    { country:'USA', city:'Chicago, Illinois', lat:41.8781, lon:-87.6298, races:[['Chicago Marathon', '2023.10.08', './stories/english/chicago-marathon.html']] },
+    { country:'USA', city:'Nashville, Tennessee', lat:36.1627, lon:-86.7816, races:[['Nashville Marathon', '2023.10.28', './stories/english/nashville-marathon.html']] },
+    { country:'USA', city:'Huntington, West Virginia', lat:38.4192, lon:-82.4453, races:[['West Virginia Marathon', '2023.11.05', './stories/english/west-virginia-marathon.html']] },
+    { country:'USA', city:'San Antonio, Texas', lat:29.4241, lon:-98.4936, races:[['San Antonio Rock n Roll Marathon', '2023.12.03', './stories/english/san-antonio-marathon.html']] },
+    { country:'USA', city:'Orlando, Florida', lat:28.5383, lon:-81.3792, races:[['Run Disney Marathon', '2024.01.04', './stories/english/disney-marathon.html']] },
+    { country:'USA', city:'Miami, Florida', lat:25.7617, lon:-80.1918, races:[['Miami Marathon', '2024.01.28', './stories/english/miami-marathon.html']] },
+    { country:'USA', city:'Oak Island, North Carolina', lat:33.9174, lon:-78.1575, races:[['Oak Island Marathon', '2024.02.18', './stories/english/north-carolina-oak-island-marathon.html']] },
+    { country:'USA', city:'Little Rock, Arkansas', lat:34.7465, lon:-92.2896, races:[['Little Rock Marathon', '2024.03.03', './stories/english/little-rock-marathon.html']] },
+    { country:'USA', city:'Greer, South Carolina', lat:34.9387, lon:-82.2271, races:[['2Slow4Boston Marathon', '2024.04.14', './stories/english/south-carolina-marathon.html']] },
+    { country:'USA', city:'Pittsburgh, Pennsylvania', lat:40.4406, lon:-79.9959, races:[['Pittsburgh Marathon', '2024.05.04', '']] },
+    { country:'USA', city:'Green Bay, Wisconsin', lat:44.5133, lon:-88.0133, races:[['Green Bay Marathon', '2024.05.20', 'stories/english/green-bay-marathon.html']] },
+    { country:'USA', city:'Williamson, West Virginia / Kentucky', lat:37.6740, lon:-82.2776, races:[['Hatfield McCoy Marathon', '2024.06.08', '']] },
+    { country:'USA', city:'Grand Rapids, Michigan', lat:42.9634, lon:-85.6681, races:[['Michigan Meadows Marathon', '2024.08.25', './stories/english/michigan-meadows-marathon.html']] },
+    { country:'USA', city:'Keene, New Hampshire', lat:42.9337, lon:-72.2781, races:[['Clarence DeMar Marathon', '2024.09.28', './stories/english/new-hampshire-clarence-demar-marathon.html']] },
+    { country:'USA', city:'Baton Rouge, Louisiana', lat:30.4515, lon:-91.1871, races:[['Louisiana Marathon', '2025.01.19', './stories/english/louisiana-marathon.html']] },
+    { country:'USA', city:'Roanoke, Virginia', lat:37.2710, lon:-79.9414, races:[['Blue Ridge Marathon', '2025.04.12', './stories/english/blue-ridge-marathon.html']] },
+    { country:'USA', city:'Fargo, North Dakota', lat:46.8772, lon:-96.7898, races:[['Fargo Marathon', '2025.05.31', './stories/english/fargo-marathon.html']] },
+    { country:'USA', city:'El Dorado, Kansas', lat:37.8172, lon:-96.8623, races:[['Hell on Gravel Marathon', '2025.06.28', './stories/english/hell-on-gravel-marathon.html']] },
+    { country:'USA', city:'Warren, Vermont', lat:44.1112, lon:-72.8573, races:[['Mad Marathon', '2025.07.17', './stories/english/mad-marathon.html']] },
+    { country:'USA', city:'Huntsville, Alabama', lat:34.7304, lon:-86.5861, races:[['Rocket City Marathon', '2025.12.12', './stories/english/rocket-city-marathon.html']] },
+    { country:'USA', city:'Buckeye, Arizona', lat:33.3703, lon:-112.5838, races:[['Buckeye Marathon', '2026.01.10', './stories/english/arizona-phoenix-marathon.html']] },
+    { country:'USA', city:'Wilmington, Delaware', lat:39.7458, lon:-75.5466, races:[['Delaware Marathon Festival', '2026.04.20', '']] },
+    { country:'USA', city:'Rochester, Minnesota', lat:44.0234, lon:-92.4629, races:[['Med City Marathon', '2026.05.16', '']] },
+    { country:'USA', city:'Simsbury, Connecticut', lat:41.8759, lon:-72.8018, races:[['Mainly Marathons New England', '2026.06.08', '']] },
+    { country:'USA', city:'Woonsocket, Rhode Island', lat:42.0084, lon:-71.5148, races:[['Mainly Marathons New England', '2026.06.09', '']] },
+    { country:'USA', city:'Holyoke, Massachusetts', lat:42.2043, lon:-72.6162, races:[['Mainly Marathons New England', '2026.06.10', '']] },
+    { country:'USA', city:'Springfield, Vermont', lat:43.2995, lon:-72.4876, races:[['Mainly Marathons New England', '2026.06.11', '']] },
+    { country:'USA', city:'Claremont, New Hampshire', lat:43.3767, lon:-72.3473, races:[['Mainly Marathons New England', '2026.06.12', '']] },
+    { country:'USA', city:'Sanford, Maine', lat:43.4393, lon:-70.7742, races:[['Mainly Marathons New England', '2026.06.13', '']] },
+    { country:'CHN', city:'Harbin, China', lat:45.8038, lon:126.5350, races:[['The Steel Tank Story', '2017', './stories/english/steel-tank-story.html'], ['Harbin Marathon', '2019.08.25', './stories/english/harbin-marathon.html']] },
+    { country:'CHN', city:'Ordos, China', lat:39.6086, lon:109.7813, races:[['Ordos Marathon', '2017', './stories/english/steel-tank-story.html']] },
+    { country:'CHN', city:'Changzhi, China', lat:36.1954, lon:113.1163, races:[['Changzhi Marathon', '2017', './stories/english/steel-tank-story.html']] },
+    { country:'CHN', city:'Wuhan, China', lat:30.5928, lon:114.3055, races:[['Wuhan Marathon', '2018.04.15', './stories/english/wuhan-marathon-2018.html'], ['Wuhan Han Marathon', '2019.04.14', './stories/english/wuhan-han-marathon.html']] },
+    { country:'CHN', city:'Yichang, China', lat:30.6919, lon:111.2865, races:[['Yichang Half Marathon', '2017.11.05', './stories/english/three-city-pilgrimage.html']] },
+    { country:'CHN', city:'Xiangyang, China', lat:32.0090, lon:112.1224, races:[['Xiangyang Marathon', '2025.10.19', './stories/english/xiangyang-marathon.html']] },
+    { country:'CHN', city:'Guang an, China', lat:30.4564, lon:106.6332, races:[["Guang'an Marathon", '2017.10.15', './stories/english/three-city-pilgrimage.html']] },
+    { country:'CHN', city:'Changsha, China', lat:28.2282, lon:112.9388, races:[['Changsha Marathon', '2017.11.18', './stories/english/three-city-pilgrimage.html']] },
+    { country:'CHN', city:'Xiamen, China', lat:24.4798, lon:118.0894, races:[['Xiamen Marathon', '2018.01.07', './stories/english/xiamen-marathon.html']] },
+    { country:'CHN', city:'Lanzhou, China', lat:36.0611, lon:103.8343, races:[['Lanzhou Marathon', '2018.06.10', './stories/english/lanzhou-marathon.html']] },
+    { country:'CHN', city:'Wuxi, China', lat:31.4912, lon:120.3119, races:[['Wuxi Marathon Notes', '2018.03.25', './stories/english/wuhan-wuxi-marathon-notes.html']] },
+    { country:'CHN', city:'Guiyang, China', lat:26.6470, lon:106.6302, races:[['Guiyang Marathon', '2018.07.22', './stories/english/guiyang-marathon-climb.html']] },
+    { country:'CHN', city:'Xi an, China', lat:34.3416, lon:108.9398, races:[["Xi'an City Wall Marathon", '2018.04.21', './stories/english/xian-city-wall-marathon.html']] },
+    { country:'CHN', city:'Hangzhou, China', lat:30.2741, lon:120.1551, races:[['West Lake Half Marathon', '2019.11.10', './stories/english/west-lake-half-marathon.html']] },
+    { country:'CHN', city:'Ningbo, China', lat:29.8683, lon:121.5440, races:[['Ningbo Dongqian Lake Marathon', '2019.12.08', './stories/english/ningbo-dongqian-lake-marathon.html']] },
+    { country:'CHN', city:'Haikou, China', lat:20.0440, lon:110.1999, races:[['Haikou Marathon', '2019.03.03', './stories/english/haikou-marathon.html']] },
+    { country:'CHN', city:'Dalian, China', lat:38.9140, lon:121.6147, races:[['Dalian Trail', '2019.06.09', './stories/english/dalian-trail.html']] },
+    { country:'CHN', city:'Shanghai, China', lat:31.2304, lon:121.4737, races:[['Shanghai Vertical Marathon', '2019.11.24', './stories/english/shanghai-vertical-marathon.html']] },
+    { country:'CHN', city:'Guilin, China', lat:25.2345, lon:110.1799, races:[['Guilin Marathon', '2025.11.16', './stories/english/guilin-marathon.html']] },
+    { country:'HKG', city:'Hong Kong SAR', lat:22.3193, lon:114.1694, races:[['Hong Kong Marathon', '2025.11.23', './stories/english/hong-kong-marathon.html']] },
+    { country:'SGP', city:'Singapore', lat:1.3521, lon:103.8198, races:[['Singapore Sundown Marathon', '2018', './stories/english/singapore-sundown-marathon.html']] },
+    { country:'THA', city:'Bangkok, Thailand', lat:13.7563, lon:100.5018, races:[['Bangkok Marathon', '2019', './stories/english/bangkok-marathon.html']] },
+    { country:'MEX', city:'Mexico City, Mexico', lat:19.4326, lon:-99.1332, races:[['Mexico City Marathon', '2025.08.31', './stories/english/mexico-marathon.html']] },
+    { country:'ITA', city:'Pisa, Italy', lat:43.7228, lon:10.4017, races:[['Pisa Marathon', '2025.12.21', './stories/english/pisa-marathon.html']] }
+  ];
+
+  function project(lat, lon) {
+    const projection = typeof WORLD_MAP_PROJECTION !== 'undefined' ? WORLD_MAP_PROJECTION : null;
+    if (projection && projection.type === 'mercator') {
+      const lambda = lon * Math.PI / 180;
+      const phi = Math.max(-84, Math.min(84, lat)) * Math.PI / 180;
+      return {
+        x: lambda * projection.scale + projection.tx,
+        y: -Math.log(Math.tan(Math.PI / 4 + phi / 2)) * projection.scale + projection.ty
+      };
+    }
+    return { x: (lon + 180) * 5, y: (90 - lat) * 5 };
+  }
+
+  function countryByKey(key) {
+    return countries.find(c => c.key === key);
+  }
+
+  function countryByGeoId(id) {
+    return countryByKey(GEO_TO_COUNTRY_KEY[id]);
+  }
+
+  function featureId(feature) {
+    return String(feature?.id || '').toLowerCase();
+  }
+
+  function geoRunColor(id) {
+    return GEO_RUN_COLORS[id] || null;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  const defaultStatus = 'Hover over countries or red dots to view stories; click to jump';
+  function setStatus(text, color) {
+    if (!status) return;
+    status.textContent = text || defaultStatus;
+    status.style.color = color || 'var(--muted)';
+  }
+
+  let hideTimer = 0;
+  function showTooltipIn(e, tooltipEl, shellEl, html) {
+    clearTimeout(hideTimer);
+    tooltipEl.innerHTML = html;
+    tooltipEl.style.display = 'block';
+    moveTooltipIn(e, tooltipEl, shellEl);
+  }
+
+  function scheduleHideTooltip() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { tooltip.style.display = 'none'; }, 120);
+  }
+
+  function scheduleHideTooltipIn(tooltipEl) {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { tooltipEl.style.display = 'none'; }, 120);
+  }
+
+  function moveTooltipIn(e, tooltipEl, shellEl) {
+    const shell = shellEl.getBoundingClientRect();
+    const tooltipWidth = Math.min(320, Math.max(230, tooltipEl.offsetWidth || 260));
+    const tooltipHeight = tooltipEl.offsetHeight || 130;
+    let left = e.clientX - shell.left + 14;
+    let top = e.clientY - shell.top - 12;
+    if (left + tooltipWidth > shell.width - 12) left = e.clientX - shell.left - tooltipWidth - 14;
+    if (top + tooltipHeight > shell.height - 12) top = shell.height - tooltipHeight - 12;
+    tooltipEl.style.left = Math.max(12, left) + 'px';
+    tooltipEl.style.top = Math.max(12, top) + 'px';
+  }
+
+  function showTooltip(e, html) {
+    showTooltipIn(e, tooltip, slot.parentElement, html);
+  }
+
+  function moveTooltip(e) {
+    moveTooltipIn(e, tooltip, slot.parentElement);
+  }
+
+  tooltip.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+  tooltip.addEventListener('mouseleave', scheduleHideTooltip);
+  if (hemisphereTooltip) {
+    hemisphereTooltip.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+    hemisphereTooltip.addEventListener('mouseleave', () => scheduleHideTooltipIn(hemisphereTooltip));
+  }
+  if (globeTooltip) {
+    globeTooltip.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+    globeTooltip.addEventListener('mouseleave', () => scheduleHideTooltipIn(globeTooltip));
+  }
+
+  function buildCountryTooltip(country, dots) {
+    const count = dots.reduce((sum, d) => sum + d.races.length, 0);
+    const cityNames = dots.slice(0, 10).map(d => escapeHtml(d.city.replace(/, United States|, China/g, ''))).join(' / ');
+    return `<h4>${escapeHtml(country.name)}</h4>
+      <div><strong>${escapeHtml(country.label)}</strong> &middot; ${count} race record${count === 1 ? '' : 's'}</div>
+      <div style="margin-top:6px;color:#d8e0e8;">${cityNames}${dots.length > 10 ? ' / ...' : ''}</div>
+      <a href="${country.url}">Open stories</a>`;
+  }
+
+  function buildCityTooltip(dot) {
+    const country = countryByKey(dot.country);
+    const raceHtml = dot.races.map(([title, date, url]) => {
+      const link = url ? `<a href="${url}">Open story</a>` : '';
+      return `<div style="margin-top:7px;">
+        <strong>${escapeHtml(title)}</strong><br>
+        <span style="color:#d8e0e8;">${escapeHtml(date)}</span>
+        ${link}
+      </div>`;
+    }).join('');
+    return `<h4>${escapeHtml(dot.city)}</h4>
+      <div>${escapeHtml(country ? country.name : dot.country)} &middot; ${dot.lat.toFixed(4)}, ${dot.lon.toFixed(4)}</div>
+      ${raceHtml}`;
+  }
+
+  function addSvgEl(parent, tag, attrs, text) {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, String(value)));
+    if (text !== undefined) el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+
+  function hashId(id) {
+    return String(id || '').split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+  }
+
+  function mutedLandFill(id) {
+    return MUTED_LAND_COLORS[hashId(id) % MUTED_LAND_COLORS.length];
+  }
+
+  function isDenseCoastPath(path) {
+    return DENSE_COAST_IDS.has(path.id);
+  }
+
+  function injectWorldMapTexture(svg) {
+    if (svg.querySelector('#world-ocean-wash')) return;
+    const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+    defs.innerHTML = `
+      <linearGradient id="world-ocean-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#d8edf1"/>
+        <stop offset="30%" stop-color="#c3e1e9"/>
+        <stop offset="64%" stop-color="#aacfdc"/>
+        <stop offset="100%" stop-color="#8bb8cb"/>
+      </linearGradient>
+      <linearGradient id="world-land-wash" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#edf3da"/>
+        <stop offset="55%" stop-color="#dce7cc"/>
+        <stop offset="100%" stop-color="#c9d9b9"/>
+      </linearGradient>
+      <linearGradient id="world-ocean-shine" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f8fbfa" stop-opacity=".30"/>
+        <stop offset="48%" stop-color="#dceff1" stop-opacity=".15"/>
+        <stop offset="100%" stop-color="#5f8fa4" stop-opacity=".08"/>
+      </linearGradient>
+      <filter id="world-ocean-paper-grain">
+        <feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="2" seed="27" result="noise"/>
+        <feColorMatrix type="saturate" values=".22"/>
+        <feComponentTransfer><feFuncA type="table" tableValues="0 .08"/></feComponentTransfer>
+      </filter>
+    `;
+    svg.insertBefore(defs, svg.firstChild);
+  }
+
+  function addWorldOceanRelief(svg, mapWidth, mapHeight) {
+    if (svg.querySelector('#world-ocean-relief')) return;
+    const countriesLayer = svg.querySelector('#wm_countries');
+    const relief = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    relief.setAttribute('id', 'world-ocean-relief');
+    relief.setAttribute('pointer-events', 'none');
+    relief.setAttribute('opacity', '0.72');
+
+    addSvgEl(relief, 'rect', {
+      x:0, y:0, width:mapWidth, height:mapHeight,
+      fill:'url(#world-ocean-shine)', opacity:.54
+    });
+
+    addSvgEl(relief, 'rect', {
+      x:0, y:0, width:mapWidth, height:mapHeight,
+      fill:'#5d8fa4', opacity:.045, filter:'url(#world-ocean-paper-grain)'
+    });
+
+    [
+      {
+        d:`M${mapWidth * -.04} ${mapHeight * .30} C${mapWidth * .15} ${mapHeight * .20} ${mapWidth * .34} ${mapHeight * .28} ${mapWidth * .48} ${mapHeight * .23} S${mapWidth * .78} ${mapHeight * .08} ${mapWidth * 1.04} ${mapHeight * .18}`,
+        stroke:'#f2faf9', width:mapHeight * .050, opacity:.10
+      },
+      {
+        d:`M${mapWidth * -.06} ${mapHeight * .58} C${mapWidth * .18} ${mapHeight * .46} ${mapWidth * .34} ${mapHeight * .64} ${mapWidth * .53} ${mapHeight * .54} S${mapWidth * .82} ${mapHeight * .45} ${mapWidth * 1.06} ${mapHeight * .56}`,
+        stroke:'#6f9eb4', width:mapHeight * .060, opacity:.06
+      },
+      {
+        d:`M${mapWidth * .04} ${mapHeight * .78} C${mapWidth * .22} ${mapHeight * .70} ${mapWidth * .45} ${mapHeight * .83} ${mapWidth * .68} ${mapHeight * .74} S${mapWidth * .89} ${mapHeight * .73} ${mapWidth * .99} ${mapHeight * .84}`,
+        stroke:'#d7ecef', width:mapHeight * .040, opacity:.09
+      }
+    ].forEach(band => {
+      addSvgEl(relief, 'path', {
+        d:band.d, fill:'none', stroke:band.stroke, 'stroke-width':band.width,
+        'stroke-linecap':'round', opacity:band.opacity
+      });
+    });
+
+    [
+      `M${mapWidth * .04} ${mapHeight * .47} C${mapWidth * .15} ${mapHeight * .43} ${mapWidth * .25} ${mapHeight * .45} ${mapWidth * .34} ${mapHeight * .50}`,
+      `M${mapWidth * .46} ${mapHeight * .30} C${mapWidth * .57} ${mapHeight * .26} ${mapWidth * .67} ${mapHeight * .31} ${mapWidth * .76} ${mapHeight * .39}`,
+      `M${mapWidth * .38} ${mapHeight * .72} C${mapWidth * .50} ${mapHeight * .66} ${mapWidth * .62} ${mapHeight * .70} ${mapWidth * .72} ${mapHeight * .78}`,
+      `M${mapWidth * .76} ${mapHeight * .79} C${mapWidth * .84} ${mapHeight * .75} ${mapWidth * .91} ${mapHeight * .77} ${mapWidth * .97} ${mapHeight * .83}`,
+      `M${mapWidth * .08} ${mapHeight * .66} C${mapWidth * .19} ${mapHeight * .73} ${mapWidth * .28} ${mapHeight * .73} ${mapWidth * .36} ${mapHeight * .66}`,
+      `M${mapWidth * .57} ${mapHeight * .50} C${mapWidth * .63} ${mapHeight * .44} ${mapWidth * .72} ${mapHeight * .43} ${mapWidth * .81} ${mapHeight * .47}`
+    ].forEach(d => {
+      addSvgEl(relief, 'path', {
+        d, fill:'none', stroke:'#edf7f7', 'stroke-width':0.9,
+        'stroke-linecap':'round', opacity:.12
+      });
+    });
+
+    if (countriesLayer) {
+      svg.insertBefore(relief, countriesLayer);
+    } else {
+      svg.appendChild(relief);
+    }
+  }
+
+  function addMapText(svg, group, text, x, y, opts = {}) {
+    const attrs = {
+      x, y,
+      'text-anchor': opts.anchor || 'middle',
+      'font-size': opts.size || 12,
+      'font-weight': opts.weight || 700,
+      'font-family': opts.family || 'Trebuchet MS, Avenir Next, Arial, Helvetica, sans-serif',
+      fill: opts.fill || '#29485a',
+      stroke: opts.stroke || 'rgba(248,251,247,.72)',
+      'stroke-width': opts.strokeWidth || 2,
+      'stroke-linejoin': 'round',
+      'paint-order': 'stroke',
+      opacity: opts.opacity ?? .70,
+      'letter-spacing': opts.spacing || 0,
+      'font-style': opts.italic ? 'italic' : 'normal',
+      'pointer-events': 'none'
+    };
+    if (opts.className) attrs.class = opts.className;
+    if (opts.minZoom) attrs['data-min-zoom'] = opts.minZoom;
+    if (opts.maxZoom) attrs['data-max-zoom'] = opts.maxZoom;
+    const label = addSvgEl(group, 'text', attrs, text);
+    label.dataset.baseOpacity = String(opts.opacity ?? .70);
+    return label;
+  }
+
+  function addFlatMapContextLabels(svg) {
+    const layer = addSvgEl(svg, 'g', { id:'world-flat-context-labels', 'pointer-events':'none' });
+    [
+      ['ARCTIC OCEAN', 76, 18, 12, '#305d76', .34, true],
+      ['PACIFIC OCEAN', 15, -165, 13, '#2e637f', .34, true],
+      ['ATLANTIC OCEAN', 18, -35, 12, '#2e637f', .33, true],
+      ['INDIAN OCEAN', -27, 82, 13, '#2e637f', .34, true],
+      ['SOUTHERN OCEAN', -58, 22, 11, '#2e637f', .30, true]
+    ].forEach(([text, lat, lon, size, fill, opacity, italic]) => {
+      const p = project(lat, lon);
+      addMapText(svg, layer, text, p.x, p.y, {
+        size, fill, opacity, italic, weight:700, spacing:.8,
+        stroke:'rgba(226,241,242,.52)', strokeWidth:1.2
+      });
+    });
+
+    [
+      ['NORTH AMERICA', 57, -106, 13],
+      ['SOUTH AMERICA', -16, -62, 13],
+      ['EUROPE', 54, 18, 10],
+      ['AFRICA', 4, 22, 13],
+      ['ASIA', 53, 76, 14],
+      ['AUSTRALIA', -25, 134, 10]
+    ].forEach(([text, lat, lon, size]) => {
+      const p = project(lat, lon);
+      addMapText(svg, layer, text, p.x, p.y, {
+        size, fill:'#536047', opacity:.31, weight:800, spacing:.6,
+        stroke:'rgba(246,249,238,.68)', strokeWidth:1.45
+      });
+    });
+
+    [
+      ['BRAZIL', -10, -54, 8],
+      ['RUSSIA', 60, 92, 10],
+      ['INDIA', 20, 78, 7],
+      ['SOUTH AFRICA', -30, 25, 6],
+      ['GREENLAND', 73, -40, 7]
+    ].forEach(([text, lat, lon, size]) => {
+      const p = project(lat, lon);
+      addMapText(svg, layer, text, p.x, p.y, {
+        size, fill:'#344139', opacity:.42, weight:800, spacing:.35,
+        stroke:'rgba(247,250,240,.68)', strokeWidth:1.25
+      });
+    });
+  }
+
+  function addFlatMapDetailLabels(svg) {
+    const layer = addSvgEl(svg, 'g', { id:'world-flat-detail-labels', 'pointer-events':'none' });
+    [
+      ['CANADA', 60, -112, 8, 1.35],
+      ['UNITED STATES', 38, -98, 8, 1.35],
+      ['MEXICO', 23, -102, 7, 1.35],
+      ['CHINA', 34, 104, 8, 1.35],
+      ['JAPAN', 38, 138, 6, 1.55],
+      ['KOREA', 37, 128, 5.5, 1.95],
+      ['THAILAND', 15, 101, 5.5, 1.95],
+      ['ITALY', 42.5, 12.5, 5.8, 1.55],
+      ['SINGAPORE', 1.3, 104, 4.8, 2.20],
+      ['HONG KONG', 22.2, 115.2, 4.8, 2.20],
+      ['AUSTRALIA', -25, 134, 7, 1.45],
+      ['GREENLAND', 73, -42, 6, 1.55],
+      ['RUSSIA', 61, 92, 8, 1.45],
+      ['BRAZIL', -10, -53, 7, 1.55],
+      ['SOUTH AFRICA', -29, 24, 5.8, 1.90]
+    ].forEach(([text, lat, lon, size, minZoom]) => {
+      const p = project(lat, lon);
+      addMapText(svg, layer, text, p.x, p.y, {
+        className:'world-zoom-detail-label',
+        minZoom, size, fill:'#2f3f3c', opacity:.58, weight:800, spacing:.25,
+        stroke:'rgba(247,250,240,.76)', strokeWidth:1.15
+      });
+    });
+
+    raceDots.forEach(dot => {
+      const p = project(dot.lat, dot.lon);
+      const city = dot.city.split(',')[0];
+      addMapText(svg, layer, city, p.x + 7, p.y - 6, {
+        className:'world-zoom-detail-label world-zoom-city-label',
+        minZoom:2.45, anchor:'start', size:4.6, fill:'#4a2b24', opacity:.70,
+        weight:800, stroke:'rgba(255,250,242,.82)', strokeWidth:1.0
+      });
+    });
+  }
+
+  function clampFlatView(view, mapWidth, mapHeight) {
+    view.w = Math.min(mapWidth, Math.max(mapWidth / 4.4, view.w));
+    view.h = Math.min(mapHeight, Math.max(mapHeight / 4.4, view.h));
+    view.x = Math.min(mapWidth - view.w, Math.max(0, view.x));
+    view.y = Math.min(mapHeight - view.h, Math.max(0, view.y));
+    return view;
+  }
+
+  function initFlatPanZoom(svg, mapWidth, mapHeight) {
+    if (slot.dataset.panzoomReady === 'true') return;
+    slot.dataset.panzoomReady = 'true';
+    slot.classList.add('panzoom-ready');
+
+    const controls = document.createElement('div');
+    controls.className = 'world-map-controls';
+    controls.setAttribute('aria-label', 'World map zoom controls');
+    const zoomInButton = document.createElement('button');
+    zoomInButton.type = 'button';
+    zoomInButton.className = 'world-map-control';
+    zoomInButton.title = 'Zoom in';
+    zoomInButton.setAttribute('aria-label', 'Zoom in');
+    zoomInButton.textContent = '+';
+    const zoomOutButton = document.createElement('button');
+    zoomOutButton.type = 'button';
+    zoomOutButton.className = 'world-map-control';
+    zoomOutButton.title = 'Zoom out';
+    zoomOutButton.setAttribute('aria-label', 'Zoom out');
+    zoomOutButton.textContent = '-';
+    const resetButton = document.createElement('button');
+    resetButton.type = 'button';
+    resetButton.className = 'world-map-control';
+    resetButton.title = 'Reset map';
+    resetButton.setAttribute('aria-label', 'Reset map');
+    resetButton.textContent = '↺';
+    controls.append(zoomInButton, zoomOutButton, resetButton);
+    const zoomChip = document.createElement('div');
+    zoomChip.className = 'world-map-zoom-chip';
+    zoomChip.textContent = '1.0x';
+    slot.append(controls, zoomChip);
+
+    const minWidth = mapWidth / 4.4;
+    const minHeight = mapHeight / 4.4;
+    const view = { x:0, y:0, w:mapWidth, h:mapHeight };
+    let suppressClick = false;
+
+    function zoomLevel() {
+      return mapWidth / view.w;
+    }
+
+    function applyView() {
+      clampFlatView(view, mapWidth, mapHeight);
+      svg.setAttribute('viewBox', `${view.x.toFixed(2)} ${view.y.toFixed(2)} ${view.w.toFixed(2)} ${view.h.toFixed(2)}`);
+      const zoom = zoomLevel();
+      zoomChip.textContent = `${zoom.toFixed(1)}x`;
+      svg.querySelectorAll('[data-min-zoom]').forEach(label => {
+        const min = Number(label.getAttribute('data-min-zoom') || 1);
+        const max = Number(label.getAttribute('data-max-zoom') || 99);
+        label.style.opacity = zoom >= min && zoom <= max ? label.dataset.baseOpacity || '1' : '0';
+      });
+    }
+
+    function zoomAt(clientX, clientY, scale) {
+      const rect = slot.getBoundingClientRect();
+      const px = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const py = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+      const mapX = view.x + px * view.w;
+      const mapY = view.y + py * view.h;
+      const nextW = Math.min(mapWidth, Math.max(minWidth, view.w / scale));
+      const nextH = Math.min(mapHeight, Math.max(minHeight, view.h / scale));
+      view.x = mapX - px * nextW;
+      view.y = mapY - py * nextH;
+      view.w = nextW;
+      view.h = nextH;
+      applyView();
+    }
+
+    function zoomCenter(scale) {
+      const rect = slot.getBoundingClientRect();
+      zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, scale);
+    }
+
+    zoomInButton.addEventListener('click', e => { e.stopPropagation(); zoomCenter(1.45); });
+    zoomOutButton.addEventListener('click', e => { e.stopPropagation(); zoomCenter(1 / 1.45); });
+    resetButton.addEventListener('click', e => {
+      e.stopPropagation();
+      view.x = 0; view.y = 0; view.w = mapWidth; view.h = mapHeight;
+      applyView();
+    });
+
+    slot.addEventListener('wheel', e => {
+      e.preventDefault();
+      zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.22 : 1 / 1.22);
+    }, { passive:false });
+
+    const drag = { active:false, pointerId:null, startX:0, startY:0, startView:null, moved:false };
+    slot.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || e.target.closest?.('.world-map-controls')) return;
+      drag.active = true;
+      drag.pointerId = e.pointerId;
+      drag.startX = e.clientX;
+      drag.startY = e.clientY;
+      drag.startView = { ...view };
+      drag.moved = false;
+      suppressClick = false;
+      slot.classList.add('is-panning');
+      slot.setPointerCapture?.(e.pointerId);
+    });
+
+    slot.addEventListener('pointermove', e => {
+      if (!drag.active || e.pointerId !== drag.pointerId) return;
+      const dx = e.clientX - drag.startX;
+      const dy = e.clientY - drag.startY;
+      if (Math.hypot(dx, dy) > 3) drag.moved = true;
+      if (!drag.moved) return;
+      view.x = drag.startView.x - dx * drag.startView.w / slot.clientWidth;
+      view.y = drag.startView.y - dy * drag.startView.h / slot.clientHeight;
+      suppressClick = true;
+      applyView();
+    });
+
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => {
+      slot.addEventListener(type, e => {
+        if (!drag.active || e.pointerId !== drag.pointerId) return;
+        drag.active = false;
+        slot.classList.remove('is-panning');
+        slot.releasePointerCapture?.(e.pointerId);
+      });
+    });
+
+    slot.addEventListener('click', e => {
+      if (!suppressClick) return;
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClick = false;
+    }, true);
+
+    applyView();
+  }
+
+  function featurePath(feature, projector, closePaths = true) {
+    if (!feature?.polygons) return '';
+    const parts = [];
+    feature.polygons.forEach(poly => {
+      poly.forEach(ring => {
+        let d = '';
+        let visibleCount = 0;
+        let open = false;
+        ring.forEach(([lon, lat]) => {
+          const p = projector(lat, lon);
+          if (!p || p.visible === false || !Number.isFinite(p.x) || !Number.isFinite(p.y)) {
+            if (open && visibleCount > 2 && closePaths) d += 'Z';
+            if (d) parts.push(d);
+            d = '';
+            visibleCount = 0;
+            open = false;
+            return;
+          }
+          d += `${open ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+          visibleCount += 1;
+          open = true;
+        });
+        if (open && visibleCount > 2 && closePaths) d += 'Z';
+        if (d) parts.push(d);
+      });
+    });
+    return parts.join('');
+  }
+
+  function worldFeatures() {
+    return typeof WORLD_GEO_FEATURES !== 'undefined' && Array.isArray(WORLD_GEO_FEATURES) ? WORLD_GEO_FEATURES : [];
+  }
+
+  function addFlatAntarctica(svg, mapWidth, mapHeight) {
+    if (svg.querySelector('#world-flat-antarctica')) return;
+    const antarctica = worldFeatures().find(feature => featureId(feature) === 'ata');
+    if (!antarctica) return;
+    const countriesLayer = svg.querySelector('#wm_countries');
+    const layer = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    layer.setAttribute('id', 'world-flat-antarctica');
+    layer.setAttribute('pointer-events', 'none');
+    const d = featurePath(antarctica, (lat, lon) => {
+      const p = project(Math.max(-83.7, lat), lon);
+      if (p.y < mapHeight * .86 || p.y > mapHeight + 24) return null;
+      return p;
+    });
+    if (d) {
+      addSvgEl(layer, 'path', {
+        d, fill:'#edf6f8', stroke:'rgba(58,74,79,.40)', 'stroke-width':0.55,
+        'vector-effect':'non-scaling-stroke', opacity:.95
+      });
+    }
+    if (countriesLayer) {
+      svg.insertBefore(layer, countriesLayer);
+    } else {
+      svg.appendChild(layer);
+    }
+  }
+
+  function addWorldGraticule(svg, mapWidth, mapHeight) {
+    if (svg.querySelector('#world-graticule')) return;
+    const countriesLayer = svg.querySelector('#wm_countries');
+    const grid = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    grid.setAttribute('id', 'world-graticule');
+    grid.setAttribute('pointer-events', 'none');
+    grid.setAttribute('fill', 'none');
+    grid.setAttribute('stroke', COLORS.grid);
+    grid.setAttribute('stroke-width', '0.5');
+    grid.setAttribute('opacity', '0.35');
+
+    for (let lon = -150; lon <= 150; lon += 30) {
+      const north = project(82, lon);
+      const south = project(-58, lon);
+      addSvgEl(grid, 'line', { x1:north.x, y1:north.y, x2:south.x, y2:south.y });
+    }
+
+    for (let lat = -45; lat <= 75; lat += 15) {
+      const west = project(lat, -180);
+      const east = project(lat, 180);
+      addSvgEl(grid, 'line', {
+        x1:Math.max(0, west.x), y1:west.y,
+        x2:Math.min(mapWidth, east.x), y2:east.y
+      });
+    }
+
+    if (countriesLayer) {
+      svg.insertBefore(grid, countriesLayer);
+    } else {
+      svg.appendChild(grid);
+    }
+  }
+
+  function initWorldRunningMap() {
+    if (typeof WORLD_MAP_SVG === 'undefined') {
+      slot.innerHTML = '<div style="padding:24px;color:#667085;">World map asset is missing.</div>';
+      return;
+    }
+
+    const baseSvg = WORLD_MAP_SVG
+      .replace(/OCEAN/g, COLORS.ocean)
+      .replace(/LAND/g, COLORS.land)
+      .replace(/BORDER/g, COLORS.border)
+      .replace(/GRID/g, COLORS.grid)
+      .replace(/FILL_[a-z]+/g, COLORS.land);
+
+    slot.innerHTML = baseSvg;
+    const svg = slot.querySelector('#world-map-master');
+    if (!svg) return;
+    const projection = typeof WORLD_MAP_PROJECTION !== 'undefined' ? WORLD_MAP_PROJECTION : null;
+    const mapWidth = projection?.width || 1800;
+    const mapHeight = projection?.height || 900;
+    injectWorldMapTexture(svg);
+    svg.setAttribute('viewBox', `0 0 ${mapWidth} ${mapHeight}`);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    svg.style.width = '100%';
+    svg.style.height = '100%';
+    const oceanRect = svg.querySelector('#wm_ocean');
+    if (oceanRect) {
+      oceanRect.setAttribute('x', '0');
+      oceanRect.setAttribute('y', '0');
+      oceanRect.setAttribute('width', String(mapWidth));
+      oceanRect.setAttribute('height', String(mapHeight));
+      oceanRect.setAttribute('fill', 'url(#world-ocean-wash)');
+      oceanRect.removeAttribute('filter');
+    }
+    addWorldOceanRelief(svg, mapWidth, mapHeight);
+    addFlatAntarctica(svg, mapWidth, mapHeight);
+    addWorldGraticule(svg, mapWidth, mapHeight);
+    addFlatMapContextLabels(svg);
+    addFlatMapDetailLabels(svg);
+
+    const runCountryIds = new Set(countries.flatMap(country => country.parts || [country.id]));
+    svg.querySelectorAll('#wm_countries path').forEach(path => {
+      path.style.pointerEvents = 'none';
+      path.setAttribute('stroke', isDenseCoastPath(path) ? 'rgba(45,52,48,.34)' : 'rgba(45,52,48,.58)');
+      path.setAttribute('stroke-width', isDenseCoastPath(path) ? '0.36' : (path.id === 'wm_hkg' || path.id === 'wm_sgp' ? '0.82' : '0.62'));
+      path.setAttribute('stroke-linejoin', 'round');
+      path.setAttribute('vector-effect', 'non-scaling-stroke');
+      path.style.filter = 'none';
+      if (path.id && path.id.startsWith('wm_') && !runCountryIds.has(path.id)) {
+        path.setAttribute('fill', mutedLandFill(path.id));
+      }
+    });
+
+    countries.forEach(country => {
+      const paths = (country.parts || [country.id])
+        .map(id => svg.querySelector('#' + id))
+        .filter(Boolean);
+      if (!paths.length) return;
+      const dots = raceDots.filter(dot => dot.country === country.key);
+      const raceCount = dots.reduce((sum, dot) => sum + dot.races.length, 0);
+      paths.forEach(path => {
+        path.setAttribute('fill', country.color);
+        const denseCoast = paths.some(isDenseCoastPath);
+        path.setAttribute('stroke', denseCoast ? 'rgba(35,43,42,.46)' : 'rgba(35,43,42,.76)');
+        path.setAttribute('stroke-width', denseCoast ? '0.58' : (country.id === 'wm_sgp' || country.id === 'wm_hkg' ? '1.18' : '0.98'));
+        path.setAttribute('stroke-linejoin', 'round');
+        path.style.filter = 'drop-shadow(0 1px 0 rgba(30,40,36,.16))';
+        path.style.pointerEvents = 'auto';
+        path.classList.add('wm-country-run');
+        path.addEventListener('mouseenter', e => {
+          setStatus(`${country.name}: ${raceCount} race record${raceCount === 1 ? '' : 's'} in ${dots.length} city dot${dots.length === 1 ? '' : 's'}`, country.color);
+          showTooltip(e, buildCountryTooltip(country, dots));
+        });
+        path.addEventListener('mousemove', moveTooltip);
+        path.addEventListener('mouseleave', () => {
+          setStatus();
+          scheduleHideTooltip();
+        });
+        path.addEventListener('click', () => { window.location.href = country.url; });
+      });
+    });
+
+    const labelLayer = addSvgEl(svg, 'g', { id:'world-running-map-labels', 'pointer-events':'none' });
+    [
+      ['USA', 45, -106, 16],
+      ['CHINA', 41, 96, 16],
+      ['MEXICO', 26.5, -108, 11],
+      ['ITALY', 45.4, 10.8, 10],
+      ['THAILAND', 17.5, 98.5, 9],
+      ['SINGAPORE', -1.2, 106.5, 8]
+    ].forEach(([text, lat, lon, size]) => {
+      const p = project(lat, lon);
+      addSvgEl(labelLayer, 'text', {
+        x:p.x, y:p.y, 'text-anchor':'middle', 'font-size':size, 'font-weight':900,
+        'font-family':'Arial, Helvetica, sans-serif', fill:'#183141', stroke:'#f7faf7',
+        'stroke-width':2.4, 'stroke-linejoin':'round', 'paint-order':'stroke', opacity:.92
+      }, text);
+    });
+
+    const dotLayer = addSvgEl(svg, 'g', { id:'world-running-city-dots' });
+    raceDots.forEach(dot => {
+      const p = project(dot.lat, dot.lon);
+      addSvgEl(dotLayer, 'circle', {
+        class:'world-city-glow', cx:p.x, cy:p.y, r:8,
+        fill: 'rgba(255,59,48,.35)'
+      });
+      const cityDot = addSvgEl(dotLayer, 'circle', {
+        class:'world-city-dot', cx:p.x, cy:p.y, r:4.7,
+        fill: COLORS.dot,
+        stroke:'#fff', 'stroke-width':1.45,
+        tabindex:0, role:'button', 'aria-label':dot.city
+      });
+      cityDot.addEventListener('mouseenter', e => {
+        setStatus(`${dot.city}: ${dot.races.map(r => r[0]).join(' / ')}`, '#a33a2b');
+        showTooltip(e, buildCityTooltip(dot));
+      });
+      cityDot.addEventListener('mousemove', moveTooltip);
+      cityDot.addEventListener('mouseleave', () => {
+        setStatus();
+        scheduleHideTooltip();
+      });
+      cityDot.addEventListener('focus', e => {
+        setStatus(`${dot.city}: ${dot.races.map(r => r[0]).join(' / ')}`, '#a33a2b');
+        showTooltip(e, buildCityTooltip(dot));
+      });
+      cityDot.addEventListener('blur', () => {
+        setStatus();
+        scheduleHideTooltip();
+      });
+      cityDot.addEventListener('click', ev => {
+        ev.stopPropagation();
+        const firstStory = dot.races.find(r => r[2]);
+        if (firstStory) window.location.href = firstStory[2];
+      });
+    });
+    initFlatPanZoom(svg, mapWidth, mapHeight);
+  }
+
+  function orthoProject(lat, lon, cx, cy, r, centerLon, centerLat = 5) {
+    const rad = Math.PI / 180;
+    const lambda = (lon - centerLon) * rad;
+    const phi = lat * rad;
+    const phi0 = centerLat * rad;
+    const cosc = Math.sin(phi0) * Math.sin(phi) + Math.cos(phi0) * Math.cos(phi) * Math.cos(lambda);
+    if (cosc <= 0) return null;
+    return {
+      x: cx + r * Math.cos(phi) * Math.sin(lambda),
+      y: cy - r * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(lambda)),
+      visible: true,
+      depth: cosc
+    };
+  }
+
+  function addHemisphereGraticule(svg, clipId, cx, cy, r, centerLon, centerLat) {
+    const grid = addSvgEl(svg, 'g', {
+      'clip-path':`url(#${clipId})`, fill:'none', stroke:'rgba(46,62,75,.26)',
+      'stroke-width':.7, 'vector-effect':'non-scaling-stroke', opacity:.78
+    });
+    for (let lon = -180; lon <= 180; lon += 15) {
+      let d = '';
+      for (let lat = -80; lat <= 80; lat += 2) {
+        const p = orthoProject(lat, lon, cx, cy, r, centerLon, centerLat);
+        if (!p) { d += d ? '' : ''; continue; }
+        d += `${d ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+      }
+      if (d) addSvgEl(grid, 'path', { d });
+    }
+    for (let lat = -75; lat <= 75; lat += 15) {
+      let d = '';
+      for (let lon = -180; lon <= 180; lon += 2) {
+        const p = orthoProject(lat, lon, cx, cy, r, centerLon, centerLat);
+        if (!p) { if (d) { addSvgEl(grid, 'path', { d }); d = ''; } continue; }
+        d += `${d ? 'L' : 'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`;
+      }
+      if (d) addSvgEl(grid, 'path', { d });
+    }
+  }
+
+  function addHemisphereContextLabels(svg, hemispheres, r) {
+    const layer = addSvgEl(svg, 'g', { id:'world-hemisphere-context-labels', 'pointer-events':'none' });
+    const labels = [
+      ['NORTH AMERICA', 47, -105, 13, '#4b6048', .46, false],
+      ['SOUTH AMERICA', -20, -61, 12, '#4b6048', .42, false],
+      ['ATLANTIC OCEAN', 6, -34, 11, '#315f79', .38, true],
+      ['PACIFIC OCEAN', 4, -152, 12, '#315f79', .38, true],
+      ['EUROPE', 53, 18, 10, '#4b6048', .44, false],
+      ['AFRICA', 3, 20, 13, '#4b6048', .42, false],
+      ['ASIA', 48, 88, 14, '#4b6048', .44, false],
+      ['INDIAN OCEAN', -22, 78, 11, '#315f79', .36, true],
+      ['AUSTRALIA', -25, 135, 10, '#4b6048', .42, false]
+    ];
+    hemispheres.forEach(hemi => {
+      labels.forEach(([text, lat, lon, size, fill, opacity, italic]) => {
+        const p = orthoProject(lat, lon, hemi.cx, hemi.cy, r, hemi.lon, hemi.lat);
+        if (!p) return;
+        const label = addMapText(svg, layer, text, p.x, p.y, {
+          size, fill, opacity, italic,
+          weight: italic ? 700 : 800,
+          spacing: italic ? .8 : .5,
+          stroke:'rgba(244,247,237,.68)',
+          strokeWidth:1.4
+        });
+        label.setAttribute('clip-path', `url(#${hemi.clip})`);
+      });
+    });
+  }
+
+  function bindGeoCountry(el, feature, tooltipEl, shellEl) {
+    const id = featureId(feature);
+    const country = countryByGeoId(id);
+    if (!country) return;
+    const dots = raceDots.filter(dot => dot.country === country.key);
+    const raceCount = dots.reduce((sum, dot) => sum + dot.races.length, 0);
+    el.style.cursor = 'pointer';
+    el.addEventListener('mouseenter', e => {
+      setStatus(`${country.name}: ${raceCount} race record${raceCount === 1 ? '' : 's'} in ${dots.length} city dot${dots.length === 1 ? '' : 's'}`, country.color);
+      showTooltipIn(e, tooltipEl, shellEl, buildCountryTooltip(country, dots));
+    });
+    el.addEventListener('mousemove', e => moveTooltipIn(e, tooltipEl, shellEl));
+    el.addEventListener('mouseleave', () => {
+      setStatus();
+      scheduleHideTooltipIn(tooltipEl);
+    });
+    el.addEventListener('click', () => { window.location.href = country.url; });
+  }
+
+  function bindGeoDot(el, dot, tooltipEl, shellEl) {
+    el.addEventListener('mouseenter', e => {
+      setStatus(`${dot.city}: ${dot.races.map(r => r[0]).join(' / ')}`, '#a33a2b');
+      showTooltipIn(e, tooltipEl, shellEl, buildCityTooltip(dot));
+    });
+    el.addEventListener('mousemove', e => moveTooltipIn(e, tooltipEl, shellEl));
+    el.addEventListener('mouseleave', () => {
+      setStatus();
+      scheduleHideTooltipIn(tooltipEl);
+    });
+    el.addEventListener('click', ev => {
+      ev.stopPropagation();
+      const firstStory = dot.races.find(r => r[2]);
+      if (firstStory) window.location.href = firstStory[2];
+    });
+  }
+
+  function initHemisphereAtlas() {
+    if (!hemisphereSlot || !hemisphereTooltip) return;
+    const features = worldFeatures();
+    if (!features.length) {
+      hemisphereSlot.innerHTML = '<div class="map-error">World geo data is missing.</div>';
+      return;
+    }
+    hemisphereSlot.innerHTML = '';
+    const w = 1516;
+    const h = 760;
+    const r = 318;
+    const hemispheres = [
+      { cx:390, cy:382, lon:-95, lat:5, clip:'hemi-west', title:'WESTERN HEMISPHERE' },
+      { cx:1126, cy:382, lon:85, lat:5, clip:'hemi-east', title:'EASTERN HEMISPHERE' }
+    ];
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Dual hemisphere marathon atlas');
+    svg.style.width = '100%';
+    svg.style.height = '100%';
+    hemisphereSlot.appendChild(svg);
+
+    const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+    defs.innerHTML = `
+      <radialGradient id="atlas-ocean" cx="36%" cy="22%" r="78%">
+        <stop offset="0%" stop-color="#f1f8f7"/>
+        <stop offset="40%" stop-color="#bedde6"/>
+        <stop offset="76%" stop-color="#91bbce"/>
+        <stop offset="100%" stop-color="#6f9eb7"/>
+      </radialGradient>
+      <filter id="atlas-paper-grain">
+        <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="12" result="noise"/>
+        <feColorMatrix type="saturate" values=".18"/>
+        <feComponentTransfer><feFuncA type="table" tableValues="0 .13"/></feComponentTransfer>
+      </filter>
+    `;
+    hemispheres.forEach(hemi => {
+      const clip = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+      clip.setAttribute('id', hemi.clip);
+      addSvgEl(clip, 'circle', { cx:hemi.cx, cy:hemi.cy, r });
+      defs.appendChild(clip);
+    });
+    svg.appendChild(defs);
+    addSvgEl(svg, 'rect', { x:0, y:0, width:w, height:h, fill:'#f4eddd' });
+    addSvgEl(svg, 'rect', { x:0, y:0, width:w, height:h, fill:'#6b5739', opacity:.10, filter:'url(#atlas-paper-grain)' });
+
+    hemispheres.forEach(hemi => {
+      addSvgEl(svg, 'circle', { cx:hemi.cx, cy:hemi.cy, r:r + 14, fill:'#e5c56e', opacity:.52 });
+      addSvgEl(svg, 'circle', { cx:hemi.cx, cy:hemi.cy, r:r + 7, fill:'#f7edc9', stroke:'#8d7446', 'stroke-width':1.3 });
+      addSvgEl(svg, 'circle', { cx:hemi.cx, cy:hemi.cy, r, fill:'url(#atlas-ocean)', stroke:'#233949', 'stroke-width':1.2 });
+      [
+        {
+          d:`M${hemi.cx - r * .95} ${hemi.cy - r * .20} C${hemi.cx - r * .55} ${hemi.cy - r * .44} ${hemi.cx - r * .16} ${hemi.cy - r * .18} ${hemi.cx + r * .18} ${hemi.cy - r * .32} S${hemi.cx + r * .74} ${hemi.cy - r * .30} ${hemi.cx + r * .96} ${hemi.cy - r * .48}`,
+          stroke:'#f5fbfa', width:r * .075, opacity:.13
+        },
+        {
+          d:`M${hemi.cx - r * .98} ${hemi.cy + r * .12} C${hemi.cx - r * .55} ${hemi.cy - r * .03} ${hemi.cx - r * .20} ${hemi.cy + r * .28} ${hemi.cx + r * .18} ${hemi.cy + r * .12} S${hemi.cx + r * .76} ${hemi.cy + r * .08} ${hemi.cx + r * .98} ${hemi.cy + r * .28}`,
+          stroke:'#6f9fb7', width:r * .10, opacity:.07
+        },
+        {
+          d:`M${hemi.cx - r * .72} ${hemi.cy + r * .48} C${hemi.cx - r * .34} ${hemi.cy + r * .33} ${hemi.cx + r * .10} ${hemi.cy + r * .56} ${hemi.cx + r * .52} ${hemi.cy + r * .38}`,
+          stroke:'#dceff1', width:r * .06, opacity:.11
+        }
+      ].forEach(band => {
+        addSvgEl(svg, 'path', {
+          d:band.d, fill:'none', stroke:band.stroke, 'stroke-width':band.width,
+          opacity:band.opacity, 'stroke-linecap':'round', 'clip-path':`url(#${hemi.clip})`
+        });
+      });
+      addHemisphereGraticule(svg, hemi.clip, hemi.cx, hemi.cy, r, hemi.lon, hemi.lat);
+    });
+
+    const landLayer = addSvgEl(svg, 'g', { id:'world-hemisphere-countries' });
+    features.forEach(feature => {
+      const id = featureId(feature);
+      const runColor = geoRunColor(id);
+      hemispheres.forEach(hemi => {
+        const d = featurePath(feature, (lat, lon) => orthoProject(lat, lon, hemi.cx, hemi.cy, r, hemi.lon, hemi.lat));
+        if (!d) return;
+        const path = addSvgEl(landLayer, 'path', {
+          d,
+          fill: runColor || (id === 'ata' ? '#f3f7f7' : mutedLandFill(id)),
+          stroke: runColor ? 'rgba(35,43,42,.72)' : 'rgba(38,47,42,.42)',
+          'stroke-width': runColor ? .72 : .45,
+          'vector-effect':'non-scaling-stroke',
+          'clip-path':`url(#${hemi.clip})`,
+          opacity: runColor ? .98 : .93,
+          'pointer-events':'none'
+        });
+      });
+    });
+
+    addHemisphereContextLabels(svg, hemispheres, r);
+
+    svg.querySelectorAll('rect, ellipse, path, text, circle').forEach(el => {
+      el.setAttribute('pointer-events', 'none');
+    });
+
+    const dotLayer = addSvgEl(svg, 'g', { id:'world-hemisphere-dots' });
+    hemispheres.forEach(hemi => {
+      raceDots.forEach(dot => {
+        const p = orthoProject(dot.lat, dot.lon, hemi.cx, hemi.cy, r, hemi.lon, hemi.lat);
+        if (!p) return;
+        addSvgEl(dotLayer, 'circle', {
+          cx:p.x, cy:p.y, r:8.5, fill:'rgba(255,59,48,.28)',
+          'clip-path':`url(#${hemi.clip})`, 'pointer-events':'none'
+        });
+        const cityDot = addSvgEl(dotLayer, 'circle', {
+          cx:p.x, cy:p.y, r:4.4, fill:COLORS.dot, stroke:'#fff', 'stroke-width':1.25,
+          'clip-path':`url(#${hemi.clip})`, 'pointer-events':'all', tabindex:0, role:'button', 'aria-label':dot.city
+        });
+        bindGeoDot(cityDot, dot, hemisphereTooltip, hemisphereSlot.parentElement);
+      });
+    });
+
+    hemispheres.forEach(hemi => {
+      addSvgEl(svg, 'text', {
+        x:hemi.cx, y:46, 'text-anchor':'middle', fill:'#5c4a2d',
+        'font-size':15, 'font-weight':800, 'letter-spacing':1.2, 'pointer-events':'none'
+      }, hemi.title);
+    });
+  }
+
+  function drawCanvasFeature(ctx, feature, projector, options = {}) {
+    let drew = false;
+    feature.polygons.forEach(poly => {
+      poly.forEach(ring => {
+        const points = [];
+        let clipped = false;
+        ring.forEach(([lon, lat]) => {
+          const p = projector(lat, lon);
+          if (!p) {
+            clipped = true;
+            return;
+          }
+          points.push(p);
+        });
+        if (clipped && options.skipClippedRings) return;
+        if (points.length <= 2) return;
+        points.forEach((p, i) => {
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        drew = true;
+      });
+    });
+    return drew;
+  }
+
+  function initGlobeMap() {
+    if (!globeSlot || !globeCanvas || !globeTooltip) return;
+    const features = worldFeatures();
+    if (!features.length) {
+      globeSlot.innerHTML = '<div class="map-error">World geo data is missing.</div>';
+      return;
+    }
+    const ctx = globeCanvas.getContext('2d');
+    let centerLon = -82;
+    let centerLat = 13;
+    let dragging = false;
+    let last = null;
+    let hoverDot = null;
+    let hitDots = [];
+    const globeLabels = [
+      { text:'NORTH AMERICA', lat:50, lon:-103, size:16, fill:'#314b3e', alpha:.58, weight:800, type:'continent' },
+      { text:'SOUTH AMERICA', lat:-18, lon:-61, size:14, fill:'#314b3e', alpha:.50, weight:800, type:'continent' },
+      { text:'AFRICA', lat:5, lon:22, size:15, fill:'#314b3e', alpha:.52, weight:800, type:'continent' },
+      { text:'EUROPE', lat:53, lon:18, size:12, fill:'#314b3e', alpha:.50, weight:800, type:'continent' },
+      { text:'ASIA', lat:48, lon:86, size:16, fill:'#314b3e', alpha:.54, weight:800, type:'continent' },
+      { text:'AUSTRALIA', lat:-25, lon:134, size:12, fill:'#314b3e', alpha:.50, weight:800, type:'continent' },
+      { text:'PACIFIC OCEAN', lat:2, lon:-150, size:13, fill:'#315f79', alpha:.38, weight:700, italic:true, type:'ocean' },
+      { text:'ATLANTIC OCEAN', lat:8, lon:-35, size:12, fill:'#315f79', alpha:.36, weight:700, italic:true, type:'ocean' },
+      { text:'INDIAN OCEAN', lat:-24, lon:78, size:12, fill:'#315f79', alpha:.36, weight:700, italic:true, type:'ocean' },
+      { text:'USA', lat:39, lon:-114, size:12, fill:'#173141', alpha:.84, weight:900, type:'run' },
+      { text:'MEXICO', lat:23, lon:-103, size:10, fill:'#46351e', alpha:.68, weight:900, type:'run' },
+      { text:'CHINA', lat:35, lon:103, size:13, fill:'#172f34', alpha:.78, weight:900, type:'run' },
+      { text:'BRAZIL', lat:-10, lon:-53, size:10, fill:'#344139', alpha:.45, weight:800, type:'country' },
+      { text:'CANADA', lat:58, lon:-108, size:10, fill:'#344139', alpha:.42, weight:800, type:'country' }
+    ];
+
+    function sizeCanvas() {
+      const box = globeSlot.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      globeCanvas.width = Math.max(1, Math.round(box.width * dpr));
+      globeCanvas.height = Math.max(1, Math.round(box.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { w:box.width, h:box.height };
+    }
+
+    function drawGlobeLabel(label, cx, cy, r) {
+      const p = orthoProject(label.lat, label.lon, cx, cy, r, centerLon, centerLat);
+      if (!p) return;
+      const edgeFade = Math.max(0, Math.min(1, 1 - Math.hypot(p.x - cx, p.y - cy) / (r * .93)));
+      const alpha = (label.alpha || .5) * Math.min(1, edgeFade * 2.05);
+      if (alpha < .10) return;
+
+      const labelScale = Math.max(.58, Math.min(1, r / 360));
+      const fontSize = Math.max(7, (label.size || 12) * labelScale);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.font = `${label.italic ? 'italic ' : ''}${label.weight || 800} ${fontSize}px "Trebuchet MS", "Avenir Next", Arial, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineJoin = 'round';
+      ctx.miterLimit = 2;
+      ctx.strokeStyle = label.type === 'ocean' ? 'rgba(213,235,238,.48)' : 'rgba(246,249,238,.70)';
+      ctx.lineWidth = (label.type === 'run' ? 3.2 : 2.2) * labelScale;
+      ctx.fillStyle = label.fill || '#29485a';
+      ctx.strokeText(label.text, p.x, p.y);
+      ctx.fillText(label.text, p.x, p.y);
+      ctx.restore();
+    }
+
+    function drawGlobe() {
+      const { w, h } = sizeCanvas();
+      const cx = w / 2;
+      const cy = h / 2;
+      const r = Math.min(w, h) * .455;
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.clip();
+
+      const ocean = ctx.createRadialGradient(cx - r * .38, cy - r * .42, r * .08, cx, cy, r);
+      ocean.addColorStop(0, '#f2f8f7');
+      ocean.addColorStop(.30, '#b7d9e4');
+      ocean.addColorStop(.72, '#679db8');
+      ocean.addColorStop(1, '#214d6e');
+      ctx.fillStyle = ocean;
+      ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+
+      ctx.strokeStyle = 'rgba(28,64,84,.18)';
+      ctx.lineWidth = .72;
+      for (let lon = -180; lon <= 180; lon += 30) {
+        ctx.beginPath();
+        let started = false;
+        for (let lat = -80; lat <= 80; lat += 3) {
+          const p = orthoProject(lat, lon, cx, cy, r, centerLon, centerLat);
+          if (!p) { started = false; continue; }
+          if (!started) { ctx.moveTo(p.x, p.y); started = true; } else { ctx.lineTo(p.x, p.y); }
+        }
+        ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(230,245,246,.16)';
+      ctx.lineWidth = .68;
+      for (let lat = -60; lat <= 75; lat += 15) {
+        ctx.beginPath();
+        let started = false;
+        for (let lon = -180; lon <= 180; lon += 3) {
+          const p = orthoProject(lat, lon, cx, cy, r, centerLon, centerLat);
+          if (!p) { started = false; continue; }
+          if (!started) { ctx.moveTo(p.x, p.y); started = true; } else { ctx.lineTo(p.x, p.y); }
+        }
+        ctx.stroke();
+      }
+
+      features.forEach(feature => {
+        const id = featureId(feature);
+        const runColor = geoRunColor(id);
+        ctx.beginPath();
+        const drew = drawCanvasFeature(ctx, feature, (lat, lon) => orthoProject(lat, lon, cx, cy, r, centerLon, centerLat), { skipClippedRings:true });
+        if (!drew) return;
+        ctx.fillStyle = runColor || (id === 'ata' ? '#f5f8f8' : '#76a96b');
+        ctx.globalAlpha = runColor ? .98 : .78;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = runColor ? 'rgba(255,255,255,.70)' : 'rgba(11,38,36,.36)';
+        ctx.lineWidth = runColor ? 1.05 : .55;
+        ctx.stroke();
+      });
+
+      globeLabels.forEach(label => drawGlobeLabel(label, cx, cy, r));
+
+      hitDots = [];
+      raceDots.forEach(dot => {
+        const p = orthoProject(dot.lat, dot.lon, cx, cy, r, centerLon, centerLat);
+        if (!p) return;
+        const rr = hoverDot === dot ? 6.7 : 4.9;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rr + 5, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,59,48,.25)';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
+        ctx.fillStyle = hoverDot === dot ? '#ffcc00' : COLORS.dot;
+        ctx.fill();
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = '#fff';
+        ctx.stroke();
+        hitDots.push({ dot, x:p.x, y:p.y, r:rr + 7 });
+      });
+
+      ctx.restore();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      const rim = ctx.createRadialGradient(cx - r * .45, cy - r * .45, r * .1, cx, cy, r);
+      rim.addColorStop(.55, 'rgba(255,255,255,0)');
+      rim.addColorStop(.86, 'rgba(255,255,255,.10)');
+      rim.addColorStop(1, 'rgba(0,14,38,.42)');
+      ctx.fillStyle = rim;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = 'rgba(23,42,58,.34)';
+      ctx.stroke();
+    }
+
+    function pointerPosition(e) {
+      const box = globeCanvas.getBoundingClientRect();
+      return { x:e.clientX - box.left, y:e.clientY - box.top };
+    }
+
+    globeCanvas.addEventListener('pointerdown', e => {
+      dragging = true;
+      last = { x:e.clientX, y:e.clientY };
+      globeCanvas.setPointerCapture(e.pointerId);
+    });
+    globeCanvas.addEventListener('pointerup', e => {
+      dragging = false;
+      last = null;
+      globeCanvas.releasePointerCapture(e.pointerId);
+    });
+    globeCanvas.addEventListener('pointerleave', () => {
+      dragging = false;
+      hoverDot = null;
+      scheduleHideTooltipIn(globeTooltip);
+    });
+    globeCanvas.addEventListener('pointermove', e => {
+      if (dragging && last) {
+        centerLon -= (e.clientX - last.x) * .35;
+        centerLat = Math.max(-45, Math.min(45, centerLat + (e.clientY - last.y) * .22));
+        last = { x:e.clientX, y:e.clientY };
+        drawGlobe();
+        return;
+      }
+      const p = pointerPosition(e);
+      const hit = hitDots.find(item => Math.hypot(item.x - p.x, item.y - p.y) <= item.r);
+      hoverDot = hit?.dot || null;
+      if (hoverDot) {
+        setStatus(`${hoverDot.city}: ${hoverDot.races.map(r => r[0]).join(' / ')}`, '#a33a2b');
+        showTooltipIn(e, globeTooltip, globeSlot.parentElement, buildCityTooltip(hoverDot));
+      } else {
+        setStatus();
+        scheduleHideTooltipIn(globeTooltip);
+      }
+      drawGlobe();
+    });
+    globeCanvas.addEventListener('click', () => {
+      if (!hoverDot) return;
+      const firstStory = hoverDot.races.find(r => r[2]);
+      if (firstStory) window.location.href = firstStory[2];
+    });
+
+    let lastFrame = performance.now();
+    function animate(now) {
+      const elapsed = now - lastFrame;
+      lastFrame = now;
+      if (!dragging && !hoverDot) centerLon += elapsed * .0038;
+      drawGlobe();
+      requestAnimationFrame(animate);
+    }
+    window.addEventListener('resize', drawGlobe);
+    requestAnimationFrame(animate);
+  }
+
+  initWorldRunningMap();
+  initHemisphereAtlas();
+  initGlobeMap();
+})();
+</script>
+<script src="../assets/zz-comments.js"></script>
+  <script src="../assets/zz-home-button.js?v=20260703-home" defer></script>
+</body>
+</html>

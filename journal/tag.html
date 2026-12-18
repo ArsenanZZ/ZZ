@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Arsenan ZZ</title>
+<script>
+// This frame has no history transitions, forms or user text. It loads a tag only
+// after a validated message from the consenting reader's own parent page.
+;(()=>{
+ const host='https://zhennanzhang.com', id='G-12XZM1FG8C'
+ if(location.origin!==host||parent===window||window.top!==parent||navigator.webdriver||
+    navigator.globalPrivacyControl||navigator.doNotTrack==='1')return
+ let loaded=false
+ const sent=new Set()
+ function send(){window.dataLayer.push(arguments)}
+ addEventListener('message',e=>{
+   if(e.source!==parent||e.origin!==host||e.data?.kind!=='zz-story-view'||e.data.consent!==true)return
+   const {path,title,language,series,article,source,medium,entry}=e.data
+   if(typeof path!=='string'||!/^\/[A-Za-z0-9\/_-]+\/$/.test(path)||sent.has(path))return
+   if(!['Run50','RunCN','RunWorld'].includes(series)||!['en','zh'].includes(language))return
+   if(typeof title!=='string'||typeof article!=='string'||!/^[a-z0-9_-]+$/i.test(article))return
+   if(typeof entry!=='string'||!/^[a-z]{2,16}$/.test(entry))return
+   const page={page_title:title,page_location:host+path,page_referrer:'',content_group:series}
+   if(!loaded){
+     loaded=true
+     window.dataLayer=[]
+     window.gtag=send
+     send('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'})
+     send('js',new Date())
+     const config={...page,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,
+       cookie_expires:0,cookie_prefix:'zzjournal',cookie_domain:'zhennanzhang.com',cookie_update:false}
+     if(['youtube','facebook','wechat','google','bing','instagram','rednote','external'].includes(source)){
+       config.campaign_source=source
+       if(['organic','social','email','cpc','referral','video','display','paid_social'].includes(medium))config.campaign_medium=medium
+     }
+     send('config',id,config)
+     const tag=document.createElement('script')
+     tag.async=true
+     tag.referrerPolicy='no-referrer'
+     tag.src='https://www.googletagmanager.com/gtag/js?id='+id
+     document.head.append(tag)
+   }
+   sent.add(path)
+   send('event','page_view',{...page,send_to:id,article_id:article,article_language:language,story_entry:entry})
+ })
+})()
+</script>
+</html>

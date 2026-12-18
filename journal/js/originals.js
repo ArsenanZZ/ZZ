@@ -1,0 +1,70 @@
+// The two editorial titles can differ. The archive uses the catalog's version.
+function cardTitle(i){
+ const raw=esc(headline(i))
+ if(!cn)return raw
+ if(i===18){
+   const q=raw.split('｜')
+   return '<span class="seriesStart">'+q[0]+'｜</span><span class="title-chunk">'+q[1]+'｜</span><span class="title-chunk">'+q[2]+'</span>'
+ }
+ return raw.replace(/^(.+?(?:｜| \| ))/, '<span class="seriesStart">$1</span>')
+}
+function originalStory(i,n=i){
+ const a=A[i],source=data.cnEditions[n],area=['us','cn','world'][['Run50','RunCN','RunWorld'].indexOf(a.series)]
+ const alternate=n!==i
+ return `<article class="zh-reader">
+  <div class="zh-actions"><div class="wrap">
+  ${link(alternate?'story/'+i:a.series.toLowerCase(),ico('back',16)+(alternate?'摄影杂志版':a.series))}
+  ${statsLink(i)}
+  ${a.v==null?'':vlink(a.v,ico('play',15)+'视频')}
+  ${voiceLinks(i)}
+  ${link('map/'+area,ico('map',16)+'地图')}
+  ${ext(alternate?ROOT+source.path:a.cn,'原网页'+ico('external',14),'canonical')}
+  </div></div>
+  <iframe id="zh-source" data-doc="${n}" data-origin="${i}" title="${esc(source.title)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
+ </article>`
+}
+async function mountOriginalStory(frame){
+ const i=Number(frame.dataset.doc),source=data.cnEditions[i],k='zh'+i
+ document.title=source.title+' | Arsenan ZZ'
+ try{
+  const raw=contents[k]?Uint8Array.from(atob(contents[k]),s=>s.charCodeAt(0)):await (await fetch('/journal/reader/'+k+'.bin')).arrayBuffer()
+  const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))
+  let doc=await new Response(stream).text()
+  if(!frame.isConnected)return
+  // Keep image paths intact for the original WeChat exporter. Provide a local
+  // source for the matching race-day map, with the published file as fallback.
+  doc=doc.replace(/<img\b[^>]*?\ssrc=["']([^"']+)["'][^>]*>/gi,(tag,src)=>{
+    if(!/map/i.test(src)||/\ssrcset=/i.test(tag))return tag
+    const path=new URL(src,ROOT+source.path).pathname
+    const key=A.findIndex(a=>new URL(a.zhMap).pathname===path)
+    if(key<0||!images['history'+key])return tag
+    const local=new URL(images['history'+key],location.href).href
+    return tag.replace(/^<img/i,'<img srcset="'+esc(local)+'"')
+  })
+  frame.srcdoc=doc
+  registerArticle(Number(frame.dataset.origin),'zh')
+ }catch{
+  frame.outerHTML=`<p class="wrap">${ext(ROOT+source.path,'打开中文原文 '+ico('external',14),'solid')}</p>`
+ }
+}
+window.addEventListener('message',event=>{
+ const frame=$('#zh-source')
+ if(!frame||event.source!==frame.contentWindow)return
+ if(event.data?.kind==='zz-cn-esc'){closePanel();return}
+ if(event.data?.kind!=='zz-cn-link')return
+ const u=new URL(event.data.url)
+ if(u.origin!==ROOT)return
+ const i=Number(frame.dataset.origin)
+ if(u.pathname==='/'){visitPage('home');return}
+ if(u.pathname.startsWith('/CN')||u.pathname.endsWith('/wechat/')||u.pathname.endsWith('/wechat-new/')){
+  visitPage(A[i].series.toLowerCase());return
+ }
+ if(u.pathname==='/run50/running-map.html'){visitPage('map');return}
+ let j=data.cnEditions.findIndex(d=>d.path===u.pathname)
+ if(u.searchParams.get('v')==='20260917-clear-colors'&&u.pathname.includes('michigan-meadows-marathon-modern-rail'))j=data.cnEditions.findIndex(d=>d.path.endsWith('/michigan-meadows-marathon-rail-clear-colors.html'))
+ if(j<0){window.open(u.href,'_blank','noopener');return}
+ const id=j<148?j%74:ZZParents[j-148]
+ if(id==null){window.open(u.href,'_blank','noopener');return}
+ if(j===Number(frame.dataset.doc)){window.open(u.href,'_blank','noopener');return}
+ visitPage('story/'+id+(j===id?'':'/'+j))
+})

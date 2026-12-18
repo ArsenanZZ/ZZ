@@ -1,0 +1,1 @@
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 48'%3E%3Cpath fill='%23ff5e2b' d='M0 0H60V48H0z'/%3E%3Cpath fill='white' d='M10 10h21v5L17 32h12v6H6v-5l15-17H10zM34 10h21v5L41 32h11v6H30v-5l15-17H34z'/%3E%3C/svg%3E">
