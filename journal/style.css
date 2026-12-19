@@ -714,3 +714,11 @@ a.read-row:hover{background:var(--wash);color:#10161c}
  .journal .by .view-count b,.zh-actions .view-count b{font-size:17px}
  .journal .by .stats-link{margin-left:auto}
 }
+.journal-usage[hidden]{display:none}
+.journal-usage:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;padding-block:4px;color:#505b64;font:13px/1.5 system-ui,sans-serif}
+.journal-usage button,.privacy-actions button{min-height:30px;padding-inline:4px;text-decoration:underline;text-underline-offset:3px}
+.journal-privacy-link{color:inherit;font:inherit;text-align:start}
+.journal-privacy-dialog{width:min(25rem,92vw);padding:20px;background:white;color:#222}
+.journal-privacy-dialog p{line-height:1.5;margin:8px 0}
+.privacy-actions{display:flex;gap:14px;align-items:center}
+.privacy-actions [data-close]{margin-inline-start:auto}

@@ -15,7 +15,7 @@ function openPanel(search){
  closePanel();if(same)return
  panel.hidden=false
  document.body.classList.add('locked')
- panel.innerHTML=`<div class="wrap panelinner">${iconBtn('closepanel','close',tr('Close','关闭'))}${search?`<input type="search" id="search" placeholder="${tr('Search stories, places and videos','搜索跑记、地点、视频和口播')}" aria-label="${tr('Search','搜索')}"><div id="matches"></div>`:`<div class="menulist">${Object.entries(dirs()).map(([k,t])=>link(k,t+ico('right',17))).join('')}${ext(YT,yt+' ArsenanRunRun '+ico('external',14))}</div>`}</div>`
+ panel.innerHTML=`<div class="wrap panelinner">${iconBtn('closepanel','close',tr('Close','关闭'))}${search?`<input type="search" id="search" placeholder="${tr('Search stories, places and videos','搜索跑记、地点、视频和口播')}" aria-label="${tr('Search','搜索')}"><div id="matches"></div>`:`<div class="menulist">${Object.entries(dirs()).map(([k,t])=>link(k,t+ico('right',17))).join('')}${ext(YT,yt+' ArsenanRunRun '+ico('external',14))}${journalAnalytics.settingsButton()}</div>`}</div>`
  if(search){$('#search').focus();$('#search').oninput=e=>showSearch(e.target.value);showSearch('')}
  else panel.querySelector('a')?.focus()
 }
@@ -48,6 +48,7 @@ function render(keep=false){
  document.documentElement.lang=cn?'zh-CN':'en'
  $('main').dataset.zone=zoneFor(route+'/'+param)
  shell()
+ $('footer .copyright').insertAdjacentHTML('beforeend',journalAnalytics.settingsButton())
  const i=Number(rest[0]), alt=Number(rest[1])
  const screens={home,stories:archive,run50:archive,runcn:archive,runworld:archive,watch,vertical:watch,life,voice:voices,others,maps,map:maps,reading}
  let markup
@@ -73,6 +74,7 @@ document.addEventListener('click',e=>{
    e.preventDefault();movie(+el.dataset.film);return
  }
  switch(el.dataset.action){
+ case 'journal-privacy':journalAnalytics.settings();break
  case 'language':changeLanguage();break
  case 'expand':page+=route==='vertical'?10:12;render(true);break
  case 'map-data':changeFootprint(el.dataset.kind);break

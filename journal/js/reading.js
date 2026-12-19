@@ -256,7 +256,7 @@ const journalAnalytics=(()=>{
  const eligible=location.origin==='https://zhennanzhang.com'&&window===window.top&&!navigator.webdriver&&
    !navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'&&
    !/bot\b|crawler|spider|headless|lighthouse|preview|slurp|monitoring/i.test(navigator.userAgent)
- if(!eligible)return {reset(){},open(){}}
+ if(!eligible)return {reset(){},open(){},settingsButton(){return ''}}
  const preference='zz.journal.analytics.v1'
  const medium=(()=>{
    const params=new URLSearchParams(location.search)
@@ -265,8 +265,44 @@ const journalAnalytics=(()=>{
    return document.referrer?'referral':''
  })()
  const sent=new Set()
- let choice='',active=null,frame=null,ready=false
- try{choice=localStorage.getItem(preference)==='no'?'no':sessionStorage.getItem(preference)||''}catch{}
+ let saved=null,active=null,frame=null,ready=false,expiryTimer,canStore=true
+ function sixMonthsFromNow(){
+   const date=new Date(),day=date.getUTCDate()
+   date.setUTCDate(1)
+   date.setUTCMonth(date.getUTCMonth()+7,0)
+   date.setUTCDate(Math.min(day,date.getUTCDate()))
+   return date.getTime()
+ }
+ function currentChoice(){
+   return saved&&saved.expiresAt>Date.now()?saved.value:''
+ }
+ function saveChoice(value){
+   saved={value,expiresAt:sixMonthsFromNow()}
+   try{localStorage.setItem(preference,JSON.stringify(saved));canStore=true}
+   catch{canStore=false}
+ }
+ function restore(){
+   if(canStore){
+     try{
+       const raw=localStorage.getItem(preference)
+       if(raw==='no')saveChoice('no') // Preserve an existing refusal on upgrade.
+       else{
+         saved=null
+         const record=JSON.parse(raw)
+         if(record&&['yes','no'].includes(record.value)&&Number.isFinite(record.expiresAt)){
+           if(record.expiresAt>Date.now())saved=record
+           else localStorage.removeItem(preference)
+         }
+       }
+     }catch{} // If storage is unavailable, retain an explicit choice in memory.
+   }
+   clearTimeout(expiryTimer)
+   const remaining=saved?saved.expiresAt-Date.now():0
+   if(remaining>0)expiryTimer=setTimeout(restore,Math.min(remaining,2147483647))
+   if(currentChoice()!=='yes')stop()
+   show()
+   count()
+ }
  function stop(){
    frame?.remove()
    frame=null
@@ -277,13 +313,8 @@ const journalAnalytics=(()=>{
    if(route!=='story')stop()
  }
  function choose(value){
-   choice=value
-   try{
-     if(value==='no')localStorage.setItem(preference,'no')
-     else localStorage.removeItem(preference)
-   }catch{}
-   try{sessionStorage.setItem(preference,value)}catch{}
-   if(choice==='no'){
+   saveChoice(value)
+   if(value==='no'){
      stop()
      try{
        for(const pair of document.cookie.split(';')){
@@ -294,34 +325,46 @@ const journalAnalytics=(()=>{
        }
      }catch{}
    }
-   show()
-   count()
+   restore()
+ }
+ const settingsLabel=()=>tr('Privacy settings','隐私设置')
+ const options=()=>`<button type="button" data-choice="yes">${tr('Allow','允许')}</button><button type="button" data-choice="no">${tr('Decline','拒绝')}</button>`
+ const question=()=>tr('Count this view and use Google Analytics cookies for traffic sources?','允许计入阅读量，并使用 Google Analytics Cookie 统计来源吗？')
+ function settingsButton(){
+   return `<button type="button" class="journal-privacy-link" data-action="journal-privacy">${settingsLabel()}</button>`
+ }
+ function settings(){
+   const dialog=document.createElement('dialog')
+   dialog.className='journal-privacy-dialog'
+   dialog.setAttribute('aria-labelledby','journal-privacy-heading')
+   const choice=currentChoice()
+   const status=choice==='yes'?tr('Currently allowed.','当前已允许。'):choice==='no'?tr('Currently declined.','当前已拒绝。'):''
+   dialog.innerHTML=`<h2 id="journal-privacy-heading">${settingsLabel()}</h2><p>${question()}</p><p>${status} ${tr('Your choice is saved for six months in this browser.','选择在此浏览器保存 6 个月。')}</p><div class="privacy-actions">${options()}<button type="button" data-close>${tr('Close','关闭')}</button></div>`
+   document.body.append(dialog)
+   dialog.onclose=()=>dialog.remove()
+   dialog.onclick=e=>{
+     const button=e.target.closest('button')
+     if(!button)return
+     if(button.dataset.choice)choose(button.dataset.choice)
+     dialog.close()
+   }
+   dialog.showModal()
  }
  function show(){
    const box=document.querySelector('.journal-usage')
    if(!box)return
-   const allow=choice==='yes',refused=choice==='no'
-   const label=allow?tr('View counting and Google Analytics are on for this tab.','已允许本标签页计入阅读数并使用 Google Analytics。'):
-     refused?tr('Reading analytics off.','阅读统计已关闭。'):
-     tr('Allow your views to count publicly and Google Analytics cookies to track traffic sources in this tab?','允许本标签页的阅读计入公开总数，并使用 Google Analytics Cookie 统计来源吗？')
-   const button=(key,text)=>`<button type="button" data-choice="${key}" style="font:inherit;color:#145987;text-decoration:underline;text-underline-offset:3px;padding:5px 3px">${text}</button>`
-   box.innerHTML=`<span>${label}</span>${allow||refused?button('change',tr('Change','更改')):button('yes',tr('Allow','允许'))+button('no',tr('Decline','拒绝'))}`
+   box.hidden=!!currentChoice()
+   if(box.hidden||box.firstChild)return
+   box.innerHTML=`<span>${question()}</span> ${options()}`
    box.onclick=e=>{
-     const next=e.target.closest('[data-choice]')?.dataset.choice
-     if(!next)return
-     if(next==='change'){
-       const old=choice
-       choice=''
-       show()
-       choice=old
-     }else choose(next)
-     box.querySelector('button')?.focus({preventScroll:true})
+     const value=e.target.closest('button')?.dataset.choice
+     if(value)choose(value)
    }
  }
  function count(){
-   if(!active||choice!=='yes'||document.visibilityState!=='visible'||route!=='story'||document.prerendering)return
+   if(!active||currentChoice()!=='yes'||document.visibilityState!=='visible'||route!=='story'||document.prerendering)return
    const current=active
-   journalTotals.increment(current.i,current.language,()=>choice==='yes'&&active===current&&document.visibilityState==='visible')
+   journalTotals.increment(current.i,current.language,()=>currentChoice()==='yes'&&active===current&&document.visibilityState==='visible')
    const key=preference+'.view.'+active.path
    if(sent.has(key))return
    try{if(sessionStorage.getItem(key))return}catch{}
@@ -341,8 +384,10 @@ const journalAnalytics=(()=>{
    sent.add(key)
    try{sessionStorage.setItem(key,'1')}catch{}
  }
- document.addEventListener('visibilitychange',count)
- window.addEventListener('storage',e=>{if(e.key===preference&&e.newValue==='no'&&choice!=='no')choose('no')})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)restore()})
+ window.addEventListener('pageshow',restore)
+ window.addEventListener('storage',e=>{if(e.key===preference||e.key===null)restore()})
+ restore()
  function open(i,language){
    const story=A[i],path=window.ZZPaths?.[language+'/story/'+i]
    if(!story||!path||route!=='story'||!['en','zh'].includes(language))return
@@ -353,12 +398,11 @@ const journalAnalytics=(()=>{
    if(!document.querySelector('.journal-usage')){
      const box=document.createElement('aside')
      box.className='journal-usage'+(language==='zh'?' wrap':'')
-     box.style.cssText='display:flex;gap:0 10px;align-items:center;flex-wrap:wrap;color:#58616a;font:13px/1.45 system-ui,sans-serif;padding:5px 0'
      bar.after(box)
    }
    show()
    count()
  }
- return {reset,open}
+ return {reset,open,settingsButton,settings}
 })()
 
