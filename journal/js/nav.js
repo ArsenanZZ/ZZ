@@ -15,7 +15,7 @@ function openPanel(search){
  closePanel();if(same)return
  panel.hidden=false
  document.body.classList.add('locked')
- panel.innerHTML=`<div class="wrap panelinner">${iconBtn('closepanel','close',tr('Close','关闭'))}${search?`<input type="search" id="search" placeholder="${tr('Search stories, places and videos','搜索跑记、地点、视频和口播')}" aria-label="${tr('Search','搜索')}"><div id="matches"></div>`:`<div class="menulist">${Object.entries(dirs()).map(([k,t])=>link(k,t+ico('right',17))).join('')}${ext(YT,yt+' ArsenanRunRun '+ico('external',14))}</div>`}</div>`
+ panel.innerHTML=`<div class="wrap panelinner">${iconBtn('closepanel','close',tr('Close','关闭'))}${search?`<input type="search" id="search" placeholder="${tr('Search stories, places and videos','搜索跑记、地点、视频和口播')}" aria-label="${tr('Search','搜索')}"><div id="matches"></div>`:`<div class="menulist">${Object.entries(dirs()).map(([k,t])=>link(k,t+ico('right',17))).join('')}${ext(YT,yt+' ArsenanRunRun '+ico('external',14))}${journalAnalytics.settingsButton()}</div>`}</div>`
  if(search){$('#search').focus();$('#search').oninput=e=>showSearch(e.target.value);showSearch('')}
  else panel.querySelector('a')?.focus()
 }
@@ -35,7 +35,9 @@ function showSearch(q){
  groups.flatMap(g=>g[2]).forEach(([en,zh,p])=>{if(match([en,zh],q))results.push(ext(ROOT+'/'+p,label('Others','其他')+tr(en,zh),'textlink'))})
  $('#matches').innerHTML=(q?`<p>${results.length} ${tr('results','条结果')}</p>`:`<p>${tr('Explore','推荐阅读')}</p>`)+(results.length?results.slice(0,q?results.length:6).join(''):tr('Try a city or a different spelling.','换个城市名或关键词试试。'))
 }
+let stopStoryComments
 function render(keep=false){
+ stopStoryComments?.();stopStoryComments=null
  $('#article')?.clean?.()
  $('.en-lightbox')?.close()
  version++
@@ -48,6 +50,7 @@ function render(keep=false){
  document.documentElement.lang=cn?'zh-CN':'en'
  $('main').dataset.zone=zoneFor(route+'/'+param)
  shell()
+ $('footer .copyright').insertAdjacentHTML('beforeend',journalAnalytics.settingsButton())
  const i=Number(rest[0]), alt=Number(rest[1])
  const screens={home,stories:archive,run50:archive,runcn:archive,runworld:archive,watch,vertical:watch,life,voice:voices,others,maps,map:maps,reading}
  let markup
@@ -56,6 +59,7 @@ function render(keep=false){
  else markup=Object.hasOwn(screens,route)?screens[route]():home()
  $('main').innerHTML=markup
  document.title=route==='home'?tr('Arsenan ZZ | Running, travel and life','阿森男 · 跑步与生活'):($('h1')?.textContent||dirs()[route]||'Arsenan')+' | Arsenan ZZ'
+ if(route==='story'&&A[i])stopStoryComments=storyComments.mount(i)
  if($('#article'))fillStory(i,version)
  if($('#zh-source'))mountOriginalStory($('#zh-source'))
  if($('.map-space'))startMap()
@@ -73,6 +77,7 @@ document.addEventListener('click',e=>{
    e.preventDefault();movie(+el.dataset.film);return
  }
  switch(el.dataset.action){
+ case 'journal-privacy':journalAnalytics.settings();break
  case 'language':changeLanguage();break
  case 'expand':page+=route==='vertical'?10:12;render(true);break
  case 'map-data':changeFootprint(el.dataset.kind);break

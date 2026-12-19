@@ -121,6 +121,14 @@ def build(root):
   out=root/path.strip('/')/'index.html'
   out.parent.mkdir(exist_ok=True,parents=True)
   out.write_text(head,'utf8')
+ # Give newer journal-only stories a real page at their legacy comment-thread path.
+ for i,a in enumerate(arts):
+  if a['en']:continue
+  target=paths['en/story/'+str(i)]
+  alias_file=root/'run50/wechat-en'/(names[i]+'.html')
+  if not alias_file.exists() or 'data-journal-comment-alias' in alias_file.read_text('utf8'):
+   url=html.escape(origin+target,quote=True)
+   alias_file.write_text(f'<!doctype html><html lang="en" data-journal-comment-alias><meta charset="utf-8"><link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0;url={url}"><title>{html.escape(a["t"][0])}</title><a href="{url}">Read the story</a></html>','utf8')
  (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(urls)+'\n</urlset>','utf8')
  (root/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n','utf8')
  print(len(pages),'static routes',len(urls),'sitemap entries')

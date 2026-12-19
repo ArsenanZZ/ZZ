@@ -714,3 +714,28 @@ a.read-row:hover{background:var(--wash);color:#10161c}
  .journal .by .view-count b,.zh-actions .view-count b{font-size:17px}
  .journal .by .stats-link{margin-left:auto}
 }
+.journal-usage[hidden]{display:none}
+.journal-usage:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;padding-block:4px;color:#505b64;font:13px/1.5 system-ui,sans-serif}
+.journal-usage button,.privacy-actions button{min-height:30px;padding-inline:4px;text-decoration:underline;text-underline-offset:3px}
+.journal-privacy-link{color:inherit;font:inherit;text-align:start}
+.journal-privacy-dialog{width:min(25rem,92vw);padding:20px;background:white;color:#222}
+.journal-privacy-dialog p{line-height:1.5;margin:8px 0}
+.privacy-actions{display:flex;gap:14px;align-items:center}
+.privacy-actions [data-close]{margin-inline-start:auto}
+.story-comments{width:min(720px,92%);margin:32px auto 48px;padding-top:20px;border-top:1px solid #d4d9dc}
+.reader .story-comments{width:100%}
+#comments-heading{font-size:23px;margin:0 0 14px;scroll-margin-top:calc(var(--header,60px) + 16px)}
+.comment-compose summary,.comment-more,.zh-actions [data-jump-comments]{cursor:pointer;font-weight:650}
+.comment-compose summary{width:fit-content;padding:4px 0}
+.comment-compose fieldset{border:0;margin:10px 0;padding:0;display:grid;gap:12px}
+.comment-compose label,.comment-compose input,.comment-compose textarea{display:block}
+.comment-compose input,.comment-compose textarea{font:inherit;color:inherit;background:white;border:1px solid #879099;border-radius:4px;margin-top:4px;padding:8px;width:100%}
+.comment-compose input{max-width:24rem}.comment-compose textarea{resize:vertical}
+.comment-compose button{justify-self:start;padding:7px 14px;background:#20242a;color:white;border-radius:4px}
+.comment-compose fieldset:disabled{opacity:.65}
+.comment-list{padding:0;list-style:none}.comment-list li{padding:12px 0;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
+.comment-list time,.comment-result,.comment-list-status{font-size:14px;color:#4e5862}
+.comment-list time{margin-inline-start:10px}.comment-list p{margin:5px 0;white-space:pre-wrap}
+.comment-result:empty,.comment-list-status:empty,.comment-list:empty{display:none}
+.comment-more{text-decoration:underline;text-underline-offset:3px}
+.zh-actions [data-jump-comments]{font-size:14px;min-height:37px}

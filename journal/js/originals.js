@@ -18,10 +18,11 @@ function originalStory(i,n=i){
   ${a.v==null?'':vlink(a.v,ico('play',15)+'视频')}
   ${voiceLinks(i)}
   ${link('map/'+area,ico('map',16)+'地图')}
+  <button type="button" data-jump-comments>评论</button>
   ${ext(alternate?ROOT+source.path:a.cn,'原网页'+ico('external',14),'canonical')}
   </div></div>
   <iframe id="zh-source" data-doc="${n}" data-origin="${i}" title="${esc(source.title)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
- </article>`
+ </article>${storyComments.section()}`
 }
 async function mountOriginalStory(frame){
  const i=Number(frame.dataset.doc),source=data.cnEditions[i],k='zh'+i
@@ -41,7 +42,9 @@ async function mountOriginalStory(frame){
     const local=new URL(images['history'+key],location.href).href
     return tag.replace(/^<img/i,'<img srcset="'+esc(local)+'"')
   })
-  frame.srcdoc=doc
+  // The archived Chinese article scrolls inside its sandbox. Leave its copy/export area untouched.
+  const endLink='<p style="text-align:center;margin:24px"><button type="button" style="font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer" onclick="parent.postMessage({kind:\'zz-cn-comments\'},\'*\')">查看评论或留言 ↓</button></p>'
+  frame.srcdoc=/<\/body\s*>/i.test(doc)?doc.replace(/<\/body\s*>/i,endLink+'</body>'):doc+endLink
   registerArticle(Number(frame.dataset.origin),'zh')
  }catch{
   frame.outerHTML=`<p class="wrap">${ext(ROOT+source.path,'打开中文原文 '+ico('external',14),'solid')}</p>`
@@ -50,6 +53,7 @@ async function mountOriginalStory(frame){
 window.addEventListener('message',event=>{
  const frame=$('#zh-source')
  if(!frame||event.source!==frame.contentWindow)return
+ if(event.data?.kind==='zz-cn-comments'){storyComments.jump();return}
  if(event.data?.kind==='zz-cn-esc'){closePanel();return}
  if(event.data?.kind!=='zz-cn-link')return
  const u=new URL(event.data.url)
