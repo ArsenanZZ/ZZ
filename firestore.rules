@@ -80,5 +80,116 @@ service cloud.firestore {
 
       allow delete: if false;
     }
+
+    match /zzJournalViews/{slug} {
+      function publishedStory() {
+        return slug in [
+          'anchorage-marathon',
+          'arizona-phoenix-marathon',
+          'atlanta-marathon',
+          'atlantic-city-marathon-2026',
+          'baltimore-marathon-2026',
+          'bangkok-marathon',
+          'beijing-phoenix-ridge',
+          'blue-ridge-marathon',
+          'chicago-marathon',
+          'chuxiong-marathon',
+          'cincinnati-flying-pig-marathon',
+          'cleveland-marathon',
+          'connecticut-simsbury-marathon',
+          'dalian-trail',
+          'delaware-marathon',
+          'denver-colfax-marathon',
+          'disney-marathon',
+          'fargo-marathon',
+          'green-bay-marathon',
+          'guilin-marathon',
+          'guiyang-marathon-climb',
+          'haikou-marathon',
+          'harbin-marathon',
+          'harbin-marathon-2026',
+          'hatfield-mccoy-marathon',
+          'hell-on-gravel-marathon',
+          'hong-kong-marathon',
+          'honolulu-marathon',
+          'indianapolis-monumental-marathon',
+          'kentucky-derby-marathon',
+          'kentucky-derby-marathon-2021',
+          'kentucky-derby-marathon-2023',
+          'kentucky-derby-marathon-2025',
+          'lanzhou-marathon',
+          'lhasa-half-marathon',
+          'little-rock-marathon',
+          'liupanshui-marathon',
+          'louisiana-marathon',
+          'louisville-marathon',
+          'louisville-marathon-2024',
+          'mad-marathon',
+          'maine-sanford-marathon',
+          'massachusetts-holyoke-marathon',
+          'mexico-city-marathon',
+          'miami-marathon',
+          'michigan-meadows-marathon',
+          'minnesota-med-city-marathon',
+          'nashville-marathon',
+          'new-hampshire-clarence-demar-marathon',
+          'new-york-city-marathon',
+          'ningbo-dongqian-lake-marathon',
+          'north-carolina-oak-island-marathon',
+          'omaha-marathon',
+          'pisa-marathon',
+          'pittsburgh-marathon',
+          'qinghai-xining-marathon',
+          'rhode-island-woonsocket-marathon',
+          'rocket-city-marathon',
+          'san-antonio-marathon',
+          'san-francisco-marathon',
+          'shanghai-vertical-marathon',
+          'singapore-sundown-marathon',
+          'south-carolina-marathon',
+          'st-joseph-marathon',
+          'steel-tank-story',
+          'three-city-pilgrimage',
+          'west-lake-half-marathon',
+          'west-virginia-marathon',
+          'wuhan-han-marathon',
+          'wuhan-marathon-2018',
+          'wuhan-wuxi-marathon-notes',
+          'xiamen-marathon',
+          'xian-city-wall-marathon',
+          'xiangyang-marathon'
+        ];
+      }
+
+      function validCounts(row) {
+        let fields = ['en', 'zh', 'updatedAt'];
+        return row.keys().hasAll(fields) && row.keys().hasOnly(fields)
+          && row.en is int && row.en >= 0
+          && row.zh is int && row.zh >= 0
+          && row.updatedAt is timestamp;
+      }
+
+      function newView(row) {
+        return publishedStory() && validCounts(row)
+          && row.updatedAt == request.time;
+      }
+
+      function oneMore(before, after) {
+        return (after.en == before.en + 1 && after.zh == before.zh)
+          || (after.zh == before.zh + 1 && after.en == before.en);
+      }
+
+      // This collection is reserved exclusively for public aggregate numbers.
+      allow get: if publishedStory();
+      allow list: if request.query.limit != null && request.query.limit <= 100;
+      allow create: if newView(request.resource.data)
+        && ((request.resource.data.en == 1 && request.resource.data.zh == 0)
+          || (request.resource.data.en == 0 && request.resource.data.zh == 1));
+      allow update: if newView(request.resource.data)
+        && validCounts(resource.data)
+        && request.time >= resource.data.updatedAt + duration.value(2, 's')
+        && oneMore(resource.data, request.resource.data);
+      allow delete: if false;
+    }
   }
 }

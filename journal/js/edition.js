@@ -64,7 +64,7 @@ function leadBlock({lead:i,r}){
  return `<section class="lead">
  ${link('story/'+i,`<h1>${cardTitle(i)}</h1>${leadPicture(i)}`)}
  <p>${esc(cn?a.desc:a.deck)}</p>
- <div class="related">${a.v==null?'':vlink(a.v,ico('play',17)+tr('Watch the '+city+' race','看'+city+'比赛视频')+' <small>'+esc(V[a.v].duration)+'</small>')}${link(target,ico('mic')+tr('Read the voiceover','读口播稿'))}</div>
+ <div class="related">${a.v==null?'':vlink(a.v,ico('play',17)+tr('Watch the '+city+' race','看'+city+'比赛视频')+' <small>'+esc(V[a.v].duration)+'</small>')}${link(target,ico('mic')+tr('Read the voiceover','读口播稿'))}${statsLink(i)}</div>
  ${textStory(r,r===17?'My other Florida marathon had a photo stop at Disney World':headline(r),label('Related','延伸阅读'))}
  </section>`
 }

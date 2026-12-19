@@ -46,7 +46,7 @@ function tabs(list,sel){return `<div class="tabs">${list.map(([k,t])=>link(k,t,s
 const morebtn=(max,n=page)=>n<max?`<button class="morebtn" data-action="expand">${tr('Show more','查看更多')} ${ico('down',16)}</button>`:''
 function archiveCard(i){
  const a=A[i]
- return link('story/'+i,heroimg(picMode==='medals'?(cn?a.zhCover:ROOT+a.medal):i,place(i),picMode==='medals'?'medal':'')+`<div class="meta">${cn?esc(a.zhNumber):a.series+' / '+place(i)}</div><h3>${cn?cardTitle(i):headline(i)}</h3>${cn?'<p class="zh-deck">'+esc(a.desc)+'</p>':''}`,'tile')
+ return link('story/'+i,heroimg(picMode==='medals'?(cn?a.zhCover:ROOT+a.medal):i,place(i),picMode==='medals'?'medal':'')+`<div class="meta"><span>${cn?esc(a.zhNumber):a.series+' / '+place(i)}</span>${viewLabel(i)}</div><h3>${cn?cardTitle(i):headline(i)}</h3>${cn?'<p class="zh-deck">'+esc(a.desc)+'</p>':''}`,'tile')
 }
 function archive(){
  const additions=freshStories.filter(s=>route==='stories'||s.series.toLowerCase()===route)

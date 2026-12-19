@@ -2,7 +2,120 @@
 const reads=data.readership
 const eyeIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg>'
 const readingDate=(iso,time=false)=>iso?new Date(iso).toLocaleString(cn?'zh-CN':'en-US',{dateStyle:'medium',...(time?{timeStyle:'short'}:{})}):'—'
-const statsLink=i=>link('reading/'+i,eyeIcon+tr('Reading stats','阅读记录')+ico('right',14),'stats-link')
+// Document keys match the stable English slugs rather than array positions.
+const journalTotals=(()=>{
+ const host='https://zhennanzhang.com'
+ const site=location.origin===host&&!!window.ZZPaths
+ const doc='projects/zhennan-website-comments/databases/(default)/documents'
+ const base='https://firestore.googleapis.com/v1/'+doc
+ const names=A.map((a,i)=>window.ZZPaths?.['en/story/'+i]?.split('/').filter(Boolean).pop())
+ const records=new Map(),pending=new Set(),done=new Set()
+ const history=i=>reads.articles[i]?.views
+ const stored=i=>records.get(i)
+ const number=i=>{
+   const v=stored(i)
+   return v? (history(i)??0)+v.en+v.zh:history(i)
+ }
+ const fmt=x=>x==null?'—':x.toLocaleString(cn?'zh-CN':'en-US')
+ const current=i=>{const a=stored(i);return a?a.en+a.zh:null}
+ const last=i=>stored(i)?.date||reads.articles[i]?.updated
+ const sum=fn=>A.reduce((n,_,i)=>n+(fn(i)??0),0)
+ let synced=0,loading=null,failed=0
+ function print(i){
+   const count=number(i),v=stored(i),old=history(i)
+   const message=v?tr('New English '+v.en+' · New Chinese '+v.zh+' · Earlier English '+fmt(old),'新版英文 '+v.en+' · 新版中文 '+v.zh+' · 旧英文 '+fmt(old)):
+     old==null?tr('No previous count','暂无历史记录'):tr('Earlier English views as of '+readingDate(reads.asOf),'旧英文版阅读，截至 '+readingDate(reads.asOf))
+   const label=cn?'阅读':count===1?'view':'views'
+   return `<span class="view-count" data-view-count="${i}" title="${esc(message)}">${eyeIcon}<b>${fmt(count)}</b><span>${label}</span></span>`
+ }
+ function summary(i){
+   const count=number(i),v=stored(i),old=history(i)
+   const totals=statNumber(tr('Total views','阅读合计'),fmt(count),tr('All recorded editions','含各版已记录阅读'))
+   const now=['en','zh'].map(k=>statNumber(k==='en'?tr('English','新版英文'):tr('Chinese','新版中文'),fmt(v?.[k]),tr('New site','本站新版本'))).join('')
+   const before=statNumber(tr('Earlier English','旧英文版'),fmt(old),old==null?tr('No data','暂无记录'):readingDate(reads.asOf))
+   return `<div class="rm-summary rm-all-editions">${totals}${now}${before}</div>`
+ }
+ function overview(){
+   const N=A.length,all=records.size===N
+   return `<div class="rm-summary">${statNumber(tr('Total views','阅读合计'),fmt(sum(number)),tr('All recorded editions','含各版已记录阅读'))}${statNumber(tr('English','新版英文'),all?fmt(sum(i=>stored(i)?.en)):'—',tr('New site','本站新版本'))}${statNumber(tr('Chinese','新版中文'),all?fmt(sum(i=>stored(i)?.zh)):'—',tr('New site','本站新版本'))}${statNumber(tr('Earlier English','旧英文版'),fmt(sum(history)),tr(Object.keys(reads.articles).length+' of '+N+' stories',N+' 篇中有 '+Object.keys(reads.articles).length+' 篇有记录'))}</div>`
+ }
+ function note(){
+   const status=failed&&!synced?tr('Updated counts are unavailable. Only recorded figures are shown. ','新版计数暂时无法获取，合计只含已有记录。 '):''
+   return `<p class="rm-note count-note">${status}${tr('Includes earlier English views through '+readingDate(reads.asOf)+'. Consenting readers count once per story and language in each tab. A dash means data is unavailable.','含截至 '+readingDate(reads.asOf)+' 的旧英文版记录。新版经同意后计数，同一标签页内每篇中英文各计一次。横线表示暂无数据。')} ${ext(ROOT+'/visitors/',tr('Previous site','旧站统计')+ico('external',13))}</p>`
+ }
+ function repaint(){
+   for(const el of $$('[data-view-count]'))el.outerHTML=print(+el.dataset.viewCount)
+   if(!localReads()&&route==='reading'){
+     const one=$('.single-read')
+     const box=$('.readership .rm-summary'),info=$('.readership .count-note')
+     if(box)box.outerHTML=one?summary(+param):overview()
+     if(info)info.outerHTML=note()
+     if($('#read-search'))$('#read-search').oninput?.()
+   }
+ }
+ const api=(method,body)=>fetch(base+':'+method,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(8500)})
+ const asInt=v=>Number.isSafeInteger(+v)&&+v>=0?+v:0
+ function keep(i,en,zh,date){
+   const prev=stored(i)
+   if(prev&&(en<prev.en||zh<prev.zh))return
+   records.set(i,{en,zh,date})
+ }
+ async function load(){
+  if(!site||!document.querySelector('[data-view-count],.readership')||loading||Date.now()-synced<60000||Date.now()-failed<20000)return
+  loading=true
+  try{
+    const resp=await api('runQuery',{structuredQuery:{from:[{collectionId:'zzJournalViews'}],limit:100}})
+    if(!resp.ok)throw Error()
+    const rows=await resp.json()
+    if(!Array.isArray(rows)||!rows.length||rows.some(r=>r.error)||!rows.some(r=>r.readTime||r.document))throw Error()
+    const found=new Set()
+    for(const {document:d} of rows){
+      if(!d?.fields)continue
+      const i=names.indexOf(d.name.split('/').pop())
+      if(i<0)continue
+      const f=d.fields
+      keep(i,asInt(f.en?.integerValue),asInt(f.zh?.integerValue),f.updatedAt?.timestampValue)
+      found.add(i)
+    }
+    A.forEach((a,i)=>{if(!found.has(i))keep(i,0,0,null)})
+    synced=Date.now();failed=0
+  }catch{failed=Date.now()}
+  finally{loading=null;repaint()}
+ }
+ async function increment(i,lang,allowed){
+  if(!site||!names[i]||!['en','zh'].includes(lang)||!allowed())return
+  const key='zz.journal.counter.v1.'+lang+'.'+names[i]
+  if(pending.has(key)||done.has(key))return
+  try{if(sessionStorage.getItem(key))return}catch{}
+  pending.add(key)
+  try{
+   const fieldTransforms=['en','zh'].map(k=>({fieldPath:k,increment:{integerValue:k===lang?'1':'0'}}))
+   fieldTransforms.push({fieldPath:'updatedAt',setToServerValue:'REQUEST_TIME'})
+   const body={writes:[{transform:{document:doc+'/zzJournalViews/'+names[i],fieldTransforms}}]}
+   let res=await api('commit',body)
+   // An atomic denial may occur if two readers reach the same article together.
+   // Never retry a network error or an uncertain commit.
+   if(res.status===403){
+     await new Promise(resolve=>setTimeout(resolve,2200+Math.random()*800))
+     if(!allowed())return
+     res=await api('commit',body)
+   }
+   if(!res.ok)return
+   done.add(key)
+   try{sessionStorage.setItem(key,'1')}catch{}
+   const reply=await res.json(),fields=reply.writeResults?.[0]?.transformResults
+   if(fields?.[0]?.integerValue!=null&&fields[1]?.integerValue!=null){
+     keep(i,asInt(fields[0].integerValue),asInt(fields[1].integerValue),reply.commitTime)
+     repaint()
+   }
+  }catch{}finally{pending.delete(key)}
+ }
+ return {print,number,summary,overview,note,last,current,load,increment}
+})()
+const viewLabel=i=>journalTotals.print(i)
+const statsLink=i=>link('reading/'+i,viewLabel(i)+ico('right',15),'stats-link')
+
+
 const originTerms={
  home:['Home','首页'],stories:['Stories','跑记目录'],runcn:['RunCN','RunCN'],run50:['Run50','Run50'],runworld:['RunWorld','RunWorld'],life:['Life & travel','生活与旅行'],map:['Race map','跑步地图'],voice:['Voiceovers','口播'],watch:['Videos','视频'],reading:['Readership','阅读统计'],story:['Another edition or story','切换语言或其他文章'],search:['Site search','站内搜索'],other:['Other page','其他站内页面'],direct:['Direct or unknown','直接访问或未知'],external:['Other site','其他外部网站'],youtube:['YouTube','YouTube'],facebook:['Facebook','Facebook'],google:['Google','Google'],wechat:['WeChat','微信'],bing:['Bing','必应'],instagram:['Instagram','Instagram'],rednote:['RedNote','小红书']
 }
@@ -25,6 +138,7 @@ let lastPage='',currentEntry=initialSource(),fromResults=false,firstSource=curre
 const visitedHere=new Set(),tempReading=Object.create(null)
 const localReads=()=>location.protocol==='file:'||['127.0.0.1','localhost','[::1]'].includes(location.hostname)
 function noteNavigation(){
+ queueMicrotask(()=>journalTotals.load())
  journalAnalytics.reset()
  currentEntry=fromResults?'search':lastPage===''?initialSource():Object.hasOwn(originTerms,lastPage)?lastPage:'other'
  fromResults=false
@@ -84,8 +198,8 @@ function reading(){
  const seen=Object.values(reads.articles),total=seen.reduce((v,o)=>v+o.views,0)
  const title=tr('Readership','阅读统计')
  const date=readingDate(reads.asOf)
- const context=`<p class="rm-note">${tr('Snapshot of original English stories on '+date+'. Each article counted once per browser tab session. Views do not measure unique readers or completed reads.','旧站英文版记录截至 '+date+'。同一标签页会话内，每篇最多计一次。次数不代表独立访客或读完人数。')} ${ext(ROOT+'/visitors/',tr('Source','原站统计')+ico('external',13))}</p>${localReads()?'':`<p class="rm-note">${tr('Views on the new site are reported separately in Google Analytics when readers allow it. You can load an exported report below.','新版网站在读者允许后通过 Google Analytics 单独统计。页面下方可导入已导出的报表。')}</p>`}`
- const overview=`<div class="rm-summary">${statNumber(tr('Stories','跑记'),A.length,tr('English and Chinese','中英文配对'))}${statNumber(tr('Recorded','有记录'),seen.length,tr('Original English stories','旧站英文文章'))}${statNumber(tr('Views','历史阅读'),total,tr('Original English editions','旧站英文版'))}${statNumber(tr('No record','暂无记录'),A.length-seen.length,tr('History unavailable','缺少历史数据'))}</div>`
+ const context=localReads()?`<p class="rm-note">${tr('Snapshot of original English stories on '+date+'. Each article counted once per browser tab session. Views do not measure unique readers or completed reads.','旧站英文版记录截至 '+date+'。同一标签页会话内，每篇最多计一次。次数不代表独立访客或读完人数。')} ${ext(ROOT+'/visitors/',tr('Source','原站统计')+ico('external',13))}</p>`:journalTotals.note()
+ const overview=localReads()?`<div class="rm-summary">${statNumber(tr('Stories','跑记'),A.length,tr('English and Chinese','中英文配对'))}${statNumber(tr('Recorded','有记录'),seen.length,tr('Original English stories','旧站英文文章'))}${statNumber(tr('Views','历史阅读'),total,tr('Original English editions','旧站英文版'))}${statNumber(tr('No record','暂无记录'),A.length-seen.length,tr('History unavailable','缺少历史数据'))}</div>`:journalTotals.overview()
  if(one){
   const i=+param,rec=reads.articles[i],r=recordFor(i),s=A[i]
   const history=statNumber(tr('Earlier English views','旧英文版阅读'),rec?.views??'—',rec?tr('Last recorded ','最后记录 ')+readingDate(rec.updated,true):tr('No historical data','暂无历史数据'))
@@ -99,7 +213,7 @@ function reading(){
    <div class="crumb">${link('reading',ico('back')+title)}<span>${s.series} · ${esc(place(i))}</span></div>
    <h1>${esc(headline(i))}</h1>
    <div class="rm-nav">${link('en/story/'+i,'English '+ico('right',15))}${link('zh/story/'+i,'中文原文 '+ico('right',15))}</div>
-   <div class="rm-summary"${localReads()?'':' style="grid-template-columns:1fr"'}>${history}${localReads()?byLang:''}</div>${context}
+   ${localReads()?'<div class="rm-summary">'+history+byLang+'</div>':journalTotals.summary(i)}${context}
    ${localReads()?`<div class="read-section"><h2>${tr('How you reached this story','本机试读来源')}</h2>
    <p class="rm-note">${tr('This browser only. Each language counts once per tab session, separately from the live site. No location is collected.','只记录当前浏览器，每个标签页会话内，中英文各计一次。与线上数据分开，不采集位置。')}</p>
    <div class="read-split"><div><h3>${tr('Site entry','进入网站的渠道')}</h3>${split('origin')}</div><div><h3>${tr('Opened from','打开文章的入口')}</h3>${split('source')}</div></div>
@@ -123,12 +237,12 @@ function startReadership(){
  if(!input)return
  const draw=()=>{
    const sort=$('#read-sort').value,records=reads.articles
-   const score=i=>sort==='local'?localTotal(i):sort==='popular'?(records[i]?.views??-1):sort==='recent'?Date.parse(records[i]?.updated||'1970-01-01'):-i
+   const score=i=>sort==='local'?localTotal(i):sort==='popular'?(journalTotals.number(i)??-1):sort==='recent'?Date.parse(journalTotals.last(i)||'1970-01-01'):-i
    const ids=allIds(A).filter(i=>match([A[i].series,A[i].t,A[i].region,A[i].city],input.value)).sort((a,b)=>score(b)-score(a))
    const local=localReads()
-   $('#all-reads').innerHTML=`<div class="read-row read-head"><span>${tr('Story','文章')} (${ids.length})</span><span>${tr('EN views','旧英文阅读')}</span>${local?'<span>'+tr('Preview','本机试读')+'</span>':''}<span>${tr('Last on site','旧站最后记录')}</span></div>`+ids.map(i=>{
+   $('#all-reads').innerHTML=`<div class="read-row read-head"><span>${tr('Story','文章')} (${ids.length})</span><span>${tr('Views','阅读合计')}</span>${local?'<span>'+tr('Preview','本机试读')+'</span>':''}<span>${tr('Last view','最近记录')}</span></div>`+ids.map(i=>{
     const a=A[i],s=records[i]
-    return link('reading/'+i,`<span><small>${a.series} · ${esc(place(i))}</small>${esc(headline(i))}</span><b>${s?.views??'—'}</b>${local?'<span>'+ (localTotal(i)||'—')+'</span>':''}<span>${readingDate(s?.updated)}${ico('right',15)}</span>`,'read-row')
+    return link('reading/'+i,`<span><small>${a.series} · ${esc(place(i))}</small>${esc(headline(i))}</span><b>${journalTotals.number(i)??'—'}</b>${local?'<span>'+ (localTotal(i)||'—')+'</span>':''}<span>${readingDate(journalTotals.last(i))}${ico('right',15)}</span>`,'read-row')
    }).join('')+(ids.length?'':tr('No matching story','未找到匹配文章'))
  }
  input.oninput=draw
@@ -187,9 +301,9 @@ const journalAnalytics=(()=>{
    const box=document.querySelector('.journal-usage')
    if(!box)return
    const allow=choice==='yes',refused=choice==='no'
-   const label=allow?tr('Google Analytics is on for this tab.','本标签页已允许 Google Analytics 统计。'):
+   const label=allow?tr('View counting and Google Analytics are on for this tab.','已允许本标签页计入阅读数并使用 Google Analytics。'):
      refused?tr('Reading analytics off.','阅读统计已关闭。'):
-     tr('Allow Google Analytics cookies to count story views and traffic sources in this tab?','允许 Google Analytics 在本标签页使用 Cookie 统计文章浏览和访问来源吗？')
+     tr('Allow your views to count publicly and Google Analytics cookies to track traffic sources in this tab?','允许本标签页的阅读计入公开总数，并使用 Google Analytics Cookie 统计来源吗？')
    const button=(key,text)=>`<button type="button" data-choice="${key}" style="font:inherit;color:#145987;text-decoration:underline;text-underline-offset:3px;padding:5px 3px">${text}</button>`
    box.innerHTML=`<span>${label}</span>${allow||refused?button('change',tr('Change','更改')):button('yes',tr('Allow','允许'))+button('no',tr('Decline','拒绝'))}`
    box.onclick=e=>{
@@ -206,6 +320,8 @@ const journalAnalytics=(()=>{
  }
  function count(){
    if(!active||choice!=='yes'||document.visibilityState!=='visible'||route!=='story'||document.prerendering)return
+   const current=active
+   journalTotals.increment(current.i,current.language,()=>choice==='yes'&&active===current&&document.visibilityState==='visible')
    const key=preference+'.view.'+active.path
    if(sent.has(key))return
    try{if(sessionStorage.getItem(key))return}catch{}
@@ -233,7 +349,7 @@ const journalAnalytics=(()=>{
    const bar=document.querySelector(language==='en'?'.journal .readtools':'.zh-actions')
    if(!bar)return
    const article=path.split('/').filter(Boolean).pop()
-   active={language,path,article,title:story.t[Number(language==='zh')],series:story.series,source:firstSource,medium,entry:currentEntry}
+   active={i,language,path,article,title:story.t[Number(language==='zh')],series:story.series,source:firstSource,medium,entry:currentEntry}
    if(!document.querySelector('.journal-usage')){
      const box=document.createElement('aside')
      box.className='journal-usage'+(language==='zh'?' wrap':'')
