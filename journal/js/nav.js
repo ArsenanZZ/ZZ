@@ -35,7 +35,9 @@ function showSearch(q){
  groups.flatMap(g=>g[2]).forEach(([en,zh,p])=>{if(match([en,zh],q))results.push(ext(ROOT+'/'+p,label('Others','其他')+tr(en,zh),'textlink'))})
  $('#matches').innerHTML=(q?`<p>${results.length} ${tr('results','条结果')}</p>`:`<p>${tr('Explore','推荐阅读')}</p>`)+(results.length?results.slice(0,q?results.length:6).join(''):tr('Try a city or a different spelling.','换个城市名或关键词试试。'))
 }
+let stopStoryComments
 function render(keep=false){
+ stopStoryComments?.();stopStoryComments=null
  $('#article')?.clean?.()
  $('.en-lightbox')?.close()
  version++
@@ -57,6 +59,7 @@ function render(keep=false){
  else markup=Object.hasOwn(screens,route)?screens[route]():home()
  $('main').innerHTML=markup
  document.title=route==='home'?tr('Arsenan ZZ | Running, travel and life','阿森男 · 跑步与生活'):($('h1')?.textContent||dirs()[route]||'Arsenan')+' | Arsenan ZZ'
+ if(route==='story'&&A[i])stopStoryComments=storyComments.mount(i)
  if($('#article'))fillStory(i,version)
  if($('#zh-source'))mountOriginalStory($('#zh-source'))
  if($('.map-space'))startMap()
