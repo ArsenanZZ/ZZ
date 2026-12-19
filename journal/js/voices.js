@@ -404,15 +404,21 @@ function voiceSection(frame,key,legacy){
  const doc=frame.contentDocument
  const id=(legacy?ZZVoices.legacy:ZZVoices.current)[key]?.[0]
  const panel=doc?.getElementById(key)
- if(!panel||id==null)return
- const area=({Run50:'us',RunCN:'cn',RunWorld:'world'})[A[id].series]
+ if(!panel)return
+ // The 2022 Derby has its own five scripts but no paired journal article.
+ const derby=id==null&&key.startsWith('script-ky-d2022--')
+ if(id==null&&!derby)return
+ const where=derby?['Louisville','路易斯维尔']:A[id].city
+ const area=derby?'us':({Run50:'us',RunCN:'cn',RunWorld:'world'})[A[id].series]
  if(!area)return
  const back=doc.querySelector('a.back');if(back)back.textContent=doc.documentElement.dataset.lang==='zh'?'返回跑记':'Back to Run50'
  const header=panel.querySelector('.header-banner')||panel.querySelector('h1')?.parentElement
  if(!header)return
  const original=panel.querySelector('.dashboard-section .map-section,.map-section[data-map-slot]')
  const active=panel.querySelector('.zz-race-tools')
- if(active){active.refresh();return}
+ // Some editions clone an earlier panel. DOM cloning does not copy event handlers.
+ if(typeof active?.refresh==='function'){active.refresh();return}
+ active?.remove()
  const wrap=doc.createElement('section')
  wrap.className='zz-race-tools'
  const region=doc.createElement('div')
@@ -428,7 +434,7 @@ function voiceSection(frame,key,legacy){
    const title=zh?'最新足迹':'Latest map',old=zh?'比赛当时':'Race day'
    const m=raceMetrics()[area]
    const done=m.done+' / '+m.goal
-   const name=A[id].city[zh?1:0]
+   const name=where[zh?1:0]
    const show=view==='now'
    if(original)original.hidden=show
    tabs.innerHTML=`<strong>${esc(name)}</strong><button type="button" data-mode-view="now" aria-pressed="${show}" aria-expanded="${show}">${title} · ${done}${original?'':show?' −':' ＋'}</button>${original?`<button type="button" data-mode-view="then" aria-pressed="${!show}">${old}</button>`:''}`
@@ -451,7 +457,7 @@ function voiceSection(frame,key,legacy){
          style.textContent='.run-map-card>div:first-child,.map-foot{display:none!important}.run-map-card{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}'
          d.head.append(style)
          const dots=[...d.querySelectorAll('circle.city-dot')]
-         const cities=G.dots.filter(x=>x.area===(area==='us'?0:1)&&x.ids.includes(id)).flatMap(x=>x.city)
+         const cities=derby?where:G.dots.filter(x=>x.area===(area==='us'?0:1)&&x.ids.includes(id)).flatMap(x=>x.city)
          for(const el of dots)if(cities.some(v=>v&&el.dataset.mapCity?.includes(v))){
            el.style.cssText+=';stroke:#152332!important;stroke-width:3px!important;fill:#ffc64d!important;'
            const v=el.ownerSVGElement.viewBox.baseVal
