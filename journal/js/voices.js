@@ -55,7 +55,7 @@ function voiceScreen(request,legacy){
   @media(max-width:700px){
    .voice-shell{height:calc(100vh - var(--header) - 42px);height:calc(100dvh - var(--header) - 42px)}
    .voice-links{font-size:13px;gap:0 14px}
-   .voice-links .voice-copy span,.voice-links .voice-origin span{display:none}
+   .voice-links .voice-copy span{display:none}.voice-links .voice-origin{gap:3px}.voice-links a,.voice-links button{font-size:12px}.voice-links{column-gap:9px}
   }
   </style>
   <section class="voice-shell">
@@ -72,13 +72,13 @@ function voiceToolbar(legacy,key){
   const earlier=[base+'--cr7',base].find(id=>Object.hasOwn(ZZVoices.legacy,id))
   const newer=legacy&&row&&Object.hasOwn(ZZVoices.current,key)
   const copy=tr('Copy script','复制口播')
-  const original=tr('Original site','打开原站')
+  const original=tr('Race maps','跑步地图')
   return link(newer?'voice/'+key:'voice',ico('mic',16)+(newer?tr('Race editions','本场各版本'):tr('Voiceovers','多版本口播')),legacy?'':'voice-current')
     +(!legacy&&earlier?link('voice/legacy/'+earlier,tr('Earlier edition','本场旧稿')):link('voice/legacy',tr('Earlier scripts','早期口播'),legacy?'voice-current':''))
     +(i!=null?link('story/'+i,ico('back',15)+tr('Story','阅读跑记')):'')
     +(row?`<button type="button" class="voice-copy" aria-label="${copy}" title="${copy}">${ico('copy',16)}<span>${copy}</span></button>`
       :`<small class="voice-counts">${legacy?tr('11 original scripts · 55 earlier CR7 scripts','阿森男原稿 11 篇 · 早期 CR7 55 篇'):tr('74 entries · 284 scripts','74 个条目 · 284 份口播稿')}</small>`)
-    +`<a href="${esc(url)}" class="voice-origin" target="_blank" rel="noopener" aria-label="${original}" title="${original}"><span>${original}</span>${ico('external',16)}</a>`
+     +link('map',ico('map',16)+'<span>'+original+'</span>','voice-origin')
 }
 
 async function mountVoices(){
@@ -101,6 +101,7 @@ async function mountVoices(){
     }
     frame.dataset.key=key
     if(key==="welcome")syncVoiceAtlas(frame,legacy)
+    else voiceSection(frame,key,legacy)
     document.title=(table[key]?.[2]||dirs().voice)+' | Arsenan ZZ'
     toolbar.innerHTML=voiceToolbar(legacy,key)
     const copy=toolbar.querySelector('.voice-copy')
@@ -119,6 +120,18 @@ async function mountVoices(){
     }
   }
   frame.addEventListener('voicechange',e=>activate(e.detail))
+  frame.addEventListener('load',()=>{
+    const doc=frame.contentDocument
+    if(!doc?.querySelector('#welcome'))return
+    const current=()=>doc.querySelector('.main-content .container.active')?.id||'welcome'
+    activate(current())
+    const observer=new MutationObserver(()=>{
+      if(!frame.isConnected){observer.disconnect();return}
+      if(current()==='welcome')syncVoiceAtlas(frame,legacy)
+      else voiceSection(frame,current(),legacy)
+    })
+    observer.observe(doc.documentElement,{attributes:true,attributeFilter:['data-lang','data-theme']})
+  })
   try{
     const bytes=await (await fetch('/journal/reader/voices-'+Number(legacy)+'.bin')).arrayBuffer()
     const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
@@ -143,9 +156,9 @@ async function mountVoices(){
     }
     frame.srcdoc=source
       .replace('<html lang="zh-CN">','<html lang="zh-CN" data-theme="light">')
-      .replace("const savedTheme = localStorage.getItem('run50-scripts-theme') || 'dark';","let savedTheme='light';try{if(localStorage.getItem('zz-voice-theme-v2')==='dark')savedTheme='dark'}catch{}")
-      .replace("localStorage.setItem('run50-scripts-theme', next);","try{localStorage.setItem('zz-voice-theme-v2',next)}catch{}")
-      .replace('</head>',()=>'<style>'+voiceLibraryStyle+'</style></head>')
+      .replace("const savedTheme = localStorage.getItem('run50-scripts-theme') || 'dark';","let savedTheme='light';try{if(localStorage.getItem('zz-voice-theme-v3')==='dark')savedTheme='dark'}catch{}")
+      .replace("localStorage.setItem('run50-scripts-theme', next);","try{localStorage.setItem('zz-voice-theme-v3',next)}catch{}")
+      .replace('</head>',()=>'<style>'+voiceLibraryStyle+' .voiceover-map-board{display:none!important}</style></head>')
       .replace('__ZZ_LANG__',tr('en','zh')).replace('__ZZ_REQUEST__',requested)
       .replace('[img.src,img.alt]=maps[script.id];','window.frameElement.attachRaceMap(img,maps[script.id]);')
   }catch{
@@ -225,6 +238,52 @@ html[data-theme="light"] .header-banner :is(a,button):focus-visible{outline:3px 
 html[data-theme="light"] .container .cue-tag{background:#e0f2f4!important;color:#105657!important;border:1px solid #bee2e4}
 html[data-theme="light"] .container .footer{background:#f6f9fc!important;color:#475665!important}
 @media(max-width:600px){html[data-theme="light"] .container .header-banner{padding-inline:18px}html[data-theme="light"] .welcome-sub{font-size:14px}}
+
+html[data-theme="light"] .welcome-header{padding-bottom:8px}
+.welcome-header .welcome-title{letter-spacing:-.025em}
+#voice-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;padding:14px 0 20px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+#voice-facts button{cursor:pointer;background:none;color:var(--text);font:inherit;font-weight:600;border:0;padding:0;text-align:left}
+#voice-facts span{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;gap:4px}
+#voice-facts span:last-child{font-size:14px;color:var(--ink)}
+#voice-facts strong{font:800 30px/1.1 Arial,sans-serif;letter-spacing:-.035em;color:var(--ink)}
+#voice-facts small{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
+#voice-facts i,#voice-facts em{display:block;background:#e3e9ef;height:6px;margin:10px 0}
+#voice-facts em{margin:0;background:var(--bar)}
+#voice-facts button:hover b{text-decoration:underline;text-underline-offset:4px}
+.metric-us{--ink:#9b5103;--bar:#ea9b31}
+.metric-cn{--ink:#106449;--bar:#43aa88}
+.metric-world{--ink:#215f9f;--bar:#4696ec}
+[data-theme="dark"] .footprint{--ink:var(--bar)}
+.zz-maps .zz-pair>div{min-width:0}
+.zz-maps .places{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0 2px}
+.zz-maps .places a{display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:14px;color:var(--text);text-decoration:none;line-height:1.7}
+.zz-maps .places a:hover{text-decoration:underline}
+.zz-maps .places small{font-weight:600;color:var(--muted)}
+.zz-maps .places a:before{content:"";height:8px;width:8px;border-radius:50%;background:#eb5039}
+.zz-maps details{margin-top:16px}
+.zz-maps summary{font-size:18px;color:var(--text)}
+.zz-maps [data-voice-area],.zz-maps details{scroll-margin-top:85px}
+.zz-race-tools{margin:0 auto;padding:12px 0 8px;color:var(--text);background:var(--page)}
+.header-banner+.zz-race-tools{padding:12px clamp(12px,4%,36px);border-bottom:1px solid var(--line)}
+.zz-race-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.zz-race-controls strong{margin-right:auto;font-size:15px}
+.zz-race-controls button{cursor:pointer;background:transparent;color:var(--text);font-size:14px;padding:7px 10px;font-weight:bold;border:1px solid #abbac5}
+.zz-race-controls button[aria-pressed=true]{background:#235779;color:#fff;border-color:#235779}
+.zz-race-focus{max-width:680px;margin:14px auto 4px}
+.zz-race-focus[hidden],.zz-race-tools+.map-section[hidden]{display:none!important}
+html[data-theme="light"] .container .dashboard-section{background:#fff!important}
+html[data-theme="light"] .header-banner button[data-mode].active,html[data-theme="light"] .header-banner button[data-mode][aria-pressed="true"]{color:white!important;background:#20577f!important}
+@media(max-width:650px){
+ #voice-facts{gap:12px;padding:10px 0 14px}
+ #voice-facts span{font-size:15px;display:block}
+ #voice-facts strong{display:block;margin-top:5px;font-size:25px}
+ #voice-facts span:last-child{font-size:0}
+ #voice-facts small{font-size:12px}
+ .zz-race-controls strong{display:none}
+ .zz-race-controls button{font-size:13px;padding:8px}
+}
+
+
 `
 
 // Only the library home uses current footprints. Maps in the manuscripts are dated.
@@ -238,14 +297,18 @@ function syncVoiceAtlas(frame,legacy){
      .observe(html,{attributes:true,attributeFilter:['data-lang','data-theme']})
  }
  const {lang,theme}=html.dataset,zh=lang==='zh'
- doc.querySelector('.welcome-sub').textContent=zh?'点选地图上的城市，查看口播、跑记或视频。':'Select a city for voiceovers, stories or films.'
+ doc.querySelector('.welcome-title').textContent=zh?(legacy?'早期口播':'口播脚本库'):(legacy?'Earlier voiceovers':'Voiceovers')
+ doc.querySelector('.welcome-sub').textContent=zh?'点城市读口播稿，也可以按年份选比赛。':'Choose a city on the map or find a race by year.'
+ const back=doc.querySelector('a.back');if(back)back.textContent=zh?'返回跑记':'Back to Run50'
  const mode=lang+':'+theme
  if(board.dataset.mode===mode)return
  const expanded=!!board.querySelector('details[open]')
  board.dataset.mode=mode
  board.className='zz-maps'
  board.setAttribute('aria-label',zh?'跑步足迹':'Running maps')
- board.innerHTML=`<div class="zz-pair"><div data-voice-area="us"></div><div data-voice-area="cn"></div></div>
+ board.innerHTML=`<div id="voice-facts">${voiceNumbers(zh)}</div>
+   <div class="zz-pair"><section><div data-voice-area="us"></div><nav class="places" data-places="us"></nav></section>
+   <section><div data-voice-area="cn"></div><nav class="places" data-places="cn"></nav></section></div>
    <details ${expanded?'open':''}><summary>RunWorld · ${zh?'6 个国家 · '+G.dots.length+' 座城市':'6 countries · '+G.dots.length+' cities'}</summary>
    <div class="zz-atlas"></div></details>`
  const go=path=>{if(typeof visitPage==='function')visitPage(path);else location.hash=path}
@@ -265,14 +328,36 @@ function syncVoiceAtlas(frame,legacy){
        if(!d?.querySelector('.map-window')||d.getElementById('voice-style'))return
        const style=d.createElement('style')
        style.id='voice-style'
-       style.textContent='.run-map-card>div:first-child p,.eyebrow{display:none!important}'+(theme==='light'?'.map-foot b{color:#86500a!important}.run-map-card{background:white!important}':'')
-       d.head.append(style)
+       style.textContent='.run-map-card>div:first-child p,.eyebrow{display:none!important}.run-map-card{box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important}.map-window{margin:6px auto!important}.run-map-card h2{font-size:18px!important}.map-foot{padding-top:5px!important}.map-foot b{font-size:14px!important}'+(theme==='light'?'.map-foot b{color:#86500a!important}.run-map-card{background:white!important}':'')
+       d.head.append(style);voiceMilestones(d,zh)
      }
      map.addEventListener('load',sync,{once:true})
      sync()
    })
  }
  const details=board.querySelector('details'),atlas=board.querySelector('.zz-atlas')
+ for(const button of board.querySelectorAll('[data-area-choice]')){
+   button.onclick=()=>{
+    const code=button.dataset.areaChoice
+    if(code==='world')details.open=true
+    const block=code==='world'?details:board.querySelector('[data-voice-area="'+code+'"]')
+    block.scrollIntoView({block:'start',behavior:'instant'})
+   }
+ }
+ const shortcuts={us:[['v0',40],['v2',39],[45,38]],cn:[[69,31],[68,30],[67,29]]}
+ for(const [area,places] of Object.entries(shortcuts)){
+   const row=board.querySelector('[data-places="'+area+'"]')
+   for(const [id,n] of places){
+     const city=G.dots.find(d=>d.ids.includes(id))?.city[Number(zh)]
+     if(!city)continue
+     const item=doc.createElement('a')
+     const film=typeof id==='string',seq=zh?'第'+n+(area==='us'?'州':'站'):'#'+n
+     item.href=film?'https://www.youtube.com/watch?v='+V[Number(id.slice(1))].id:(typeof pathFor==='function'?pathFor('voice/'+ZZVoices.links[id][0]):'#voice/'+ZZVoices.links[id][0])
+     item.innerHTML=`<small>${seq}</small>${esc(city)}${film?ico('play',13):''}`
+     item.onclick=e=>{e.preventDefault();e.stopPropagation();if(film)movie(Number(id.slice(1)));else openVoice(id)}
+     row.append(item)
+   }
+ }
  function draw(){
    if(!details.open||atlas.firstChild)return
    const was=cn
@@ -295,4 +380,142 @@ function syncVoiceAtlas(frame,legacy){
  }
  details.addEventListener('toggle',draw)
  draw()
+}
+
+// Use the same race and city indexes for all editions. Keep original artwork in its panel.
+function voicePick(legacy,id,href,area){
+ const key=ZZVoices.links[id]?.[0]
+ if(!key){if(href)mapClick(href,id,area);return}
+ const earlier=legacy&&[key,key+'--cr7'].find(k=>Object.hasOwn(ZZVoices.legacy,k))
+ const path=earlier?'voice/legacy/'+earlier:'voice/'+key
+ if(typeof visitPage==='function')visitPage(path);else location.hash=path
+}
+function voiceNumbers(zh){
+ const m=raceMetrics(),cityCount=G.dots.length
+ return ['us','cn','world'].map((code,j)=>{
+   const {done,goal}=m[code]
+   const name=(zh?['美国','中国','世界']:['U.S.','China','World'])[j]
+   const unit=(zh?['个州','个地区','个国家']:[' states',' regions',' countries'])[j]
+   const sub=code==='world'?cityCount+(zh?' 座城市':' cities'):(goal-done)+(zh?(code==='us'?' 州待跑':' 地区待跑'):' to go')
+   return `<button type="button" class="footprint metric-${code}" data-area-choice="${code}" aria-label="${name} · ${done}${unit} · ${sub}"><span><b>${name}</b><strong>${done}<small> / ${goal}</small></strong></span><i><em style="width:${done*100/goal}%"></em></i><span>${m[code].title}<small>${sub}</small></span></button>`
+ }).join('')
+}
+function voiceSection(frame,key,legacy){
+ const doc=frame.contentDocument
+ const id=(legacy?ZZVoices.legacy:ZZVoices.current)[key]?.[0]
+ const panel=doc?.getElementById(key)
+ if(!panel||id==null)return
+ const area=({Run50:'us',RunCN:'cn',RunWorld:'world'})[A[id].series]
+ if(!area)return
+ const back=doc.querySelector('a.back');if(back)back.textContent=doc.documentElement.dataset.lang==='zh'?'返回跑记':'Back to Run50'
+ const header=panel.querySelector('.header-banner')||panel.querySelector('h1')?.parentElement
+ if(!header)return
+ const original=panel.querySelector('.dashboard-section .map-section,.map-section[data-map-slot]')
+ const active=panel.querySelector('.zz-race-tools')
+ if(active){active.refresh();return}
+ const wrap=doc.createElement('section')
+ wrap.className='zz-race-tools'
+ const region=doc.createElement('div')
+ region.className='zz-race-focus'
+ const tabs=doc.createElement('div')
+ tabs.className='zz-race-controls'
+ wrap.append(tabs,region)
+ if(original)original.before(wrap)
+ else header.after(wrap)
+ let view=original?'now':'closed',mode=''
+ const highlight=()=>{
+   const {lang,theme}=doc.documentElement.dataset,zh=lang==='zh'
+   const title=zh?'最新足迹':'Latest map',old=zh?'比赛当时':'Race day'
+   const m=raceMetrics()[area]
+   const done=m.done+' / '+m.goal
+   const name=A[id].city[zh?1:0]
+   const show=view==='now'
+   if(original)original.hidden=show
+   tabs.innerHTML=`<strong>${esc(name)}</strong><button type="button" data-mode-view="now" aria-pressed="${show}" aria-expanded="${show}">${title} · ${done}${original?'':show?' −':' ＋'}</button>${original?`<button type="button" data-mode-view="then" aria-pressed="${!show}">${old}</button>`:''}`
+   region.hidden=!show
+   if(!show||mode===lang+theme&&region.firstChild)return
+   mode=lang+theme
+   if(area==='world'){
+     const prev=cn
+     try{cn=zh;region.innerHTML=atlasBlock()}finally{cn=prev}
+     setupAtlas(region.querySelector('.map-space'))
+     region.addEventListener('click',onWorld)
+   }else{
+     mountOriginalMap(region,area,lang,(href,i)=>voicePick(legacy,i,href,area),theme,area==='cn'?'paired':'original','updated').then(map=>{
+       if(!map)return
+       const update=()=>{
+         const d=map.contentDocument
+         if(!d?.querySelector('.map-window')||d.querySelector('#race-custom'))return
+         const style=d.createElement('style')
+         style.id='race-custom'
+         style.textContent='.run-map-card>div:first-child,.map-foot{display:none!important}.run-map-card{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}'
+         d.head.append(style)
+         const dots=[...d.querySelectorAll('circle.city-dot')]
+         const cities=G.dots.filter(x=>x.area===(area==='us'?0:1)&&x.ids.includes(id)).flatMap(x=>x.city)
+         for(const el of dots)if(cities.some(v=>v&&el.dataset.mapCity?.includes(v))){
+           el.style.cssText+=';stroke:#152332!important;stroke-width:3px!important;fill:#ffc64d!important;'
+           const v=el.ownerSVGElement.viewBox.baseVal
+           const left=Number(el.getAttribute('cx'))-v.x>v.width*.68
+           voicePin(el,name,[left?-36:36,-46])
+         }
+       }
+       map.addEventListener('load',update,{once:true});update()
+     })
+   }
+ }
+ function onWorld(e){
+   const a=e.target.closest('a')
+   if(!a||e.defaultPrevented)return
+   e.preventDefault()
+   const k=a.dataset.dot,entry=G.dots[+k]?.ids.find(i=>ZZVoices.links[i]?.length)
+   if(entry!=null)voicePick(legacy,entry)
+   else if(typeof visitPage==='function')visitPage('map/world')
+   else location.hash='map/world'
+ }
+ tabs.addEventListener('click',e=>{
+   const button=e.target.closest('button')
+   if(!button)return
+   view=original?button.dataset.modeView:view==='now'?'closed':'now'
+   highlight()
+ })
+ wrap.refresh=highlight
+ highlight()
+}
+
+
+
+function voicePin(dot,name,direction){
+ const d=dot.ownerDocument,svg=dot.ownerSVGElement,ns=svg.namespaceURI
+ const create=(tag,attrs,parent)=>{
+  const el=d.createElementNS(ns,tag)
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v)
+  parent.append(el)
+  return el
+ }
+ const x=Number(dot.getAttribute('cx')),y=Number(dot.getAttribute('cy')),vw=svg.viewBox.baseVal
+ const scale=vw.width/1000
+ const tx=Math.min(vw.x+vw.width-10*scale,Math.max(vw.x+10*scale,x+direction[0]*scale))
+ const ty=Math.max(vw.y+23*scale,Math.min(vw.y+vw.height-27*scale,y+direction[1]*scale))
+ const g=create('g',{'class':'voice-location','aria-hidden':'true',style:'cursor:pointer'},dot.parentNode)
+ const stroke='#123d53',outline='#f8fcff'
+ for(const [c,n]of [[outline,4],[stroke,2]])create('path',{d:`M${x} ${y}L${tx} ${ty}`,stroke:c,'stroke-width':n*scale,fill:'none'},g)
+ create('circle',{cx:x,cy:y,r:8.8*scale,style:`fill:#ffcd53;stroke:${stroke};stroke-width:${2.7*scale}`},g)
+ const readable=name.length>13?18:21
+ const label=create('text',{x:tx,y:ty+6*scale,'text-anchor':direction[0]>0?'start':'end',style:`fill:${stroke};stroke:#fff;stroke-width:${6*scale}px;stroke-linejoin:round;paint-order:stroke;font:700 ${readable*scale}px Arial,"Microsoft YaHei",sans-serif;text-shadow:none;letter-spacing:0`},g)
+ label.textContent=name
+ g.addEventListener('click',event=>{
+   event.stopPropagation()
+   dot.dispatchEvent(new d.defaultView.MouseEvent('click',{bubbles:true,cancelable:true}))
+ })
+}
+function voiceMilestones(d,zh){
+ for(const [key,n,en,title,dx,dy] of [
+   ['OK:Tulsa',39,'Tulsa','塔尔萨',-58,26],
+   ['MS:Biloxi',40,'Biloxi','比洛克西',-30,54],
+   ['cn_heilongjiang:哈尔滨',31,'Harbin','哈尔滨',37,-71],
+   ['cn_qinghai:西宁',30,'Xining','西宁',-48,-48]
+ ]){
+  const dot=d.querySelector('circle.city-dot[data-map-city="'+key+'"]')
+  if(dot)voicePin(dot,'#'+n+' '+(zh?title:en),[dx,dy])
+ }
 }

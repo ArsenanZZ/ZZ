@@ -45,7 +45,7 @@ jobs:
             --exclude='work/' \
             ./ _site/
 
-      - name: Optimize images for artifact
+      - name: Reproduce historical display files for unchanged legacy images
         run: |
           if ! command -v mogrify >/dev/null 2>&1; then
             sudo apt-get update
@@ -55,13 +55,13 @@ jobs:
           story_before=$(du -sb _site/run50/stories/chinese | cut -f1)
           assets_before=$(du -sb _site/assets | cut -f1)
 
-          find _site/run50/stories/chinese -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -size +90k -print0 \
+          find _site/run50/stories/chinese -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) -size +90k -print0 | python3 tools/journal/legacy_files.py \
             | xargs -0 -r -n 12 -P 4 mogrify -resize '1400x1400>' -quality 62 -strip
 
-          find _site/assets -type f ! -path '_site/assets/runcn-lhasa-2026/*' ! -path '_site/assets/runcn-harbin-2026/*' ! -path '_site/assets/run50-baltimore-2026/*' ! -path '_site/assets/run50-atlantic-city-2026/*' \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) -size +250k -print0 \
+          find _site/assets -type f ! -path '_site/assets/runcn-lhasa-2026/*' ! -path '_site/assets/runcn-harbin-2026/*' ! -path '_site/assets/run50-baltimore-2026/*' ! -path '_site/assets/run50-atlantic-city-2026/*' \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) -size +250k -print0 | python3 tools/journal/legacy_files.py \
             | xargs -0 -r -n 12 -P 4 mogrify -resize '1400x1400>' -quality 72 -strip
 
-          find _site/assets -type f -iname '*.png' -size +500k -print0 \
+          find _site/assets -type f -iname '*.png' -size +500k -print0 | python3 tools/journal/legacy_files.py \
             | while IFS= read -r -d '' png; do
                 jpg="${png%.*}.jpg"
                 convert "$png" -resize '1400x1400>' -quality 76 -strip "$jpg"
@@ -96,6 +96,19 @@ jobs:
           echo "Chinese story bytes: $story_before -> $story_after"
           echo "Assets bytes: $assets_before -> $assets_after"
           echo "Site artifact bytes: $before -> $after"
+
+      - name: Losslessly pack deployed media and verify decoded pixels
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libjpeg-turbo-progs python3-pil libx11-6
+          # Gifsicle 1.96 supports exact palettes, including hidden RGB data.
+          # If the pinned package goes away, skip GIFs without risking the site.
+          if curl -fsSL --max-time 20 --retry 2 'https://archive.ubuntu.com/ubuntu/pool/universe/g/gifsicle/gifsicle_1.96-1_amd64.deb' -o "$RUNNER_TEMP/gifsicle.deb" &&
+             echo "fd40ee7ceae242135b5816f0899e21464d94139531b67cd9ea25a61d17502725  $RUNNER_TEMP/gifsicle.deb" | sha256sum -c - &&
+             dpkg-deb -x "$RUNNER_TEMP/gifsicle.deb" "$RUNNER_TEMP/gif-tools"; then
+            export PATH="$RUNNER_TEMP/gif-tools/usr/bin:$PATH"
+          fi
+          /usr/bin/python3 tools/journal/pack_media.py _site --jobs 3
 
       - name: Archive site artifact
         run: tar --dereference --hard-dereference -C _site -cf "$RUNNER_TEMP/artifact.tar" .
