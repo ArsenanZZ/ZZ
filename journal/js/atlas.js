@@ -23,11 +23,6 @@ function atlasLakes(){
  ]
  return '<path class="lake" stroke-width=".72" stroke="#678089" stroke-linejoin="round" d="'+lakes.map(r=>'M'+r.map(p=>pacificPoint(...p).map(x=>+x.toFixed(1)).join(' ')).join(' ')+'Z').join('')+'"/>'
 }
-function atlasTools(original){
- const modes=['map/world','map/world/original']
- const controls=`<div class="zoom-controls"><button data-action="zminus" aria-label="${tr('Zoom out','缩小')}">−</button><button data-action="zreset" aria-label="${tr('Reset zoom','重置缩放')}">100%</button><button data-action="zplus" aria-label="${tr('Zoom in','放大')}">+</button></div>`
- return `<div class="zoom-tools atlas-tools"><div class="atlas-switch">${modes.map((m,i)=>`<a href="${pathFor(m)}" ${i===+original?'aria-current="page"':''}>${i?tr('Original atlas','原版世界图'):tr('Running atlas','跑旅手绘图')}</a>`).join('')}</div>${original?'':controls}</div>`
-}
 function atlasBlock(selected=-1){
  return `<div class="atlas-holder"><div class="map-viewport"><div data-area="world" data-atlas="pacific" class="map-space">${pacificMap(false,selected)}</div></div>
  <div class="atlas-tip" role="tooltip" hidden></div><div class="atlas-nearby" hidden></div></div>

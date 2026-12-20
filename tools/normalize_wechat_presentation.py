@@ -65,6 +65,13 @@ def normalize(html, page_name=''):
             return m[1]+'<br>'.join([v for p,line in zip(parts,lines) if (v := (p[1].rstrip() if p else line)) not in ['', '上：', '中：', '下：']]+[credit])+m[3]
         return re.sub(r'(<figcaption\b[^>]*>)(.*?)(</figcaption>)', caption, original, flags=re.S)
     html = re.sub(r'<figure\b[^>]*>.*?</figure>', figure, html, flags=re.S)
+    # Standalone article pages use the same disclosure as the journal reader.
+    if 'zz-article-tools.js' not in html and re.search(
+        r'<nav\b[^>]*class=["\'][^"\']*\b(?:copy-tools|tools)\b|cn-article-compat\.js', html, re.I
+    ):
+        assets = ('<link rel="stylesheet" href="/assets/zz-article-tools.css?v=1">'
+                  '<script src="/assets/zz-article-tools.js?v=1"></script>')
+        html = re.sub(r'</head\s*>', lambda m: assets + m[0], html, count=1, flags=re.I)
     return html, counts
 
 if __name__ == '__main__':

@@ -41,7 +41,6 @@ def build(root):
  ('map/cn','maps/china','China running map','中国跑步地图'),
  ('map/world','maps/world','World running map','世界跑步地图'),
  ('map/pair','maps/compare','United States and China maps','中美跑步地图'),
- ('map/world/original','maps/world/original','Original world atlas','原版世界图'),
  ('others','others','Others','其他'),
  ('reading','readership','Readership','阅读统计')]
  oldParents=[39,42,41,40,None,30,30,39,32,63,33,64,31,29,29,28,34,72,26,26,26,26,26,26,26,26,26,73,35,62]
@@ -50,6 +49,7 @@ def build(root):
   cn=lang=='zh'
   base='/zh/' if cn else '/'
   def add(k,s,*args,**kwargs):put(lang+'/'+k,base+(s+'/' if s else ''),*args,**kwargs)
+  alias[lang+'/map/world/original']=lang+'/map/world'
   for k,s,en,zh in sections:
    add(k,s,zh if cn else en)
   for r,f in [('watch','videos/'),('vertical','videos/vertical/')]:
@@ -121,6 +121,13 @@ def build(root):
   out=root/path.strip('/')/'index.html'
   out.parent.mkdir(exist_ok=True,parents=True)
   out.write_text(head,'utf8')
+ # The retired world-atlas bookmarks open the current map in the same language.
+ for lang in ('en','zh'):
+  target=paths[lang+'/map/world']
+  out=root/target.strip('/')/'original'/'index.html'
+  out.parent.mkdir(exist_ok=True,parents=True)
+  label='世界跑步地图' if lang=='zh' else 'World running map'
+  out.write_text(f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="{origin}{target}"><meta http-equiv="refresh" content="0;url={target}"><title>{label}</title><a href="{target}">{label}</a></html>','utf8')
  # Give newer journal-only stories a real page at their legacy comment-thread path.
  for i,a in enumerate(arts):
   if a['en']:continue

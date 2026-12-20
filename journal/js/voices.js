@@ -199,7 +199,7 @@ const voiceLibraryStyle=`:root{--pac-chn:#51bb97;--pac-usa:#f8b54b;--pac-ita:#ec
 .atlas-nearby>div,.atlas-nearby>a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid #dfe3e5}
 .atlas-nearby>div{position:sticky;top:0;font-weight:bold;background:#f2f8fc}
 .atlas-nearby>a:hover{background:var(--wash)}
-.atlas-legend,.atlas-legend a,.atlas-note,.atlas-switch{display:flex;align-items:center}
+.atlas-legend,.atlas-legend a,.atlas-note{display:flex;align-items:center}
 .atlas-note{justify-content:space-between;gap:5px 16px;flex-wrap:wrap;font-size:14px;color:#47525a;line-height:1.35;margin-top:10px}
 .atlas-note span+span:before{content:"";display:inline-block;vertical-align:middle;width:8px;height:8px;border-radius:50%;background:#f44834;margin:0 7px 2px 0}
 .atlas-legend{gap:5px 30px;flex-wrap:wrap;margin:16px 0 5px;padding:9px 0;border-block:1px solid #d9dfe1}
@@ -268,7 +268,7 @@ html[data-theme="light"] .welcome-header{padding-bottom:8px}
 .zz-race-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .zz-race-controls strong{margin-right:auto;font-size:15px}
 .zz-race-controls button{cursor:pointer;background:transparent;color:var(--text);font-size:14px;padding:7px 10px;font-weight:bold;border:1px solid #abbac5}
-.zz-race-controls button[aria-pressed=true]{background:#235779;color:#fff;border-color:#235779}
+.zz-race-controls button[aria-expanded=true]{background:#235779;color:#fff;border-color:#235779}
 .zz-race-focus{max-width:680px;margin:14px auto 4px}
 .zz-race-focus[hidden],.zz-race-tools+.map-section[hidden]{display:none!important}
 html[data-theme="light"] .container .dashboard-section{background:#fff!important}
@@ -286,7 +286,7 @@ html[data-theme="light"] .header-banner button[data-mode].active,html[data-theme
 
 `
 
-// Only the library home uses current footprints. Maps in the manuscripts are dated.
+// The library home and race panels use the same current footprints.
 function syncVoiceAtlas(frame,legacy){
  const doc=frame.contentDocument,html=doc.documentElement
  const board=doc.querySelector('#welcome .voiceover-map-board,#welcome .zz-maps')
@@ -321,7 +321,7 @@ function syncVoiceAtlas(frame,legacy){
  }
  for(const area of ['us','cn']){
    const box=board.querySelector('[data-voice-area="'+area+'"]')
-   mountOriginalMap(box,area,lang,(href,id)=>{if(!openVoice(id))mapClick(href,id,area)},theme,area==='cn'?'paired':'original','updated').then(map=>{
+   mountFootprintMap(box,area,lang,(href,id)=>{if(!openVoice(id))mapClick(href,id,area)},theme).then(map=>{
      if(!map)return
      const sync=()=>{
        const d=map.contentDocument
@@ -382,7 +382,7 @@ function syncVoiceAtlas(frame,legacy){
  draw()
 }
 
-// Use the same race and city indexes for all editions. Keep original artwork in its panel.
+// Use the same race and city indexes for all voiceover editions.
 function voicePick(legacy,id,href,area){
  const key=ZZVoices.links[id]?.[0]
  if(!key){if(href)mapClick(href,id,area);return}
@@ -425,21 +425,26 @@ function voiceSection(frame,key,legacy){
  region.className='zz-race-focus'
  const tabs=doc.createElement('div')
  tabs.className='zz-race-controls'
+ const place=doc.createElement('strong'),toggle=doc.createElement('button')
+ toggle.type='button'
+ tabs.append(place,toggle)
  wrap.append(tabs,region)
- if(original)original.before(wrap)
- else header.after(wrap)
- let view=original?'now':'closed',mode=''
+ if(original){
+   original.hidden=true
+   original.before(wrap)
+ }else header.after(wrap)
+ let expanded=!!original,mode=''
  const highlight=()=>{
    const {lang,theme}=doc.documentElement.dataset,zh=lang==='zh'
-   const title=zh?'最新足迹':'Latest map',old=zh?'比赛当时':'Race day'
+   const title=zh?'最新足迹':'Latest map'
    const m=raceMetrics()[area]
    const done=m.done+' / '+m.goal
    const name=where[zh?1:0]
-   const show=view==='now'
-   if(original)original.hidden=show
-   tabs.innerHTML=`<strong>${esc(name)}</strong><button type="button" data-mode-view="now" aria-pressed="${show}" aria-expanded="${show}">${title} · ${done}${original?'':show?' −':' ＋'}</button>${original?`<button type="button" data-mode-view="then" aria-pressed="${!show}">${old}</button>`:''}`
-   region.hidden=!show
-   if(!show||mode===lang+theme&&region.firstChild)return
+   place.textContent=name
+   toggle.textContent=title+' · '+done+(expanded?' −':' ＋')
+   toggle.setAttribute('aria-expanded',String(expanded))
+   region.hidden=!expanded
+   if(!expanded||mode===lang+theme&&region.firstChild)return
    mode=lang+theme
    if(area==='world'){
      const prev=cn
@@ -447,7 +452,7 @@ function voiceSection(frame,key,legacy){
      setupAtlas(region.querySelector('.map-space'))
      region.addEventListener('click',onWorld)
    }else{
-     mountOriginalMap(region,area,lang,(href,i)=>voicePick(legacy,i,href,area),theme,area==='cn'?'paired':'original','updated').then(map=>{
+     mountFootprintMap(region,area,lang,(href,i)=>voicePick(legacy,i,href,area),theme).then(map=>{
        if(!map)return
        const update=()=>{
          const d=map.contentDocument
@@ -478,12 +483,10 @@ function voiceSection(frame,key,legacy){
    else if(typeof visitPage==='function')visitPage('map/world')
    else location.hash='map/world'
  }
- tabs.addEventListener('click',e=>{
-   const button=e.target.closest('button')
-   if(!button)return
-   view=original?button.dataset.modeView:view==='now'?'closed':'now'
+ toggle.onclick=()=>{
+   expanded=!expanded
    highlight()
- })
+ }
  wrap.refresh=highlight
  highlight()
 }

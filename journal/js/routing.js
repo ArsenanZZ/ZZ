@@ -3,7 +3,7 @@ const journalRoutes = new Map()
 for(const [key,path] of Object.entries(window.ZZPaths)){
  if(!journalRoutes.has(path))journalRoutes.set(path,key)
 }
-const sitePath=p=>p.replace(/index\.html$/,'').replace(/\/*$/,'/')
+const sitePath=p=>p.replace(/index\.html$/,'').replace(/\/*$/,'/').replace(/^(\/(?:zh\/)?maps\/world\/)original\/$/,'$1')
 function routeKey(to,zh=cn){
  let key=/^(en|zh)\//.test(to)?to:(zh?'zh/':'en/')+to
  if(Object.hasOwn(ZZPaths,key))return key
