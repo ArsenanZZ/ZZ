@@ -1,0 +1,102 @@
+name: Deploy journal reader geography
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/journal-geo.yml
+      - tools/journal/geo/**
+      - journal/js/paths.js
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/journal-geo.yml
+      - tools/journal/geo/**
+      - journal/js/paths.js
+      - journal/js/reading.js
+      - journal/js/geo-reads.js
+      - journal/geo-config.json
+  schedule:
+    - cron: '41 4 5 * *'
+
+permissions: {}
+
+concurrency:
+  group: journal-geo-hong-kong-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate journal geography
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/journal/geo/
+            /journal/js/paths.js
+            /journal/js/reading.js
+            /journal/js/geo-reads.js
+            /journal/geo-config.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Test and package the current location database
+        run: |
+          python -m pip install -r tools/journal/geo/requirements.txt alibabacloud-fc20230330==4.8.4 oss2==2.19.1
+          node --test tools/journal/geo/test_client.cjs
+          python -m unittest discover -s tools/journal/geo -p 'test*.py'
+          python tools/journal/geo/package.py "$RUNNER_TEMP/journal-geo.zip"
+      - name: Keep this run's verified deployment package
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: journal-geo-zip
+          path: ${{ runner.temp }}/journal-geo.zip
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+
+  deploy:
+    needs: validate
+    if: github.repository == 'ArsenanZZ/ZZ' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/journal/geo/deploy.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: journal-geo-zip
+          path: ${{ runner.temp }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m pip install alibabacloud-fc20230330==4.8.4 oss2==2.19.1
+      - name: Obtain short-lived Alibaba Cloud credentials
+        id: aliyun
+        uses: aliyun/configure-aliyun-credentials-action@1e5248c8d5d93a8781ac344a68e19a43341e79e6 # v1
+        with:
+          role-to-assume: acs:ram::1345991126593546:role/${{ vars.JOURNAL_GEO_DEPLOY_ROLE || 'zz-oss-publisher' }}
+          oidc-provider-arn: acs:ram::1345991126593546:oidc-provider/github-actions-zz
+          audience: sts.aliyuncs.com
+          role-session-name: github-zz-journal-geo
+          role-session-expiration: 1800
+      - name: Deploy and check the Hong Kong function
+        env:
+          ALIBABA_CLOUD_ACCESS_KEY_ID: ${{ steps.aliyun.outputs.aliyun-access-key-id }}
+          ALIBABA_CLOUD_ACCESS_KEY_SECRET: ${{ steps.aliyun.outputs.aliyun-access-key-secret }}
+          ALIBABA_CLOUD_SECURITY_TOKEN: ${{ steps.aliyun.outputs.aliyun-security-token }}
+        run: python tools/journal/geo/deploy.py "$RUNNER_TEMP/journal-geo.zip"

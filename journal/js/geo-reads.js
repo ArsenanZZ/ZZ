@@ -1,8 +1,37 @@
-// Read-only location totals from the earlier English stories.
+// Archived English totals are public. Current reader locations are aggregated privately.
 const journalGeoReport=(()=>{
  const url='https://firestore.googleapis.com/v1/projects/zhennan-website-comments/databases/(default)/documents/zzVisitorLocations'
  const fields=['countryCode','country','region','city','views']
  let cached=null,expires=0,pending=null
+ const productionEndpoint='https://stats.zhennanzhang.com'
+ let config
+ const attempted=new Set()
+ const requestOptions={credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'}
+
+ function endpoint(){
+   if(location.origin!==ROOT)return Promise.resolve('')
+   if(!config){
+     config=fetch('/journal/geo-config.json',{...requestOptions,mode:'same-origin',signal:AbortSignal.timeout(4500)})
+       .then(response=>response.ok?response.json():null)
+       .then(value=>value?.endpoint===productionEndpoint?productionEndpoint:'').catch(()=>'')
+   }
+   return config
+ }
+
+ async function count(slug,language,visible){
+   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||!['en','zh'].includes(language)||!visible())return
+   const key='zz.journal.geo.v1.'+language+'.'+slug
+   if(attempted.has(key))return
+   try{if(sessionStorage.getItem(key))return}catch{}
+   const origin=await endpoint()
+   if(!origin||!visible()||attempted.has(key))return
+   // A lost response may still be a committed count. Mark before sending and never retry it.
+   attempted.add(key)
+   try{sessionStorage.setItem(key,'1')}catch{}
+   try{
+     await fetch(origin+'/read',{...requestOptions,method:'POST',body:slug,keepalive:true,signal:AbortSignal.timeout(9000)})
+   }catch{} // Leave the public article count independent of location service availability.
+ }
 
  async function load(){
    const query=new URLSearchParams({pageSize:'200',fields:'nextPageToken,documents(name,fields)'})
@@ -81,5 +110,9 @@ const journalGeoReport=(()=>{
      if(places.length&&container.isConnected)container.innerHTML=render(places)
    }catch{} // Keep the historical snapshot when the complete collection is unavailable.
  }
- return {mount}
+ async function mountCurrent(container){
+   if(!await endpoint()||!container.isConnected)return
+   container.innerHTML=`<details class="rm-note"><summary>${tr('Current reader locations (site owner)','新版读者地区（站长）')}</summary><p>${tr('Readership is grouped by country, region and city. Open the private owner report in Alibaba Cloud Function Compute.','按国家、省州和城市汇总的阅读次数，可在阿里云函数计算中查看站长报告。')} ${ext('https://fcnext.console.aliyun.com/',tr('Open Function Compute','打开函数计算')+ico('external',13))}</p><p>${ext('https://db-ip.com/','IP Geolocation by DB-IP')} · ${ext('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}</p></details>`
+ }
+ return {mount,mountCurrent,count,endpoint}
 })()
