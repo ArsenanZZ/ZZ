@@ -197,7 +197,7 @@ function reading(){
  const one=/^\d+$/.test(param)&&!!A[+param]
  const seen=Object.values(reads.articles),total=seen.reduce((v,o)=>v+o.views,0)
  const title=tr('Readership','阅读统计')
- const ownerReport=`<details class="rm-note"><summary>${tr('Site owner: current reader locations','站长查看新版读者地区')}</summary><p>${tr('For readers who allow analytics, select this site in Google Analytics and open the Demographic details report. Choose Country, Region or City.','在 Google Analytics 中选择本站，打开「受众特征详情」，可按国家、省州或城市查看已允许统计的跑记读者。')} ${ext('https://analytics.google.com/analytics/web',tr('Open Google Analytics','打开 Google Analytics')+ico('external',13))}</p></details>`
+ const ownerReport=`<details class="rm-note"><summary>${tr('Google Analytics (site owner)','Google Analytics（站长）')}</summary><p>${tr('For readers who allow analytics, select this site in Google Analytics and open the Demographic details report. Choose Country, Region or City.','在 Google Analytics 中选择本站，打开「受众特征详情」，可按国家、省州或城市查看已允许统计的跑记读者。')} ${ext('https://analytics.google.com/analytics/web',tr('Open Google Analytics','打开 Google Analytics')+ico('external',13))}</p></details>`
  const date=readingDate(reads.asOf)
  const context=localReads()?`<p class="rm-note">${tr('Snapshot of original English stories on '+date+'. Each article counted once per browser tab session. Views do not measure unique readers or completed reads.','旧站英文版记录截至 '+date+'。同一标签页会话内，每篇最多计一次。次数不代表独立访客或读完人数。')} ${ext(ROOT+'/visitors/',tr('Source','原站统计')+ico('external',13))}</p>`:journalTotals.note()
  const overview=localReads()?`<div class="rm-summary">${statNumber(tr('Stories','跑记'),A.length,tr('English and Chinese','中英文配对'))}${statNumber(tr('Recorded','有记录'),seen.length,tr('Original English stories','旧站英文文章'))}${statNumber(tr('Views','历史阅读'),total,tr('Original English editions','旧站英文版'))}${statNumber(tr('No record','暂无记录'),A.length-seen.length,tr('History unavailable','缺少历史数据'))}</div>`:journalTotals.overview()
@@ -222,12 +222,14 @@ function reading(){
    <p class="rm-note">${tr('Location counts for earlier English stories are available only as combined totals.','旧版英文跑记的地区统计只能查看多篇合计。')} ${link('reading',title+ico('right',13))}</p>${ownerReport}${channelPanel()}</div>`
  }
  return `<div class="wrap inside readership">${titlebar(title)}${overview}${context}
- <div id="reader-places">${geography()}</div>${ownerReport}
+ <div id="current-reader-places"></div><div id="reader-places">${geography()}</div>${ownerReport}
  <section class="read-section"><div class="rm-ctrl"><h2>${tr('By story','每篇阅读记录')}</h2><input id="read-search" type="search" aria-label="${tr('Find a story','查找文章')}" placeholder="${tr('Title, city or series','标题、城市或系列')}"><select id="read-sort" aria-label="${tr('Sort','排序')}"><option value="popular">${tr('Most views','阅读最多')}</option><option value="recent">${tr('Last recorded','最近记录')}</option>${localReads()?`<option value="local">${tr('Preview views','本机试读')}</option>`:''}<option value="index">${tr('Series order','系列顺序')}</option></select></div>
  <div class="reading-table" id="all-reads"></div></section>${channelPanel()}</div>`
 }
 function startReadership(){
  if(!localReads()){
+   const currentPlaces=$('#current-reader-places')
+   if(currentPlaces)journalGeoReport.mountCurrent(currentPlaces)
    const places=$('#reader-places')
    if(places)journalGeoReport.mount(places)
    const table=$('#all-reads')
@@ -347,6 +349,12 @@ const journalAnalytics=(()=>{
    const status=choice==='yes'?tr('Analytics cookies are on.','Google Analytics 统计已开启。'):tr('Analytics cookies are off.','Google Analytics 统计已关闭。')
    dialog.innerHTML=`<h2 id="journal-privacy-heading">${settingsLabel()}</h2><p>${question()}</p><p>${status} ${tr('Your choice is saved for six months in this browser.','选择在此浏览器保存 6 个月。')}</p><div class="privacy-actions">${options()}<button type="button" data-close>${tr('Close','关闭')}</button></div>`
    document.body.append(dialog)
+   journalGeoReport.endpoint().then(origin=>{
+     if(!origin||!dialog.isConnected)return
+     const note=document.createElement('p')
+     note.textContent=tr('Article views and approximate reader locations are counted separately from Google Analytics. The location database stores aggregate counts without full IP addresses.','跑记阅读次数和大致地区单独统计。地区统计库只保存合计，不保存完整 IP 地址。')
+     dialog.querySelector('.privacy-actions').before(note)
+   })
    dialog.onclose=()=>dialog.remove()
    dialog.onclick=e=>{
      const button=e.target.closest('button')
@@ -361,7 +369,11 @@ const journalAnalytics=(()=>{
  }
  function countPublicView(){
    const story=active
-   if(isVisibleStory(story))journalTotals.increment(story.i,story.language,()=>isVisibleStory(story))
+   if(!isVisibleStory(story))return
+   const visible=()=>isVisibleStory(story)
+   journalTotals.increment(story.i,story.language,visible)
+   const slug=window.ZZPaths?.['en/story/'+story.i]?.split('/').filter(Boolean).pop()
+   if(slug)journalGeoReport.count(slug,story.language,visible)
  }
  function sendAnalytics(){
    if(!analyticsAvailable||currentChoice()!=='yes'||!isVisibleStory(active))return
