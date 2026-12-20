@@ -82,7 +82,7 @@ def build(root):
   for j,targets in voice['links'].items():alias[lang+'/voice/race-'+j]=lang+'/voice/'+targets[0]
  for old,real in alias.items():paths[old]=paths[real]
  (js/'paths.js').write_text('window.ZZPaths='+compact(paths)+';\nwindow.ZZParents='+compact(oldParents)+';\n','utf8')
- scripts='updates/latest js/data js/paths js/core js/routing js/pages js/translate js/originals js/maps js/mapview js/voice-data js/voices js/stats js/pacific js/atlas js/progress js/news js/edition js/reader js/channels js/reading js/nav'.split()
+ scripts='updates/latest js/data js/paths js/core js/routing js/pages js/translate js/originals js/maps js/mapview js/voice-data js/voices js/stats js/pacific js/atlas js/progress js/news js/edition js/reader js/channels js/geo-reads js/reading js/nav'.split()
  import hashlib
  def asset(rel):
   f=root/'journal'/rel

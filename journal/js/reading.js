@@ -185,8 +185,8 @@ function geography(){
  for(const item of reads.countries){const c=countryLabel(item);countries[c]=(countries[c]||0)+item.views}
  const rows=Object.entries(countries).sort((a,b)=>b[1]-a[1])
  const total=rows.reduce((v,t)=>t[1]+v,0)
- return `<section class="read-section"><h2>${tr('Where readers came from','访客来自哪里')}</h2>
- <p class="rm-note">${tr('Across the original English articles, '+total+' visits had a location. These totals cannot be assigned to individual stories.','旧站英文跑记中，有 '+total+' 次访问带有地区信息。这是多篇合计，无法追溯到单篇。')}</p>
+ return `<section class="read-section"><h2>${tr('Reader locations for earlier English stories','旧版英文跑记的读者地区')}</h2>
+ <p class="rm-note">${tr('Through '+readingDate(reads.asOf)+', '+total+' reads had a recorded location across these stories.','截至 '+readingDate(reads.asOf)+'，这些文章共有 '+total+' 次阅读带有地区信息。')}</p>
  <div class="region-bars">${statBars(rows)}</div>
  <details><summary>${tr('See '+reads.cities.length+' cities','查看 '+reads.cities.length+' 个城市')}</summary><div class="rm-cities">${reads.cities.map(c=>{
  const label=[c.city,c.region!==c.city?c.region:'',countryLabel(reads.countries.find(r=>r.code===c.code)||c)].filter(Boolean)
@@ -197,6 +197,7 @@ function reading(){
  const one=/^\d+$/.test(param)&&!!A[+param]
  const seen=Object.values(reads.articles),total=seen.reduce((v,o)=>v+o.views,0)
  const title=tr('Readership','阅读统计')
+ const ownerReport=`<details class="rm-note"><summary>${tr('Site owner: current reader locations','站长查看新版读者地区')}</summary><p>${tr('For readers who allow analytics, select this site in Google Analytics and open the Demographic details report. Choose Country, Region or City.','在 Google Analytics 中选择本站，打开「受众特征详情」，可按国家、省州或城市查看已允许统计的跑记读者。')} ${ext('https://analytics.google.com/analytics/web',tr('Open Google Analytics','打开 Google Analytics')+ico('external',13))}</p></details>`
  const date=readingDate(reads.asOf)
  const context=localReads()?`<p class="rm-note">${tr('Snapshot of original English stories on '+date+'. Each article counted once per browser tab session. Views do not measure unique readers or completed reads.','旧站英文版记录截至 '+date+'。同一标签页会话内，每篇最多计一次。次数不代表独立访客或读完人数。')} ${ext(ROOT+'/visitors/',tr('Source','原站统计')+ico('external',13))}</p>`:journalTotals.note()
  const overview=localReads()?`<div class="rm-summary">${statNumber(tr('Stories','跑记'),A.length,tr('English and Chinese','中英文配对'))}${statNumber(tr('Recorded','有记录'),seen.length,tr('Original English stories','旧站英文文章'))}${statNumber(tr('Views','历史阅读'),total,tr('Original English editions','旧站英文版'))}${statNumber(tr('No record','暂无记录'),A.length-seen.length,tr('History unavailable','缺少历史数据'))}</div>`:journalTotals.overview()
@@ -218,14 +219,17 @@ function reading(){
    <p class="rm-note">${tr('This browser only. Each language counts once per tab session, separately from the live site. No location is collected.','只记录当前浏览器，每个标签页会话内，中英文各计一次。与线上数据分开，不采集位置。')}</p>
    <div class="read-split"><div><h3>${tr('Site entry','进入网站的渠道')}</h3>${split('origin')}</div><div><h3>${tr('Opened from','打开文章的入口')}</h3>${split('source')}</div></div>
    <details><summary>${tr('Daily counts','按日期查看')}</summary>${split('byDay')}</details></div>`:''}
-   <p class="rm-note">${tr('The original map combines visitor locations across stories. It has no location breakdown for this story.','旧站的访客地区只有汇总记录，无法按这篇文章拆分。')} ${link('reading',title+ico('right',13))}</p>${channelPanel()}</div>`
+   <p class="rm-note">${tr('Location counts for earlier English stories are available only as combined totals.','旧版英文跑记的地区统计只能查看多篇合计。')} ${link('reading',title+ico('right',13))}</p>${ownerReport}${channelPanel()}</div>`
  }
  return `<div class="wrap inside readership">${titlebar(title)}${overview}${context}
+ <div id="reader-places">${geography()}</div>${ownerReport}
  <section class="read-section"><div class="rm-ctrl"><h2>${tr('By story','每篇阅读记录')}</h2><input id="read-search" type="search" aria-label="${tr('Find a story','查找文章')}" placeholder="${tr('Title, city or series','标题、城市或系列')}"><select id="read-sort" aria-label="${tr('Sort','排序')}"><option value="popular">${tr('Most views','阅读最多')}</option><option value="recent">${tr('Last recorded','最近记录')}</option>${localReads()?`<option value="local">${tr('Preview views','本机试读')}</option>`:''}<option value="index">${tr('Series order','系列顺序')}</option></select></div>
- <div class="reading-table" id="all-reads"></div></section>${geography()}${channelPanel()}</div>`
+ <div class="reading-table" id="all-reads"></div></section>${channelPanel()}</div>`
 }
 function startReadership(){
  if(!localReads()){
+   const places=$('#reader-places')
+   if(places)journalGeoReport.mount(places)
    const table=$('#all-reads')
    if(table)table.classList.add('journal-records')
    const css=document.createElement('style')
@@ -329,7 +333,7 @@ const journalAnalytics=(()=>{
  }
  const settingsLabel=()=>tr('Privacy settings','隐私设置')
  const options=()=>`<button type="button" data-choice="yes">${tr('Allow','允许')}</button><button type="button" data-choice="no">${tr('Decline','拒绝')}</button>`
- const question=()=>tr('Allow Google Analytics cookies to measure traffic sources?','允许使用 Google Analytics Cookie 统计访问来源吗？')
+ const question=()=>tr('Allow Google Analytics cookies to measure traffic sources and approximate reader locations?','允许使用 Google Analytics Cookie 统计跑记的访问来源和读者大致地区吗？')
  function settingsButton(){
    if(!analyticsAvailable)return ''
    return `<button type="button" class="journal-privacy-link" data-action="journal-privacy">${settingsLabel()}</button>`
@@ -340,7 +344,7 @@ const journalAnalytics=(()=>{
    dialog.className='journal-privacy-dialog'
    dialog.setAttribute('aria-labelledby','journal-privacy-heading')
    const choice=currentChoice()
-   const status=choice==='yes'?tr('Analytics cookies are on.','来源统计已开启。'):tr('Analytics cookies are off.','来源统计已关闭。')
+   const status=choice==='yes'?tr('Analytics cookies are on.','Google Analytics 统计已开启。'):tr('Analytics cookies are off.','Google Analytics 统计已关闭。')
    dialog.innerHTML=`<h2 id="journal-privacy-heading">${settingsLabel()}</h2><p>${question()}</p><p>${status} ${tr('Your choice is saved for six months in this browser.','选择在此浏览器保存 6 个月。')}</p><div class="privacy-actions">${options()}<button type="button" data-close>${tr('Close','关闭')}</button></div>`
    document.body.append(dialog)
    dialog.onclose=()=>dialog.remove()

@@ -47,7 +47,7 @@ function insertMap(container){
      const doc=frame.contentDocument
      if(!doc||!doc.querySelector('.map-window'))return
      const style=doc.createElement('style')
-     style.textContent='.map-foot b{color:#9a5b0d!important}.run-map-card{background:#fff!important}'+(frame.closest('.map-pair')?'@media(min-width:470px) and (max-width:650px){.run-map-card>div:first-child p{min-height:50px}}':'')
+     style.textContent='.map-foot b{color:#9a5b0d!important}.run-map-card{background:#fff!important}'
      doc.head.append(style)
    }
    frame.addEventListener('load',sync,{once:true})

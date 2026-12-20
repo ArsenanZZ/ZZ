@@ -328,7 +328,7 @@ function syncVoiceAtlas(frame,legacy){
        if(!d?.querySelector('.map-window')||d.getElementById('voice-style'))return
        const style=d.createElement('style')
        style.id='voice-style'
-       style.textContent='.run-map-card>div:first-child p,.eyebrow{display:none!important}.run-map-card{box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important}.map-window{margin:6px auto!important}.run-map-card h2{font-size:18px!important}.map-foot{padding-top:5px!important}.map-foot b{font-size:14px!important}'+(theme==='light'?'.map-foot b{color:#86500a!important}.run-map-card{background:white!important}':'')
+       style.textContent='.run-map-card{box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important}.map-window{margin:6px auto!important}.run-map-card h2{font-size:18px!important}.map-foot{padding-top:5px!important}.map-foot b{font-size:14px!important}'+(theme==='light'?'.map-foot b{color:#86500a!important}.run-map-card{background:white!important}':'')
        d.head.append(style);voiceMilestones(d,zh)
      }
      map.addEventListener('load',sync,{once:true})
