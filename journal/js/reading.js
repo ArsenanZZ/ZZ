@@ -82,7 +82,7 @@ const journalTotals=(()=>{
   }catch{failed=Date.now()}
   finally{loading=null;repaint()}
  }
- async function increment(i,lang,allowed){
+ async function increment(i,lang,allowed,onCount){
   if(!site||!names[i]||!['en','zh'].includes(lang)||!allowed())return
   const key='zz.journal.counter.v1.'+lang+'.'+names[i]
   if(pending.has(key)||done.has(key))return
@@ -103,6 +103,7 @@ const journalTotals=(()=>{
    if(!res.ok)return
    done.add(key)
    try{sessionStorage.setItem(key,'1')}catch{}
+   onCount?.()
    const reply=await res.json(),fields=reply.writeResults?.[0]?.transformResults
    if(fields?.[0]?.integerValue!=null&&fields[1]?.integerValue!=null){
      keep(i,asInt(fields[0].integerValue),asInt(fields[1].integerValue),reply.commitTime)
@@ -186,7 +187,7 @@ function geography(){
  const rows=Object.entries(countries).sort((a,b)=>b[1]-a[1])
  const total=rows.reduce((v,t)=>t[1]+v,0)
  return `<section class="read-section"><h2>${tr('Where readers came from','访客来自哪里')}</h2>
- <p class="rm-note">${tr('Across the original English articles, '+total+' visits had a location. These totals cannot be assigned to individual stories.','旧站英文跑记中，有 '+total+' 次访问带有地区信息。这是多篇合计，无法追溯到单篇。')}</p>
+ <p class="rm-note">${tr('Earlier English editions through '+readingDate(reads.asOf)+': '+total+' reads had a location.','旧版英文跑记截至 '+readingDate(reads.asOf)+' 的记录中，有 '+total+' 次阅读带有地区信息。')}</p>
  <div class="region-bars">${statBars(rows)}</div>
  <details><summary>${tr('See '+reads.cities.length+' cities','查看 '+reads.cities.length+' 个城市')}</summary><div class="rm-cities">${reads.cities.map(c=>{
  const label=[c.city,c.region!==c.city?c.region:'',countryLabel(reads.countries.find(r=>r.code===c.code)||c)].filter(Boolean)
@@ -218,14 +219,17 @@ function reading(){
    <p class="rm-note">${tr('This browser only. Each language counts once per tab session, separately from the live site. No location is collected.','只记录当前浏览器，每个标签页会话内，中英文各计一次。与线上数据分开，不采集位置。')}</p>
    <div class="read-split"><div><h3>${tr('Site entry','进入网站的渠道')}</h3>${split('origin')}</div><div><h3>${tr('Opened from','打开文章的入口')}</h3>${split('source')}</div></div>
    <details><summary>${tr('Daily counts','按日期查看')}</summary>${split('byDay')}</details></div>`:''}
-   <p class="rm-note">${tr('The original map combines visitor locations across stories. It has no location breakdown for this story.','旧站的访客地区只有汇总记录，无法按这篇文章拆分。')} ${link('reading',title+ico('right',13))}</p>${channelPanel()}</div>`
+   <p class="rm-note">${tr('Reader locations are grouped across all stories.','读者地区按全站跑记汇总。')} ${link('reading',title+ico('right',13))}</p>${channelPanel()}</div>`
  }
  return `<div class="wrap inside readership">${titlebar(title)}${overview}${context}
+ <div id="reader-places">${geography()}</div>
  <section class="read-section"><div class="rm-ctrl"><h2>${tr('By story','每篇阅读记录')}</h2><input id="read-search" type="search" aria-label="${tr('Find a story','查找文章')}" placeholder="${tr('Title, city or series','标题、城市或系列')}"><select id="read-sort" aria-label="${tr('Sort','排序')}"><option value="popular">${tr('Most views','阅读最多')}</option><option value="recent">${tr('Last recorded','最近记录')}</option>${localReads()?`<option value="local">${tr('Preview views','本机试读')}</option>`:''}<option value="index">${tr('Series order','系列顺序')}</option></select></div>
- <div class="reading-table" id="all-reads"></div></section>${geography()}${channelPanel()}</div>`
+ <div class="reading-table" id="all-reads"></div></section>${channelPanel()}</div>`
 }
 function startReadership(){
  if(!localReads()){
+   const places=$('#reader-places')
+   if(places)journalGeoReport.mount(places)
    const table=$('#all-reads')
    if(table)table.classList.add('journal-records')
    const css=document.createElement('style')
@@ -330,6 +334,7 @@ const journalAnalytics=(()=>{
  const settingsLabel=()=>tr('Privacy settings','隐私设置')
  const options=()=>`<button type="button" data-choice="yes">${tr('Allow','允许')}</button><button type="button" data-choice="no">${tr('Decline','拒绝')}</button>`
  const question=()=>tr('Allow Google Analytics cookies to measure traffic sources?','允许使用 Google Analytics Cookie 统计访问来源吗？')
+ const geoNote=()=>tr('GeoJS estimates the country, region and city for the readership report. The report stores no IP addresses. Decline to turn off the location lookup as well.','读者地区由 GeoJS 估算，按国家、地区和城市汇总，不保存 IP 地址。选择「拒绝」也会关闭地区查询。')
  function settingsButton(){
    if(!analyticsAvailable)return ''
    return `<button type="button" class="journal-privacy-link" data-action="journal-privacy">${settingsLabel()}</button>`
@@ -341,7 +346,7 @@ const journalAnalytics=(()=>{
    dialog.setAttribute('aria-labelledby','journal-privacy-heading')
    const choice=currentChoice()
    const status=choice==='yes'?tr('Analytics cookies are on.','来源统计已开启。'):tr('Analytics cookies are off.','来源统计已关闭。')
-   dialog.innerHTML=`<h2 id="journal-privacy-heading">${settingsLabel()}</h2><p>${question()}</p><p>${status} ${tr('Your choice is saved for six months in this browser.','选择在此浏览器保存 6 个月。')}</p><div class="privacy-actions">${options()}<button type="button" data-close>${tr('Close','关闭')}</button></div>`
+   dialog.innerHTML=`<h2 id="journal-privacy-heading">${settingsLabel()}</h2><p>${question()}</p><p>${geoNote()}</p><p>${status} ${tr('Your choice is saved for six months in this browser.','选择在此浏览器保存 6 个月。')}</p><div class="privacy-actions">${options()}<button type="button" data-close>${tr('Close','关闭')}</button></div>`
    document.body.append(dialog)
    dialog.onclose=()=>dialog.remove()
    dialog.onclick=e=>{
@@ -353,11 +358,12 @@ const journalAnalytics=(()=>{
    dialog.showModal()
  }
  function isVisibleStory(story){
-   return story&&story===active&&route==='story'&&document.visibilityState==='visible'&&!document.prerendering
+   return story&&story.path===active?.path&&route==='story'&&document.visibilityState==='visible'&&!document.prerendering
  }
  function countPublicView(){
    const story=active
-   if(isVisibleStory(story))journalTotals.increment(story.i,story.language,()=>isVisibleStory(story))
+   if(isVisibleStory(story))journalTotals.increment(story.i,story.language,()=>isVisibleStory(story),
+    ()=>journalGeoCounter.record(()=>analyticsAvailable&&currentChoice()!=='no'&&isVisibleStory(story)))
  }
  function sendAnalytics(){
    if(!analyticsAvailable||currentChoice()!=='yes'||!isVisibleStory(active))return
