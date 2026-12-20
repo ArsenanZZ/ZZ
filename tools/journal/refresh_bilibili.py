@@ -74,7 +74,7 @@ def browser_cards():
 
     # The browser gets a temporary home and no Actions credentials or job files.
     with tempfile.TemporaryDirectory() as home, subprocess.Popen(
-        [driver, f"--port={port}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        [driver, f"--port={port}"], cwd=home, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
         env={"PATH": os.defpath + os.pathsep + os.environ.get("PATH", ""),
              "HOME": home, "LANG": "C.UTF-8"},
     ) as server:
@@ -131,7 +131,7 @@ def parse_cards(cards):
         duration = card.get("duration", "")
         row = {"bvid": bvid, "title": title, "duration": duration if DURATION.fullmatch(duration) else ""}
         cover = cover_url(card.get("cover", ""))
-        if cover:
+        if CDN_COVER.fullmatch(cover):
             row["cover"] = cover
         date = re.fullmatch(r"(\d{4})年(\d{1,2})月(\d{1,2})日", card.get("date", ""))
         if date:
@@ -203,7 +203,7 @@ def reviewed_history(previous, seed):
 
 def merge(cards, history):
     known = {v["bvid"]: v for v in history}
-    if len(cards) < min(10, len(history)):
+    if not cards or len(cards) < min(10, len(history)):
         raise ValueError("Incomplete upload grid")
     visible = {}
     for card in cards:
@@ -217,7 +217,13 @@ def merge(cards, history):
         return [visible.get(v["bvid"], v) for v in history]
     # An older cached page can start below the newest upload. Keep that newer
     # prefix, and never discard previously verified rows beyond the first page.
-    first_match = next((i for i, v in enumerate(history) if v["bvid"] in visible), 0)
+    first_match = next((i for i, v in enumerate(history) if v["bvid"] in visible), None)
+    if first_match is None:
+        newest = cards[0].get("published")
+        first_match = 0
+        if newest:
+            while first_match < len(history) and history[first_match].get("published", "") > newest:
+                first_match += 1
     result = history[:first_match] + list(visible.values())
     result.extend(v for v in history[first_match:] if v["bvid"] not in visible)
     return result
@@ -278,7 +284,7 @@ def main():
             status(f"Bilibili: installed {len(rows)} validated uploads.")
             return
 
-    backup = read_file(args.backup) or seed
+    backup = read_file(args.backup)
     try:
         previous = read_deployed()
     except (OSError, ValueError, TypeError, KeyError) as error:
@@ -287,8 +293,9 @@ def main():
             report_change(False)
             status("Bilibili: carried forward. The deployed catalog could not be compared.")
             return
-        previous = backup
-    history = reviewed_history(previous, seed)
+        previous = backup or seed
+    history = reviewed_history(previous, backup) if backup else previous
+    history = reviewed_history(history, seed)
     rows = history
     state = "carried forward"
     if not args.install:
