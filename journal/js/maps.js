@@ -130,15 +130,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const script = await recover('/journal/reader/map-cb86d9e164d9.bin');
         doc = doc.replace('<\/body>', () => '<script>' + script + '<\/script><\/body>');
       }
-      if (container.closest('.map-pair, .zz-pair')) {
-        // Size both canvases alike and let each SVG fit its own viewBox.
-        const pairStyle = `<style>
-          #run50-us-map-mini, #runcn-china-map-mini { aspect-ratio: 1722 / 989 }
-          html[data-theme] #runcn-china-map-mini { background: #a9d8f0 }
-          html[data-map-embed] .run-map-card { min-height: 0 }
-        </style>`;
-        doc = doc.replace('</head>', pairStyle + '</head>');
-      }
+      // Size paired canvases alike and let each SVG fit its own viewBox.
+      const pairStyle = container.closest('.map-pair, .zz-pair') ? `
+        #run50-us-map-mini, #runcn-china-map-mini { aspect-ratio: 1722 / 989 }
+        html[data-theme] #runcn-china-map-mini { background: #a9d8f0 }
+      ` : '';
+      const cardStyle = `<style>
+        .run-map-card > div:first-child > .eyebrow,
+        .run-map-card > div:first-child > h2 + p { display: none }
+        .run-map-card > .map-window { margin-top: 8px }
+        html[data-map-embed] .run-map-card { min-height: 0 }
+        ${pairStyle}
+      </style>`;
+      doc = doc.replace('</head>', cardStyle + '</head>');
       if (frame.parentNode !== container) return;
       frame.srcdoc = doc.replaceAll('ZZLANG', lang).replaceAll('ZZTHEME', theme).replaceAll('ZZPROGRESS', 'updated');
     } catch {
