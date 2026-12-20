@@ -80,9 +80,7 @@ document.addEventListener('click',e=>{
  case 'journal-privacy':journalAnalytics.settings();break
  case 'language':changeLanguage();break
  case 'expand':page+=route==='vertical'?10:12;render(true);break
- case 'map-data':changeFootprint(el.dataset.kind);break
  case 'zminus':case 'zplus':case 'zreset':mapMagnify(el.dataset.action);break
- case 'map-style':refreshChina(el.dataset.style);break
  case 'artwork':picMode=picMode==='photos'?'medals':'photos';render(true);break
  case 'search':openPanel(true);break
  case 'menu':openPanel(false);break

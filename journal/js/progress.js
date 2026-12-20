@@ -33,19 +33,12 @@ function mapHome(){
  return `<section class="wrap below">${bar(tr('My running map','跑步足迹'),'map/pair',tr('Interactive maps','互动地图'))}${scorePanel()}</section>`
 }
 function originalMapsBlock(){
- return `<section class="wrap below map-home"><div class="bar"><h2>${link('map',tr('Interactive race maps','互动地图')+ico('right',19))}</h2>${pairOptions()}</div>${mapPair()}</section>`
+ return `<section class="wrap below map-home"><div class="bar"><h2>${link('map',tr('Interactive race maps','互动地图')+ico('right',19))}</h2></div>${mapPair()}</section>`
 }
-function mapTools(i){
- if(i===2)return ''
- return `<div class="zoom-tools"><div class="map-switch">${['updated','original'].map((kind,k)=>`<button data-action="map-data" data-kind="${kind}" aria-pressed="${footprints===kind}">${k?tr('Original map','原版足迹'):tr('Latest map','最新足迹')}</button>`).join('')}</div>
- <div class="zoom-controls"><button data-action="zminus" aria-label="${tr('Zoom out','缩小')}">−</button><button data-action="zreset" aria-label="${tr('Reset zoom','重置缩放')}">100%</button><button data-action="zplus" aria-label="${tr('Zoom in','放大')}">+</button></div></div>`
+function mapTools(atlas=false){
+ return `<div class="zoom-tools${atlas?' atlas-tools':''}"><div class="zoom-controls"><button data-action="zminus" aria-label="${tr('Zoom out','缩小')}">−</button><button data-action="zreset" aria-label="${tr('Reset zoom','重置缩放')}">100%</button><button data-action="zplus" aria-label="${tr('Zoom in','放大')}">+</button></div></div>`
 }
-let footprints='updated',mag=1
-function changeFootprint(kind){
- footprints=kind
- $$('[data-action="map-data"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===kind)))
- $$('.map-space:not([data-area=world])').forEach(insertMap)
-}
+let mag=1
 function mapMagnify(act){
  const frame=$('.map-viewport')
  const old=mag,inner=frame.querySelector('.map-space')

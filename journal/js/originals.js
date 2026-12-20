@@ -20,6 +20,7 @@ function originalStory(i,n=i){
   ${link('map/'+area,ico('map',16)+'地图')}
   <button type="button" data-jump-comments>评论</button>
   ${ext(alternate?ROOT+source.path:a.cn,'原网页'+ico('external',14),'canonical')}
+  <button type="button" data-story-tools aria-expanded="false" hidden>文章工具 <span aria-hidden="true">▾</span></button>
   </div></div>
   <iframe id="zh-source" data-doc="${n}" data-origin="${i}" title="${esc(source.title)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
  </article>${storyComments.section()}`
@@ -44,6 +45,10 @@ async function mountOriginalStory(frame){
   })
   // The archived Chinese article scrolls inside its sandbox. Leave its copy/export area untouched.
   const endLink='<p style="text-align:center;margin:24px"><button type="button" style="font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer" onclick="parent.postMessage({kind:\'zz-cn-comments\'},\'*\')">查看评论或留言 ↓</button></p>'
+  // Resolve against the reader, since each archive sets its own base URL.
+  const assets=new URL('/assets/',location.href).href
+  const toolsTag='<link rel="stylesheet" href="'+esc(assets+'zz-article-tools.css?v=1')+'"><script data-journal src="'+esc(assets+'zz-article-tools.js?v=1')+'"></script>'
+  doc=doc.replace(/<\/head\s*>/i,toolsTag+'</head>')
   frame.srcdoc=/<\/body\s*>/i.test(doc)?doc.replace(/<\/body\s*>/i,endLink+'</body>'):doc+endLink
   registerArticle(Number(frame.dataset.origin),'zh')
  }catch{
@@ -53,6 +58,14 @@ async function mountOriginalStory(frame){
 window.addEventListener('message',event=>{
  const frame=$('#zh-source')
  if(!frame||event.source!==frame.contentWindow)return
+ if(event.data?.kind==='zz-tools-state'){
+   const button=document.querySelector('[data-story-tools]')
+   if(!button||typeof event.data.open!=='boolean')return
+   button.hidden=false
+   button.setAttribute('aria-expanded',String(event.data.open))
+   if(event.data.focusTrigger)button.focus({preventScroll:true})
+   return
+ }
  if(event.data?.kind==='zz-cn-comments'){storyComments.jump();return}
  if(event.data?.kind==='zz-cn-esc'){closePanel();return}
  if(event.data?.kind!=='zz-cn-link')return
@@ -71,4 +84,20 @@ window.addEventListener('message',event=>{
  if(id==null){window.open(u.href,'_blank','noopener');return}
  if(j===Number(frame.dataset.doc)){window.open(u.href,'_blank','noopener');return}
  visitPage('story/'+id+(j===id?'':'/'+j))
+})
+
+function setStoryTools(open){
+ const frame=document.getElementById('zh-source')
+ // An opaque-origin sandbox needs '*' here; only the current story frame is addressed.
+ frame?.contentWindow?.postMessage({kind:'zz-tools-set',open},'*')
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-story-tools]')
+ if(button)setStoryTools(button.getAttribute('aria-expanded')!=='true')
+})
+document.addEventListener('pointerdown',event=>{
+ if(!event.target.closest('[data-story-tools]')&&document.querySelector('[data-story-tools][aria-expanded="true"]'))setStoryTools(false)
+})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&document.querySelector('[data-story-tools][aria-expanded="true"]'))setStoryTools(false)
 })
