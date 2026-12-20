@@ -44,7 +44,10 @@ def story_slugs(paths_file):
 
 def download_database(path, edition):
     url = f"https://download.db-ip.com/free/dbip-city-lite-{edition}.mmdb.gz"
-    with urllib.request.urlopen(url, timeout=90) as source:
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "ArsenanZZ/ZZ monthly database build (https://github.com/ArsenanZZ/ZZ)"
+    })
+    with urllib.request.urlopen(request, timeout=90) as source:
         if urlsplit(source.url).scheme != "https" or urlsplit(source.url).hostname != "download.db-ip.com":
             raise ValueError("Unexpected DB-IP download host")
         with path.open("wb") as output:
