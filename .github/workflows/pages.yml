@@ -76,6 +76,7 @@ jobs:
         run: python3 -B tools/journal/refresh.py
 
       - name: Retrieve Bilibili catalog from the read-only job
+        id: bilibili_artifact
         if: needs.bilibili.result == 'success'
         continue-on-error: true
         uses: actions/download-artifact@v4
@@ -83,8 +84,17 @@ jobs:
           name: zz-bilibili-catalog
           path: ${{ runner.temp }}/zz-bilibili-artifact
 
+      - name: Restore Bilibili history if the acquisition artifact is unavailable
+        if: steps.bilibili_artifact.outcome != 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/zz-bilibili-last-good.js
+          key: zz-bilibili-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: zz-bilibili-history-v1-
+
       - name: Validate Bilibili metadata for the Pages artifact
-        run: python3 -B tools/journal/refresh_bilibili.py --install "$RUNNER_TEMP/zz-bilibili-artifact/bilibili.js"
+        run: python3 -B tools/journal/refresh_bilibili.py --install "$RUNNER_TEMP/zz-bilibili-artifact/bilibili.js" --backup "$RUNNER_TEMP/zz-bilibili-last-good.js"
 
       - name: Regenerate journal pages with current asset versions
         run: python3 -B tools/journal/routes.py
