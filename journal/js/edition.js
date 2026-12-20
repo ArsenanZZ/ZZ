@@ -71,10 +71,11 @@ function leadPicture(i,eager){
 function leadSlide({lead:i,r},index){
  const a=A[i],city=esc(place(i))
  const target=a.s!=null?'script/'+a.s:'voice/race-'+i
+ const video=cn?storyBiliLink(i,true):a.v==null?'':vlink(a.v,ico('play',17)+'Watch the '+city+' race <small>'+esc(V[a.v].duration)+'</small>')
  return `<div class="lead-slide"${index?' inert aria-hidden="true"':''}>
  ${link('story/'+i,`<h1>${cardTitle(i)}</h1>${leadPicture(i,index===0)}`)}
  <p>${esc(cn?a.desc:a.deck)}</p>
- <div class="related">${a.v==null?'':vlink(a.v,ico('play',17)+tr('Watch the '+city+' race','看'+city+'比赛视频')+' <small>'+esc(V[a.v].duration)+'</small>')}${link(target,ico('mic')+tr('Read the voiceover','读口播稿'))}${statsLink(i)}</div>
+ <div class="related">${video}${link(target,ico('mic')+tr('Read the voiceover','读口播稿'))}${statsLink(i)}</div>
  ${r==null?'':textStory(r,r===17?'My other Florida marathon had a photo stop at Disney World':headline(r),label('Related','延伸阅读'))}
  </div>`
 }

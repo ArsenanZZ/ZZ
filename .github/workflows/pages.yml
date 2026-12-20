@@ -5,6 +5,11 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      bilibili_probe:
+        description: Verified Bilibili snapshot from the scheduled check (optional)
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -16,7 +21,46 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  bilibili:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/journal/refresh_bilibili.py
+            /journal/updates/bilibili.js
+      - name: Restore last known Bilibili catalog
+        continue-on-error: true
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/zz-bilibili-last-good.js
+          key: zz-bilibili-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: zz-bilibili-history-v1-
+      - name: Restore verified daily uploads
+        if: inputs.bilibili_probe != ''
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/zz-bilibili-probe.js
+          key: zz-bilibili-probe-v1-${{ inputs.bilibili_probe }}
+      - name: Refresh public Bilibili uploads
+        run: python3 -B tools/journal/refresh_bilibili.py --from-probe "$RUNNER_TEMP/zz-bilibili-probe.js" --backup "$RUNNER_TEMP/zz-bilibili-last-good.js"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zz-bilibili-catalog
+          path: journal/updates/bilibili.js
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
   deploy:
+    needs: bilibili
+    if: ${{ !cancelled() }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -30,6 +74,27 @@ jobs:
 
       - name: Refresh ArsenanRunRun metadata for the Pages artifact
         run: python3 -B tools/journal/refresh.py
+
+      - name: Retrieve Bilibili catalog from the read-only job
+        id: bilibili_artifact
+        if: needs.bilibili.result == 'success'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: zz-bilibili-catalog
+          path: ${{ runner.temp }}/zz-bilibili-artifact
+
+      - name: Restore Bilibili history if the acquisition artifact is unavailable
+        if: steps.bilibili_artifact.outcome != 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/zz-bilibili-last-good.js
+          key: zz-bilibili-history-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: zz-bilibili-history-v1-
+
+      - name: Validate Bilibili metadata for the Pages artifact
+        run: python3 -B tools/journal/refresh_bilibili.py --install "$RUNNER_TEMP/zz-bilibili-artifact/bilibili.js" --backup "$RUNNER_TEMP/zz-bilibili-last-good.js"
 
       - name: Regenerate journal pages with current asset versions
         run: python3 -B tools/journal/routes.py

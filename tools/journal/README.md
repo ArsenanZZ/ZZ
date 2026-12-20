@@ -10,7 +10,7 @@ journal/js/data.js 存放文章、地图、口播、视频的索引与公开历�
 
 ## 发布与同步
 
-推送 main 后由 Deploy Pages 构建站点。该流程同时准备最新视频列表。Check ArsenanRunRun uploads 每天 12:23 UTC 检查一次，发现变化才触发构建。新片按可确认的画幅放进横屏或竖屏，暂时未知的画幅会单列。首页头条按美国东部时间每日轮换，每天轮播四篇跑记。
+推送 main 后由 Deploy Pages 构建站点。中文站使用「阿森男」的 B 站投稿，英文站使用 ArsenanRunRun 的 YouTube 视频。Check ArsenanRunRun uploads 每天 12:23 UTC 检查两边的公开更新，发现变化才触发构建。B 站暂时无法访问时沿用上次成功的投稿清单。已核实的跨平台视频对应关系保存在 journal/updates/bilibili.js。新片按可确认的画幅放进横屏或竖屏，暂时未知的画幅会单列。首页头条按美国东部时间每日轮换，每天轮播四篇跑记。
 
 ## 阅读统计
 

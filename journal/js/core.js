@@ -11,6 +11,51 @@ const ico=(name,n=18)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewB
 const yt=`<svg aria-hidden="true" width="24" height="18" viewBox="0 0 28 20"><rect width="28" height="20" rx="5" fill="#ff1521"/><path fill="#fff" d="M11 5l9 5-9 5z"/></svg>`
 const brand=()=>`<a class="brand" href="${pathFor('home')}" aria-label="Arsenan ZZ"><svg width="65" height="54" viewBox="0 0 65 54" aria-hidden="true"><path fill="#e0000b" d="M0 0H65V54H0z"/><path fill="white" d="M10 12h24l-1 5-16 18h13l-2 7H5l1-6 16-17H9zM37 12h23l-1 5-16 18h13l-2 7H31l1-6 16-17H35z"/></svg><b>Arsenan</b></a>`
 const ext=(href,txt,cl='')=>`<a class="${cl}" href="${esc(href)}" target="_blank" rel="noopener">${txt}</a>`
+const biliSpace='https://space.bilibili.com/320031662'
+const biliName='阿森男'
+const biliVideos=(window.ZZBilibili?.videos||[]).filter(v=>/^BV[A-Za-z0-9]{10}$/.test(v?.bvid)&&typeof v.title==='string'&&v.title.trim())
+const biliById=new Map(biliVideos.map(v=>[v.bvid,v]))
+const biliByYoutube=new Map(biliVideos.filter(v=>v.yt).map(v=>[v.yt,v]))
+const biliMatch=i=>biliByYoutube.get(V[i]?.id)
+const biliUrl=v=>'https://www.bilibili.com/video/'+v.bvid+'/'
+const biliChannel=(label,cl='')=>`<a class="${cl}" href="${biliSpace}" target="_blank" rel="noopener" aria-label="${biliName}的哔哩哔哩主页">${label}</a>`
+const biliLink=(v,content,cl='')=>`<a href="${biliUrl(v)}" target="_blank" rel="noopener" data-bvid="${v.bvid}" class="${cl}">${content}</a>`
+const biliIcon='<svg aria-hidden="true" width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 1 3 3m9-3-3 3"/><rect x="2" y="5" width="20" height="13" rx="3"/><path d="m6 10 2-1m8 0 2 1m-8 3 2 1 2-1"/></svg>'
+function biliVertical(v){
+ if(typeof v.vertical==='boolean')return v.vertical
+ const other=v.yt&&V.find(item=>item.id===v.yt)
+ return other&&!other.unknown?other.vertical:null
+}
+function biliTopic(v){
+ if(v.topic==='life'||v.topic==='running')return v.topic
+ if(v.topic==='run')return 'running'
+ const other=v.yt&&V.find(item=>item.id===v.yt)
+ if(other?.topic==='life')return 'life'
+ if(other?.topic==='run')return 'running'
+ if(/马拉松|半马|全马|越野跑|跑步|跑团|长跑|田径|铁人三项|marathon|trail run/i.test(v.title))return 'running'
+ if(/旅行|旅游|游记|生活|探店|美食|日常|游览|自驾|打卡景点|博物馆|开箱|厨房|游玩/.test(v.title))return 'life'
+ return ''
+}
+function biliList(topic='',vertical=null){
+ return biliVideos.filter(v=>(!topic||biliTopic(v)===topic)&&(vertical===null||biliVertical(v)===vertical))
+}
+function biliCover(v){
+ if(typeof v.cover!=='string'||!v.cover.trim())return ''
+ try{
+  const url=new URL(v.cover,ROOT)
+  if(url.origin===ROOT)return url.pathname+url.search
+  if(['http:','https:'].includes(url.protocol)&&/\.(?:hdslb|biliimg)\.com$/.test(url.hostname)){
+   url.protocol='https:'
+   return url.href
+  }
+ }catch{}
+ return ''
+}
+function biliCard(v){
+ const cover=biliCover(v),portrait=biliVertical(v)===true
+ const photo=`<span class="photo bili-cover${portrait?' portrait':''}">${biliIcon}${cover?`<img loading="lazy" src="${esc(cover)}" referrerpolicy="no-referrer" alt="">`:''}<span class="duration">${ico('play',15)}${v.duration?esc(v.duration):'播放'}</span></span>`
+ return biliLink(v,photo+'<h3>'+esc(v.title)+'</h3>','tile movie')
+}
 function zoneFor(to){
  const [k,id]=to.split('/')
  if(k==='story')return A[id]?.series.toLowerCase()||'stories'
@@ -23,8 +68,8 @@ function dirs(){return {home:tr('Home','首页'),stories:tr('Stories','跑记'),
 function shell(){
  const D=dirs(),on=route==='story'?A[param.split('/')[0]]?.series.toLowerCase():route==='vertical'?'watch':route==='script'?'voice':route
  const list=keys=>keys.map(k=>link(k,D[k],k===on?'on':'')).join('')
- $('header').innerHTML=`<div class="wrap top">${iconBtn('menu','menu',tr('Menu','菜单'))}${brand()}<nav>${list(['run50','runcn','runworld','life','watch','voice','map','others'])}</nav><nav class="mobile" aria-label="${tr('Sections','栏目')}">${list(['stories','watch','voice'])}${link('map',tr('Maps','地图'))}<button data-action="menu">${tr('More','更多')} ${ico('down',13)}</button></nav><div class="tools">${iconBtn('search','search',tr('Search','搜索'))}<button class="lang" data-action="language">${ico('globe',17)} ${tr('中文','EN')}</button>${ext(YT,yt+'<span>YouTube</span>','channel')}</div></div>`
- $('footer').innerHTML=`<div class="wrap"><div class="ftop">${brand()}${link('home',tr('Back to top','返回首页')+ico('up'),'ftback')}</div><div class="footlinks">${list(Object.keys(D))}</div><div class="copyright"><span>© Zhennan Zhang · Arsenan ZZ</span>${ext(YT,yt+' ArsenanRunRun')}${ext(ROOT+'/this-is-me/',tr('About me','关于我'))}</div></div>`
+ $('header').innerHTML=`<div class="wrap top">${iconBtn('menu','menu',tr('Menu','菜单'))}${brand()}<nav>${list(['run50','runcn','runworld','life','watch','voice','map','others'])}</nav><nav class="mobile" aria-label="${tr('Sections','栏目')}">${list(['stories','watch','voice'])}${link('map',tr('Maps','地图'))}<button data-action="menu">${tr('More','更多')} ${ico('down',13)}</button></nav><div class="tools">${iconBtn('search','search',tr('Search','搜索'))}<button class="lang" data-action="language">${ico('globe',17)} ${tr('中文','EN')}</button>${cn?biliChannel(biliIcon+'<span>哔哩哔哩</span>','channel bili-channel'):ext(YT,yt+'<span>YouTube</span>','channel')}</div></div>`
+ $('footer').innerHTML=`<div class="wrap"><div class="ftop">${brand()}${link('home',tr('Back to top','返回首页')+ico('up'),'ftback')}</div><div class="footlinks">${list(Object.keys(D))}</div><div class="copyright"><span>© Zhennan Zhang · Arsenan ZZ</span>${cn?biliChannel(biliIcon+' 哔哩哔哩 · '+biliName,'bili-channel'):ext(YT,yt+' ArsenanRunRun')}${ext(ROOT+'/this-is-me/',tr('About me','关于我'))}</div></div>`
 }
 function heroimg(key,alt='',cl='',overlay='',eager=false){
  if(typeof key==='number')cl+=' cover-'+key
@@ -45,7 +90,28 @@ function vcard(i,img='v'+i){
 }
 function home(){
  const pick=issue()
- const focus=[['map','Run50 · 40/50','美国 40 州'],['story/45','Atlantic City','大西洋城'],['story/69','Harbin Marathon','哈尔滨马拉松'],['story/68','Qinghai','青海'],['story/42','New England','新英格兰'],['vertical/life','21-day challenge','21 天挑战'],['story/73','Pisa','比萨']]
+ let films,travelFilms,shorts
+ if(cn){
+  const uploads=biliList(),day=editionDay()
+  const shown=new Set(uploads.slice(0,2).map(v=>v.bvid))
+  function selection(list,count){
+   const rotation=list.map((_,n)=>cycle(list,day*count+n))
+   const selected=rotation.filter(v=>!shown.has(v.bvid)).slice(0,count)
+   for(const v of selected)shown.add(v.bvid)
+   return selected.map(v=>biliCard(v)).join('')
+  }
+  const travel=biliList('life'),portrait=biliList('',true)
+  const specialty=new Set([...travel,...portrait])
+  const other=uploads.filter(v=>!specialty.has(v)&&!shown.has(v.bvid))
+  films=selection(other.length>=4?other:uploads,4)
+  travelFilms=selection(travel,2)
+  shorts=selection(portrait,5)
+ }else{
+  films=pick.vids.map(i=>vcard(i,({81:13,38:'hk',3:68})[i]||'v'+i)).join('')
+  travelFilms=vcard(9)+vcard(23,'pyramid')
+  shorts=pick.shorts.map(i=>vcard(i)).join('')
+ }
+ const focus=[['map','Run50 · 40/50','美国 40 州'],['story/45','Atlantic City','大西洋城'],['story/69','Harbin Marathon','哈尔滨马拉松'],['story/68','Qinghai','青海'],['story/42','New England','新英格兰'],[cn?'watch/life':'vertical/life','21-day challenge','生活视频'],['story/73','Pisa','比萨']]
  return `<div class="wrap focus"><b>${tr('In focus','焦点')}</b>${focus.map(([r,t,z])=>link(r,tr(t,z))).join('')}</div>
  <div class="wrap front">
  ${leadBlock(pick)}${leftBlock(pick)}
@@ -54,17 +120,17 @@ function home(){
  <div id="front-news">${latestFront()}</div>
  </section></div>
  ${mapHome()}
- <div class="wrap below">
- ${bar(tr('Watch ArsenanRunRun','看 ArsenanRunRun'),'watch',tr('All videos','全部视频'))}
- <div class="row4">${pick.vids.map(i=>vcard(i,({81:13,38:'hk',3:68})[i]||'v'+i)).join('')}</div></div>
+ ${films?`<div class="wrap below">
+ ${bar(tr('Watch ArsenanRunRun','阿森男的 B 站视频'),'watch',tr('All videos','全部视频'))}
+ <div class="row4">${films}</div></div>`:''}
  <section class="wrap below split">
  <div>${bar(tr('Life & travel','生活与旅行'),'life',tr('More trips','更多旅行'))}
  ${tile(pick.travel,pick.travel,headline(pick.travel),'','panorama')}
- <div class="row2 gap">${vcard(9)}${vcard(23,'pyramid')}</div></div>
+ ${travelFilms?`<div class="row2 gap">${travelFilms}</div>`:''}</div>
  <div>${bar(tr('Voiceovers','口播手记'),'voice')}
  ${pick.voices.map(scriptMini).join('')}</div>
  </section>
- <div class="dark"><section class="wrap">${bar(tr('Vertical videos','竖屏视频'),'vertical',tr('All vertical videos','全部竖屏视频'))}<div class="row5">${pick.shorts.map(i=>vcard(i)).join('')}</div></section></div>
+ ${shorts?`<div class="dark"><section class="wrap">${bar(tr('Vertical videos','竖屏视频'),'vertical',tr('All vertical videos','全部竖屏视频'))}<div class="row5">${shorts}</div></section></div>`:''}
  <section class="wrap below">${bar(tr('Race stories','跑步故事'),'stories',tr('All stories','全部跑记'))}
  <div class="row3">${pick.series.filter(group=>group.length).map(([i,...others])=>`<section class="column">${link(A[i].series.toLowerCase(),A[i].series+ico('right',14),'indexname')}${tile(i,i===69?'69-152':i)}${others.map(j=>textStory(j)).join('')}</section>`).join('')}</div></section>
  ${originalMapsBlock()}`

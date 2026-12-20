@@ -8,6 +8,12 @@ function cardTitle(i){
  }
  return raw.replace(/^(.+?(?:｜| \| ))/, '<span class="seriesStart">$1</span>')
 }
+function storyBiliLink(i,lead=false){
+ const a=A[i],city=a.city[1],video=a.v==null?null:biliMatch(a.v)
+ if(!video)return lead?'':biliChannel('阿森男的 B 站主页'+ico('external',14))
+ const duration=lead&&video.duration?' <small>'+esc(video.duration)+'</small>':''
+ return biliLink(video,ico('play',15)+(lead?'看'+esc(city)+'比赛视频':'B 站视频')+duration)
+}
 function originalStory(i,n=i){
  const a=A[i],source=data.cnEditions[n],area=['us','cn','world'][['Run50','RunCN','RunWorld'].indexOf(a.series)]
  const alternate=n!==i
@@ -15,7 +21,7 @@ function originalStory(i,n=i){
   <div class="zh-actions"><div class="wrap">
   ${link(alternate?'story/'+i:a.series.toLowerCase(),ico('back',16)+(alternate?'摄影杂志版':a.series))}
   ${statsLink(i)}
-  ${a.v==null?'':vlink(a.v,ico('play',15)+'视频')}
+  ${storyBiliLink(i)}
   ${voiceLinks(i)}
   ${link('map/'+area,ico('map',16)+'地图')}
   <button type="button" data-jump-comments>评论</button>

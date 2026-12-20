@@ -55,7 +55,22 @@ function archive(){
  ${tabs(['stories','run50','runcn','runworld'].map((k,i)=>[k,dirs()[k]+' '+([74,46,24,4][i]+freshStories.filter(s=>i===0||s.series.toLowerCase()===k).length)]),route)}
  ${sectionMeter()}<div class="row3 archive">${additions.map(s=>newsCard(s)).join('')}${ids.slice(0,page).map(archiveCard).join('')}</div>${morebtn(ids.length)}</div>`
 }
+function biliDirectory(){
+ const vertical=route==='vertical'
+ const topic=param==='run'?'running':param==='life'?'life':''
+ const videos=biliList(topic,vertical?true:null)
+ const categories=[['','全部'],['run','跑步'],['life','生活与旅行']]
+ const cards=videos.length
+  ? `<div class="${vertical?'vgrid':'row3'} archive">${videos.slice(0,page).map(v=>biliCard(v)).join('')}</div>${morebtn(videos.length)}`
+  : '<p>此分类暂无已收录的 B 站视频。</p>'
+ return `<div class="wrap inside">${titlebar(dirs().watch,biliChannel('阿森男的 B 站空间 '+ico('external',14),'ytdir'))}
+ ${tabs([['watch','全部视频 · '+biliList().length],['vertical','竖屏视频 · '+biliList('',true).length]],route)}
+ <div class="cat">${categories.map(([key,name])=>link(route+(key?'/'+key:''),name,key===param?'sel':'')).join('')}</div>
+ ${cards}
+ ${biliChannel('去 B 站浏览全部'+ico('external',16),'solid')}</div>`
+}
 function watch(){
+ if(cn)return biliDirectory()
  const vert=route==='vertical'
  const ids=videoOrder().filter(i=>!V[i].unknown&&V[i].vertical===vert&&(!param||V[i].topic===param))
  const c=tr('All','全部'),r=tr('Running','跑步'),l=tr('Life & travel','生活与旅行')
@@ -67,11 +82,14 @@ function watch(){
  ${ext(YT+(vert?'/shorts':'/videos'),tr('Browse on YouTube','去 YouTube 浏览全部')+ico('external',16),'solid')}</div>`
 }
 function life(){
+ const vertical=cn?biliList('life',true):[]
+ const films=cn?biliList('life').filter(v=>!vertical.includes(v)).slice(0,6).map(v=>biliCard(v)).join(''):[9,6,26,27,52,29].map(i=>vcard(i)).join('')
+ const clips=cn?vertical.slice(0,5).map(v=>biliCard(v)).join(''):[118,119,120,122,127].map(i=>vcard(i)).join('')
  return `<div class="wrap inside">${titlebar(dirs().life)}
  <div class="split"><div>${tile(69,'69-157',headline(69),cn?esc(A[69].desc):'I was due to fly out on Monday. The Harbin Marathon was on Sunday. That gave me one more night at home.')}</div>
  <div>${tile(11,11)}${textStory(42)}${textStory(63)}${textStory(73)}${ext(ROOT+'/run50/mainly-marathons-new-england-2026-guide.html',label('Guide','攻略')+tr('Six days in New England','新英格兰六日跑旅行程')+ico('external',14),'textlink')}</div></div>
- <section class="below">${bar(tr('Travel films','旅行视频'),'watch/life')}<div class="row3">${[9,6,26,27,52,29].map(i=>vcard(i)).join('')}</div></section>
- <section class="below">${bar(tr('Everyday life','生活片段'),'vertical/life')}<div class="row5">${[118,119,120,122,127].map(i=>vcard(i)).join('')}</div></section></div>`
+ ${films?`<section class="below">${bar(tr('Travel films','旅行视频'),'watch/life')}<div class="row3">${films}</div></section>`:''}
+ ${clips?`<section class="below">${bar(tr('Everyday life','生活片段'),'vertical/life')}<div class="row5">${clips}</div></section>`:''}</div>`
 }
 function fontBtn(){return `<button data-action="size" aria-label="${tr('Change text size','切换字号')}">Aa</button>`}
 const groups=[
