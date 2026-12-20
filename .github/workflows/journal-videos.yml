@@ -31,9 +31,35 @@ jobs:
       - id: feed
         run: python3 -B tools/journal/refresh.py --probe
 
+  bilibili:
+    if: github.repository == 'ArsenanZZ/ZZ' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.feed.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/journal/refresh_bilibili.py
+            /journal/updates/bilibili.js
+      - id: feed
+        run: python3 -B tools/journal/refresh_bilibili.py --probe --candidate "$RUNNER_TEMP/zz-bilibili-probe.js"
+      - name: Keep verified additions for the Pages build
+        if: steps.feed.outputs.changed == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/zz-bilibili-probe.js
+          key: zz-bilibili-probe-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
   publish:
-    needs: check
-    if: needs.check.outputs.changed == 'true'
+    needs: [check, bilibili]
+    if: ${{ !cancelled() && (needs.check.outputs.changed == 'true' || needs.bilibili.outputs.changed == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
@@ -42,4 +68,10 @@ jobs:
       - name: Dispatch the existing Pages workflow for a changed feed
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" -f ref=main
+          BILIBILI_CHANGED: ${{ needs.bilibili.outputs.changed }}
+        run: |
+          args=(-f ref=main)
+          if [[ "$BILIBILI_CHANGED" == true ]]; then
+            args+=(-f "inputs[bilibili_probe]=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/dispatches" "${args[@]}"

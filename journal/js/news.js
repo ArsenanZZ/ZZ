@@ -12,12 +12,19 @@ for(const row of window.ZZLatest?.videos||[]){
 function videoOrder(){return [...new Set([...recentFilms,...allIds(V)])]}
 const newVideos=recentFilms.filter(i=>V[i].topic==='new')
 function latestFront(){
+ const earlier=[mini(45,45,'Two marathons in two days, from Baltimore to Atlantic City'),mini(69,'69-157','One last run in Harbin before flying home'),mini(73,73,'A long way around Tuscany to see the Leaning Tower')]
+ const stories=[...freshStories.map(s=>newsCard(s,true)),...earlier].slice(0,3).join('')
+ if(cn){
+  const [first,second]=biliList()
+  const latest=first?biliCard(first):''
+  const next=second?biliLink(second,label('Video','视频')+esc(second.title),'textlink'):''
+  return latest+next+stories
+ }
  const list=recentFilms.length?recentFilms:[0,2]
  const i=list[0],j=list[1]
  const main=V[i].unknown||V[i].vertical?vlink(i,heroimg('v'+i,'',V[i].unknown?'uncertain':'smallTall',play(i))+'<h3>'+esc(vtitle(i))+'</h3>','tile movie latestPortrait'):vcard(i)
  const small=j==null?'':vlink(j,label('Video','视频')+esc(vtitle(j))+' <small>'+esc(V[j].duration)+'</small>','textlink')
- const earlier=[mini(45,45,'Two marathons in two days, from Baltimore to Atlantic City'),mini(69,'69-157','One last run in Harbin before flying home'),mini(73,73,'A long way around Tuscany to see the Leaning Tower')]
- return main+small+[...freshStories.map(s=>newsCard(s,true)),...earlier].slice(0,3).join('')
+ return main+small+stories
 }
 let freshStories=[]
 const normalizePath=url=>new URL(url).pathname.replace(/-(?:modern-rail|editorial|d-rail)\.html$/,'.html').split('/').pop()

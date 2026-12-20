@@ -352,9 +352,20 @@ function syncVoiceAtlas(frame,legacy){
      if(!city)continue
      const item=doc.createElement('a')
      const film=typeof id==='string',seq=zh?'第'+n+(area==='us'?'州':'站'):'#'+n
-     item.href=film?'https://www.youtube.com/watch?v='+V[Number(id.slice(1))].id:(typeof pathFor==='function'?pathFor('voice/'+ZZVoices.links[id][0]):'#voice/'+ZZVoices.links[id][0])
-     item.innerHTML=`<small>${seq}</small>${esc(city)}${film?ico('play',13):''}`
-     item.onclick=e=>{e.preventDefault();e.stopPropagation();if(film)movie(Number(id.slice(1)));else openVoice(id)}
+     if(film&&zh){
+       const video=biliMatch(Number(id.slice(1)))
+       item.href=video?biliUrl(video):biliSpace
+       item.target='_blank';item.rel='noopener'
+       item.innerHTML=video?`<small>${seq}</small>${esc(city)}${ico('play',13)}`:`<small>${seq} · ${esc(city)}</small>阿森男的 B 站主页${ico('external',13)}`
+       if(video)item.onclick=e=>{
+         if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+         e.preventDefault();biliPlay(video)
+       }
+     }else{
+       item.href=film?'https://www.youtube.com/watch?v='+V[Number(id.slice(1))].id:(typeof pathFor==='function'?pathFor('voice/'+ZZVoices.links[id][0]):'#voice/'+ZZVoices.links[id][0])
+       item.innerHTML=`<small>${seq}</small>${esc(city)}${film?ico('play',13):''}`
+       item.onclick=e=>{e.preventDefault();e.stopPropagation();if(film)movie(Number(id.slice(1)));else openVoice(id)}
+     }
      row.append(item)
    }
  }

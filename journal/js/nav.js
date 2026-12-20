@@ -1,4 +1,15 @@
+function biliPlay(v){
+ if(!v||!biliById.has(v.bvid))return
+ const d=$('#player')
+ d.className=biliVertical(v)===true?'vertical':'wide'
+ const watch=biliUrl(v)
+ d.innerHTML=`<div class="dhead">${biliIcon} 哔哩哔哩 · ${biliName} ${iconBtn('closevid','close','关闭')}</div>
+ <iframe title="${esc(v.title)}" src="https://player.bilibili.com/player.html?bvid=${v.bvid}&amp;autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+ <h2>${esc(v.title)}</h2>${ext(watch,'在哔哩哔哩打开 '+ico('external',15),'direct')}`
+ d.showModal()
+}
 function movie(i){
+ if(cn){biliPlay(biliMatch(i));return}
  const d=$('#player'),v=V[i]
  if(!v)return
  d.className=v.vertical?'vertical':'wide'
@@ -15,7 +26,7 @@ function openPanel(search){
  closePanel();if(same)return
  panel.hidden=false
  document.body.classList.add('locked')
- panel.innerHTML=`<div class="wrap panelinner">${iconBtn('closepanel','close',tr('Close','关闭'))}${search?`<input type="search" id="search" placeholder="${tr('Search stories, places and videos','搜索跑记、地点、视频和口播')}" aria-label="${tr('Search','搜索')}"><div id="matches"></div>`:`<div class="menulist">${Object.entries(dirs()).map(([k,t])=>link(k,t+ico('right',17))).join('')}${ext(YT,yt+' ArsenanRunRun '+ico('external',14))}${journalAnalytics.settingsButton()}</div>`}</div>`
+ panel.innerHTML=`<div class="wrap panelinner">${iconBtn('closepanel','close',tr('Close','关闭'))}${search?`<input type="search" id="search" placeholder="${tr('Search stories, places and videos','搜索跑记、地点、视频和口播')}" aria-label="${tr('Search','搜索')}"><div id="matches"></div>`:`<div class="menulist">${Object.entries(dirs()).map(([k,t])=>link(k,t+ico('right',17))).join('')}${cn?biliChannel(biliIcon+' 哔哩哔哩 · '+biliName+' '+ico('external',14),'bili-channel'):ext(YT,yt+' ArsenanRunRun '+ico('external',14))}${journalAnalytics.settingsButton()}</div>`}</div>`
  if(search){$('#search').focus();$('#search').oninput=e=>showSearch(e.target.value);showSearch('')}
  else panel.querySelector('a')?.focus()
 }
@@ -30,7 +41,9 @@ function showSearch(q){
    const a=A[i]
    if(match([a.t,a.zhTitle,a.region,a.city,a.terms,a.series,a.desc],q))results.push(link('story/'+i,(cn?'':label(a.series,a.series))+esc(headline(i)),'textlink'))
  }
- V.forEach((v,i)=>{if(match([v.title,special[i]],q))results.push(vlink(i,label('Video','视频')+esc(vtitle(i)),'textlink'))})
+ if(cn){
+  for(const v of biliVideos)if(match(v.title,q))results.push(biliLink(v,label('Video','视频')+esc(v.title),'textlink'))
+ }else V.forEach((v,i)=>{if(match([v.title,special[i]],q))results.push(vlink(i,label('Video','视频')+esc(vtitle(i)),'textlink'))})
  results.push(...voiceSearch(q))
  groups.flatMap(g=>g[2]).forEach(([en,zh,p])=>{if(match([en,zh],q))results.push(ext(ROOT+'/'+p,label('Others','其他')+tr(en,zh),'textlink'))})
  $('#matches').innerHTML=(q?`<p>${results.length} ${tr('results','条结果')}</p>`:`<p>${tr('Explore','推荐阅读')}</p>`)+(results.length?results.slice(0,q?results.length:6).join(''):tr('Try a city or a different spelling.','换个城市名或关键词试试。'))
@@ -75,6 +88,10 @@ document.addEventListener('click',e=>{
  if(!el)return
  if(el.matches('a')&&!panel.hidden)closePanel()
  if(followJournalLink(e,el))return
+ if(el.dataset.bvid&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){
+   const v=biliById.get(el.dataset.bvid)
+   if(v){e.preventDefault();biliPlay(v);return}
+ }
  if(el.dataset.film!=null&&!V[el.dataset.film]?.unknown&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
    e.preventDefault();movie(+el.dataset.film);return
  }
@@ -95,6 +112,7 @@ document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.close
 document.addEventListener('error',e=>{
  const img=e.target
  if(img.tagName!=='IMG')return
+ if(img.closest('.bili-cover')){img.remove();return}
  if(img.closest('.snap,.en-lightbox')){imageFallback(img);return}
  if(img.closest('figure')){if(img.src.endsWith('.png')&&!img.dataset.tried){img.dataset.tried='yes';img.src=img.src.replace(/\.png$/, '.jpg');return}img.hidden=true;if(!img.parentElement.querySelector('img:not([hidden])'))img.parentElement.hidden=true}
  else if(img.closest('.medal')){const i=+img.closest('a').dataset.route.split('/')[1];img.parentElement.classList.remove('medal');img.src=images[i]}
