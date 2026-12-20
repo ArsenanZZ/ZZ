@@ -456,6 +456,24 @@ header nav.mobile a.on:after{background:var(--accent)}
 .lead-photo figcaption span+span{color:#686868;white-space:nowrap}
 .lead p{margin-top:10px}
 @media(max-width:700px){.lead-photo figcaption{font-size:12px;gap:2px 8px}}
+
+.lead-carousel{min-inline-size:0}
+.lead-controls{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 0 10px}
+.lead-count{min-width:4ch;color:#56616a;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
+.lead-controls [data-lead-action]{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:36px;min-height:36px;padding:4px 8px;border:1px solid #cbd1d5;border-radius:999px;background:#fff;color:#202b32;font-size:14px;line-height:1}
+.lead-controls [data-lead-action] svg{width:16px;height:16px}
+@media(hover:hover){.lead-controls [data-lead-action]:hover{background:#eef2f4;border-color:#87939b;opacity:1}}
+@media(pointer:coarse){.lead-controls [data-lead-action]{min-width:44px;min-height:44px}}
+.lead-track{display:grid;grid-template-columns:minmax(0,1fr)}
+.lead-slide{grid-area:1 / 1;min-inline-size:0}
+.lead-slide[inert]{visibility:hidden;pointer-events:none}
+/* The largest slide sets each row's height, including the headline above the photo. */
+@supports(grid-template-rows:subgrid){
+ .lead-track{grid-template-rows:repeat(5,auto)}
+ .lead-slide{grid-row:1 / span 5;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}
+ .lead-slide>a:first-child{grid-row:1 / span 2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;min-inline-size:0}
+ .lead-slide h1{align-self:end}
+}
 .related svg,.textlink>svg,.crumb a,.scriptmini svg,.scriptmini div,.prose h3,.indexname{color:var(--mark)}
 .related a svg,.indexname svg{color:var(--accent)}
 .scriptmini svg{background:var(--blossom);color:var(--plum);padding:3px;width:22px;height:22px;border-radius:50%}

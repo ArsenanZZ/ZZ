@@ -66,7 +66,7 @@ function home(){
  </section>
  <div class="dark"><section class="wrap">${bar(tr('Vertical videos','竖屏视频'),'vertical',tr('All vertical videos','全部竖屏视频'))}<div class="row5">${pick.shorts.map(i=>vcard(i)).join('')}</div></section></div>
  <section class="wrap below">${bar(tr('Race stories','跑步故事'),'stories',tr('All stories','全部跑记'))}
- <div class="row3">${pick.series.map(([i,j,k])=>`<section class="column">${link(A[i].series.toLowerCase(),A[i].series+ico('right',14),'indexname')}${tile(i,i===69?'69-152':i)}${textStory(j)}${textStory(k)}</section>`).join('')}</div></section>
+ <div class="row3">${pick.series.filter(group=>group.length).map(([i,...others])=>`<section class="column">${link(A[i].series.toLowerCase(),A[i].series+ico('right',14),'indexname')}${tile(i,i===69?'69-152':i)}${others.map(j=>textStory(j)).join('')}</section>`).join('')}</div></section>
  ${originalMapsBlock()}`
 }
 function mini(i,img,title){return link('story/'+i,heroimg(img,'')+`<strong>${cn?cardTitle(i):title}</strong>`,'mini')}

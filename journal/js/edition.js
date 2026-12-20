@@ -1,14 +1,17 @@
-// Every visitor sees the same edition until Monday on the US east coast.
-function weekNumber(now=new Date()){
+// Use the journal’s Eastern calendar date, including across daylight-saving changes.
+function editionDay(now=new Date()){
  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now)
  const date=Object.fromEntries(parts.map(x=>[x.type,+x.value]))
- return Math.floor((Date.UTC(date.year,date.month-1,date.day)-Date.UTC(2026,11,14))/604800000)
+ return Math.floor((Date.UTC(date.year,date.month-1,date.day)-Date.UTC(2026,11,14))/86400000)
 }
 const cycle=(a,w=0)=>a[((w%a.length)+a.length)%a.length]
-function issue(w=weekNumber()){
- const lead=cycle([18,67,13,63,11,72,29,68,5,62,4,64,22,52,33,57,36,59,26,32],w)
- const picked=new Set([lead,45,69,73])
- function take(a,n,offset=w){
+const featuredStories=[18,67,13,63,11,72,29,68,5,62,4,64,22,52,33,57,36,59,26,32]
+function issue(day=editionDay()){
+ const pool=featuredStories.filter(i=>A[i]&&images[i])
+ const count=Math.min(4,pool.length)
+ const leads=Array.from({length:count},(_,n)=>cycle(pool,day+Math.floor(n*pool.length/count)))
+ const picked=new Set([...leads,45,69,73])
+ function take(a,n,offset=day){
   const v=[]
   for(let k=0;k<a.length&&v.length<n;k++){
    const i=cycle(a,k+offset*n)
@@ -16,17 +19,24 @@ function issue(w=weekNumber()){
   }
   return v
  }
- const r=take(({18:[17],67:[68],13:[12],11:[6],22:[8],29:[15],72:[70]})[lead]||order.filter(i=>A[i].series===A[lead].series),1,0)[0]
+ const companions={18:17,67:68,13:12,11:6,22:8,29:15,72:70}
+ const slides=leads.map(i=>{
+  const related=order.filter(j=>A[j].series===A[i].series)
+  if(companions[i]!=null)related.unshift(companions[i])
+  return {lead:i,r:take(related,1,0)[0]}
+ })
  const [c1,c2]=take([67,68,63,64,57,59,52,66,62,50,61,53,65,47,46,54,56,55,49,51,60,48,58],2)
  const [u1,u2]=take([11,6,44,43,13,10,4,3,29,26,36,22,5,16,21,19,42,41,8,7,12,34,28,35,32,30,2,0,14,37,20,9,18,17,1,39,23,15,24,25,27,31,33,38,40],2)
  const travel=take([63,57,70,4,52,64,72,60,3,11,68,6,59,62,67],1)[0]
- const roll=(a,count)=>Array.from({length:count},(_,j)=>cycle(a,w*count+j))
+ const roll=(a,count)=>Array.from({length:count},(_,j)=>cycle(a,day*count+j))
  const voices=roll([33,18,10,28,16,...allIds(S).filter(j=>![33,18,10,28,16].includes(j))],5)
  const f=allIds(V).filter(i=>!V[i].vertical&&!V[i].unknown&&i>3&&V[i].topic!=='new')
  const vids=roll([81,6,38,3,...f.filter(i=>![81,6,38].includes(i))],4)
  const shorts=roll([117,118,121,124,130,...allIds(V).filter(i=>V[i].vertical&&![117,118,121,124,130].includes(i))],5)
- const series=[roll(order.filter(i=>i<46&&!picked.has(i)),3),roll(order.filter(i=>i>45&&i<69&&!picked.has(i)),3),roll([72,70,71],3)]
- return {lead,r,c1,c2,u1,u2,travel,voices,vids,shorts,series}
+ const world=[72,70,71]
+ const worldStories=world.map((_,n)=>cycle(world,day+n)).filter(i=>!picked.has(i))
+ const series=[roll(order.filter(i=>i<46&&!picked.has(i)),3),roll(order.filter(i=>i>45&&i<69&&!picked.has(i)),3),worldStories]
+ return {slides,c1,c2,u1,u2,travel,voices,vids,shorts,series}
 }
 // Captions describe the photograph, which may have been taken outside the host city.
 const leadPhotos={
@@ -51,22 +61,102 @@ const leadPhotos={
  26:['On the course in Grand Rapids, Michigan','密歇根州，大急流城的赛道','Arsenan'],
  32:['Crossing the bridge in Fargo, North Dakota','北达科他州，法戈的桥上','Arsenan']
 }
-function leadPicture(i){
+function leadPicture(i,eager){
  const info=leadPhotos[i]
  const caption=info?tr(info[0],info[1]):place(i)
  const source=info?.[2]
  const byline=source==='race'?tr('Official race photo','赛事官方摄影'):source?tr('Photo by '+source,(info[3]||source)+' 摄'):''
- return `<figure class="lead-photo">${heroimg(i,caption,'heroimage','',true)}<figcaption><span>${esc(caption)}</span>${byline?'<span>'+esc(byline)+'</span>':''}</figcaption></figure>`
+ return `<figure class="lead-photo">${heroimg(i,caption,'heroimage','',eager)}<figcaption><span>${esc(caption)}</span>${byline?'<span>'+esc(byline)+'</span>':''}</figcaption></figure>`
 }
-function leadBlock({lead:i,r}){
+function leadSlide({lead:i,r},index){
  const a=A[i],city=esc(place(i))
  const target=a.s!=null?'script/'+a.s:'voice/race-'+i
- return `<section class="lead">
- ${link('story/'+i,`<h1>${cardTitle(i)}</h1>${leadPicture(i)}`)}
+ return `<div class="lead-slide"${index?' inert aria-hidden="true"':''}>
+ ${link('story/'+i,`<h1>${cardTitle(i)}</h1>${leadPicture(i,index===0)}`)}
  <p>${esc(cn?a.desc:a.deck)}</p>
  <div class="related">${a.v==null?'':vlink(a.v,ico('play',17)+tr('Watch the '+city+' race','看'+city+'比赛视频')+' <small>'+esc(V[a.v].duration)+'</small>')}${link(target,ico('mic')+tr('Read the voiceover','读口播稿'))}${statsLink(i)}</div>
- ${textStory(r,r===17?'My other Florida marathon had a photo stop at Disney World':headline(r),label('Related','延伸阅读'))}
- </section>`
+ ${r==null?'':textStory(r,r===17?'My other Florida marathon had a photo stop at Disney World':headline(r),label('Related','延伸阅读'))}
+ </div>`
+}
+function leadBlock({slides}){
+ if(!slides.length)return ''
+ const button=(action,name,content)=>`<button type="button" data-lead-action="${action}" aria-label="${name}" title="${name}">${content}</button>`
+ const controls=slides.length>1?`<div class="lead-controls" role="group" aria-label="${tr('Slideshow controls','轮播控制')}">
+ ${button('prev',tr('Previous story','上一篇'),ico('back',16))}
+ <span class="lead-count">1 / ${slides.length}</span>
+ ${button('next',tr('Next story','下一篇'),ico('arrow',16))}
+ ${button('toggle',tr('Pause slideshow','暂停轮播'),tr('Pause','暂停'))}</div>`:''
+ return `<section class="lead lead-carousel" aria-label="${tr('Featured race stories','精选跑记')}" aria-roledescription="${tr('carousel','轮播')}">
+ ${controls}<div class="lead-track">${slides.map(leadSlide).join('')}</div></section>`
+}
+function startLeadCarousel(root){
+ if(!root)return
+ const slides=[...root.querySelectorAll('.lead-slide')]
+ if(slides.length<2)return
+ const toggle=root.querySelector('[data-lead-action="toggle"]'),count=root.querySelector('.lead-count')
+ const track=root.querySelector('.lead-track'),motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let index=0,paused=motion.matches,hover=false,timer
+ function schedule(){
+  clearTimeout(timer)
+  if(!paused&&!hover&&!document.hidden)timer=setTimeout(()=>show(index+1),7000)
+ }
+ function show(next){
+  slides[index].inert=true
+  slides[index].setAttribute('aria-hidden','true')
+  index=(next+slides.length)%slides.length
+  slides[index].inert=false
+  slides[index].removeAttribute('aria-hidden')
+  count.textContent=(index+1)+' / '+slides.length
+  schedule()
+ }
+ function setPaused(value){
+  paused=value
+  toggle.textContent=paused?tr('Play','播放'):tr('Pause','暂停')
+  toggle.title=paused?tr('Play slideshow','播放轮播'):tr('Pause slideshow','暂停轮播')
+  toggle.setAttribute('aria-label',toggle.title)
+  count.setAttribute('aria-live',paused?'polite':'off')
+  schedule()
+ }
+ function step(direction){setPaused(true);show(index+direction)}
+ root.onclick=e=>{
+  const action=e.target.closest('button')?.dataset.leadAction
+  if(action==='toggle')setPaused(!paused)
+  else if(action==='prev'||action==='next')step(action==='next'?1:-1)
+ }
+ root.onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
+  e.preventDefault()
+  const fromStory=track.contains(e.target)
+  step(e.key==='ArrowRight'?1:-1)
+  if(fromStory)slides[index].querySelector('a')?.focus({preventScroll:true})
+ }
+ root.onfocusin=e=>{if(track.contains(e.target)||e.target.matches(':focus-visible'))setPaused(true)}
+ track.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;schedule()}}
+ track.onpointerleave=()=>{hover=false;schedule()}
+ let start=null
+ track.ontouchstart=e=>{
+  const t=e.touches[0]
+  start=e.touches.length===1?[t.clientX,t.clientY]:null
+ }
+ track.ontouchcancel=()=>{start=null}
+ track.addEventListener('touchend',e=>{
+  if(!start)return
+  const t=e.changedTouches[0],dx=t.clientX-start[0],dy=t.clientY-start[1]
+  start=null
+  if(Math.abs(dx)<45||Math.abs(dx)<1.5*Math.abs(dy))return
+  e.preventDefault()
+  step(dx<0?1:-1)
+ },{passive:false})
+ const onMotion=()=>{if(motion.matches)setPaused(true)}
+ motion.addEventListener('change',onMotion)
+ document.addEventListener('visibilitychange',schedule)
+ setPaused(paused)
+ return ()=>{
+  clearTimeout(timer)
+  document.removeEventListener('visibilitychange',schedule)
+  motion.removeEventListener('change',onMotion)
+ }
 }
 function leftBlock({c1,c2,u1,u2}){
  return `<section class="leftcol">
