@@ -117,7 +117,7 @@ document.addEventListener('error',e=>{
  if(img.closest('figure')){if(img.src.endsWith('.png')&&!img.dataset.tried){img.dataset.tried='yes';img.src=img.src.replace(/\.png$/, '.jpg');return}img.hidden=true;if(!img.parentElement.querySelector('img:not([hidden])'))img.parentElement.hidden=true}
  else if(img.closest('.medal')){const i=+img.closest('a').dataset.route.split('/')[1];img.parentElement.classList.remove('medal');img.src=images[i]}
 },true)
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();if(e.key==='/'&&!e.target.matches('input,textarea')&&!$('#player').open&&!$('.en-lightbox')){e.preventDefault();openPanel(true)}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel();if(e.key==='/'&&!e.target.matches('input,textarea')&&!document.querySelector('dialog[open]')&&!$('.en-lightbox')){e.preventDefault();openPanel(true)}})
 if('scrollRestoration' in history) history.scrollRestoration='manual'
 $('#player').addEventListener('close',()=>$('#player').innerHTML='')
 

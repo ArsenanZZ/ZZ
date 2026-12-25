@@ -81,20 +81,23 @@ function leadSlide({lead:i,r},index){
 }
 function leadBlock({slides}){
  if(!slides.length)return ''
- const button=(action,name,content)=>`<button type="button" data-lead-action="${action}" aria-label="${name}" title="${name}">${content}</button>`
+ const pause=tr('Pause slideshow','暂停轮播')
+ const dots=slides.map((_,i)=>{
+  const name=tr('Show story '+(i+1)+' of '+slides.length,'查看第 '+(i+1)+' 篇，共 '+slides.length+' 篇')
+  return `<button type="button" data-lead-index="${i}" aria-label="${name}" title="${name}"${i===0?' aria-current="true"':''}></button>`
+ }).join('')
  const controls=slides.length>1?`<div class="lead-controls" role="group" aria-label="${tr('Slideshow controls','轮播控制')}">
- ${button('prev',tr('Previous story','上一篇'),ico('back',16))}
- <span class="lead-count">1 / ${slides.length}</span>
- ${button('next',tr('Next story','下一篇'),ico('arrow',16))}
- ${button('toggle',tr('Pause slideshow','暂停轮播'),tr('Pause','暂停'))}</div>`:''
+ <button type="button" data-lead-action="toggle" aria-label="${pause}" title="${pause}"><span aria-hidden="true"></span></button>${dots}
+ <span class="lead-count" aria-atomic="true"></span></div>`:''
  return `<section class="lead lead-carousel" aria-label="${tr('Featured race stories','精选跑记')}" aria-roledescription="${tr('carousel','轮播')}">
- ${controls}<div class="lead-track">${slides.map(leadSlide).join('')}</div></section>`
+ <div class="lead-track">${controls}${slides.map(leadSlide).join('')}</div></section>`
 }
 function startLeadCarousel(root){
  if(!root)return
  const slides=[...root.querySelectorAll('.lead-slide')]
  if(slides.length<2)return
  const toggle=root.querySelector('[data-lead-action="toggle"]'),count=root.querySelector('.lead-count')
+ const dots=[...root.querySelectorAll('[data-lead-index]')]
  const track=root.querySelector('.lead-track'),motion=matchMedia('(prefers-reduced-motion: reduce)')
  let index=0,paused=motion.matches,hover=false,timer
  function schedule(){
@@ -107,12 +110,16 @@ function startLeadCarousel(root){
   index=(next+slides.length)%slides.length
   slides[index].inert=false
   slides[index].removeAttribute('aria-hidden')
-  count.textContent=(index+1)+' / '+slides.length
+  for(const [i,dot] of dots.entries()){
+   if(i===index)dot.setAttribute('aria-current','true')
+   else dot.removeAttribute('aria-current')
+  }
+  count.textContent=tr('Story '+(index+1)+' of '+slides.length,'第 '+(index+1)+' 篇，共 '+slides.length+' 篇')
   schedule()
  }
  function setPaused(value){
   paused=value
-  toggle.textContent=paused?tr('Play','播放'):tr('Pause','暂停')
+  toggle.dataset.paused=String(paused)
   toggle.title=paused?tr('Play slideshow','播放轮播'):tr('Pause slideshow','暂停轮播')
   toggle.setAttribute('aria-label',toggle.title)
   count.setAttribute('aria-live',paused?'polite':'off')
@@ -120,25 +127,27 @@ function startLeadCarousel(root){
  }
  function step(direction){setPaused(true);show(index+direction)}
  root.onclick=e=>{
-  const action=e.target.closest('button')?.dataset.leadAction
-  if(action==='toggle')setPaused(!paused)
-  else if(action==='prev'||action==='next')step(action==='next'?1:-1)
+  const button=e.target.closest('.lead-controls button')
+  if(!button)return
+  if(button===toggle)setPaused(!paused)
+  else {setPaused(true);show(Number(button.dataset.leadIndex))}
  }
  root.onkeydown=e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return
   if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
   e.preventDefault()
-  const fromStory=track.contains(e.target)
+  const fromStory=e.target.closest('.lead-slide')
   step(e.key==='ArrowRight'?1:-1)
   if(fromStory)slides[index].querySelector('a')?.focus({preventScroll:true})
+  else if(e.target.hasAttribute('data-lead-index'))dots[index].focus({preventScroll:true})
  }
- root.onfocusin=e=>{if(track.contains(e.target)||e.target.matches(':focus-visible'))setPaused(true)}
+ root.onfocusin=e=>{if(e.target.closest('.lead-slide')||e.target.matches(':focus-visible'))setPaused(true)}
  track.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;schedule()}}
  track.onpointerleave=()=>{hover=false;schedule()}
  let start=null
  track.ontouchstart=e=>{
   const t=e.touches[0]
-  start=e.touches.length===1?[t.clientX,t.clientY]:null
+  start=e.touches.length===1&&!e.target.closest('.lead-controls')?[t.clientX,t.clientY]:null
  }
  track.ontouchcancel=()=>{start=null}
  track.addEventListener('touchend',e=>{

@@ -99,17 +99,17 @@ const storyComments=(()=>{
    const key=path.replace(/^\/+|\/+$/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,120)
    return {path,collection:root+'/zzArticleStats/'+key+'/comments'}
  }
- const section=()=>`<section id="story-comments" class="story-comments" aria-labelledby="comments-heading">
+ const section=(dialog=false)=>`<${dialog?'dialog':'section'} id="story-comments" class="story-comments" aria-labelledby="comments-heading">
  <h2 id="comments-heading" tabindex="-1">${tr("Comments","评论")}</h2>
+ ${dialog?`<button type="button" class="comment-close" aria-label="${tr('Close comments','关闭评论')}">${ico('close',20)}</button>`:''}
  <details class="comment-compose"><summary>${tr("Write a comment","写评论")}</summary>
  <form><fieldset><label>${tr("Nickname","昵称")}<input name="nickname" required maxlength="40" autocomplete="nickname"></label>
  <label>${tr("Public comment","公开留言")}<textarea name="message" rows="3" maxlength="800" required></textarea></label>
  <button type="submit">${tr("Post comment","发表评论")}</button></fieldset></form></details>
  <p class="comment-result" role="status"></p><ol class="comment-list"></ol>
- <p class="comment-list-status" role="status"></p><button type="button" class="comment-more" hidden></button></section>`
+ <p class="comment-list-status" role="status"></p><button type="button" class="comment-more" hidden></button></${dialog?'dialog':'section'}>`
  function jump(){
-   const heading=document.getElementById('comments-heading')
-   if(heading){heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'})}
+   document.querySelector('[data-jump-comments]')?.click()
  }
  function mount(i){
    const section=document.getElementById('story-comments')
@@ -160,7 +160,16 @@ const storyComments=(()=>{
    }
    more.onclick=load
    select('details').ontoggle=e=>{if(e.target.open&&!loaded)load()}
-   document.querySelector('[data-jump-comments]')?.addEventListener('click',jump)
+   const dialog=section.tagName==='DIALOG'
+   document.querySelector('[data-jump-comments]')?.addEventListener('click',()=>{
+     if(dialog){
+       if(!section.open)section.showModal()
+       if(!loaded)load()
+     }
+     const heading=select('#comments-heading')
+     heading.focus({preventScroll:true})
+     if(!dialog)heading.scrollIntoView({block:'start'})
+   })
    if(location.origin!=='https://zhennanzhang.com'){
      fieldset.disabled=true
      result.textContent=tr('Posting is available on the live site.','请到正式网站发表评论。')
@@ -194,6 +203,10 @@ const storyComments=(()=>{
      }catch{
        result.textContent=tr('Posting could not be confirmed. Your text is still here. Try again.','暂未确认发表成功。留言已保留，可以重试。')
      }finally{fieldset.disabled=false}
+   }
+   if(dialog){
+     select('.comment-close').onclick=()=>section.close()
+     return
    }
    if('IntersectionObserver' in window){
      const observer=new IntersectionObserver(entries=>{
