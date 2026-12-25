@@ -79,7 +79,7 @@ def main():
  main.append(foot)
  for script in s.select('script[src]'):
   if 'delaware-editorial-copy.js' in script['src']:script['src']='/assets/delaware-editorial-copy.js?v=20261103-review'
- for dest in ['run50/wechat-new/delaware-marathon-modern-rail.html','run50/wechat/delaware-marathon-modern-rail.html','run50/wechat/delaware-marathon-editorial.html']:(ROOT/dest).write_text(str(s),encoding='utf8')
+ for dest in ['run50/wechat-new/delaware-marathon-modern-rail-classic.html','run50/wechat/delaware-marathon-modern-rail.html','run50/wechat/delaware-marathon-editorial.html']:(ROOT/dest).write_text(str(s),encoding='utf8')
  (ROOT/'tools/data/delaware-review-sources-20261103.json').write_text(json.dumps(SOURCES,ensure_ascii=False,indent=2),encoding='utf8')
  (ROOT/'assets/delaware-editorial-copy.js').write_text((ROOT/'tools/data/delaware-copy-template.js').read_text(encoding='utf8'),encoding='utf8')
  print('Highlights',len(main.select('[data-cn-tone]')),'underlines',len(main.select('[data-cn-emphasis]')))

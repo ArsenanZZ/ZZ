@@ -19,7 +19,7 @@ function originalStory(i,n=i){
  const alternate=n!==i
  return `<article class="zh-reader">
   <div class="zh-actions"><div class="wrap">
-  ${link(alternate?'story/'+i:a.series.toLowerCase(),ico('back',16)+(alternate?'摄影杂志版':a.series))}
+  ${link(alternate?'story/'+i:a.series.toLowerCase(),ico('back',16)+(alternate?(i===37?'素白版':'摄影杂志版'):a.series))}
   ${statsLink(i)}
   ${storyBiliLink(i)}
   ${voiceLinks(i)}
