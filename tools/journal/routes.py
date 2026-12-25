@@ -43,8 +43,8 @@ def build(root):
  ('map/pair','maps/compare','United States and China maps','中美跑步地图'),
  ('others','others','Others','其他'),
  ('reading','readership','Readership','阅读统计')]
- oldParents=[39,42,41,40,None,30,30,39,32,63,33,64,31,29,29,28,34,72,26,26,26,26,26,26,26,26,26,73,35,62,37]
- altLabels=['original','original','original','original','yearbook','magazine','colors','editorial','magazine','magazine','magazine','magazine','magazine','magazine','colors','rail','magazine','magazine','badge','stamp','timeline','modern','colors','original','titles','versions','classic','magazine','magazine','magazine','classic']
+ oldParents=[39,42,41,40,None,30,30,39,32,63,33,64,31,29,29,28,34,72,26,26,26,26,26,26,26,26,26,73,35,62,37,38]
+ altLabels=['original','original','original','original','yearbook','magazine','colors','editorial','magazine','magazine','magazine','magazine','magazine','magazine','colors','rail','magazine','magazine','badge','stamp','timeline','modern','colors','original','titles','versions','classic','magazine','magazine','magazine','classic','classic']
  for lang in ['en','zh']:
   cn=lang=='zh'
   base='/zh/' if cn else '/'
