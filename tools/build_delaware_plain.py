@@ -20,6 +20,7 @@ SHARED=ART # runner and chapter pictures
 TEXT='tools/data/delaware-plain.txt'
 SIZES='tools/data/delaware-plain-sizes.json'
 PREFIX='DE-'
+HERO_CREDIT='摄影 / Arsenan、Siqi、官方摄影'
 EDITION='delaware-plain'
 DOC='zh37' # journal reader copy
 VERSION='20261225-plain'
@@ -76,7 +77,7 @@ def build():
   elif line.startswith('@hero '):
    size,n=dims(ART[1:]+'hero.gif');caption=line[6:]
    add('p','margin:44px 0;line-height:0;',f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{ART}hero-still.jpg">'+image(ART+'hero.gif',caption,size,False)+'</picture>',n)
-   add('p','margin:-34px 0 44px;padding:0 24px;text-align:left;'+SMALL,caption+' · 摄影 / Arsenan、Siqi、官方摄影')
+   add('p','margin:-34px 0 44px;padding:0 24px;text-align:left;'+SMALL,caption+' · '+HERO_CREDIT)
   elif line.startswith('@map '):
    size,n=dims(ART[1:]+'poster-map.jpg')
    figure(ART+'poster-map.jpg',line[5:],line[5:]+' · 海报与制图 / Arsenan × AI',size,n,False)
