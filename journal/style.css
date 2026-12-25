@@ -282,7 +282,7 @@ html[lang=zh-CN] .archive .tile h3{font-size:clamp(17px,1.55vw,22px);line-height
 html[lang=zh-CN] .archive .zh-deck{font-size:15px;color:#555;line-height:1.7;margin-top:7px}
 html[lang=zh-CN] .scriptmini h3{font-size:19px;line-height:1.45}
 html[lang=zh-CN] .row3 .column h3{font-size:21px;line-height:1.4}
-.zh-reader{display:flex;flex-direction:column;height:calc(100vh - var(--header));height:calc(100dvh - var(--header));min-height:450px}
+.zh-reader{display:flex;flex-direction:column;height:calc(100vh - var(--header));height:calc(100dvh - var(--header));min-height:0}
 .zh-actions{border-bottom:1px solid #ddd;background:white}
 .zh-actions .wrap,.zh-actions a,.map-go,.progress-links,.progress-links a{display:flex;align-items:center}
 .zh-actions .wrap{gap:22px;min-height:43px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-block:2px}
@@ -462,21 +462,26 @@ header nav.mobile a.on:after{background:var(--accent)}
 @media(max-width:700px){.lead-photo figcaption{font-size:12px;gap:2px 8px}}
 
 .lead-carousel{min-inline-size:0}
-.lead-controls{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 0 10px}
-.lead-count{min-width:4ch;color:#56616a;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
-.lead-controls [data-lead-action]{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:36px;min-height:36px;padding:4px 8px;border:1px solid #cbd1d5;border-radius:999px;background:#fff;color:#202b32;font-size:14px;line-height:1}
-.lead-controls [data-lead-action] svg{width:16px;height:16px}
-@media(hover:hover){.lead-controls [data-lead-action]:hover{background:#eef2f4;border-color:#87939b;opacity:1}}
-@media(pointer:coarse){.lead-controls [data-lead-action]{min-width:44px;min-height:44px}}
 .lead-track{display:grid;grid-template-columns:minmax(0,1fr)}
 .lead-slide{grid-area:1 / 1;min-inline-size:0}
 .lead-slide[inert]{visibility:hidden;pointer-events:none}
-/* The largest slide sets each row's height, including the headline above the photo. */
+.lead-controls{grid-area:2 / 1;place-self:end;z-index:1;display:inline-flex;align-items:center;padding:0 3px;margin:5px 0;color:white;background:rgba(20,25,29,.82);border-radius:20px}
+.lead-controls button{display:grid;place-items:center;width:24px;height:28px;padding:0;border:0;background:none;color:inherit;border-radius:50%}
+.lead-controls button:focus-visible{outline:2px solid white;outline-offset:-2px}
+.lead-controls [data-lead-index]::before{content:"";width:5px;height:5px;border:1px solid currentColor;border-radius:5px}
+.lead-controls [aria-current="true"]::before{width:13px;background:currentColor}
+.lead-controls [data-lead-action] span{width:8px;height:10px;border-inline:3px solid currentColor}
+.lead-controls [data-paused="true"] span{width:0;height:0;border:0;border-block:5px solid transparent;border-inline-start:8px solid currentColor}
+.lead-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(pointer:coarse){.lead-controls button{width:32px;height:36px}}
+/* Share the image row so the controls stay off the headline and photo credit. */
 @supports(grid-template-rows:subgrid){
- .lead-track{grid-template-rows:repeat(5,auto)}
- .lead-slide{grid-row:1 / span 5;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}
- .lead-slide>a:first-child{grid-row:1 / span 2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;min-inline-size:0}
- .lead-slide h1{align-self:end}
+ .lead-track{grid-template-rows:repeat(6,auto)}
+ .lead-slide{grid-row:1 / span 6;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}
+ .lead-slide>a:first-child{grid-row:1 / span 3;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;min-inline-size:0}
+ .lead-photo{grid-row:2 / span 2;display:grid;grid-template-rows:subgrid}
+ .lead-slide h1{align-self:start}
+ .lead-controls{grid-row:2;margin:8px}
 }
 .related svg,.textlink>svg,.crumb a,.scriptmini svg,.scriptmini div,.prose h3,.indexname{color:var(--mark)}
 .related a svg,.indexname svg{color:var(--accent)}
@@ -720,6 +725,10 @@ a.read-row:hover{background:var(--wash);color:#10161c}
 .privacy-actions [data-close]{margin-inline-start:auto}
 .story-comments{width:min(720px,92%);margin:32px auto 48px;padding-top:20px;border-top:1px solid #d4d9dc}
 .reader .story-comments{width:100%}
+dialog.story-comments{width:min(36rem,calc(100% - 32px));max-height:85dvh;margin:auto;padding:20px 24px;border:0;border-radius:8px;background:#fff;color:#20242a;overscroll-behavior:contain}
+dialog.story-comments #comments-heading{padding-inline-end:44px}
+.comment-close{position:absolute;inset:8px 8px auto auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.comment-close:hover{background:#f2f3f4}
 #comments-heading{font-size:23px;margin:0 0 14px;scroll-margin-top:calc(var(--header,60px) + 16px)}
 .comment-compose summary,.comment-more,.zh-actions [data-jump-comments]{cursor:pointer;font-weight:650}
 .comment-compose summary{width:fit-content;padding:4px 0}
