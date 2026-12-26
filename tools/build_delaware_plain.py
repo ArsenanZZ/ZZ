@@ -31,6 +31,7 @@ OFFICIAL={'029-1','029-2','034-1','050-1-1','050-1','050-2','050-3-1','050-3','0
 SIQI={'054','055','056-1','056'}
 STRANGER=set() # taken by another runner
 UNCREDITED=set() # photographer unknown: caption only
+CREDITS={} # key to any other credit line
 # light, dark
 TONES={'k':('#111111','#ffffff'),'r':('#b53635','#ff9992'),'g':('#237953','#85c9a6'),'b':('#306eaa','#91bce8'),'o':('#946300','#f1cf78')}
 INK,HEAD,MUTED=('#2b2b2b','#c8c8c8'),('#111112','#e6e6e6'),('#8c8c8c','#8f8f8f')
@@ -78,13 +79,13 @@ def build():
   elif line.startswith('@hero '):
    size,n=dims(ART[1:]+'hero.gif');caption=line[6:]
    add('p','margin:44px 0;line-height:0;',f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{ART}hero-still.jpg">'+image(ART+'hero.gif',caption,size,False)+'</picture>',n)
-   add('p','margin:-34px 0 44px;padding:0 24px;text-align:left;'+SMALL,caption+' · '+HERO_CREDIT)
+   add('p','margin:-34px 0 44px;padding:0 24px;text-align:left;'+SMALL,caption) # photographers are named under each photo and at the end
   elif line.startswith('@map '):
    size,n=dims(ART[1:]+'poster-map.jpg')
    figure(ART+'poster-map.jpg',line[5:],line[5:]+' · 海报与制图 / Arsenan × AI',size,n,False)
   elif line[0]=='@':
    key,caption=line[1:].split(' ',1);w,h,n=sizes[key]
-   credit='官方摄影' if key in OFFICIAL else '摄影 / Siqi' if key in SIQI else '摄影 / 现场跑友' if key in STRANGER else '摄影 / Arsenan'
+   credit=CREDITS[key] if key in CREDITS else '官方摄影' if key in OFFICIAL else '摄影 / Siqi' if key in SIQI else '摄影 / 现场跑友' if key in STRANGER else '摄影 / Arsenan'
    figure(f'/{PHOTOS}{PREFIX}{key}.webp',caption,caption if key in UNCREDITED else f'{caption} · {credit}',(w,h),n)
   elif line[0]=='#':
    chapters+=1;number='一二三四五'[chapters-1];chapter=number+'、'+line[2:];start(chapter)
