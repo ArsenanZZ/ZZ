@@ -9,7 +9,7 @@ from PIL import Image,ImageOps
 FRAME={
  'minnesota':(9,16,(243,200,133),0),'connecticut':(7,13,(238,204,112),0),'rhode-island':(8,14,(222,224,224),0),
  'massachusetts':(13,18,(9,10,9),0),'maine':(11,15,(237,234,217),0),'omaha':(14,21,(240,223,194),0),
- 'baltimore':(12,17,(14,44,66),0),'mississippi':(12,17,(8,74,82),0),'atlantic-city':(7,14,(248,236,200),11)}
+ 'west-virginia':(12,17,(244,236,206),0),'san-antonio':(12,17,(250,232,198),0),'baltimore':(12,17,(14,44,66),0),'mississippi':(12,17,(8,74,82),0),'atlantic-city':(7,14,(248,236,200),11)}
 SEA=np.array([170,217,243])
 def strip(band,w,h):
     """Tile a piece of the poster's own edge, mirrored, to w x h."""
@@ -33,7 +33,7 @@ def main(state,path):
     out=Image.new('RGB',(W,H+t+maph+e),line);out.paste(P,(0,0));T=out.height-H
     r=(int(H*.12),int(H*.5));s=max(3,o-2)
     out.paste(strip(P.crop((0,r[0],s,r[1])),o,T),(0,H));out.paste(strip(P.crop((W-s,r[0],W,r[1])),o,T),(W-o,H))
-    out.paste(strip(P.crop((o,H-6,W-o,H-1)),W,o),(0,out.height-o));out.paste(m,(e,H+t))
+    out.paste(strip(P.crop((e,H-6,W-e,H-1)),W,o),(0,out.height-o));out.paste(m,(e,H+t))
     out.save(path,quality=93,subsampling=0);print(state,im.size,'->',out.size,int(pale.sum()))
 if __name__=='__main__':
     for x in sys.argv[1:]:main(*x.split('='))

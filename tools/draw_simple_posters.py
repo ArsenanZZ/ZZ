@@ -1,0 +1,89 @@
+"""Simple three-colour in-article posters: big state name, one hero, three panels.
+
+The layout never changes; each state gets its own colours and surface.
+  san-antonio    terracotta like dry adobe: the Alamo under a full moon
+  west-virginia  layers of cut green paper: one country road through the hills
+Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
+"""
+import io,sys
+import cv2,numpy as np,resvg_py
+from PIL import Image,ImageDraw,ImageFont
+W,H,Q=1600,1000,2
+CN,EN='C:/Windows/Fonts/NotoSerifSC-VF.ttf','C:/Windows/Fonts/impact.ttf'
+h=lambda c:'#%02x%02x%02x'%c
+P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
+rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
+arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
+path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
+state,out=sys.argv[1:3];rnd=np.random.default_rng(14 if state=='san-antonio' else 13)
+def ribbon(p,w):
+    d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
+    return P(*(p+n),*(p-n)[::-1])
+def wave(y,x0,x1,p,w):
+    xs=np.linspace(x0,x1,80);t=np.linspace(0,1,80);return ribbon(np.stack([xs,y+5*np.sin(xs/46+p)],1),w*(.3+.7*abs(np.sin(xs/210+p)))*np.sin(np.pi*t)**.35+.4)
+def spline(pts,n=40):
+    p=np.array(pts,float);p=np.vstack([2*p[0]-p[1],p,2*p[-1]-p[-2]]);t=np.linspace(0,1,n,endpoint=False)[:,None];o=[]
+    for a,b,c,d in zip(p,p[1:],p[2:],p[3:]):o.append(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t**2+(3*b-a-3*c+d)*t**3))
+    return np.vstack(o+[p[-2:-1]])
+
+if state=='san-antonio':
+    BG,INK,PALE=(203,86,50),(50,24,30),(250,232,198);b,k,p=map(h,(BG,INK,PALE))
+    TITLE=('德克萨斯',(48,52,868,308),PALE,34);CITY,YEAR,NO=('圣安东尼奥',(446,814,1088,964),50),'2023','RUN50 14'
+    PANELS=[(INK,PALE),(PALE,INK),(INK,PALE)];BAND,LINE=INK,PALE
+    def art():
+        o=f'<circle cx="1352" cy="232" r="182" fill="{p}"/>'
+        o+=path(rect(-20,738,1620,800),k)
+        f=path('M772 640 L772 372 L934 372 L934 322 L990 322 C1030 318 1040 280 1046 250 C1050 172 1100 146 1150 146 C1200 146 1250 172 1254 250 C1260 280 1270 318 1310 322 L1366 322 L1366 372 L1528 372 L1528 642 L772 642Z',k)
+        f+=path(arch(1150,54,516,642),p)+path(arch(1150,40,518,642),b)+path(rect(1147,478,1153,642),k)
+        f+=path(' '.join(rect(x-8,440,x+8,642) for x in(1016,1068,1232,1284)),p)+path(rect(984,412,1316,424),p)
+        f+=path(arch(1150,26,322,384),b)
+        f+=path(' '.join(rect(x-24,440,x+24,506) for x in(856,1444)),b)
+        return o+f'<g transform="translate(1168 740) scale(1.06) translate(-1150 -640)">{f}</g>'+path(' '.join([wave(757,60,620,0,7),wave(768,430,980,2,5),wave(757,980,1540,1,7)]),p)
+else:
+    BG,INK,PALE=(244,236,206),(16,62,46),(244,236,206);MID,FAR,SUN=(62,122,78),(142,176,112),(242,184,48);b,k,p,m,f_,s=map(h,(BG,INK,PALE,MID,FAR,SUN))
+    TITLE=('西弗吉尼亚',(48,52,988,308),INK,30);CITY,YEAR,NO=('亨廷顿',(498,814,1036,964),90),'2023','RUN50 13'
+    PANELS=[(SUN,INK),(INK,PALE),(MID,PALE)];BAND,LINE=INK,PALE
+    X=np.arange(-20,1641,8);bump=lambda c,w:np.exp(-((X-c)/w)**2)
+    far=520-150*bump(1500,260)-70*bump(1080,190)-60*bump(620,220)-40*bump(120,240)
+    mid=585-120*bump(1640,300)-60*bump(860,230)-95*bump(300,300)
+    near=640-128*bump(1230,290)-20*bump(60,300)
+    hill=lambda y,c:path(P(*zip(X,y),(1640,820),(-20,820)),c)
+    def art():
+        o=f'<circle cx="1290" cy="330" r="150" fill="{s}"/>'+hill(far,f_)+hill(mid,m)+hill(near,k)
+        r=spline([(1236,508),(1330,540),(1262,580),(1010,606),(860,650),(960,712),(1200,770),(1330,850)]);w=np.interp(np.linspace(0,1,len(r)),np.linspace(0,1,8),[8,20,32,48,70,100,140,180])
+        o+=path(ribbon(r,w),p)
+        for i in range(24,len(r)-6,13):
+            z=slice(i,i+7);o+=path(ribbon(r[z],w[z]*.07+1),s)
+        return o
+svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W*Q}" height="{H*Q}" viewBox="0 0 {W} {H}"><defs>
+<filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+<clipPath id="a"><rect x="17" y="17" width="{W-34}" height="765"/></clipPath></defs>
+<rect width="{W}" height="{H}" fill="{b}"/><g clip-path="url(#a)"><g filter="url(#cut)">{art()}</g></g></svg>'''
+a=np.asarray(Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=svg)))).convert('RGB').resize((W*Q,H*Q))).astype(float).copy()
+def words(txt,font,box,col,gap,fat=7):
+    x0,y0,x1,y1=[v*Q for v in box];f=ImageFont.truetype(font,600);cn=ord(txt[0])>255
+    if cn:f.set_variation_by_axes([900])
+    g=[]
+    for ch in txt:
+        t=Image.new('L',(900,900));ImageDraw.Draw(t).text((100,60),ch,font=f,fill=255,stroke_width=fat if cn else 0,stroke_fill=255);g.append((t,t.getbbox()))
+    if cn:g=[t.crop(q).resize((600,640)) for t,q in g]
+    else:
+        top=min(q[1] for t,q in g if q);bot=max(q[3] for t,q in g if q);g=[t.crop((q[0],top,q[2],bot)) if q else Image.new('L',(90,bot-top)) for t,q in g]
+    row=Image.new('L',(sum(t.width for t in g)+gap*(len(g)-1),g[0].height));x=0
+    for t in g:row.paste(t,(x,0));x+=t.width+gap
+    v=np.asarray(row.resize((x1-x0,y1-y0),Image.LANCZOS)).astype('float32')/255;n=cv2.GaussianBlur(rnd.random(v.shape).astype('float32'),(0,0),5);n=(n-n.mean())/n.std()
+    v=np.clip((cv2.GaussianBlur(v,(0,0),2)-.5+n*.05)*3.4+.5,0,1)[...,None];z=np.s_[y0:y1,x0:x1];a[z]=a[z]*(1-v)+np.array(col)*v
+def R(x0,y0,x1,y1,col):a[y0*Q:y1*Q,x0*Q:x1*Q]=col
+words(TITLE[0],CN,*TITLE[1:])
+R(0,782,W,H,LINE)
+for (x0,x1),(bg,_) in zip(((17,392),(398,1136),(1142,1583)),PANELS):R(x0,787,x1,983,bg)
+words(YEAR,EN,(58,816,350,956),PANELS[0][1],22);words(CITY[0],CN,CITY[1],PANELS[1][1],CITY[2],3);words(NO,EN,(1172,816,1554,956),PANELS[2][1],16)
+noise=lambda sx,sy=None:(lambda n:(n-n.mean())/n.std())(cv2.GaussianBlur(rnd.random((H*Q,W*Q)).astype('float32'),(0,0),sx,sigmaY=sy or sx))
+if state=='san-antonio': # dry adobe: blotches, grit and worn ink
+    a+=(noise(38)*5+noise(9)*3.5)[...,None];g=noise(1.9);sp=np.clip((g-2.35)*2,0,.75);a=a*(1-sp[...,None])+np.array(PALE)*sp[...,None];a+=(noise(1.2)*4)[...,None]
+else: # laid paper: long fibres, clean ink
+    a+=(noise(26,.9)*3.2+noise(.9,20)*1.8+noise(1.4)*2.2)[...,None]
+for x0,y0,x1,y1 in((12,12,W-12,17),(12,12,17,983),(W-17,12,W-12,983)):R(x0,y0,x1,y1,LINE)
+for x0,y0,x1,y1 in((0,0,W,12),(0,0,12,H),(W-12,0,W,H),(0,988,W,H)):R(x0,y0,x1,y1,BAND)
+R(12,983,W-12,988,LINE)
+Image.fromarray(np.clip(a,0,255).astype('uint8')).resize((W,H),Image.LANCZOS).save(out)
