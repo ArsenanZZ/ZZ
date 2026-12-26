@@ -1326,7 +1326,7 @@
               <p>沿用 Chinese Stories 里的美国交互地图，把跑过的州、城市红点和长文入口放在同一张地图里。</p>
             </div>
             <div class="map-window" id="run50-us-map-mini" aria-label="Run50 美国地图"></div>
-            <div class="map-foot"><span id="us-map-mini-status">点击打开完整互动地图</span><b>36 States</b></div>
+            <div class="map-foot"><span id="us-map-mini-status">点击打开完整互动地图</span><b>39 States</b></div>
           </a>
 
           <a class="run-map-card" id="runcn-map" href="https://zhennanzhang.com/run50/running-map.html#run50-story-maps">
@@ -1366,7 +1366,7 @@
             <div class="eyebrow">Run50 · 美国50州</div>
             <h2>美国50州马拉松故事</h2>
           </div>
-          <p>46 篇 · 按比赛时间线排列</p>
+          <p>47 篇 · 按比赛时间线排列</p>
         </div>
 
         <div class="stories" aria-label="Run50 美国50州微信公众号故事">
@@ -1862,6 +1862,12 @@
 <h3>Run50 #第38州｜新泽西：大西洋城马拉松｜在大富翁棋盘上跑马</h3>
 <div class="meta">新泽西州 Atlantic City · 2026.10.18</div><p class="desc">昨天刚跑完巴尔的摩，今天接着跑大西洋城。进赌场领号码布，等老酒店的电梯，沿着海边的木栈道跑过灯塔和一头大象，带回一只能打开的海龟。</p><div class="open">Open Chinese Story →</div></div></a>
 
+<a class="story-card" href="/run50/wechat/mississippi-gulf-coast-marathon-2026-editorial.html?v=20261226-plain">
+<img alt="Run50第40州：密西西比，被大风吹弯的棕榈树和海边灯塔封面" loading="lazy" src="/assets/mississippi-plain-20261226/cover.jpg" width="1600" height="1000"/>
+<div class="story-body"><span class="story-number">Run50 · 第47篇</span><div class="eyebrow">RUN50 DISPATCH · MISSISSIPPI</div>
+<h3>Run50 #第40州｜密西西比：墨西哥湾海岸马拉松｜顶着九级大风跑</h3>
+<div class="meta">密西西比州 Biloxi · 2026.12.13</div><p class="desc">第40个州，密西西比。顶着八九级大风，沿着墨西哥湾跑，帽子飞了，厕所倒了，沙子拍在脸上，最后一路跑进棒球场，领回一只海豚奖牌。</p><div class="open">Open Chinese Story →</div></div></a>
+
         </div>
       </section>
 
@@ -2224,7 +2230,9 @@
         CT: ['New_York_2_', 'Connecticut'], RI: ['Delaware', 'Rhode_Island'], MA: ['Vermont_1_', 'Massachusets'],
         ME: ['Michigan_1_', 'Maine'], OH: ['Ohio', 'West_Virginia_1_'], NY: ['Rhode_Island_1_', 'New_York'],
         CA: ['Arizona'], IN: ['Indiana', 'Ohio_1_'], HI: ['ocean_2_'], GA: ['Georgia', 'Florida_1_'],
-        CO: ['Texas_1_', 'Colorado'], AK: ['ocean_3_'], MO: ['Iowa_1_', 'Missouri']
+        CO: ['Texas_1_', 'Colorado'], AK: ['ocean_3_'], MO: ['Iowa_1_', 'Missouri'],
+        NE: ['Nebraska', 'Louisiana_1_'], MD: ['Pensilvania_1_', 'Oregon_1_'],
+        NJ: ['New_Jersey', 'Connecticut_1_'], MS: ['Mossouri', 'Missisppi']
       };
 
       const US_BOUNDARY_PATHS = {
@@ -2282,7 +2290,7 @@
         CO: '#9068c0', CT: '#9068c0', DE: '#e89838', FL: '#d4614a', GA: '#e89838',
         HI: '#9068c0', IL: '#9068c0', IN: '#e89838', KS: '#3898a8', KY: '#98c038',
         LA: '#98c038', MA: '#3898a8', ME: '#d4614a', MI: '#3898a8', MN: '#e89838',
-        MD: '#ab672f', MO: '#e89838', NE: '#3898a8', NJ: '#278e6e', NC: '#98c038', ND: '#5ca860', NH: '#e89838', NY: '#e89838',
+        MD: '#ab672f', MO: '#e89838', MS: '#d4614a', NE: '#3898a8', NJ: '#278e6e', NC: '#98c038', ND: '#5ca860', NH: '#e89838', NY: '#e89838',
         OH: '#5ca860', PA: '#d4614a', RI: '#d4614a', SC: '#9068c0', TN: '#3898a8',
         TX: '#9068c0', VA: '#5ca860', VT: '#98c038', WI: '#5ca860', WV: '#e89838'
       };
@@ -2292,7 +2300,7 @@
         CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware', FL: 'Florida', GA: 'Georgia',
         HI: 'Hawaii', IL: 'Illinois', IN: 'Indiana', KS: 'Kansas', KY: 'Kentucky',
         LA: 'Louisiana', MA: 'Massachusetts', ME: 'Maine', MI: 'Michigan', MN: 'Minnesota',
-        MD: 'Maryland', MO: 'Missouri', NE: 'Nebraska', NJ: 'New Jersey', NC: 'North Carolina', ND: 'North Dakota', NH: 'New Hampshire',
+        MD: 'Maryland', MO: 'Missouri', MS: 'Mississippi', NE: 'Nebraska', NJ: 'New Jersey', NC: 'North Carolina', ND: 'North Dakota', NH: 'New Hampshire',
         NY: 'New York', OH: 'Ohio', PA: 'Pennsylvania', RI: 'Rhode Island',
         SC: 'South Carolina', TN: 'Tennessee', TX: 'Texas', VA: 'Virginia',
         VT: 'Vermont', WI: 'Wisconsin', WV: 'West Virginia'
@@ -2303,7 +2311,7 @@
         CO: '科罗拉多', CT: '康涅狄格', DE: '特拉华', FL: '佛罗里达', GA: '佐治亚',
         HI: '夏威夷', IL: '伊利诺伊', IN: '印第安纳', KS: '堪萨斯', KY: '肯塔基',
         LA: '路易斯安那', MA: '马萨诸塞', ME: '缅因', MI: '密歇根', MN: '明尼苏达',
-        MD: '马里兰', MO: '密苏里', NE: '内布拉斯加', NJ: '新泽西', NC: '北卡罗来纳', ND: '北达科他', NH: '新罕布什尔',
+        MD: '马里兰', MO: '密苏里', MS: '密西西比', NE: '内布拉斯加', NJ: '新泽西', NC: '北卡罗来纳', ND: '北达科他', NH: '新罕布什尔',
         NY: '纽约', OH: '俄亥俄', PA: '宾夕法尼亚', RI: '罗得岛',
         SC: '南卡罗来纳', TN: '田纳西', TX: '得克萨斯', VA: '弗吉尼亚',
         VT: '佛蒙特', WI: '威斯康星', WV: '西弗吉尼亚'
@@ -2329,7 +2337,7 @@
         ['AZ', 'Buckeye', 33.3703, -112.5838], ['DE', 'Wilmington', 39.7391, -75.5398],
         ['MN', 'Rochester', 44.0121, -92.4802], ['CT', 'Simsbury', 41.8759, -72.8012],
         ['RI', 'Woonsocket', 42.0029, -71.5148], ['MA', 'Holyoke', 42.2043, -72.6162],
-        ['ME', 'Portland', 43.6591, -70.2568], ['NE', 'Omaha', 41.2565, -95.9345], ['MD', 'Baltimore', 39.2904, -76.6122], ['NJ', 'Atlantic City', 39.3643, -74.4229]
+        ['ME', 'Portland', 43.6591, -70.2568], ['NE', 'Omaha', 41.2565, -95.9345], ['MD', 'Baltimore', 39.2904, -76.6122], ['NJ', 'Atlantic City', 39.3643, -74.4229], ['MS', 'Biloxi', 30.3960, -88.8853]
       ];
 
       const SPECIAL_US_DOTS = {
@@ -2435,6 +2443,7 @@
         MO: storyHref('st-joseph-marathon'),
         MD: new URL('/run50/wechat/baltimore-marathon-2026-editorial.html?v=20261225-plain', window.location.href).href,
         NJ: new URL('/run50/wechat/atlantic-city-marathon-2026-editorial.html?v=20261225-plain', window.location.href).href,
+        MS: new URL('/run50/wechat/mississippi-gulf-coast-marathon-2026-editorial.html?v=20261226-plain', window.location.href).href,
         NE: new URL('/run50/wechat/omaha-marathon-editorial.html?v=20261225-plain', window.location.href).href,
         NC: storyHref('north-carolina-oak-island-marathon'),
         ND: storyHref('fargo-marathon'),
@@ -2628,7 +2637,7 @@
           if (copy) copy.textContent = isEnglish
             ? 'Completed states, race-city dots, and story links on one map.'
             : '沿用 Chinese Stories 里的美国交互地图，把跑过的州、城市红点和长文入口放在同一张地图里。';
-          if (count) count.textContent = isEnglish ? '36 States' : '36 个州';
+          if (count) count.textContent = isEnglish ? '39 States' : '39 个州';
         }
         if (cnCard) {
           const title = cnCard.querySelector('h2');

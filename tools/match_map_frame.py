@@ -9,7 +9,7 @@ from PIL import Image,ImageOps
 FRAME={
  'minnesota':(9,16,(243,200,133),0),'connecticut':(7,13,(238,204,112),0),'rhode-island':(8,14,(222,224,224),0),
  'massachusetts':(13,18,(9,10,9),0),'maine':(11,15,(237,234,217),0),'omaha':(14,21,(240,223,194),0),
- 'baltimore':(12,17,(14,44,66),0),'atlantic-city':(7,14,(248,236,200),11)}
+ 'baltimore':(12,17,(14,44,66),0),'mississippi':(12,17,(8,74,82),0),'atlantic-city':(7,14,(248,236,200),11)}
 SEA=np.array([170,217,243])
 def strip(band,w,h):
     """Tile a piece of the poster's own edge, mirrored, to w x h."""
