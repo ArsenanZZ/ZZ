@@ -1,0 +1,39 @@
+"""Give the map half of poster-map.jpg the poster's own frame, so both read as one picture.
+
+Usage: match_map_frame.py <state>=<poster-map.jpg> ...   (run once, after fill_alaska_gap.py)
+FRAME: outer band width, inner line end, line colour, rows to trim off the poster's bottom.
+"""
+import sys
+import numpy as np
+from PIL import Image,ImageOps
+FRAME={
+ 'minnesota':(9,16,(243,200,133),0),'connecticut':(7,13,(238,204,112),0),'rhode-island':(8,14,(222,224,224),0),
+ 'massachusetts':(13,18,(9,10,9),0),'maine':(11,15,(237,234,217),0),'omaha':(14,21,(240,223,194),0),
+ 'baltimore':(12,17,(14,44,66),0),'atlantic-city':(7,14,(248,236,200),11)}
+SEA=np.array([170,217,243])
+def strip(band,w,h):
+    """Tile a piece of the poster's own edge, mirrored, to w x h."""
+    out=Image.new('RGB',(w,h));x=y=0;k=0
+    if h>w:
+        band=band.resize((w,band.height))
+        while y<h:out.paste(ImageOps.flip(band) if k%2==0 else band,(0,y));y+=band.height;k+=1
+    else:
+        band=band.resize((band.width,h))
+        while x<w:out.paste(band if k%2==0 else ImageOps.mirror(band),(x,0));x+=band.width;k+=1
+    return out
+def main(state,path):
+    im=Image.open(path).convert('RGB');a=np.asarray(im).astype(int);h,W=a.shape[:2]
+    gold=(abs(a[:,60:-60]-[196,158,98]).max(2)<25).mean(1);H=next(y for y in range(h//3,h) if gold[y]>.9)
+    o,e,line,cut=FRAME[state]
+    m=a[H+5:h-13,14:W-14].copy();mh,mw=m.shape[:2] # map without its old frame
+    yy,xx=np.mgrid[:mh,:mw];near=np.minimum(np.minimum(xx,mw-1-xx),np.minimum(yy,mh-1-yy))<34
+    pale=near&(m[...,0]>174)&(m.min(2)>165);m[pale]=SEA # white slivers left by the map's rounded corners
+    mapw=W-2*e;maph=round(mh*mapw/mw);m=Image.fromarray(m.astype('uint8')).resize((mapw,maph),Image.LANCZOS)
+    P=im.crop((0,0,W,H-cut));H-=cut;t=e-o
+    out=Image.new('RGB',(W,H+t+maph+e),line);out.paste(P,(0,0));T=out.height-H
+    r=(int(H*.12),int(H*.5));s=max(3,o-2)
+    out.paste(strip(P.crop((0,r[0],s,r[1])),o,T),(0,H));out.paste(strip(P.crop((W-s,r[0],W,r[1])),o,T),(W-o,H))
+    out.paste(strip(P.crop((o,H-6,W-o,H-1)),W,o),(0,out.height-o));out.paste(m,(e,H+t))
+    out.save(path,quality=93,subsampling=0);print(state,im.size,'->',out.size,int(pale.sum()))
+if __name__=='__main__':
+    for x in sys.argv[1:]:main(*x.split('='))

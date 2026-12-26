@@ -157,7 +157,7 @@ def render():
         candidates=[img.get('src',''),img.get('data-dark-src','')]
         img['data-copy-bytes']=str(max([0]+[(ROOT/u.split('?')[0].lstrip('/')).stat().st_size for u in candidates if u and (ROOT/u.split('?')[0].lstrip('/')).exists()]))
     html=str(soup)
-    for suffix in ['editorial','modern-rail']:(ROOT/f'run50/wechat/{SLUG}-{suffix}.html').write_text(html,encoding='utf8')
+    for suffix in ['editorial-classic','modern-rail']:(ROOT/f'run50/wechat/{SLUG}-{suffix}.html').write_text(html,encoding='utf8')
     (DATA/'baltimore-2026-editorial.json').write_text(json.dumps({'slug':SLUG,'title':TITLE,'intro':INTRO,'blocks':blocks,'photo_count':142},ensure_ascii=False,indent=2),encoding='utf8')
     print(n,'chapters',len(used),'photos')
 def hero():
