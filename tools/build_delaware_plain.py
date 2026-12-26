@@ -30,6 +30,7 @@ COVER='https://zhennanzhang.com/run50/wechat-new/media/delaware/delaware-cover-2
 OFFICIAL={'029-1','029-2','034-1','050-1-1','050-1','050-2','050-3-1','050-3','050-4','051-1','051'}
 SIQI={'054','055','056-1','056'}
 STRANGER=set() # taken by another runner
+UNCREDITED=set() # photographer unknown: caption only
 # light, dark
 TONES={'k':('#111111','#ffffff'),'r':('#b53635','#ff9992'),'g':('#237953','#85c9a6'),'b':('#306eaa','#91bce8'),'o':('#946300','#f1cf78')}
 INK,HEAD,MUTED=('#2b2b2b','#c8c8c8'),('#111112','#e6e6e6'),('#8c8c8c','#8f8f8f')
@@ -84,7 +85,7 @@ def build():
   elif line[0]=='@':
    key,caption=line[1:].split(' ',1);w,h,n=sizes[key]
    credit='官方摄影' if key in OFFICIAL else '摄影 / Siqi' if key in SIQI else '摄影 / 现场跑友' if key in STRANGER else '摄影 / Arsenan'
-   figure(f'/{PHOTOS}{PREFIX}{key}.webp',caption,f'{caption} · {credit}',(w,h),n)
+   figure(f'/{PHOTOS}{PREFIX}{key}.webp',caption,caption if key in UNCREDITED else f'{caption} · {credit}',(w,h),n)
   elif line[0]=='#':
    chapters+=1;number='一二三四五'[chapters-1];chapter=number+'、'+line[2:];start(chapter)
    size,n=dims(f'{SHARED[1:]}chapter-{chapters}.png')
