@@ -14,7 +14,7 @@ b.ART=b.SHARED='/assets/atlantic-city-plain-20261226/' # runner wears this race'
 b.TEXT='tools/data/atlantic-city-plain.txt'
 b.SIZES='tools/data/atlantic-city-plain-sizes.json'
 b.PREFIX='NJ-';b.EDITION='atlantic-city-plain';b.DOC='zh45'
-b.TITLE='Run50 #第38州｜新泽西：大西洋城马拉松｜领号码布先进赌场'
+b.TITLE='Run50 #第38州｜新泽西：大西洋城马拉松｜在大富翁棋盘上跑马'
 b.DESCRIPTION='昨天刚跑完巴尔的摩，今天接着跑大西洋城。进赌场领号码布，等老酒店的电梯，沿着海边的木栈道跑过灯塔和一头大象，带回一只能打开的海龟。'
 b.COVER='https://zhennanzhang.com/assets/run50-atlantic-city-2026/cover.jpg?v=20261025'
 b.OFFICIAL={'016-8-1','016-8-3'}
