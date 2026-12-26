@@ -19,9 +19,9 @@ b.DESCRIPTION='新英格兰六连赛第二天，凌晨三点四十出门，沿�
 b.COVER='https://zhennanzhang.com/assets/run50-cn-final-20261002/Run50-33-Rhode-Island-No-Connector.jpg'
 b.HERO_CREDIT='摄影 / Arsenan、Siqi'
 b.OFFICIAL=set()
-b.SIQI=set("004-1 004-2 0015 0015-1 020 005-1 005-2 0013 009 0011 008 0010 0013-2 007-1 0012-1 0012-2 0017 0016 006 018-3 018-4 0014 019 021 021-1 026 027-1 028".split())
+b.SIQI=set("004-1 004-2 0015 0015-1 020 005-1 005-2 0013 009 0011 008 0010 0013-2 007-1 0012-1 0012-2 0017 0016 006 018-3 018-4 0014 019 021 021-1 026 027-1 028 001".split())
 b.STRANGER=set()
-b.UNCREDITED={"006-2","025-1","032-1"} # photographer not recorded in the old article
+b.UNCREDITED=set() # no credit in the old article: Arsenan, except shots he is in that are not selfies (Siqi)
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES

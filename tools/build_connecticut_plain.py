@@ -19,7 +19,7 @@ b.DESCRIPTION='新英格兰六连赛第一天，和 Siqi 先去看了尼亚加�
 b.COVER='https://zhennanzhang.com/assets/run50-cn-final-20261002/Run50-32-Connecticut-Sculpted-Relief-Preview.jpg'
 b.HERO_CREDIT='摄影 / Arsenan、Siqi'
 b.OFFICIAL=set()
-b.SIQI={'2','11','11-1','24','25','26','30-0','30-1','30-2','41','42','44','50','50-1','51','52','52-1','55','55-1','56','61-1'}
+b.SIQI=set("2 11 11-1 24 25 26 30-0 30-1 30-2 41 42 44 50 50-1 51 52 52-1 55 55-1 56 61-1 35".split())
 b.STRANGER=set()
 
 if __name__=='__main__':

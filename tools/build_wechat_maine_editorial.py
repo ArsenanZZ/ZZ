@@ -22,4 +22,4 @@ def render():
  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(d['title'])+'</title><style>'+css+'</style></head><body>'+nav+'<main data-edition="maine-editorial">'+'\n'.join(body)+'</main><script src="/assets/maine-wechat-copy.js?v=20261022-text-numbers" defer></script></body></html>'
 if __name__=='__main__':
  text=render()
- for name in ['run50/wechat/maine-sanford-marathon-editorial.html','run50/wechat-new/maine-sanford-marathon-d-rail.html']:(ROOT/name).write_text(text,encoding='utf-8')
+ for name in ['run50/wechat/maine-sanford-marathon-editorial.html','run50/wechat-new/maine-sanford-marathon-d-rail-classic.html']:(ROOT/name).write_text(text,encoding='utf-8')

@@ -19,9 +19,9 @@ b.DESCRIPTION='新英格兰六连赛第三天，在排球的老家绕着水库�
 b.COVER='https://zhennanzhang.com/assets/run50-cn-final-20261002/Run50-34-Massachusetts-Taller-Footer-Panels.jpg'
 b.HERO_CREDIT='摄影 / Arsenan、Siqi'
 b.OFFICIAL=set()
-b.SIQI=set("15- 21-1 13- 18- 10 22- 22-1 38 37-4 14- 24- 26- 18-1 30- 36- 23- 50 65 68-1 83 87".split())
+b.SIQI=set("15- 21-1 13- 18- 10 22- 22-1 38 37-4 14- 24- 26- 18-1 30- 36- 23- 50 65 68-1 83 87 05 34-1 37-2 73 74-3".split())
 b.STRANGER=set()
-b.UNCREDITED=set("13 16- 34-1 35- 35-1 37-2 27-1 47-1 48 66-1 67 73 74-3 84 85 79".split()) # photographer not recorded in the old article
+b.UNCREDITED=set() # no credit in the old article: Arsenan, except shots he is in that are not selfies (Siqi)
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES
