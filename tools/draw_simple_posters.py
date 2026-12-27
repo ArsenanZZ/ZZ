@@ -3,6 +3,7 @@
 The layout never changes; each state gets its own colours and surface.
   san-antonio    terracotta like dry adobe: the Alamo under a full moon
   west-virginia  layers of cut green paper: one country road through the hills
+  nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
 import io,sys
@@ -15,7 +16,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng(14 if state=='san-antonio' else 13)
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -39,6 +40,27 @@ if state=='san-antonio':
         f+=path(arch(1150,26,322,384),b)
         f+=path(' '.join(rect(x-24,440,x+24,506) for x in(856,1444)),b)
         return o+f'<g transform="translate(1168 740) scale(1.06) translate(-1150 -640)">{f}</g>'+path(' '.join([wave(757,60,620,0,7),wave(768,430,980,2,5),wave(757,980,1540,1,7)]),p)
+elif state=='nashville':
+    BG,INK,PALE=(52,40,112),(26,19,60),(246,232,204);GOLD,ROSE=(240,176,58),(196,54,104);b,k,p,s=map(h,(BG,INK,PALE,GOLD))
+    TITLE=('田纳西',(48,52,672,308),PALE,34);CITY,YEAR,NO=('纳什维尔',(472,814,1062,964),64),'2023','RUN50 12'
+    PANELS=[(ROSE,PALE),(INK,GOLD),(GOLD,INK)];BAND,LINE=INK,GOLD;C=(1190,316)
+    def art():
+        x,y=C
+        o=path(f'M{x} {y+292} C{x-52} {y+292} {x-262} {y-40} {x-236} {y-150} C{x-214} {y-232} {x-90} {y-250} {x} {y-250} C{x+90} {y-250} {x+214} {y-232} {x+236} {y-150} C{x+262} {y-40} {x+52} {y+292} {x} {y+292}Z',s)
+        for i,v in enumerate((26,66,40,104,58,88,34)):o+=f'<rect x="{x-117+i*36}" y="{y-60-v}" width="18" height="{2*v}" rx="9" fill="{b}"/>'
+        o+=path(rect(-20,648,1620,800),k)
+        L=lambda x0,y0,x1,y1,w:f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{p}" stroke-width="{w}"/>'
+        for a0 in(-420,220,860,1500):
+            w=640;ys=lambda q:632-128*(1-((q-a0-w/2)/(w/2))**2)
+            q=np.linspace(a0,a0+w,60);o+='<path d="M'+' L'.join(f'{u:.1f} {ys(u):.1f}' for u in q)+f'" fill="none" stroke="{p}" stroke-width="13"/>'
+            n=np.linspace(a0,a0+w,11)
+            for i in range(1,10):o+=L(n[i],ys(n[i]),n[i],640,7)
+            for i in range(1,9):o+=L(n[i],*( (ys(n[i]),n[i+1],640) if i<5 else (640,n[i+1],ys(n[i+1])) ),4)
+        o+=path(rect(-20,630,1620,650),p)+path(' '.join(rect(v-15,650,v+15,800) for v in(220,860,1500)),p)
+        for i,yy in enumerate((680,702,724,746,768)):
+            q=np.linspace(-20,1620,240);z=yy+(7-i)*np.exp(-((q-x)/210)**2)*np.sin((q-x)/17)
+            o+='<path d="M'+' L'.join(f'{u:.1f} {v:.1f}' for u,v in zip(q,z))+f'" fill="none" stroke="{s}" stroke-width="{2.5+i*.6}"/>'
+        return o
 else:
     BG,INK,PALE=(244,236,206),(16,62,46),(244,236,206);MID,FAR,SUN=(62,122,78),(142,176,112),(242,184,48);b,k,p,m,f_,s=map(h,(BG,INK,PALE,MID,FAR,SUN))
     TITLE=('西弗吉尼亚',(48,52,988,308),INK,30);CITY,YEAR,NO=('亨廷顿',(498,814,1036,964),90),'2023','RUN50 13'
@@ -81,6 +103,9 @@ words(YEAR,EN,(58,816,350,956),PANELS[0][1],22);words(CITY[0],CN,CITY[1],PANELS[
 noise=lambda sx,sy=None:(lambda n:(n-n.mean())/n.std())(cv2.GaussianBlur(rnd.random((H*Q,W*Q)).astype('float32'),(0,0),sx,sigmaY=sy or sx))
 if state=='san-antonio': # dry adobe: blotches, grit and worn ink
     a+=(noise(38)*5+noise(9)*3.5)[...,None];g=noise(1.9);sp=np.clip((g-2.35)*2,0,.75);a=a*(1-sp[...,None])+np.array(PALE)*sp[...,None];a+=(noise(1.2)*4)[...,None]
+elif state=='nashville': # record grooves round the pick, fine press grain
+    yy,xx=np.mgrid[0:782*Q,0:W*Q];r=np.hypot(xx/Q-C[0],yy/Q-C[1]);g=np.sin(r*2*np.pi/7)*3.4+np.sin(r*2*np.pi/61)*2.6
+    g*=.55+.9*np.abs(np.cos(np.arctan2(yy/Q-C[1],xx/Q-C[0])*2+.5))**3;a[:782*Q]+=g[...,None]*1.25;a+=(noise(1.3)*2.4+noise(30)*2)[...,None]
 else: # laid paper: long fibres, clean ink
     a+=(noise(26,.9)*3.2+noise(.9,20)*1.8+noise(1.4)*2.2)[...,None]
 for x0,y0,x1,y1 in((12,12,W-12,17),(12,12,17,983),(W-17,12,W-12,983)):R(x0,y0,x1,y1,LINE)
