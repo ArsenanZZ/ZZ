@@ -3,6 +3,7 @@
 The layout never changes; each state gets its own colours and surface.
   san-antonio    terracotta like dry adobe: the Alamo under a full moon
   west-virginia  layers of cut green paper: one country road through the hills
+  chicago        lake blue in coarse print dots: the Bean under the Hancock tower, four red stars
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
@@ -16,7 +17,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -61,6 +62,28 @@ elif state=='nashville':
             q=np.linspace(-20,1620,240);z=yy+(7-i)*np.exp(-((q-x)/210)**2)*np.sin((q-x)/17)
             o+='<path d="M'+' L'.join(f'{u:.1f} {v:.1f}' for u,v in zip(q,z))+f'" fill="none" stroke="{s}" stroke-width="{2.5+i*.6}"/>'
         return o
+elif state=='chicago':
+    BG,INK,PALE=(126,190,222),(14,36,76),(248,244,232);RED=(204,34,48);b,k,p,r_=map(h,(BG,INK,PALE,RED))
+    TITLE=('伊利诺伊',(48,52,868,308),INK,34);CITY,YEAR,NO=('芝加哥',(498,814,1036,964),90),'2023','RUN50 11'
+    PANELS=[(INK,PALE),(RED,PALE),(PALE,INK)];BAND,LINE=INK,PALE
+    def star(x,y,R):return P(*[(x+(R if i%2==0 else R*.42)*np.sin(i*np.pi/6),y-(R if i%2==0 else R*.42)*np.cos(i*np.pi/6)) for i in range(12)])
+    def art():
+        o=path(' '.join(star(x,412,52) for x in(110,250,390,530)),r_)
+        o+=path(' '.join(rect(x0,y,x1,760) for x0,x1,y in((760,826,560),(832,900,486),(906,960,540),(966,1046,410),(1052,1112,470),(1118,1204,318),(1420,1496,356),(1502,1600,452))),k)
+        o+=path('M1238 760 L1266 210 L1366 210 L1394 760Z',k)+path(rect(1284,92,1291,212)+' '+rect(1341,92,1348,212),k)
+        for i in range(4): # the Hancock's crossed braces
+            y0,y1=226+i*108,226+(i+1)*108;e=lambda y:(1266-28*(y-210)/550+9,1366+28*(y-210)/550-9)
+            (a0,a1),(c0,c1)=e(y0),e(y1);o+=f'<path d="M{a0} {y0} L{c1} {y1} M{a1} {y0} L{c0} {y1} M{c0} {y1} L{c1} {y1}" stroke="{b}" stroke-width="5" fill="none"/>'
+        o+=path(rect(-20,716,1620,800),k)
+        o+=path(rect(800,640,1080,760),k)
+        B='M640 690 C612 540 716 432 900 424 C1096 416 1226 520 1232 656 C1236 726 1186 748 1130 736 C1064 720 1036 646 936 646 C836 646 812 724 746 742 C690 754 648 734 640 690Z'
+        o+=f'<clipPath id="bean"><path d="{B}"/></clipPath>'+path(B,p,f'stroke="{k}" stroke-width="9"')
+        g='';xs=np.linspace(668,1196,19);hs=[30,52,40,78,58,96,70,120,84,150,92,110,64,98,50,76,44,56,30]
+        for x,v in zip(xs,hs):
+            t=(x-932)/300;y=640-62*(1-t*t);g+=f'<g transform="translate({x:.1f} {y:.1f}) rotate({t*26:.1f})">'+path(rect(-12,-v,12,70),k)+'</g>'
+        g+=f'<path d="M640 742 C700 590 820 578 936 578 C1052 578 1170 590 1236 742 L1236 800 L640 800Z" fill="{b}"/><path d="M668 640 C690 520 770 462 880 452" stroke="{b}" stroke-width="13" stroke-linecap="round" fill="none"/>'
+        o+=f'<g clip-path="url(#bean)">{g}</g>'+f'<path d="{B}" fill="none" stroke="{k}" stroke-width="9"/>'
+        return o+path(' '.join([wave(764,60,560,0,6),wave(768,980,1540,1,6)]),b)
 else:
     BG,INK,PALE=(244,236,206),(16,62,46),(244,236,206);MID,FAR,SUN=(62,122,78),(142,176,112),(242,184,48);b,k,p,m,f_,s=map(h,(BG,INK,PALE,MID,FAR,SUN))
     TITLE=('西弗吉尼亚',(48,52,988,308),INK,30);CITY,YEAR,NO=('亨廷顿',(498,814,1036,964),90),'2023','RUN50 13'
@@ -106,6 +129,8 @@ if state=='san-antonio': # dry adobe: blotches, grit and worn ink
 elif state=='nashville': # record grooves round the pick, fine press grain
     yy,xx=np.mgrid[0:782*Q,0:W*Q];r=np.hypot(xx/Q-C[0],yy/Q-C[1]);g=np.sin(r*2*np.pi/7)*3.4+np.sin(r*2*np.pi/61)*2.6
     g*=.55+.9*np.abs(np.cos(np.arctan2(yy/Q-C[1],xx/Q-C[0])*2+.5))**3;a[:782*Q]+=g[...,None]*1.25;a+=(noise(1.3)*2.4+noise(30)*2)[...,None]
+elif state=='chicago': # coarse print dots, denser towards the lake
+    yy,xx=np.mgrid[0:H*Q,0:W*Q];u,v=(xx+yy)/Q/9,(xx-yy)/Q/9;d=np.sin(u*np.pi)*np.sin(v*np.pi);a+=(np.clip(d*3-1.1,-1,1)*(3.2+4.2*yy/(H*Q)))[...,None]+(noise(1.3)*2.2+noise(34)*1.8)[...,None]
 else: # laid paper: long fibres, clean ink
     a+=(noise(26,.9)*3.2+noise(.9,20)*1.8+noise(1.4)*2.2)[...,None]
 for x0,y0,x1,y1 in((12,12,W-12,17),(12,12,17,983),(W-17,12,W-12,983)):R(x0,y0,x1,y1,LINE)
