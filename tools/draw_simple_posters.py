@@ -6,6 +6,7 @@ The layout never changes; each state gets its own colours and surface.
   chicago        lake blue in coarse print dots: the Bean under the Hancock tower, four red stars
   st-joseph      mustard kraft envelope with a postmark: the Pony Express rider under a pale sun
   anchorage      ice white with frost: a black bear under a snow peak, orange sun
+  denver         dusty pink sandstone: seats between the slabs of Red Rocks
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
@@ -19,7 +20,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -114,6 +115,24 @@ elif state=='anchorage':
         o+=path(' '.join(t),h((78,116,142)))+path(P(*zip(q,g),(1660,820),(-20,820)),k)
         c=(np.array(BEAR,float)-(192,250))*1.24+(600,346);d=spline(list(c)+[tuple(c[0])],8)
         return o+path(P(*d),k,f'stroke="{b}" stroke-width="0"')+path(' '.join([wave(764,60,560,0,6),wave(768,980,1540,1,6)]),b)
+elif state=='denver':
+    BG,INK,PALE=(240,196,170),(66,24,44),(255,242,224);RED,MID=(196,70,40),(150,104,140);b,k,p,r_,m=map(h,(BG,INK,PALE,RED,MID))
+    TITLE=('科罗拉多',(48,52,868,308),INK,34);CITY,YEAR,NO=('丹佛',(560,814,974,964),110),'2023','RUN50 8'
+    PANELS=[(RED,PALE),(INK,PALE),(PALE,INK)];BAND,LINE=INK,PALE
+    # Red Rocks: two tilted slabs, rows of seats between them, the Rockies behind
+    def art():
+        o=f'<circle cx="1210" cy="206" r="96" fill="{p}"/>'
+        o+=path(P((330,620),(470,470),(560,520),(700,380),(790,440),(900,330),(1000,420),(1090,360),(1200,470),(1330,400),(1620,560),(1620,800),(330,800)),m)
+        o+=path(' '.join([P((700,380),(790,440),(772,470),(736,446),(700,474),(656,424)),P((900,330),(1000,420),(972,450),(930,418),(896,452),(846,384)),P((1090,360),(1200,470),(1166,478),(1120,440),(1084,462),(1042,394))]),p)
+        o+=path(P((-20,800),(-20,520),(60,440),(150,408),(250,384),(330,352),(392,362),(420,410),(452,520),(500,640),(560,800)),r_)
+        o+=path(P((1060,800),(1120,640),(1176,520),(1236,420),(1312,322),(1420,232),(1510,176),(1566,168),(1620,190),(1620,800)),r_)
+        cut=[((20,560),(170,488),(386,446)),((60,650),(220,572),(436,540)),((120,740),(280,664),(480,640)),((1240,470),(1400,340),(1590,262)),((1190,574),(1380,440),(1610,366)),((1160,680),(1370,552),(1610,480))]
+        for q in cut:
+            s=spline(q);o+=path(ribbon(s,9*np.sin(np.pi*np.linspace(0,1,len(s)))**.5+.5),k)
+        o+=path(P((500,566),(660,592),(810,600),(960,592),(1120,566),(1420,800),(200,800)),k)
+        for i in range(7):
+            y=588+i*30;w=300+i*46;x=np.linspace(-1,1,60);c=np.stack([810+w*x,y+34*(1-x**2)],1);o+=path(ribbon(c,np.full(60,18-0*i)),p if i%2==0 else b)
+        return o+path(P((-20,776),(1620,776),(1620,820),(-20,820)),k)
 else:
     BG,INK,PALE=(244,236,206),(16,62,46),(244,236,206);MID,FAR,SUN=(62,122,78),(142,176,112),(242,184,48);b,k,p,m,f_,s=map(h,(BG,INK,PALE,MID,FAR,SUN))
     TITLE=('西弗吉尼亚',(48,52,988,308),INK,30);CITY,YEAR,NO=('亨廷顿',(498,814,1036,964),90),'2023','RUN50 13'
@@ -165,6 +184,8 @@ elif state=='st-joseph': # kraft paper: short fibres and flecks
     a+=(noise(7,1.1)*2.6+noise(1.1,7)*2.6+noise(30)*2.4+noise(1.2)*2)[...,None];g=noise(2.6,1.2);sp=np.clip((g-2.7)*1.6,0,.5);a=a*(1-sp[...,None])+np.array((120,82,30))*sp[...,None]
 elif state=='anchorage': # frost: long pale scratches and snow specks
     n=noise(1.1,16)+noise(16,1.1);a+=(n*2.2+noise(40)*2.5+noise(1.2)*1.8)[...,None];g=noise(2.2);sp=np.clip((g-2.5)*2,0,.8);a=a*(1-sp[...,None])+np.array(PALE)*sp[...,None]
+elif state=='denver': # sandstone: soft sloping layers and coarse grit
+    n=noise(2,40);n=cv2.warpAffine(n.astype('float32'),cv2.getRotationMatrix2D((n.shape[1]/2,n.shape[0]/2),14,1.4),(n.shape[1],n.shape[0]));a+=(n*3.2+noise(1.3)*4.2+noise(30)*2)[...,None]
 else: # laid paper: long fibres, clean ink
     a+=(noise(26,.9)*3.2+noise(.9,20)*1.8+noise(1.4)*2.2)[...,None]
 for x0,y0,x1,y1 in((12,12,W-12,17),(12,12,17,983),(W-17,12,W-12,983)):R(x0,y0,x1,y1,LINE)

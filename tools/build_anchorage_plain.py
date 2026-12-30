@@ -23,11 +23,12 @@ b.OFFICIAL=set('157 161'.split())
 b.SIQI=set('030 059 100 150 156 164'.split())
 b.STRANGER=set()
 b.UNCREDITED={'090'}
-b.CREDITS={'001':'资料图','129':'志愿者','132':'路边的人','151':'资料图 / Facebook','172':'资料图 / Facebook'}
+b.CREDITS={'001':'资料图','004':'资料图','129':'志愿者','132':'路边的人','151':'资料图 / Facebook','172':'资料图 / Facebook'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}
  for f in sorted((b.ROOT/b.PHOTOS).glob('AK-*.webp')):
   with Image.open(f) as im:found[f.stem[3:]]=[*im.size,f.stat().st_size]
  if found:sizes.write_text(json.dumps(found,separators=(',',':')),'utf8',newline='\n')
+ b.group_credits(found or json.loads(sizes.read_text('utf8')))
  b.build();b.reader()

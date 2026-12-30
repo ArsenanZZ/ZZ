@@ -49,6 +49,16 @@ def image(src,alt,size,lazy=True):
  load=' loading="lazy" decoding="async"' if lazy else ''
  return f'<img src="{src}" alt="{html.escape(alt)}" width="{size[0]}" height="{size[1]}"{load} style="width:100%;height:auto;display:block;">'
 
+def group_credits(keys):
+ """Long pictures such as 010-011-012 take the credit their photos share."""
+ for key in keys:
+  if '-' not in key:continue
+  def who(k):return CREDITS.get(k) or ('OFFICIAL' if k in OFFICIAL else 'SIQI' if k in SIQI else 'STRANGER' if k in STRANGER else 'UNCREDITED' if k in UNCREDITED else '')
+  found={who(k) for k in key.split('-')};assert len(found)==1,(key,found) # one theme, one photographer
+  name=found.pop()
+  if name in('OFFICIAL','SIQI','STRANGER','UNCREDITED'):globals()[name].add(key)
+  elif name:CREDITS[key]=name
+
 def dims(path):
  with Image.open(ROOT/path) as im:return im.size,(ROOT/path).stat().st_size
 
