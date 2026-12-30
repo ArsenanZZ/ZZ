@@ -7,6 +7,7 @@ The layout never changes; each state gets its own colours and surface.
   st-joseph      mustard kraft envelope with a postmark: the Pony Express rider under a pale sun
   anchorage      ice white with frost: a black bear under a snow peak, orange sun
   denver         dusty pink sandstone: seats between the slabs of Red Rocks
+  new-york       black night in a grid of lamps: the Statue of Liberty before a taxi-yellow moon
   san-francisco  fog aqua: an orange Golden Gate tower above rolling fog
   indianapolis   autumn gold: the Monument Circle column, statehouse dome and a chequered line
   honolulu       sunset coral: the rainbow over Diamond Head, sea and a palm
@@ -24,7 +25,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -186,6 +187,43 @@ elif state=='honolulu':
         for ex,ey,cx,cy in((1300,300,1380,270),(1290,420,1370,330),(1360,500,1400,400),(1600,240,1540,250),(1610,380,1560,310),(1470,210,1460,270),(1580,480,1560,400)):
             o+=path(P(*ribbon_pts(((1482,350),(cx,cy),(ex,ey)),44)),k)
         return o
+elif state=='new-york':
+    BG,INK,PALE=(26,28,38),(12,13,20),(250,238,206);TAXI,JADE=(248,190,36),(104,186,158);b,k,p,s_,j=map(h,(BG,INK,PALE,TAXI,JADE))
+    TITLE=('纽约',(48,52,470,308),TAXI,34);CITY,YEAR,NO=('纽约市',(540,814,994,964),90),'2021','RUN50 3'
+    PANELS=[(TAXI,INK),(JADE,INK),(TAXI,INK)];BAND,LINE=INK,PALE
+    def art():
+        o=f'<circle cx="1180" cy="372" r="286" fill="{s_}"/>'
+        # midtown: Chrysler, Empire State, the needle towers, One World Trade
+        B=[(-20,70,600),(76,150,540),(262,330,570),(470,540,520),(546,620,590),(700,770,560),(776,850,620),(1370,1440,600),(1446,1500,540),(1506,1620,580)]
+        o+=path(' '.join(rect(x0,y,x1,800) for x0,x1,y in B),p)
+        o+=path(P((156,800),(156,500),(176,500),(176,450),(190,430),(204,370),(218,430),(232,450),(232,500),(252,500),(252,800)),p)
+        o+=path(P((340,800),(340,520),(360,520),(360,440),(382,440),(382,400),(396,400),(400,330),(404,400),(418,400),(418,440),(440,440),(440,520),(462,520),(462,800)),p)
+        o+=path(P((628,800),(628,470),(655,400),(660,340),(665,400),(692,470),(692,800)),p)
+        g=np.random.default_rng(3)
+        for x0,x1,y in B+[(340,462,530),(156,252,510),(628,692,480)]:
+            for yy in range(y+22,770,30):
+                for xx in range(x0+12,x1-14,20):
+                    if g.random()<.62:o+=path(rect(xx,yy,xx+9,yy+14),b if g.random()<.8 else s_)
+        S=f'stroke="{k}" stroke-width="9" stroke-linejoin="round"';F=f'fill="none" stroke="{k}" stroke-width="7" stroke-linecap="round"'
+        # torch and raised arm
+        o+=path('M968 172 C930 130 958 96 978 44 C1010 84 1032 122 1000 172Z',s_,S)+path(P((934,170),(1036,170),(1022,200),(948,200)),j,S)+path(P((966,200),(1002,200),(998,262),(976,262)),j,S)
+        o+=path('M946 262 C946 240 1022 240 1022 262 L1030 300 L1082 470 L1120 560 L1010 590 C990 500 960 380 950 310Z',j,S)
+        o+=f'<path d="M976 330 C990 400 1010 470 1034 540 M1006 316 C1020 380 1046 450 1074 520" {F}/>'
+        # robe
+        o+=path('M1044 520 C1070 458 1120 440 1180 440 C1262 440 1318 470 1338 540 L1392 820 L972 820 C980 700 1006 600 1044 520Z',j,S)
+        o+=f'<path d="M1100 470 C1090 580 1056 700 1040 800 M1150 520 C1140 620 1116 720 1108 800 M1208 480 C1196 600 1176 700 1174 800 M1096 466 C1140 540 1220 560 1300 500" {F}/>'
+        # tablet on the left arm
+        o+=f'<g transform="rotate(14 1326 600)">'+path(rect(1262,500,1392,690),j,S)+f'<path d="M1288 548 H1366 M1288 580 H1366 M1288 612 H1340" {F}/></g>'
+        o+=path('M1330 520 C1380 580 1398 660 1376 712 L1250 716 C1236 700 1246 676 1270 674 L1320 668Z',j,S)
+        # neck, head, hair, crown
+        o+=path(rect(1146,380,1216,456),j,S)+path('M1112 270 C1108 350 1130 416 1180 420 C1230 416 1252 350 1248 270Z',j,S)
+        o+=path('M1106 262 C1086 320 1094 380 1122 410 C1122 360 1124 320 1132 290Z M1254 262 C1274 320 1266 380 1238 410 C1238 360 1236 320 1228 290Z',j,S)
+        for a in(-66,-44,-22,0,22,44,66):
+            q=np.radians(a);c=np.array([1180,276]);d=np.array([np.sin(q),-np.cos(q)]);n=np.array([d[1],-d[0]]);o+=path(P(c+d*58+n*13,c+d*172,c+d*58-n*13),j,S)
+        o+=path('M1092 280 C1092 180 1268 180 1268 280 L1262 300 C1230 276 1130 276 1098 300Z',j,S)
+        for v in range(-3,4):o+=path(rect(1180+v*21-5,238+abs(v)*3,1180+v*21+5,254+abs(v)*3),k)
+        o+=f'<path d="M1138 318 H1162 M1198 318 H1222 M1180 324 V356 L1190 360 M1164 384 H1198" {F}/>'
+        return o
 elif state=='san-francisco':
     BG,INK,PALE=(122,186,190),(22,48,70),(246,240,224);RED,MID=(214,70,34),(84,150,160);b,k,p,r_,m=map(h,(BG,INK,PALE,RED,MID))
     TITLE=('加州',(48,52,470,308),INK,34);CITY,YEAR,NO=('旧金山',(540,814,994,964),90),'2022','RUN50 4'
@@ -305,6 +343,8 @@ elif state=='atlanta': # peach skin: fine soft fuzz with cloudy patches
     a+=(noise(.8)*5+noise(5)*3+noise(60)*3.2)[...,None]
 elif state=='honolulu': # woven lauhala mat: crossed soft fibres
     a+=(noise(9,.8)*2.6+noise(.8,9)*2.6+noise(1.1)*2+noise(45)*2)[...,None]
+elif state=='new-york': # a lamp grid like the Times Square screens
+    yy,xx=np.mgrid[:a.shape[0],:a.shape[1]];a+=(((np.cos(xx*2*np.pi/6)+np.cos(yy*2*np.pi/6))*3.4)+noise(.8)*3+noise(30)*3)[...,None]
 elif state=='san-francisco': # fog: long soft drifts over a fine salt grain
     a+=(noise(80,6)*4+noise(.8)*4+noise(3,.8)*1.6)[...,None]
 elif state=='indianapolis': # Indiana limestone: fine sand with small shell flecks
