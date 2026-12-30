@@ -7,6 +7,7 @@ The layout never changes; each state gets its own colours and surface.
   st-joseph      mustard kraft envelope with a postmark: the Pony Express rider under a pale sun
   anchorage      ice white with frost: a black bear under a snow peak, orange sun
   denver         dusty pink sandstone: seats between the slabs of Red Rocks
+  atlanta        soft peach-leaf green: the skyline from the bridge, a peach for the sun
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
@@ -20,10 +21,13 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
+def ribbon_pts(q,w):
+    s=spline(q);d=np.gradient(s,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*(w*np.sin(np.pi*np.linspace(0,1,len(s)))**.5+.4)[:,None]/2
+    return [*(s+n),*(s-n)[::-1]]
 def wave(y,x0,x1,p,w):
     xs=np.linspace(x0,x1,80);t=np.linspace(0,1,80);return ribbon(np.stack([xs,y+5*np.sin(xs/46+p)],1),w*(.3+.7*abs(np.sin(xs/210+p)))*np.sin(np.pi*t)**.35+.4)
 def spline(pts,n=40):
@@ -133,6 +137,31 @@ elif state=='denver':
         for i in range(7):
             y=588+i*30;w=300+i*46;x=np.linspace(-1,1,60);c=np.stack([810+w*x,y+34*(1-x**2)],1);o+=path(ribbon(c,np.full(60,18-0*i)),p if i%2==0 else b)
         return o+path(P((-20,776),(1620,776),(1620,820),(-20,820)),k)
+elif state=='atlanta':
+    BG,INK,PALE=(176,200,120),(14,52,42),(248,242,214);RED,MID=(232,96,62),(112,154,84);b,k,p,r_,m=map(h,(BG,INK,PALE,RED,MID))
+    TITLE=('佐治亚',(48,52,672,308),INK,34);CITY,YEAR,NO=('亚特兰大',(498,814,1036,964),90),'2023','RUN50 7'
+    PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
+    # the city seen from the Jackson Street Bridge, a Georgia peach for the sun
+    def art():
+        o=f'<circle cx="1210" cy="286" r="206" fill="{r_}"/>'
+        o+=path(P(*ribbon_pts([(1222,86),(1190,170),(1176,270),(1196,380),(1220,478)],7)),p)
+        o+=path('M1214 96 C1262 10 1366 6 1424 46 C1376 110 1282 128 1214 96Z',k)
+        for x,w,y in((560,92,520),(640,70,440),(842,96,452),(960,64,500),(1330,90,478),(1452,110,526)):o+=path(rect(x,y,x+w,700),m)
+        t=[rect(470,560,560,700),rect(596,500,668,700),rect(1034,430,1108,700),rect(1290,540,1372,700),rect(1396,470,1462,700),rect(1500,560,1590,700)]
+        t+=[P((720,700),(720,372),(744,372),(744,330),(764,330),(776,232),(788,330),(808,330),(808,372),(832,372),(832,700))]
+        t+=[P((886,700),(886,430),(926,392),(966,430),(966,700)),P((1158,700),(1158,330),(1180,330),(1202,286),(1224,330),(1246,330),(1246,700))]
+        o+=path(' '.join(t),k)
+        w=[]
+        for x0,x1,y0 in((738,814,396),(900,952,452),(1050,1092,452),(1174,1230,352),(1410,1448,494),(610,654,524)):
+            for y in range(y0,640,30):w.append(rect(x0,y,x1,y+7))
+        o+=path(' '.join(w),b)
+        o+=path(P((-20,650),(500,626),(1100,626),(1620,656),(1620,820),(-20,820)),k)
+        o+=path(P((250,790),(700,632),(752,632),(620,790)),p)+path(P((1000,790),(874,632),(926,632),(1370,790)),p)
+        for a,c in(((455,790),(728,632)),((1165,790),(898,632))):
+            for i in range(5):
+                u,v=(i/5)**.7,((i+.55)/5)**.7;q=lambda s:(c[0]+(a[0]-c[0])*s,c[1]+(a[1]-c[1])*s);x0,y0=q(u);x1,y1=q(v)
+                o+=path(P((x0-1-4*u,y0),(x0+1+4*u,y0),(x1+1+4*v,y1),(x1-1-4*v,y1)),k)
+        return o
 else:
     BG,INK,PALE=(244,236,206),(16,62,46),(244,236,206);MID,FAR,SUN=(62,122,78),(142,176,112),(242,184,48);b,k,p,m,f_,s=map(h,(BG,INK,PALE,MID,FAR,SUN))
     TITLE=('西弗吉尼亚',(48,52,988,308),INK,30);CITY,YEAR,NO=('亨廷顿',(498,814,1036,964),90),'2023','RUN50 13'
@@ -186,6 +215,8 @@ elif state=='anchorage': # frost: long pale scratches and snow specks
     n=noise(1.1,16)+noise(16,1.1);a+=(n*2.2+noise(40)*2.5+noise(1.2)*1.8)[...,None];g=noise(2.2);sp=np.clip((g-2.5)*2,0,.8);a=a*(1-sp[...,None])+np.array(PALE)*sp[...,None]
 elif state=='denver': # sandstone: soft sloping layers and coarse grit
     n=noise(2,40);n=cv2.warpAffine(n.astype('float32'),cv2.getRotationMatrix2D((n.shape[1]/2,n.shape[0]/2),14,1.4),(n.shape[1],n.shape[0]));a+=(n*3.2+noise(1.3)*4.2+noise(30)*2)[...,None]
+elif state=='atlanta': # peach skin: fine soft fuzz with cloudy patches
+    a+=(noise(.8)*5+noise(5)*3+noise(60)*3.2)[...,None]
 else: # laid paper: long fibres, clean ink
     a+=(noise(26,.9)*3.2+noise(.9,20)*1.8+noise(1.4)*2.2)[...,None]
 for x0,y0,x1,y1 in((12,12,W-12,17),(12,12,17,983),(W-17,12,W-12,983)):R(x0,y0,x1,y1,LINE)
