@@ -7,6 +7,7 @@ The layout never changes; each state gets its own colours and surface.
   st-joseph      mustard kraft envelope with a postmark: the Pony Express rider under a pale sun
   anchorage      ice white with frost: a black bear under a snow peak, orange sun
   denver         dusty pink sandstone: seats between the slabs of Red Rocks
+  honolulu       sunset coral: the rainbow over Diamond Head, sea and a palm
   atlanta        soft peach-leaf green: the skyline from the bridge, a peach for the sun
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
@@ -21,7 +22,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -162,6 +163,27 @@ elif state=='atlanta':
                 u,v=(i/5)**.7,((i+.55)/5)**.7;q=lambda s:(c[0]+(a[0]-c[0])*s,c[1]+(a[1]-c[1])*s);x0,y0=q(u);x1,y1=q(v)
                 o+=path(P((x0-1-4*u,y0),(x0+1+4*u,y0),(x1+1+4*v,y1),(x1-1-4*v,y1)),k)
         return o
+elif state=='honolulu':
+    BG,INK,PALE=(246,150,118),(22,46,88),(255,244,222);RED,MID=(252,206,92),(28,136,146);b,k,p,r_,m=map(h,(BG,INK,PALE,RED,MID))
+    TITLE=('夏威夷',(48,52,672,308),INK,34);CITY,YEAR,NO=('火奴鲁鲁',(498,814,1036,964),90),'2022','RUN50 6'
+    PANELS=[(INK,PALE),(MID,PALE),(INK,PALE)];BAND,LINE=INK,PALE
+    # the rainbow that came instead of a whale, over Diamond Head and the sea
+    def art():
+        o=''
+        def arc(R,w):
+            a=np.linspace(np.pi*1.02,-.02,90);c=np.stack([1100+R*np.cos(a),640-R*np.sin(a)],1);return ribbon(c,np.full(90,w))
+        for R,w,c in((468,42,p),(424,42,r_),(380,42,m)):o+=path(arc(R,w),c)
+        o+=path(P((330,664),(420,622),(520,596),(600,520),(664,470),(720,452),(770,470),(850,440),(920,392),(980,372),(1040,398),(1100,470),(1170,540),(1290,590),(1420,640),(1480,664)),k)
+        for q in(((720,476),(700,560),(640,640)),((850,470),(850,560),(810,640)),((980,404),(970,520),(930,640)),((1070,460),(1090,560),(1090,640)),((1190,576),(1220,620),(1240,648))):o+=path(P(*ribbon_pts(q,9)),b)
+        o+=path(P((-20,650),(1620,650),(1620,820),(-20,820)),m)
+        for y,x0,n in((684,-40,9),(728,40,9),(772,-60,10)):
+            for i in range(n):
+                x=x0+i*190;o+=path(P(*ribbon_pts(((x,y),(x+40,y-16),(x+85,y),(x+130,y-14),(x+165,y)),9)),p)
+        # palm on the right
+        o+=path(P(*ribbon_pts(((1530,800),(1500,640),(1470,500),(1482,360)),46)),k)
+        for ex,ey,cx,cy in((1300,300,1380,270),(1290,420,1370,330),(1360,500,1400,400),(1600,240,1540,250),(1610,380,1560,310),(1470,210,1460,270),(1580,480,1560,400)):
+            o+=path(P(*ribbon_pts(((1482,350),(cx,cy),(ex,ey)),44)),k)
+        return o
 else:
     BG,INK,PALE=(244,236,206),(16,62,46),(244,236,206);MID,FAR,SUN=(62,122,78),(142,176,112),(242,184,48);b,k,p,m,f_,s=map(h,(BG,INK,PALE,MID,FAR,SUN))
     TITLE=('西弗吉尼亚',(48,52,988,308),INK,30);CITY,YEAR,NO=('亨廷顿',(498,814,1036,964),90),'2023','RUN50 13'
@@ -217,6 +239,8 @@ elif state=='denver': # sandstone: soft sloping layers and coarse grit
     n=noise(2,40);n=cv2.warpAffine(n.astype('float32'),cv2.getRotationMatrix2D((n.shape[1]/2,n.shape[0]/2),14,1.4),(n.shape[1],n.shape[0]));a+=(n*3.2+noise(1.3)*4.2+noise(30)*2)[...,None]
 elif state=='atlanta': # peach skin: fine soft fuzz with cloudy patches
     a+=(noise(.8)*5+noise(5)*3+noise(60)*3.2)[...,None]
+elif state=='honolulu': # woven lauhala mat: crossed soft fibres
+    a+=(noise(9,.8)*2.6+noise(.8,9)*2.6+noise(1.1)*2+noise(45)*2)[...,None]
 else: # laid paper: long fibres, clean ink
     a+=(noise(26,.9)*3.2+noise(.9,20)*1.8+noise(1.4)*2.2)[...,None]
 for x0,y0,x1,y1 in((12,12,W-12,17),(12,12,17,983),(W-17,12,W-12,983)):R(x0,y0,x1,y1,LINE)
