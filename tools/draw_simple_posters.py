@@ -7,6 +7,7 @@ The layout never changes; each state gets its own colours and surface.
   st-joseph      mustard kraft envelope with a postmark: the Pony Express rider under a pale sun
   anchorage      ice white with frost: a black bear under a snow peak, orange sun
   denver         dusty pink sandstone: seats between the slabs of Red Rocks
+  indianapolis   autumn gold: the Monument Circle column, statehouse dome and a chequered line
   honolulu       sunset coral: the rainbow over Diamond Head, sea and a palm
   atlanta        soft peach-leaf green: the skyline from the bridge, a peach for the sun
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
@@ -22,7 +23,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -184,6 +185,35 @@ elif state=='honolulu':
         for ex,ey,cx,cy in((1300,300,1380,270),(1290,420,1370,330),(1360,500,1400,400),(1600,240,1540,250),(1610,380,1560,310),(1470,210,1460,270),(1580,480,1560,400)):
             o+=path(P(*ribbon_pts(((1482,350),(cx,cy),(ex,ey)),44)),k)
         return o
+elif state=='indianapolis':
+    BG,INK,PALE=(240,184,62),(38,34,62),(252,242,214);RED,MID=(198,72,42),(218,150,40);b,k,p,r_,m=map(h,(BG,INK,PALE,RED,MID))
+    TITLE=('印第安纳',(48,52,846,300),INK,34);CITY,YEAR,NO=('印第安纳波利斯',(490,826,1044,956),72),'2022','RUN50 5'
+    PANELS=[(RED,PALE),(INK,PALE),(RED,PALE)];BAND,LINE=INK,PALE
+    # the Soldiers and Sailors Monument in autumn, the statehouse dome, a race-track finish line
+    def art():
+        o=''
+        for x,w,y in((40,150,520),(190,90,470),(760,110,470),(884,70,540),(1330,130,440),(1476,150,380)):o+=path(rect(x,y,x+w,712),m)
+        # statehouse
+        o+=path(' '.join([rect(300,600,740,712),rect(430,560,610,602),rect(456,500,584,562),rect(508,372,532,410),rect(517,340,523,376)]),k)
+        o+=path('M446 506 C446 380 594 380 594 506Z',k)
+        o+=path(' '.join([rect(x,620,x+14,696) for x in range(324,730,38)]+[rect(x,516,x+10,556) for x in range(468,576,22)]),b)
+        # monument
+        o+=path(P((1096,560),(1112,214),(1168,214),(1184,560)),p)
+        o+=path(P((1140,214),(1168,214),(1184,560),(1140,560)),r_)
+        o+=path(' '.join([rect(1100,196,1180,216),rect(1114,170,1166,198),rect(1128,144,1152,172)]),k)
+        o+=path(P((1130,146),(1134,92),(1126,70),(1136,48),(1148,50),(1152,72),(1176,40),(1182,46),(1154,92),(1152,146)),k)
+        o+=path(P((1086,330),(1194,330),(1200,352),(1080,352)),k)+path(P((1078,470),(1202,470),(1210,496),(1070,496)),k)
+        o+=path(P((1060,560),(1220,560),(1236,616),(1044,616)),k)+path(P((1010,616),(1270,616),(1290,664),(990,664)),r_)+path(P((950,664),(1330,664),(1360,712),(920,712)),k)
+        o+=path(' '.join(rect(x,524,x+12,552) for x in(1112,1134,1156)),k)
+        # chequered finish line
+        o+=path(rect(-20,712,1620,820),p)
+        o+=path(' '.join(rect(-20+i*44,712+j*36,24+i*44,748+j*36) for j in range(3) for i in range(38) if (i+j)%2),k)
+        # falling leaves
+        def leaf(x,y,s,a,c):
+            q=[(0,-1),(.28,-.5),(.78,-.62),(.6,-.12),(1,.2),(.42,.3),(.3,.72),(.05,.5),(.05,1.05),(-.05,1.05),(-.05,.5),(-.3,.72),(-.42,.3),(-1,.2),(-.6,-.12),(-.78,-.62),(-.28,-.5)]
+            C,S_=np.cos(a),np.sin(a);return path(P(*[(x+s*(u*C-v*S_),y+s*(u*S_+v*C)) for u,v in q]),c)
+        for x,y,s,a,c in((960,150,40,.4,r_),(1330,130,54,-.5,r_),(1476,260,40,.9,p),(1290,320,30,.2,k),(910,360,44,-.8,p),(700,400,34,.6,r_),(240,392,42,-.3,r_),(100,440,30,.8,p),(1010,500,28,1.2,r_),(1420,460,34,-.9,r_),(1540,130,30,.3,k)):o+=leaf(x,y,s,a,c)
+        return o
 else:
     BG,INK,PALE=(244,236,206),(16,62,46),(244,236,206);MID,FAR,SUN=(62,122,78),(142,176,112),(242,184,48);b,k,p,m,f_,s=map(h,(BG,INK,PALE,MID,FAR,SUN))
     TITLE=('西弗吉尼亚',(48,52,988,308),INK,30);CITY,YEAR,NO=('亨廷顿',(498,814,1036,964),90),'2023','RUN50 13'
@@ -241,6 +271,8 @@ elif state=='atlanta': # peach skin: fine soft fuzz with cloudy patches
     a+=(noise(.8)*5+noise(5)*3+noise(60)*3.2)[...,None]
 elif state=='honolulu': # woven lauhala mat: crossed soft fibres
     a+=(noise(9,.8)*2.6+noise(.8,9)*2.6+noise(1.1)*2+noise(45)*2)[...,None]
+elif state=='indianapolis': # Indiana limestone: fine sand with small shell flecks
+    n=noise(2.6);a+=(noise(.7)*4+noise(70)*4)[...,None]-np.clip(n-n.std()*1.9,0,None)[...,None]*9
 else: # laid paper: long fibres, clean ink
     a+=(noise(26,.9)*3.2+noise(.9,20)*1.8+noise(1.4)*2.2)[...,None]
 for x0,y0,x1,y1 in((12,12,W-12,17),(12,12,17,983),(W-17,12,W-12,983)):R(x0,y0,x1,y1,LINE)
