@@ -70,7 +70,7 @@ def badge(s,href,w,h):
     o+='<filter id="hand" color-interpolation-filters="sRGB" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="1" seed="5"/><feDisplacementMap in="SourceGraphic" scale="13" xChannelSelector="R" yChannelSelector="G"/></filter><g filter="url(#hand)">'
     F,sx,z0,sw=CAP;n=0
     for txt,y,z in((a,Y+76,z0),(b,Y+76+z0*.98,z0*.84)):
-        q=1 if len(txt)<5 else .86;step=(z*sx+4)*q
+        q=1 if len(txt)<5 else .86 if len(txt)<6 else .62;step=(z*sx+4)*q
         for i,ch in enumerate(txt):
             n+=1;o+=f'<text transform="translate({X+(i-(len(txt)-1)/2)*step:.1f} {y+(-2,2.5,-1)[n%3]:.1f}) rotate({(-1.6,1.2,.4,-.8)[n%4]}) scale({sx*q:.3f} 1)" text-anchor="middle" fill="#0c0f12" stroke="#0c0f12" stroke-width="{sw}" stroke-linejoin="round" font-size="{z:.1f}" font-family="{F}">{ch}</text>'
     o+='</g>'
@@ -114,7 +114,7 @@ ARROW=r'''(()=>{const R=document.getElementById('route'),L=R.getTotalLength(),NS
  R.parentNode.insertBefore(g,R);})();'''
 def render(s,style=None):
     _,code,num,city,cap,date,ink,path=STATES[s]
-    m=Image.open(ROOT/f'tools/data/{s}-medal.png');k=min(250/m.width,235/m.height);w,h=m.width*k,m.height*k;b=io.BytesIO();m.save(b,'PNG')
+    q=ROOT/f"tools/data/{s}-medal.png";m=Image.open(q if q.exists() else ROOT/f"tools/data/{s}.png");k=min(250/m.width,235/m.height);w,h=m.width*k,m.height*k;b=io.BytesIO();m.save(b,'PNG')
     href='data:image/png;base64,'+base64.b64encode(b.getvalue()).decode();X,Y=1600,862
     art=f'''<path id="route" d="{path}" fill="none"/>
       <image href="{href}" x="{X-w/2:.1f}" y="{Y-h:.1f}" width="{w:.1f}" height="{h:.1f}"/>
