@@ -7,6 +7,7 @@ The layout never changes; each state gets its own colours and surface.
   st-joseph      mustard kraft envelope with a postmark: the Pony Express rider under a pale sun
   anchorage      ice white with frost: a black bear under a snow peak, orange sun
   denver         dusty pink sandstone: seats between the slabs of Red Rocks
+  san-francisco  fog aqua: an orange Golden Gate tower above rolling fog
   indianapolis   autumn gold: the Monument Circle column, statehouse dome and a chequered line
   honolulu       sunset coral: the rainbow over Diamond Head, sea and a palm
   atlanta        soft peach-leaf green: the skyline from the bridge, a peach for the sun
@@ -23,7 +24,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -185,6 +186,39 @@ elif state=='honolulu':
         for ex,ey,cx,cy in((1300,300,1380,270),(1290,420,1370,330),(1360,500,1400,400),(1600,240,1540,250),(1610,380,1560,310),(1470,210,1460,270),(1580,480,1560,400)):
             o+=path(P(*ribbon_pts(((1482,350),(cx,cy),(ex,ey)),44)),k)
         return o
+elif state=='san-francisco':
+    BG,INK,PALE=(122,186,190),(22,48,70),(246,240,224);RED,MID=(214,70,34),(84,150,160);b,k,p,r_,m=map(h,(BG,INK,PALE,RED,MID))
+    TITLE=('加州',(48,52,470,308),INK,34);CITY,YEAR,NO=('旧金山',(540,814,994,964),90),'2022','RUN50 4'
+    PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
+    # the Golden Gate Bridge with Karl the fog rolling underneath
+    def art():
+        o=path(P((-20,560),(120,500),(260,530),(400,470),(540,540),(700,600),(700,820),(-20,820)),m)+path(P((1240,620),(1380,520),(1500,470),(1620,430),(1620,820),(1240,820)),m)
+        T=((560,300,30,58),(1120,70,54,96)) # x, top, leg width, half spread
+        dk=lambda x:604+(x-560)*.05
+        def cable(x0,y0,x1,y1,sag,w):
+            a=np.linspace(0,1,60);q=np.stack([x0+(x1-x0)*a,y0+(y1-y0)*a+sag*4*a*(1-a)],1);return q,path(ribbon(q,np.full(60,w)),r_)
+        for q,c in(cable(600,316,1050,120,176,13),cable(1190,100,1660,450,50,15),cable(520,316,-40,600,28,11)):
+            o+=c
+            for x in np.arange(-10,1620,40):
+                i=np.argmin(abs(q[:,0]-x))
+                if abs(q[i,0]-x)<12 and abs(x-560)>64 and abs(x-1120)>102 and q[i,1]<dk(x)-14:o+=path(rect(x-2.5,q[i,1],x+2.5,dk(x)),r_)
+        o+=path(P((-20,dk(-20)-12),(1620,dk(1620)-18),(1620,dk(1620)+22),(-20,dk(-20)+14)),r_)
+        for x,y,w,s in T:
+            o+=path(' '.join([rect(x-s,y,x-s+w,820),rect(x+s-w,y,x+s,820)]),r_)
+            n=5;H_=dk(x)-y
+            for i in range(n):
+                yy=y+H_*(.04+.225*i);o+=path(rect(x-s,yy,x+s,yy+w*.62),r_)
+            o+=path(' '.join(rect(xx,y-w*.4,xx+w,y+4) for xx in(x-s,x+s-w)),k)
+        # fog banks
+        def bank(y,seed,c,amp,step):
+            g=np.random.default_rng(seed);d=f'M-40 {y}';x=-40
+            while x<1660:
+                w=step*(.8+.6*g.random());d+=f' a{w/2:.0f} {amp*(.8+.5*g.random()):.0f} 0 0 1 {w:.0f} {g.integers(-6,7)*0}';x+=w
+            return path(d+f' L{x:.0f} 840 L-40 840Z',c)
+        o+=bank(668,3,p,52,250)+bank(742,8,b,40,210)
+        for x,y,w in((640,150,190),(740,196,250),(1290,300,230),(1370,346,170),(240,420,210),(170,462,150)):o+=path(f'M{x} {y} L{x+w} {y} A12 12 0 0 1 {x+w} {y+22} L{x} {y+22} A12 12 0 0 1 {x} {y}Z',p)
+        for x,y,s in((820,330,26),(890,290,20),(760,380,18)):o+=path(P(*ribbon_pts(((x-s*1.6,y-s*.5),(x-s*.6,y-s*.55),(x,y),(x+s*.6,y-s*.55),(x+s*1.6,y-s*.5)),7)),k)
+        return o
 elif state=='indianapolis':
     BG,INK,PALE=(240,184,62),(38,34,62),(252,242,214);RED,MID=(198,72,42),(218,150,40);b,k,p,r_,m=map(h,(BG,INK,PALE,RED,MID))
     TITLE=('印第安纳',(48,52,846,300),INK,34);CITY,YEAR,NO=('印第安纳波利斯',(490,826,1044,956),72),'2022','RUN50 5'
@@ -271,6 +305,8 @@ elif state=='atlanta': # peach skin: fine soft fuzz with cloudy patches
     a+=(noise(.8)*5+noise(5)*3+noise(60)*3.2)[...,None]
 elif state=='honolulu': # woven lauhala mat: crossed soft fibres
     a+=(noise(9,.8)*2.6+noise(.8,9)*2.6+noise(1.1)*2+noise(45)*2)[...,None]
+elif state=='san-francisco': # fog: long soft drifts over a fine salt grain
+    a+=(noise(80,6)*4+noise(.8)*4+noise(3,.8)*1.6)[...,None]
 elif state=='indianapolis': # Indiana limestone: fine sand with small shell flecks
     n=noise(2.6);a+=(noise(.7)*4+noise(70)*4)[...,None]-np.clip(n-n.std()*1.9,0,None)[...,None]*9
 else: # laid paper: long fibres, clean ink
