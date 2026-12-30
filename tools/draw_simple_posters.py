@@ -4,6 +4,7 @@ The layout never changes; each state gets its own colours and surface.
   san-antonio    terracotta like dry adobe: the Alamo under a full moon
   west-virginia  layers of cut green paper: one country road through the hills
   chicago        lake blue in coarse print dots: the Bean under the Hancock tower, four red stars
+  st-joseph      mustard kraft envelope with a postmark: the Pony Express rider under a pale sun
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
@@ -17,7 +18,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -84,6 +85,18 @@ elif state=='chicago':
         g+=f'<path d="M640 742 C700 590 820 578 936 578 C1052 578 1170 590 1236 742 L1236 800 L640 800Z" fill="{b}"/><path d="M668 640 C690 520 770 462 880 452" stroke="{b}" stroke-width="13" stroke-linecap="round" fill="none"/>'
         o+=f'<g clip-path="url(#bean)">{g}</g>'+f'<path d="{B}" fill="none" stroke="{k}" stroke-width="9"/>'
         return o+path(' '.join([wave(764,60,560,0,6),wave(768,980,1540,1,6)]),b)
+elif state=='st-joseph':
+    BG,INK,PALE=(232,172,58),(20,58,46),(250,238,206);RED,MID=(176,38,44),(204,140,34);b,k,p,r_,m=map(h,(BG,INK,PALE,RED,MID))
+    TITLE=('密苏里',(48,52,672,308),INK,34);CITY,YEAR,NO=('圣约瑟夫',(472,814,1062,964),64),'2023','RUN50 10'
+    PANELS=[(RED,PALE),(INK,PALE),(PALE,INK)];BAND,LINE=INK,PALE
+    HORSE=open(__file__.replace('draw_simple_posters.py','data/st-joseph-horse.txt')).read() # outline of the city's statue, from the author's photo
+    def art():
+        o=f'<circle cx="1176" cy="396" r="296" fill="{p}"/>';q=np.linspace(-20,1640,300)
+        for i in range(5): # cancellation lines of a postmark
+            y=430+i*46;z=np.linspace(-20,820,160);o+='<path d="M'+' L'.join(f'{u:.1f} {y+11*np.sin(u/38):.1f}' for u in z)+f'" fill="none" stroke="{m}" stroke-width="9" stroke-linecap="round"/>'
+        g=728-26*np.sin((q-250)/330);o+=path(P(*zip(q,g),(1660,820),(-20,820)),k)
+        o+=f'<g transform="translate(694 158)"><path d="{HORSE}" fill="{k}" fill-rule="evenodd"/><path d="M424 176 C392 196 376 226 372 256 C366 292 350 316 326 338 M414 250 L502 250 L500 322 L408 312Z" fill="none" stroke="{b}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g>'
+        return o+path(' '.join([wave(764,60,560,0,6),wave(768,980,1540,1,6)]),b)
 else:
     BG,INK,PALE=(244,236,206),(16,62,46),(244,236,206);MID,FAR,SUN=(62,122,78),(142,176,112),(242,184,48);b,k,p,m,f_,s=map(h,(BG,INK,PALE,MID,FAR,SUN))
     TITLE=('西弗吉尼亚',(48,52,988,308),INK,30);CITY,YEAR,NO=('亨廷顿',(498,814,1036,964),90),'2023','RUN50 13'
@@ -131,6 +144,8 @@ elif state=='nashville': # record grooves round the pick, fine press grain
     g*=.55+.9*np.abs(np.cos(np.arctan2(yy/Q-C[1],xx/Q-C[0])*2+.5))**3;a[:782*Q]+=g[...,None]*1.25;a+=(noise(1.3)*2.4+noise(30)*2)[...,None]
 elif state=='chicago': # coarse print dots, denser towards the lake
     yy,xx=np.mgrid[0:H*Q,0:W*Q];u,v=(xx+yy)/Q/9,(xx-yy)/Q/9;d=np.sin(u*np.pi)*np.sin(v*np.pi);a+=(np.clip(d*3-1.1,-1,1)*(3.2+4.2*yy/(H*Q)))[...,None]+(noise(1.3)*2.2+noise(34)*1.8)[...,None]
+elif state=='st-joseph': # kraft paper: short fibres and flecks
+    a+=(noise(7,1.1)*2.6+noise(1.1,7)*2.6+noise(30)*2.4+noise(1.2)*2)[...,None];g=noise(2.6,1.2);sp=np.clip((g-2.7)*1.6,0,.5);a=a*(1-sp[...,None])+np.array((120,82,30))*sp[...,None]
 else: # laid paper: long fibres, clean ink
     a+=(noise(26,.9)*3.2+noise(.9,20)*1.8+noise(1.4)*2.2)[...,None]
 for x0,y0,x1,y1 in((12,12,W-12,17),(12,12,17,983),(W-17,12,W-12,983)):R(x0,y0,x1,y1,LINE)
