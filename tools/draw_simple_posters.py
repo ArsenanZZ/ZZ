@@ -5,6 +5,7 @@ The layout never changes; each state gets its own colours and surface.
   west-virginia  layers of cut green paper: one country road through the hills
   chicago        lake blue in coarse print dots: the Bean under the Hancock tower, four red stars
   st-joseph      mustard kraft envelope with a postmark: the Pony Express rider under a pale sun
+  anchorage      ice white with frost: a black bear under a snow peak, orange sun
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
@@ -18,7 +19,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -97,6 +98,22 @@ elif state=='st-joseph':
         g=728-26*np.sin((q-250)/330);o+=path(P(*zip(q,g),(1660,820),(-20,820)),k)
         o+=f'<g transform="translate(694 158)"><path d="{HORSE}" fill="{k}" fill-rule="evenodd"/><path d="M424 176 C392 196 376 226 372 256 C366 292 350 316 326 338 M414 250 L502 250 L500 322 L408 312Z" fill="none" stroke="{b}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g>'
         return o+path(' '.join([wave(764,60,560,0,6),wave(768,980,1540,1,6)]),b)
+elif state=='anchorage':
+    BG,INK,PALE=(214,228,234),(18,38,64),(250,251,248);RED,MID=(234,104,28),(150,182,200);b,k,p,r_,m=map(h,(BG,INK,PALE,RED,MID))
+    TITLE=('阿拉斯加',(48,52,868,308),INK,34);CITY,YEAR,NO=('安克雷奇',(498,814,1036,964),90),'2023','RUN50 9'
+    PANELS=[(RED,PALE),(INK,PALE),(PALE,INK)];BAND,LINE=INK,PALE
+    # black bear crossing the race trail, traced from the photo in the article
+    BEAR=[(196,486),(226,462),(246,404),(268,342),(300,296),(350,262),(430,250),(510,254),(580,268),(640,286),(660,282),(676,262),(694,280),(700,306),(722,342),(738,376),(738,402),(722,412),(700,406),(672,390),(640,384),(606,390),(586,410),(572,450),(560,494),(566,520),(592,532),(586,546),(540,546),(492,536),(486,522),(506,510),(504,482),(484,444),(452,436),(424,446),(416,474),(428,500),(456,506),(458,520),(436,530),(404,524),(388,500),(380,468),(352,450),(318,446),(284,466),(244,486),(226,504),(260,518),(258,530),(206,530),(192,508)]
+    def art():
+        o=f'<circle cx="1392" cy="214" r="92" fill="{r_}"/>'
+        o+=path(P((560,760),(700,604),(790,536),(850,560),(960,408),(1020,346),(1066,276),(1120,196),(1168,128),(1196,112),(1236,166),(1290,252),(1336,300),(1384,392),(1440,430),(1510,520),(1660,640),(1660,800),(560,800)),p)
+        o+=path(' '.join([P((1196,112),(1236,166),(1290,252),(1336,300),(1384,392),(1440,430),(1510,520),(1660,640),(1660,800),(1330,800),(1300,640),(1262,560),(1284,470),(1230,392),(1246,300),(1200,230),(1210,170)),P((1020,346),(1062,420),(1040,500),(1104,590),(1090,680),(950,760),(1000,640),(970,560),(1004,460)),P((790,536),(850,560),(838,620),(880,690),(800,760),(770,660),(800,600))]),m)
+        q=np.linspace(-20,1640,300);g=690-22*np.sin((q-300)/360);t=[]
+        for x in np.arange(-10,1640,52):
+            z=np.interp(x,q,g)+10;v=54+44*abs(np.sin(x*1.7));t.append(P((x-22,z),(x-12,z-v*.4),(x-15,z-v*.4),(x,z-v),(x+15,z-v*.4),(x+12,z-v*.4),(x+22,z)))
+        o+=path(' '.join(t),h((78,116,142)))+path(P(*zip(q,g),(1660,820),(-20,820)),k)
+        c=(np.array(BEAR,float)-(192,250))*1.24+(600,346);d=spline(list(c)+[tuple(c[0])],8)
+        return o+path(P(*d),k,f'stroke="{b}" stroke-width="0"')+path(' '.join([wave(764,60,560,0,6),wave(768,980,1540,1,6)]),b)
 else:
     BG,INK,PALE=(244,236,206),(16,62,46),(244,236,206);MID,FAR,SUN=(62,122,78),(142,176,112),(242,184,48);b,k,p,m,f_,s=map(h,(BG,INK,PALE,MID,FAR,SUN))
     TITLE=('西弗吉尼亚',(48,52,988,308),INK,30);CITY,YEAR,NO=('亨廷顿',(498,814,1036,964),90),'2023','RUN50 13'
@@ -146,6 +163,8 @@ elif state=='chicago': # coarse print dots, denser towards the lake
     yy,xx=np.mgrid[0:H*Q,0:W*Q];u,v=(xx+yy)/Q/9,(xx-yy)/Q/9;d=np.sin(u*np.pi)*np.sin(v*np.pi);a+=(np.clip(d*3-1.1,-1,1)*(3.2+4.2*yy/(H*Q)))[...,None]+(noise(1.3)*2.2+noise(34)*1.8)[...,None]
 elif state=='st-joseph': # kraft paper: short fibres and flecks
     a+=(noise(7,1.1)*2.6+noise(1.1,7)*2.6+noise(30)*2.4+noise(1.2)*2)[...,None];g=noise(2.6,1.2);sp=np.clip((g-2.7)*1.6,0,.5);a=a*(1-sp[...,None])+np.array((120,82,30))*sp[...,None]
+elif state=='anchorage': # frost: long pale scratches and snow specks
+    n=noise(1.1,16)+noise(16,1.1);a+=(n*2.2+noise(40)*2.5+noise(1.2)*1.8)[...,None];g=noise(2.2);sp=np.clip((g-2.5)*2,0,.8);a=a*(1-sp[...,None])+np.array(PALE)*sp[...,None]
 else: # laid paper: long fibres, clean ink
     a+=(noise(26,.9)*3.2+noise(.9,20)*1.8+noise(1.4)*2.2)[...,None]
 for x0,y0,x1,y1 in((12,12,W-12,17),(12,12,17,983),(W-17,12,W-12,983)):R(x0,y0,x1,y1,LINE)
