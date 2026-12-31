@@ -7,6 +7,7 @@ The layout never changes; each state gets its own colours and surface.
   st-joseph      mustard kraft envelope with a postmark: the Pony Express rider under a pale sun
   anchorage      ice white with frost: a black bear under a snow peak, orange sun
   denver         dusty pink sandstone: seats between the slabs of Red Rocks
+  cleveland      steel grey, brushed like metal: an orange guitar standing up out of the lakefront skyline
   new-york       black night in a grid of lamps: the Statue of Liberty before a taxi-yellow moon
   san-francisco  fog aqua: an orange Golden Gate tower above rolling fog
   indianapolis   autumn gold: the Monument Circle column, statehouse dome and a chequered line
@@ -25,7 +26,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -187,6 +188,26 @@ elif state=='honolulu':
         for ex,ey,cx,cy in((1300,300,1380,270),(1290,420,1370,330),(1360,500,1400,400),(1600,240,1540,250),(1610,380,1560,310),(1470,210,1460,270),(1580,480,1560,400)):
             o+=path(P(*ribbon_pts(((1482,350),(cx,cy),(ex,ey)),44)),k)
         return o
+elif state=='cleveland':
+    BG,INK,PALE=(164,176,186),(24,32,50),(242,240,230);AMP,STEEL=(238,106,28),(112,128,146);b,k,p,s_,m=map(h,(BG,INK,PALE,AMP,STEEL))
+    TITLE=('俄亥俄',(48,52,672,308),INK,34);CITY,YEAR,NO=('克利夫兰',(472,814,1062,964),64),'2021','RUN50 2'
+    PANELS=[(INK,PALE),(AMP,INK),(INK,PALE)];BAND,LINE=INK,PALE
+    def art():
+        S=f'stroke="{k}" stroke-width="12" stroke-linejoin="round"';o=''
+        # the guitar: neck up to the right, body behind the towers
+        g=path('M-26 20 H26 V-520 H-26Z',k)+''.join(path(rect(-26,-90-i*46,26,-84-i*46),p) for i in range(9))
+        g+=path('M-30 -516 C-46 -560 -40 -640 -18 -690 C10 -720 52 -706 44 -668 C36 -640 44 -600 34 -516Z',s_,S)+''.join(f'<circle cx="{-50+i*1.5}" cy="{-560-i*26}" r="10" fill="{k}"/>' for i in range(5))
+        g+=path('M-34 -60 C-60 -150 -150 -150 -170 -70 C-182 -10 -132 30 -150 96 C-190 190 -120 300 0 300 C120 300 196 196 152 96 C132 34 178 0 164 -56 C146 -132 70 -120 34 -56 L34 -20 H-34Z',s_,S)
+        g+=path('M-40 -10 C-90 10 -90 80 -104 130 C-100 190 -30 180 20 196 C90 204 110 150 96 100 C70 60 70 10 44 -10Z',p,S)
+        g+=''.join(path(rect(-46,y,46,y+22),k) for y in(20,78,136))+path(rect(-52,196,52,226),k)+''.join(f'<path d="M{x} -500 V205" stroke="{k if abs(x)>99 else m}" stroke-width="3"/>' for x in(-15,-5,5,15))
+        g+=''.join(f'<circle cx="{x}" cy="{y}" r="14" fill="{k}"/>' for x,y in((92,170),(104,214)))
+        o+=f'<g transform="translate(1076 512) rotate(28) scale(.76)">{g}</g>'
+        # lakefront: Key Tower, Terminal Tower, the glass pyramid of the Rock Hall
+        o+=path(P((-20,800),(-20,640),(70,640),(70,590),(150,590),(150,660),(214,660),(214,470),(236,440),(262,380),(268,330),(274,380),(300,440),(322,470),(322,660),(392,660),(392,610),(476,610),(476,690),(560,690),(560,560),(578,560),(578,500),(592,500),(600,440),(606,392),(612,440),(620,500),(634,500),(634,560),(652,560),(652,680),(740,680),(740,630),(836,630),(836,700),(1620,700),(1620,800)),k)
+        o+=path(P((1240,704),(1400,470),(1560,704)),p,S)+f'<path d="M1400 470 L1400 700 M1294 625 H1506 M1347 548 H1453 M1347 548 L1455 700 M1453 548 L1345 700 M1294 625 L1345 700 M1506 625 L1455 700" fill="none" stroke="{k}" stroke-width="6"/>'
+        for x0,x1,y0 in((232,306,490),(572,642,580),(90,136,612),(410,462,632)):
+            for yy in range(y0,770,30):o+=''.join(path(rect(xx,yy,xx+8,yy+14),s_ if (xx*7+yy*3)%5==0 else p) for xx in range(x0,x1,20))
+        return o+path(' '.join(wave(y,x0,x1,q,6) for y,x0,x1,q in((736,860,1240,1),(752,1180,1580,4),(764,820,1100,2))),p)
 elif state=='new-york':
     BG,INK,PALE=(26,28,38),(12,13,20),(250,238,206);TAXI,JADE=(248,190,36),(104,186,158);b,k,p,s_,j=map(h,(BG,INK,PALE,TAXI,JADE))
     TITLE=('纽约',(48,52,470,308),TAXI,34);CITY,YEAR,NO=('纽约市',(540,814,994,964),90),'2021','RUN50 3'
@@ -343,6 +364,8 @@ elif state=='atlanta': # peach skin: fine soft fuzz with cloudy patches
     a+=(noise(.8)*5+noise(5)*3+noise(60)*3.2)[...,None]
 elif state=='honolulu': # woven lauhala mat: crossed soft fibres
     a+=(noise(9,.8)*2.6+noise(.8,9)*2.6+noise(1.1)*2+noise(45)*2)[...,None]
+elif state=='cleveland': # brushed steel: long level scratches
+    a+=(noise(60,.7)*4.6+noise(9,.7)*2.2+noise(45)*2.2)[...,None]
 elif state=='new-york': # a lamp grid like the Times Square screens
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]];a+=(((np.cos(xx*2*np.pi/6)+np.cos(yy*2*np.pi/6))*3.4)+noise(.8)*3+noise(30)*3)[...,None]
 elif state=='san-francisco': # fog: long soft drifts over a fine salt grain
