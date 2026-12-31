@@ -8,6 +8,7 @@ The layout never changes; each state gets its own colours and surface.
   anchorage      ice white with frost: a black bear under a snow peak, orange sun
   denver         dusty pink sandstone: seats between the slabs of Red Rocks
   cleveland      steel grey, brushed like metal: an orange guitar standing up out of the lakefront skyline
+  louisville     bourbon-orange oak: a thoroughbred at the white plank fence
   new-york       black night in a grid of lamps: the Statue of Liberty before a taxi-yellow moon
   san-francisco  fog aqua: an orange Golden Gate tower above rolling fog
   indianapolis   autumn gold: the Monument Circle column, statehouse dome and a chequered line
@@ -26,7 +27,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"louisville":27}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -187,6 +188,25 @@ elif state=='honolulu':
         o+=path(P(*ribbon_pts(((1530,800),(1500,640),(1470,500),(1482,360)),46)),k)
         for ex,ey,cx,cy in((1300,300,1380,270),(1290,420,1370,330),(1360,500,1400,400),(1600,240,1540,250),(1610,380,1560,310),(1470,210,1460,270),(1580,480,1560,400)):
             o+=path(P(*ribbon_pts(((1482,350),(cx,cy),(ex,ey)),44)),k)
+        return o
+elif state=='louisville':
+    BG,INK,PALE=(206,98,44),(48,24,26),(252,236,204);GRASS,MANE=(44,112,96),(120,52,34);b,k,p,s_,m=map(h,(BG,INK,PALE,GRASS,MANE))
+    TITLE=('肯塔基',(48,52,672,308),PALE,34);CITY,YEAR,NO=('路易斯维尔',(446,824,1088,954),40),'2020','RUN50 1'
+    PANELS=[(INK,PALE),(GRASS,PALE),(INK,PALE)];BAND,LINE=INK,PALE
+    # a thoroughbred looking over the white plank fence of a horse farm
+    def art():
+        o=path('M-20 610 C260 520 560 560 820 600 C1100 640 1360 560 1620 590 L1620 820 L-20 820Z',s_)
+        o+=path(P((250,590),(250,500),(300,452),(350,500),(350,590)),p)+path(P((236,508),(300,440),(364,508),(350,518),(300,464),(250,518)),k)+path(rect(284,536,316,590),k)
+        # neck and head, facing left
+        o+=path('M1600 830 L960 830 C972 742 996 652 1010 572 C1016 520 1000 486 974 470 C930 486 878 500 832 512 C790 524 752 518 742 488 C734 462 744 438 764 420 C812 372 862 312 906 248 C926 216 950 190 984 172 L996 92 C1024 108 1042 132 1046 160 L1066 96 C1092 118 1100 148 1094 184 C1200 212 1300 300 1372 430 C1440 550 1540 700 1600 830Z',k)
+        o+=path('M1088 176 C1190 180 1300 262 1384 396 C1452 506 1548 640 1640 760 L1640 830 L1590 830 C1530 706 1448 584 1366 452 C1290 330 1200 234 1080 212Z',m)
+        o+=path('M1000 156 C980 186 958 214 950 262 C976 244 1004 226 1032 196Z',m)
+        o+=path('M984 172 C960 188 944 206 930 230 C900 290 842 360 790 420 C834 396 900 330 946 262 C966 232 980 206 984 172Z',p)
+        o+=f'<circle cx="964" cy="296" r="15" fill="{p}"/><circle cx="960" cy="297" r="7" fill="{k}"/>'+path('M768 452 C778 442 792 444 794 456 C788 466 774 466 768 452Z',b)
+        B_=f'fill="none" stroke="{s_}" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"'
+        o+=f'<path d="M838 338 L896 492 M1064 204 C1060 300 1040 400 986 458 M838 338 L1030 372" {B_}/><circle cx="1026" cy="372" r="17" fill="{p}"/><circle cx="894" cy="486" r="17" fill="{p}"/>'
+        for y in(652,728):o+=path(rect(-20,y,1620,y+34),p)
+        for x in(60,430,800,1170,1540):o+=path(P((x-22,820),(x-22,616),(x,596),(x+22,616),(x+22,820)),p)
         return o
 elif state=='cleveland':
     BG,INK,PALE=(164,176,186),(24,32,50),(242,240,230);AMP,STEEL=(238,106,28),(112,128,146);b,k,p,s_,m=map(h,(BG,INK,PALE,AMP,STEEL))
@@ -364,6 +384,8 @@ elif state=='atlanta': # peach skin: fine soft fuzz with cloudy patches
     a+=(noise(.8)*5+noise(5)*3+noise(60)*3.2)[...,None]
 elif state=='honolulu': # woven lauhala mat: crossed soft fibres
     a+=(noise(9,.8)*2.6+noise(.8,9)*2.6+noise(1.1)*2+noise(45)*2)[...,None]
+elif state=='louisville': # oak barrel: broad upright grain, darker rings
+    a+=(noise(1.4,60)*4+noise(12,90)*3+noise(1)*2.4)[...,None]
 elif state=='cleveland': # brushed steel: long level scratches
     a+=(noise(60,.7)*4.6+noise(9,.7)*2.2+noise(45)*2.2)[...,None]
 elif state=='new-york': # a lamp grid like the Times Square screens
