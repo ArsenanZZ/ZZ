@@ -8,6 +8,12 @@ The layout never changes; each state gets its own colours and surface.
   anchorage      ice white with frost: a black bear under a snow peak, orange sun
   denver         dusty pink sandstone: seats between the slabs of Red Rocks
   cleveland      steel grey, brushed like metal: an orange guitar standing up out of the lakefront skyline
+  delaware       dusk purple with plank grain: the boardwalk bending through the marsh
+  connecticut    cream leather: Harkness Tower, a basketball sun, the ducks by the greenway
+  massachusetts  cobalt rag paper: the first volleyball over a Holyoke mill
+  minnesota      northern night: a wolf at the moon under green lights
+  rhode-island   sea blue sailcloth: one leaning sailboat
+  atlantic-city  card-table green: the pier wheel and Lucy the elephant
   louisville     bourbon-orange oak: a thoroughbred at the white plank fence
   new-york       black night in a grid of lamps: the Statue of Liberty before a taxi-yellow moon
   san-francisco  fog aqua: an orange Golden Gate tower above rolling fog
@@ -27,7 +33,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"louisville":27}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -188,6 +194,108 @@ elif state=='honolulu':
         o+=path(P(*ribbon_pts(((1530,800),(1500,640),(1470,500),(1482,360)),46)),k)
         for ex,ey,cx,cy in((1300,300,1380,270),(1290,420,1370,330),(1360,500,1400,400),(1600,240,1540,250),(1610,380,1560,310),(1470,210,1460,270),(1580,480,1560,400)):
             o+=path(P(*ribbon_pts(((1482,350),(cx,cy),(ex,ey)),44)),k)
+        return o
+elif state=='delaware':
+    BG,INK,PALE=(116,52,104),(44,20,58),(252,232,204);SUN,MARSH=(248,160,56),(34,104,102);b,k,p,s_,m=map(h,(BG,INK,PALE,SUN,MARSH))
+    TITLE=('特拉华',(48,52,672,308),PALE,34);CITY,YEAR,NO=('威尔明顿',(446,814,1088,964),50),'2026','RUN50 30'
+    PANELS=[(INK,PALE),(SUN,INK),(INK,PALE)];BAND,LINE=INK,PALE
+    # the boardwalk that bends through the Christina marsh, low sun
+    def art():
+        o=f'<circle cx="1180" cy="420" r="196" fill="{s_}"/>'
+        o+=path(P((-20,470),(300,452),(760,470),(1100,456),(1620,474),(1620,820),(-20,820)),k)+path(P((-20,500),(1620,500),(1620,820),(-20,820)),m)
+        o+=path(' '.join(wave(y,x0,x1,q,7) for y,x0,x1,q in((540,900,1330,0),(570,1080,1560,2),(530,40,420,1),(600,1260,1590,4))),s_)
+        c=np.array(spline([(1130,498),(1010,520),(900,556),(960,606),(1040,650),(900,720),(560,830)]));n=len(c);w=np.linspace(0,1,n)**1.7*330+16
+        L=np.stack([c[:,0]-w/2,c[:,1]],1);R_=np.stack([c[:,0]+w/2,c[:,1]],1);o+=path(P(*L,*R_[::-1]),p)
+        i=4;st=3.2
+        while i<n-2:
+            j=int(i);t=1.2+w[j]/34;o+=path(P((L[j][0],L[j][1]-t/2),(R_[j][0],R_[j][1]-t/2),(R_[j][0],R_[j][1]+t/2),(L[j][0],L[j][1]+t/2)),k);i+=st+w[j]/42
+        for x,y,H_,q in((90,800,250,-.1),(150,800,320,.05),(215,800,230,.16),(290,800,170,-.05),(1370,800,270,.08),(1435,800,350,-.06),(1500,800,240,.12),(1560,800,300,-.12)):
+            tx,ty=x+H_*q,y-H_;o+=path(P(*ribbon_pts(((x,y),(x+H_*q*.4,y-H_*.5),(tx,ty)),11)),k)+path(P(*ribbon_pts(((tx-3*q,ty+80),(tx,ty+30),(tx+4*q,ty-34)),26)),k)
+            o+=path(P(*ribbon_pts(((x,y),(x+34,y-H_*.35),(x+78,y-H_*.42)),13)),k)
+        return o
+elif state=='connecticut':
+    BG,INK,PALE=(244,226,184),(28,44,84),(250,240,214);ORG,DUCK=(230,104,44),(250,190,44);b,k,p,o_,y_=map(h,(BG,INK,PALE,ORG,DUCK))
+    TITLE=('康涅狄格',(48,52,868,308),INK,34);CITY,YEAR,NO=('辛斯伯里',(446,814,1088,964),50),'2026','RUN50 32'
+    PANELS=[(INK,PALE),(ORG,PALE),(INK,PALE)];BAND,LINE=INK,PALE
+    # Harkness Tower, a basketball for the sun, and the ducks beside the greenway
+    def art():
+        x,y,r=1290,330,218;o=f'<circle cx="{x}" cy="{y}" r="{r}" fill="{o_}"/><g fill="none" stroke="{k}" stroke-width="11"><path d="M{x-r} {y} H{x+r} M{x} {y-r} V{y+r} M{x-154} {y-154} C{x-60} {y-70} {x-60} {y+70} {x-154} {y+154} M{x+154} {y-154} C{x+60} {y-70} {x+60} {y+70} {x+154} {y+154}"/></g>'
+        for cx,cy,q in((60,700,120),(210,690,96),(360,710,104),(520,700,110),(690,716,92),(960,716,92),(1110,700,110),(1270,716,100),(1420,700,112),(1560,704,118)):o+=f'<circle cx="{cx}" cy="{cy}" r="{q}" fill="{k}"/>'
+        T=972;o+=path(P((T-74,800),(T-74,470),(T-60,470),(T-60,380),(T-44,380),(T-44,322),(T-26,322),(T-26,268),(T+26,268),(T+26,322),(T+44,322),(T+44,380),(T+60,380),(T+60,470),(T+74,470),(T+74,800)),k)
+        for d,yt,yb,w in((-67,424,480,9),(67,424,480,9),(-52,340,390,8),(52,340,390,8),(-35,286,330,7),(35,286,330,7),(-20,236,276,6),(20,236,276,6),(0,214,276,8)):o+=path(P((T+d-w,yb),(T+d,yt),(T+d+w,yb)),k)
+        for q in(-22,22):o+=path(arch(T+q,10,410,520),b)
+        o+=path(arch(T,9,300,352),b)+path(' '.join(arch(T+q,12,580,650) for q in(-34,0,34)),b)
+        o+=path(P((-20,742),(1620,742),(1620,820),(-20,820)),h((62,128,92)))
+        def duck(x,y,z):
+            return f'<g transform="translate({x} {y}) scale({z})"><path d="M-78 -8 C-84 -40 -60 -34 -40 -36 C-10 -40 6 -44 14 -62 C-2 -104 28 -132 58 -124 C84 -118 92 -92 84 -72 C78 -58 84 -48 88 -30 C94 10 60 34 10 34 C-44 34 -72 22 -78 -8Z" fill="{y_}" stroke="{k}" stroke-width="9" stroke-linejoin="round"/><path d="M84 -92 L118 -82 L86 -70Z" fill="{o_}" stroke="{k}" stroke-width="8" stroke-linejoin="round"/><circle cx="60" cy="-94" r="7.5" fill="{k}"/><path d="M-36 -6 C-20 14 14 14 30 -10" fill="none" stroke="{k}" stroke-width="8" stroke-linecap="round"/></g>'
+        return o+duck(300,724,1.22)+duck(520,736,.92)+duck(690,742,.72)
+elif state=='massachusetts':
+    BG,INK,PALE=(38,84,190),(16,24,66),(248,242,226);BRICK=(206,72,54);b,k,p,r_=map(h,(BG,INK,PALE,BRICK))
+    TITLE=('马萨诸塞',(48,52,868,308),PALE,34);CITY,YEAR,NO=('霍利奥克',(446,814,1088,964),50),'2026','RUN50 34'
+    PANELS=[(INK,PALE),(BRICK,PALE),(INK,PALE)];BAND,LINE=INK,PALE
+    # the first volleyball, over a Holyoke paper mill and its canal
+    def art():
+        x,y,r=1250,336,226;S=f'fill="none" stroke="{k}" stroke-width="10" stroke-linecap="round"';o=f'<circle cx="{x}" cy="{y}" r="{r}" fill="{p}"/>'
+        g=''
+        for a in(0,120,240):
+            g+=f'<g transform="rotate({a} {x} {y})"><path d="M{x} {y} C{x+30} {y-90} {x+20} {y-170} {x-30} {y-224}" {S}/><path d="M{x+20} {y-62} C{x+90} {y-90} {x+150} {y-80} {x+212} {y-34}" {S}/><path d="M{x+24} {y-128} C{x+90} {y-160} {x+130} {y-156} {x+172} {y-140}" {S}/></g>'
+        o+=g
+        o+=path(P((-20,560),(560,560),(560,500),(700,500),(700,560),(1620,560),(1620,820),(-20,820)),r_)
+        o+=path(P((150,800),(162,330),(218,330),(230,800)),r_)+path(rect(152,322,228,344),k)+path(rect(156,372,224,384),p)
+        o+=path(rect(-20,548,1620,564),k)+path(rect(548,486,712,504),k)+path(P((590,486),(630,440),(670,486)),k)
+        for yy in(596,664):o+=path(' '.join(arch(q,17,yy,yy+40) for q in range(30,1600,74) if not 140<q<240),k)
+        o+=path(P((-20,728),(1620,728),(1620,820),(-20,820)),k)+path(' '.join(wave(yy,x0,x1,q,6) for yy,x0,x1,q in((746,60,640,0),(758,520,1120,2),(746,1040,1560,4))),p)
+        return o
+elif state=='minnesota':
+    BG,INK,PALE=(18,58,70),(8,20,34),(236,240,214);GRN,MINT=(86,196,128),(172,226,150);b,k,p,g_,m=map(h,(BG,INK,PALE,GRN,MINT))
+    TITLE=('明尼苏达',(48,52,868,308),PALE,34);CITY,YEAR,NO=('罗切斯特',(446,814,1088,964),50),'2026','RUN50 31'
+    PANELS=[(INK,PALE),(GRN,INK),(INK,PALE)];BAND,LINE=INK,PALE
+    # a wolf howling at the moon, northern lights, one of ten thousand lakes
+    def art():
+        o=path(P(*ribbon_pts(((-60,560),(260,430),(560,470),(860,380),(1180,250),(1660,60)),120)),g_)+path(P(*ribbon_pts(((-60,640),(300,520),(620,560),(940,470),(1300,330),(1660,230)),54)),m)
+        o+=f'<circle cx="1262" cy="300" r="176" fill="{p}"/>'
+        for x,z in((40,1.1),(130,.85),(215,1.2),(310,.8),(390,1),(480,.72),(560,.9),(640,.66)):
+            for i in range(4):o+=path(P((x-(34+i*13)*z,690-(150-i*46)*z+30*z),(x,690-(230-i*46)*z),(x+(34+i*13)*z,690-(150-i*46)*z+30*z)),k)
+        o+=path(P((-20,676),(700,684),(900,664),(1040,600),(1200,560),(1380,548),(1620,590),(1620,820),(-20,820)),k)
+        # wolf sitting, head thrown back
+        o+=path('M1196 572 C1190 540 1204 516 1216 484 C1224 452 1224 420 1240 388 C1248 366 1240 346 1226 326 L1190 270 C1182 256 1196 250 1206 258 L1246 292 C1256 288 1264 288 1272 292 L1318 300 C1312 314 1304 322 1296 330 C1318 356 1330 392 1340 424 C1358 464 1380 492 1386 530 C1404 540 1440 532 1462 548 C1470 562 1440 572 1410 572Z',k)
+        o+=path(P((-20,716),(1620,716),(1620,820),(-20,820)),b)+path(' '.join(wave(y,x0,x1,q,7) for y,x0,x1,q in((738,60,520,0),(752,420,980,2),(736,1060,1480,4),(766,1000,1400,1))),m)
+        return o
+elif state=='rhode-island':
+    BG,INK,PALE=(48,126,176),(14,38,74),(250,246,232);SUN=(250,132,98);b,k,p,s_=map(h,(BG,INK,PALE,SUN))
+    TITLE=('罗得岛',(48,52,672,308),PALE,34);CITY,YEAR,NO=('文索基特',(446,814,1088,964),50),'2026','RUN50 33'
+    PANELS=[(INK,PALE),(PALE,INK),(INK,PALE)];BAND,LINE=INK,PALE
+    # the Ocean State: one sailboat leaning into the wind
+    def art():
+        o=f'<circle cx="860" cy="596" r="170" fill="{s_}"/>'
+        o+=path(P((-20,610),(1620,610),(1620,820),(-20,820)),k)
+        o+=path(' '.join(rect(860-w,y,860+w,y+9) for y,w in((628,150),(652,118),(676,132),(700,84))),s_)
+        g=path('M1180 70 C1330 250 1420 440 1440 606 L1190 606Z',p)+path('M1160 130 C1080 310 1000 470 950 604 L1166 604Z',p)
+        g+=path(P((1168,46),(1180,46),(1184,640),(1170,640)),k)+path('M1190 420 C1270 428 1340 428 1402 416 L1396 396 C1330 408 1270 408 1190 400Z',s_)
+        g+=path('M930 632 L1480 632 C1452 690 1410 712 1350 712 L1050 712 C1000 706 950 672 930 632Z',s_)+path(P((930,632),(1480,632),(1472,650),(940,650)),p)
+        o+=f'<g transform="rotate(7 1200 660)">{g}</g>'
+        o+=path('M-20 716 C120 690 220 740 360 716 C500 690 600 740 740 716 C880 690 980 740 1120 716 C1260 690 1360 740 1500 716 C1560 706 1600 706 1620 712 L1620 820 L-20 820Z',b)
+        o+=path(' '.join(wave(y,x0,x1,q,8) for y,x0,x1,q in((750,60,560,0),(762,640,1100,2),(748,1140,1540,4))),p)
+        for x,y,z in((560,420,1),(660,372,.7),(470,480,.6)):o+=path(P(*ribbon_pts(((x-46*z,y-14*z),(x-20*z,y-22*z),(x,y)),11*z)),p)+path(P(*ribbon_pts(((x,y),(x+20*z,y-22*z),(x+46*z,y-14*z)),11*z)),p)
+        return o
+elif state=='atlantic-city':
+    BG,INK,PALE=(24,128,104),(10,46,46),(252,240,206);RED,GLD=(232,86,72),(248,190,72);b,k,p,r_,g_=map(h,(BG,INK,PALE,RED,GLD))
+    TITLE=('新泽西',(48,52,672,308),PALE,34);CITY,YEAR,NO=('大西洋城',(446,814,1088,964),50),'2026','RUN50 38'
+    PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
+    # the wheel on Steel Pier, with Lucy the elephant standing by
+    def art():
+        x,y,r=1200,366,270;o=f'<circle cx="{x}" cy="{y}" r="{r-20}" fill="{g_}"/>'
+        o+=path(P((x-18,y),(x+18,y),(x+190,740),(x+146,740)),k)+path(P((x-18,y),(x+18,y),(x-146,740),(x-190,740)),k)
+        A=[i*np.pi/8 for i in range(16)]
+        o+=f'<g fill="none" stroke="{k}"><circle cx="{x}" cy="{y}" r="{r}" stroke-width="15"/><circle cx="{x}" cy="{y}" r="{r-52}" stroke-width="7"/><path stroke-width="7" d="{" ".join(f"M{x} {y} L{x+r*np.cos(a):.1f} {y+r*np.sin(a):.1f}" for a in A)}"/></g><circle cx="{x}" cy="{y}" r="34" fill="{r_}" stroke="{k}" stroke-width="10"/>'
+        for i,a in enumerate(A):
+            u,v=x+r*np.cos(a),y+r*np.sin(a);o+=f'<path d="M{u-24:.1f} {v+4:.1f} H{u+24:.1f} L{u+18:.1f} {v+38:.1f} H{u-18:.1f}Z" fill="{r_ if i%2 else p}" stroke="{k}" stroke-width="7" stroke-linejoin="round"/>'
+        # Lucy, with the little house on her back
+        g=path('M150 330 C120 330 96 300 104 262 C70 270 64 330 70 392 C72 418 46 420 40 398 C24 330 34 226 96 190 C120 150 176 140 214 158 C290 140 420 142 470 196 C500 232 500 300 494 420 L418 420 L410 326 C380 338 320 340 288 330 L280 420 L200 420 L196 330Z',k)
+        g+=path('M176 176 C226 168 250 206 240 250 C230 282 196 284 180 262Z',b)+f'<circle cx="132" cy="216" r="8" fill="{p}"/>'+path('M108 268 C96 300 108 322 134 326 L138 312 C124 306 120 292 124 276Z',p)
+        g+=path('M262 146 L450 146 L450 200 C400 214 312 214 262 200Z',r_)+path(rect(290,74,424,146),r_)+path(P((272,76),(357,18),(442,76)),p)+path(' '.join(arch(q,13,104,146) for q in(322,357,392)),p)
+        o+=path(P((-20,700),(1620,700),(1620,820),(-20,820)),k)+f'<g transform="translate(196 320) scale(.92)">{g}</g>'
+        o+=path(rect(-20,704,1620,716),p)+path(' '.join(wave(yy,x0,x1,q,7) for yy,x0,x1,q in((744,60,560,0),(758,620,1100,2),(744,1100,1540,4))),b)
         return o
 elif state=='louisville':
     BG,INK,PALE=(206,98,44),(48,24,26),(252,236,204);GRASS,MANE=(44,112,96),(120,52,34);b,k,p,s_,m=map(h,(BG,INK,PALE,GRASS,MANE))
@@ -384,6 +492,18 @@ elif state=='atlanta': # peach skin: fine soft fuzz with cloudy patches
     a+=(noise(.8)*5+noise(5)*3+noise(60)*3.2)[...,None]
 elif state=='honolulu': # woven lauhala mat: crossed soft fibres
     a+=(noise(9,.8)*2.6+noise(.8,9)*2.6+noise(1.1)*2+noise(45)*2)[...,None]
+elif state=='delaware': # weathered planks: long grain with small knots
+    a+=(noise(90,1)*3.8+noise(20,.8)*2+noise(50)*2.4)[...,None]
+elif state=='connecticut': # pebbled leather of a basketball
+    a+=(noise(2.4)*4.2+noise(1)*1.6+noise(44)*2)[...,None]
+elif state=='massachusetts': # Holyoke rag paper: soft felt marks both ways
+    a+=(noise(5,1.6)*2.8+noise(1.6,5)*2.8+noise(1)*1.8+noise(50)*2.2)[...,None]
+elif state=='minnesota': # night air: upright soft streaks and a few stars
+    a+=(noise(1.2,70)*3.4+noise(1.1)*2.4)[...,None];g=noise(2.4);sp=np.clip((g-3.05)*2,0,.85);sp[int(420*Q):]=0;a=a*(1-sp[...,None])+np.array(PALE)*sp[...,None]
+elif state=='rhode-island': # sailcloth: a tight even weave
+    yy,xx=np.mgrid[:a.shape[0],:a.shape[1]];a+=((np.sin(xx*2*np.pi/7)+np.sin(yy*2*np.pi/7))*2.5+noise(.9)*2.2+noise(40)*2.4)[...,None]
+elif state=='atlantic-city': # card-table felt
+    a+=(noise(3,.9)*2.6+noise(.9,3)*2.6+noise(.8)*3+noise(36)*2)[...,None]
 elif state=='louisville': # oak barrel: broad upright grain, darker rings
     a+=(noise(1.4,60)*4+noise(12,90)*3+noise(1)*2.4)[...,None]
 elif state=='cleveland': # brushed steel: long level scratches
