@@ -19,8 +19,8 @@ b.PREFIX='OH-';b.EDITION='cleveland-plain';b.DOC='zh2'
 b.TITLE='Run50 #第2州｜俄亥俄：克利夫兰马拉松｜在摇滚老家冻得发抖'
 b.DESCRIPTION='第2个州，俄亥俄。开车去克利夫兰，逛了摇滚名人堂，看了场骑士队的比赛，第二天摸黑起跑。本来想热身开了就脱掉外套，结果一路都没脱下来。'
 b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-cleveland-cn-flat.jpg'
-b.OFFICIAL=set('045 056 057'.split())
-b.SIQI={'059'}
+b.OFFICIAL=set('045 056 057 076 077 078 079'.split())
+b.SIQI=set('059 066 069 073 080 081'.split())
 b.STRANGER=set()
 b.UNCREDITED=set()
 b.CREDITS={}
