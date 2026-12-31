@@ -20,6 +20,8 @@ The layout never changes; each state gets its own colours and surface.
   indianapolis   autumn gold: the Monument Circle column, statehouse dome and a chequered line
   honolulu       sunset coral: the rainbow over Diamond Head, sea and a palm
   atlanta        soft peach-leaf green: the skyline from the bridge, a peach for the sun
+  buckeye        desert dusk pink with sand ripples: a giant saguaro, a low sun and a skydiver over the runway
+  tulsa          Route 66 sign red on asphalt grit: the Golden Driller with a hand on his derrick
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
@@ -33,7 +35,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -316,6 +318,60 @@ elif state=='louisville':
         for y in(652,728):o+=path(rect(-20,y,1620,y+34),p)
         for x in(60,430,800,1170,1540):o+=path(P((x-22,820),(x-22,616),(x,596),(x+22,616),(x+22,820)),p)
         return o
+elif state=='tulsa':
+    BG,INK,PALE=(190,42,44),(38,18,32),(252,238,208);GOLD,TEAL=(246,186,62),(24,128,138);b,k,p,s_,m=map(h,(BG,INK,PALE,GOLD,TEAL))
+    TITLE=('俄克拉荷马',(48,52,988,308),PALE,34);CITY,YEAR,NO=('塔尔萨',(476,814,1058,964),70),'2026','RUN50 39'
+    PANELS=[(INK,PALE),(TEAL,PALE),(INK,PALE)];BAND,LINE=INK,PALE
+    # the Golden Driller of Tulsa, one hand on the derrick, beside old Route 66
+    def art():
+        S=lambda d,w,c=k:f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+        o=path('M-20 640 C260 600 520 622 800 640 C1100 660 1360 632 1620 612 L1620 820 L-20 820Z',k)
+        # the road runs to the horizon
+        o+=path(P((408,634),(436,634),(760,820),(60,820)),p)+path(P((412,634),(432,634),(724,820),(96,820)),k)
+        for y0,y1 in((648,664),(684,714),(742,800)):o+=path(P((421-(y0-634)*.03,y0),(423+(y0-634)*.03,y0),(423+(y1-634)*.06,y1),(421-(y1-634)*.06,y1)),s_)
+        # shield
+        o+=path('M700 372 C724 388 752 388 776 368 C800 388 828 388 852 372 L880 404 C862 436 884 466 884 500 C884 556 826 574 776 604 C726 574 668 556 668 500 C668 466 690 436 672 404Z',p)+path(rect(768,596,784,700),p)
+        o+=path('M704 390 C728 402 754 400 776 384 C798 400 824 402 848 390 L864 408 C848 438 868 468 868 500 C868 544 818 560 776 586 C734 560 684 544 684 500 C684 468 704 438 688 408Z',k)
+        o+=f'<text x="776" y="536" font-family="Impact" font-size="124" text-anchor="middle" fill="{p}">66</text>'
+        # derrick
+        o+=S('M1040 790 L1092 352 M1216 790 L1164 352 M1074 500 H1182 M1056 646 H1200 M1040 790 L1200 646 M1216 790 L1056 646 L1182 500 L1092 352 M1200 646 L1074 500 L1164 352',11,p)
+        o+=path(rect(1078,332,1178,356),p)
+        # legs, boots
+        o+=path('M1272 470 L1450 470 C1462 560 1470 650 1476 752 L1390 752 C1386 670 1376 600 1360 548 C1342 610 1328 680 1318 752 L1232 752 C1240 650 1254 560 1272 470Z',s_)
+        o+=path('M1230 734 L1322 734 L1322 790 L1186 790 C1186 762 1212 756 1230 750Z M1386 734 L1480 734 C1496 756 1522 762 1522 790 L1386 790Z',s_)+S('M1230 740 H1322 M1386 740 H1480',7)
+        # chest and far arm on the hip
+        o+=path('M1262 254 C1300 232 1340 226 1362 226 C1386 226 1428 232 1464 254 C1478 320 1462 400 1452 470 L1270 470 C1262 400 1248 320 1262 254Z',s_)
+        o+=S('M1454 278 L1528 372 L1452 452',52,s_)+S('M1430 300 C1440 350 1442 400 1436 446',6)
+        # near arm reaches to the top of the derrick
+        o+=S('M1276 282 L1196 356 L1134 320',52,s_)+path('M1100 296 C1116 282 1150 286 1158 304 L1150 344 L1098 342Z',s_)
+        o+=S('M1290 306 C1286 350 1290 390 1294 440 M1362 268 V420 M1306 330 C1326 346 1346 344 1360 330 C1376 344 1398 346 1418 330',6)
+        o+=path(rect(1268,462,1454,494),k)+path(rect(1336,456,1388,500),p)+S('M1360 548 V500',6)
+        # head under the hard hat
+        o+=path('M1318 150 H1406 V204 C1400 238 1378 250 1362 250 C1346 250 1324 238 1318 204Z',s_)+path('M1330 240 H1394 V262 H1330Z',s_)
+        o+=path('M1290 156 C1294 100 1326 74 1362 74 C1398 74 1430 100 1434 156Z',s_)+path('M1268 152 H1456 V168 H1268Z',k)+S('M1362 78 V148 M1326 92 C1318 110 1316 130 1316 148 M1398 92 C1406 110 1408 130 1408 148',5)
+        o+=S('M1338 186 H1352 M1374 186 H1388 M1344 222 C1356 228 1370 228 1382 222 M1364 190 L1358 208 H1368',5)
+        return o
+elif state=='buckeye':
+    BG,INK,PALE=(216,78,100),(54,20,50),(255,236,204);SUN,CACT=(252,166,58),(18,88,84);b,k,p,s_,m=map(h,(BG,INK,PALE,SUN,CACT))
+    TITLE=('亚利桑那',(48,52,868,308),PALE,34);CITY,YEAR,NO=('巴克艾',(476,814,1058,964),70),'2026','RUN50 29'
+    PANELS=[(INK,PALE),(SUN,INK),(INK,PALE)];BAND,LINE=INK,PALE
+    # the race ran down to an airfield while skydivers came down on it
+    def art():
+        o=f'<circle cx="1010" cy="606" r="196" fill="{s_}"/>'
+        o+=path('M-20 640 L110 566 L190 588 L300 486 L372 530 L452 478 L590 588 L700 560 L812 622 L930 600 L1060 640 L1240 584 L1380 622 L1500 560 L1620 610 L1620 820 L-20 820Z',k)
+        o+=path('M-20 716 C300 676 620 690 900 704 C1180 718 1420 690 1620 706 L1620 820 L-20 820Z',m)
+        # skydiver
+        L=lambda d,w,c:f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+        o+=path('M430 452 C424 372 498 330 570 336 C642 342 700 396 690 470 C668 448 640 446 622 462 C600 438 566 436 546 456 C524 432 490 430 474 450 C460 438 444 440 430 452Z',p)
+        o+=path('M546 456 C540 412 552 366 570 336 C600 362 620 412 622 462 C600 438 566 436 546 456Z',s_)
+        o+=L('M432 450 L542 556 L474 450 M546 456 L546 556 L622 462 M690 468 L550 556',4,p)
+        o+=f'<circle cx="545" cy="560" r="12" fill="{p}"/>'+L('M545 580 V612 M545 584 L522 566 M545 584 L568 566 M545 612 L526 634 M545 612 L566 632',13,p)
+        # saguaro
+        T=lambda d,w:L(d,w,m)
+        o+=T('M1330 820 V228',116)+T('M1330 560 H1188 V396',76)+T('M1330 486 H1482 V300',76)
+        for x,y0,y1 in((1300,214,790),(1330,190,790),(1360,214,790)):o+=L(f'M{x} {y0+10} V{y1}',5,p)
+        o+=L('M1188 380 V548 C1188 572 1206 566 1262 566 M1482 284 V476 C1482 498 1462 492 1398 492',5,p)
+        return o
 elif state=='cleveland':
     BG,INK,PALE=(164,176,186),(24,32,50),(242,240,230);AMP,STEEL=(238,106,28),(112,128,146);b,k,p,s_,m=map(h,(BG,INK,PALE,AMP,STEEL))
     TITLE=('俄亥俄',(48,52,672,308),INK,34);CITY,YEAR,NO=('克利夫兰',(472,814,1062,964),64),'2021','RUN50 2'
@@ -506,6 +562,10 @@ elif state=='atlantic-city': # card-table felt
     a+=(noise(3,.9)*2.6+noise(.9,3)*2.6+noise(.8)*3+noise(36)*2)[...,None]
 elif state=='louisville': # oak barrel: broad upright grain, darker rings
     a+=(noise(1.4,60)*4+noise(12,90)*3+noise(1)*2.4)[...,None]
+elif state=='tulsa': # old asphalt: hard grit and pale chips
+    a+=(noise(.7)*5+noise(2.2)*2.6+noise(55)*2.2)[...,None];g=noise(1.5);sp=np.clip((g-2.7)*1.6,0,.45);a=a*(1-sp[...,None])+np.array(PALE)*sp[...,None]
+elif state=='buckeye': # wind ripples on sand
+    yy,xx=np.mgrid[:a.shape[0],:a.shape[1]];w_=noise(60)*5+noise(140)*9;a+=(np.sin((yy+xx*.12+w_*2.2)*2*np.pi/15)*2.6+noise(.8)*3.6+noise(40)*2)[...,None]
 elif state=='cleveland': # brushed steel: long level scratches
     a+=(noise(60,.7)*4.6+noise(9,.7)*2.2+noise(45)*2.2)[...,None]
 elif state=='new-york': # a lamp grid like the Times Square screens

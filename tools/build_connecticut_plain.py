@@ -14,6 +14,7 @@ b.ART=b.SHARED='/assets/connecticut-plain-20261225/' # runner wears this race's 
 b.TEXT='tools/data/connecticut-plain.txt'
 b.SIZES='tools/data/connecticut-plain-sizes.json'
 b.PREFIX='CT-';b.EDITION='connecticut-plain';b.DOC='zh39'
+b.H1=21
 b.TITLE='Run50 #第32州｜康涅狄格：辛斯伯里马拉松｜六天四马第一天慢慢跑'
 b.DESCRIPTION='新英格兰六连赛第一天，和 Siqi 先去看了尼亚加拉瀑布，再到辛斯伯里跑马。凌晨五点起跑，十二圈，每圈都路过同一排小鸭子。'
 b.COVER='https://zhennanzhang.com/assets/run50-cn-final-20261002/Run50-32-Connecticut-Sculpted-Relief-Preview.jpg'

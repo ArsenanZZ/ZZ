@@ -20,7 +20,7 @@ def albers(lat,lon):
     return 1798.5*q(lat)*sin(t)+935.11,-1851.29*(q(37.5)-q(lat)*cos(t))+579.07
 for code,city,lat,lon in extra: # the drawn New England states sit a little off the projection
     if code in(D:={'CT':(18,16),'RI':(21,13),'MA':(26,0),'ME':(21,-24)}):x,y=albers(lat,lon);maps.SPECIAL_POSITIONS[f'{code}:{city}']={'x':x+D[code][0],'y':y+D[code][1]}
-LABEL={'WV':(1310,540,'#101820'),'TN':(1232,625,'#101820'),'TX':(855,794,'#101820'),'MO':(1050,592,'#101820'),'IL':(1107,526,'#101820'),'ME':(1550,242,'#101820'),'MN':(970,305,'#101820'),'NE':(850,462,'#101820'),'MS':(1106,733,'#101820')} # labels hidden under the coloured state
+LABEL={'WV':(1310,540,'#101820'),'TN':(1232,625,'#101820'),'TX':(855,794,'#101820'),'MO':(1050,592,'#101820'),'IL':(1107,526,'#101820'),'ME':(1550,242,'#101820'),'MN':(970,305,'#101820'),'NE':(850,462,'#101820'),'MS':(1106,733,'#101820'),'OK':(905,676,'#101820')} # labels hidden under the coloured state
 # state: folder, code, number, city, caption, date, arrow colour, arrow path from the medal to the city (x,y)
 STATES={
  'st-joseph':('st-joseph-plain-20261227','MO',10,'St. Joseph','密苏里·圣约瑟夫','2023.09.23','#a8242c','M1486 668 C1390 622 1206 596 ${x+24} ${y+8}'),
@@ -37,6 +37,8 @@ STATES={
  'omaha':('omaha-plain-20261226','NE',36,'Omaha','','','#c07a00','M1512 560 C1280 625 1110 560 ${x+20} ${y+8}'),
  'baltimore':('baltimore-plain-20261226','MD',37,'Baltimore','','','#b3261e','M1494 640 C1484 590 ${x+60} ${y+84} ${x+14} ${y+24}'),
  'atlantic-city':('atlantic-city-plain-20261226','NJ',38,'Atlantic City','','','#b5562c','M1664 512 C1690 470 ${x+180} ${y+2} ${x+92} ${y-7}'),
+ 'buckeye':('buckeye-plain-20261231','AZ',29,'Buckeye','','','#7a2f63','M1486 760 C1100 712 760 730 ${x+24} ${y+10}'),
+ 'tulsa':('tulsa-plain-20261231','OK',39,'Tulsa','','','#33323c','M1486 760 C1330 836 1090 800 ${x+18} ${y+22}'),
  'mississippi':('mississippi-plain-20261226','MS',40,'Biloxi','','','#0a6a70','M1486 758 C1400 758 1230 800 ${x+24} ${y-2}')}
 STYLE='road'
 # Newer look (user, 2026-12-27): medal on a drawn ribbon, state and city in the map's own thin hand lettering, no date,
@@ -59,6 +61,8 @@ LOOK={ # medal ribbon colours follow the race's medal or poster
  'omaha':('kernel',('内布拉斯加','奥马哈'),INK,'#1d3f9e','#f3dc3c'),
  'baltimore':('stripe',('马里兰','巴尔的摩'),INK,'#16161a','#f0b51f'),
  'atlantic-city':('plank',('新泽西','大西洋城'),INK,'#0f7f8c','#ffffff'),
+ 'buckeye':('chute',('亚利桑那','巴克艾'),INK,'#e39a1c','#ffffff'),
+ 'tulsa':('lane',('俄克拉荷马','塔尔萨'),INK,'#cf2a30','#ffffff'),
  'mississippi':('wind',('密西西比','比洛克西'),INK,'#2f8f4e','#ffffff')}
 def badge(s,href,w,h):
     _,(a,b),ink,rib,edge=LOOK[s];X,Y=1624,842;k=min(196/h,228/w);w,h=w*k,h*k;T=Y-h;o=''
@@ -105,8 +109,11 @@ ARROW=r'''(()=>{const R=document.getElementById('route'),L=R.getTotalLength(),NS
   if(S=='dashdot')for(let s=0;s<neck-8;s+=38){seg(s,Math.min(neck,s+20),7.5,7.5);if(s+29<neck)disc(s+29,3.8);}
   if(S=='kernel')for(let s=5,i=0;s<neck-3;s+=12,i++){disc(s,4.4,i%2?4.6:-4.6);}
   if(S=='stripe'){seg(0,neck,10,14);}
+  if(S=='chute')for(let n=Math.max(4,Math.round(neck/44)),i=0;i<n;i++){const [x,y]=off(neck*(i+.35)/n,0),q=11+3*i/n;sh.push([`M${x-q} ${y}A${q} ${q} 0 0 1 ${x+q} ${y}Q${x+q*.66} ${y-q*.35} ${x+q*.33} ${y}Q${x} ${y-q*.35} ${x-q*.33} ${y}Q${x-q*.66} ${y-q*.35} ${x-q} ${y}Z`,1]);sh.push([`M${x-q*.9} ${y}L${x} ${y+q*1.1}L${x+q*.9} ${y}`,0,2.2]);sh.push([`M${x-2.4} ${y+q*1.2}a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z`,1]);} // skydivers coming down on the airfield
+  if(S=='lane'){const q=[[],[]];for(let i=0;i<=40;i++){const s=neck*i/40;q[0].push(off(s,7+2.5*T(s)));q[1].push(off(s,-7-2.5*T(s)));}sh.push([poly(q[0].concat(q[1].reverse()))+'Z',1]);} // old Route 66 with its yellow centre line
   if(S=='plank')for(let s=3;s<neck-3;s+=10.5)seg(s,s+6.4,16+4*T(s),16+4*T(s));
   const put=(c,m)=>{sh.forEach(q=>q[1]?add(q[0],c,c,m):add(q[0],'none',c,q[2]+m-1.4));add(head,c,c,m);};put('#fff',7.4);put(C,1.6);
+  if(S=='lane')for(let s=6;s<neck-10;s+=21)add(poly([off(s,1.7),off(s+12,1.7),off(s+12,-1.7),off(s,-1.7)])+'Z','#f6bc3a');
   if(S=='stripe')for(let s=8;s<neck-4;s+=15){const a=poly([off(s,6),off(s+6,6),off(s+1,-6),off(s-5,-6)])+'Z';add(a,'#f0b51f');}}
  else if(S=='dash'){add(line,'none','#fff',15,{'stroke-dasharray':'17 18'});add(head,'#fff','#fff',8);add(line,'none',C,8.5,{'stroke-dasharray':'17 18'});add(head,C,C,2);}
  else{add(body,'#fff','#fff',7);add(head,'#fff','#fff',7);add(body,C,C,1);add(head,C,C,2);
@@ -123,7 +130,7 @@ def render(s,style=None):
     if s in LOOK:art=f'<path id="route" d="{path}" fill="none"/>'+badge(s,href,w,h);style=style or LOOK[s][0]
     if code in LABEL and s in LOOK:lx,ly,_=LABEL[code];art+=f'<g filter="url(#hand)"><text transform="translate({lx} {ly}) scale(.8 1.12)" text-anchor="middle" fill="#0c0f12" font-size="40" letter-spacing="3" style="font-family:Bahnschrift;font-weight:300;font-stretch:75%">{code}</text></g>'
     elif code in LABEL:lx,ly,lc=LABEL[code];art+=f'<text x="{lx}" y="{ly}" text-anchor="middle" fill="{lc}" font-size="36" font-family="Arial Narrow,Arial,sans-serif">{code}</text>'
-    ARR=ARROW.replace('@NEW',"['trail','dots','diamond','rail','strings','wind','rope','wave','zigzag','bounce','dashdot','kernel','stripe','plank']")
+    ARR=ARROW.replace('@NEW',"['trail','dots','diamond','rail','strings','wind','rope','wave','zigzag','bounce','dashdot','kernel','stripe','plank','lane','chute']")
     js=f'''['map_STATES','map_OCEANS'].forEach(id=>document.getElementById(id)?.remove());
       const lm=document.createElementNS('http://www.w3.org/2000/svg','g');lm.innerHTML=`{art}`;master.appendChild(lm);
       document.querySelectorAll('#current-state-outline path').forEach(p=>p.setAttribute('stroke-width','{3 if code in ('MN','NE') else 0}'));

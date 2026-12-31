@@ -31,6 +31,7 @@ OFFICIAL={'029-1','029-2','034-1','050-1-1','050-1','050-2','050-3-1','050-3','0
 SIQI={'054','055','056-1','056'}
 STRANGER=set() # taken by another runner
 UNCREDITED=set() # photographer unknown: caption only
+H1=22 # title size; long titles go down a little so that a phone shows two lines
 CREDITS={} # key to any other credit line
 # light, dark
 TONES={'k':('#111111','#ffffff'),'r':('#b53635','#ff9992'),'g':('#237953','#85c9a6'),'b':('#306eaa','#91bce8'),'o':('#946300','#f1cf78')}
@@ -66,6 +67,18 @@ def build():
  # Sizes are recorded so that a sparse checkout can rebuild without all photos.
  sizefile=ROOT/SIZES
  sizes=json.loads(sizefile.read_text('utf8'))
+ for key in sizes: # 009_010: photos of older articles joined into one long picture
+  if '_' in key:
+   ks=key.split('_');who=['Siqi' if k in SIQI else 'Arsenan' for k in ks]
+   for group in(OFFICIAL,STRANGER,UNCREDITED,CREDITS):
+    if ks[0] in group:
+     assert all(k in group for k in ks),key
+     CREDITS[key]=CREDITS[ks[0]] if group is CREDITS else None
+     if group is not CREDITS:group.add(key);del CREDITS[key]
+     break
+   else:
+    assert not any(k in g for g in(OFFICIAL,STRANGER,UNCREDITED,CREDITS) for k in ks),key
+    CREDITS[key]='摄影 / '+(who[0] if len(set(who))==1 else '，'.join(f'{a}：{b}' for a,b in zip('上下' if len(ks)==2 else '上中下',who)))
  blocks=[];parts=[];chapter='开篇';weight=0;chapters=0
  def start(name):
   nonlocal weight
@@ -113,7 +126,7 @@ def build():
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{TITLE}</title><meta property="og:title" content="{TITLE}"><meta name="description" content="{DESCRIPTION}"><meta property="og:image" content="{COVER}"><style>
 :root{{color-scheme:light}}html[data-theme="dark"]{{color-scheme:dark}}
 body{{margin:0;background:#fff;font-family:{FONT}}}html[data-theme="dark"] body{{background:#191919}}
-main{{max-width:677px;margin:0 auto;padding-bottom:40px}}h1{{font-size:22px;line-height:1.5;font-weight:600;padding:32px 24px 0;margin:0;color:#111}}html[data-theme="dark"] h1{{color:#e6e6e6}}
+main{{max-width:677px;margin:0 auto;padding-bottom:40px}}h1{{font-size:{H1}px;line-height:1.5;font-weight:600;padding:32px 24px 0;margin:0;color:#111}}html[data-theme="dark"] h1{{color:#e6e6e6}}
 {dark}
 .copy-tools{{display:flex;flex-wrap:wrap;gap:10px;padding:10px 14px;font-size:12px}}.copy-tools button,.copy-tools select{{padding:9px 12px;border:1px solid #888;border-radius:4px;background:transparent;color:inherit;font:inherit;cursor:pointer}}.copy-tools option{{color:#111;background:#fff}}.copy-tools [aria-pressed="true"]{{box-shadow:inset 0 -2px #4f83d8}}.copy-tools #copy-wechat{{background:#2d6649;color:#fff;border-color:#2d6649}}.copy-tools button:disabled{{opacity:.6}}
 </style></head><body>{nav}<main data-edition="{EDITION}"><h1>{TITLE}</h1><div id="a"><section style="font-family:{FONT};padding:1px 0;">
@@ -145,4 +158,4 @@ def reader():
  script=(ROOT/'assets/delaware-plain-copy.js').read_text('utf8')
  page=re.sub(r'<script defer src="/assets/delaware-plain-copy\.js[^>]*></script>',lambda m:'<script>'+script+'</script>',page)
  pack(page.replace('<head>',f'<head><base href="https://zhennanzhang.com/{PAGE}" target="_blank">'+BRIDGE,1),DOC)
-if __name__=='__main__':build();reader()
+if __name__=='__main__':H1=21;build();reader()

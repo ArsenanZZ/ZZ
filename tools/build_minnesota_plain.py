@@ -14,6 +14,7 @@ b.ART=b.SHARED='/assets/minnesota-plain-20261225/' # runner wears this race's sh
 b.TEXT='tools/data/minnesota-plain.txt'
 b.SIZES='tools/data/minnesota-plain-sizes.json'
 b.PREFIX='MN-';b.EDITION='minnesota-plain';b.DOC='zh38'
+b.H1=19.5
 b.TITLE='Run50 #第31州｜明尼苏达：罗切斯特马拉松｜一万多个湖，生日跑进四小时'
 b.DESCRIPTION='和 Siqi 去明尼苏达跑马，从机场边的农田沿赞布罗河跑进罗切斯特。忘带了能量胶，还是跑进了四小时，跑完才知道今天过生日。'
 b.COVER='https://zhennanzhang.com/run50/wechat-new/media/minnesota/cover-imagegen-v2.webp'
