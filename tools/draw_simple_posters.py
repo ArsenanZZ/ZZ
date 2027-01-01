@@ -32,6 +32,7 @@ The layout never changes; each state gets its own colours and surface.
   green-bay      grass green, mown stripes: a cow with the cheese hat holding a football inside the stadium
   grand-rapids   maroon before dawn, ember sparks: a runner rising from the alchemy furnace, the blue bridge behind
   keene          slate blue, dry leaf veins: a man in a red cape with his fist up, maples, the white church, headstones
+  hongkong       neon pink, subway mosaic tiles: a red-sailed junk crossing Victoria Harbour, a big yellow moon, skyline and wheel; no runners
   guilin         tomato red, split-bamboo strips: Elephant Trunk Hill drinking from the river, a pagoda on its back, an egg-yolk sun and a raft; no runners
   xiangyang      jade green, old city-wall brick: a swordsman in a wide hat and red cape on his box, the gate tower; no runners
   harbin26       lilac river ice: snowflake wheel, opera house, old iron bridge, a red sausage and a mug of kvass
@@ -66,7 +67,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"cincinnati":1104,"xiangyang":2424,"guilin":2525,"louisville24":1103,"derby25":2505,"derby24":2404,"derby23":2303,"derby21":2101,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"cincinnati":1104,"xiangyang":2424,"guilin":2525,"hongkong":2626,"louisville24":1103,"derby25":2505,"derby24":2404,"derby23":2303,"derby21":2101,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -167,6 +168,42 @@ elif state=='grand-rapids':
         for q in(-1,1):o+=rb([(X+q*236,452),(X+q*310,430),(X+q*310,350),(X+q*256,340)],26,26,bd)
         o+=f'<circle cx="{X}" cy="560" r="52" fill="{k}"/>'+fl(X,598,.44,f)+fl(X,598,.24,g)
         o+=fl(X-196,376,.5,f)+fl(X+196,376,.5,f)+fl(X-196,376,.26,g)+fl(X+196,376,.26,g)
+        return o
+elif state=='hongkong':
+    BG,INK,PALE=(238,72,124),(28,24,62),(255,243,226);GOLD,TEAL,RED=(255,204,70),(18,150,166),(206,30,40);b,k,p,g_,tl,rd=map(h,(BG,INK,PALE,GOLD,TEAL,RED));far,hi,dk=h((176,44,118)),h((64,196,204)),h((140,18,40))
+    TITLE=('香港',(48,52,470,308),PALE,20);CITY,YEAR,NO=('街马',(552,814,982,964),90),'2025','RUNCN 26'
+    PANELS=[(GOLD,INK),(INK,GOLD),(TEAL,PALE)];BAND,LINE=INK,PALE
+    def art():
+        ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
+        o=f'<circle cx="1140" cy="340" r="262" fill="{g_}"/>'
+        # the Peak behind, then the skyline
+        o+=path('M0 640 V520 C120 470 200 420 330 430 C460 446 520 500 640 480 C780 440 860 430 980 470 C1120 520 1280 440 1420 450 C1500 456 1560 500 1600 520 V640Z',far)
+        for x0,x1,y in((0,66,500),(74,140,452),(420,478,470),(486,560,420),(640,706,452),(712,760,506),(770,836,440),(1390,1446,470),(1454,1520,404),(1528,1600,486)):o+=path(rect(x0,y,x1,640),k)
+        o+=path('M570 640 V400 L580 372 L590 350 L600 372 L614 350 L624 372 L632 400 V640Z',k)+path('M310 640 V430 L352 352 L396 430 V640Z',k)+ln((353,352),(353,310),7,k)+ln((312,636),(394,432),6,p)+ln((394,636),(312,432),6,p)
+        for x,y in((20,530),(42,566),(90,486),(114,520),(92,560),(436,500),(456,540),(504,452),(532,486),(508,530),(590,430),(610,470),(592,520),(656,484),(684,520),(788,474),(812,510),(790,552),(1470,440),(1496,480),(1472,530),(1544,520),(1574,556),(1410,510)):o+=path(rect(x,y,x+13,y+17),g_)
+        # the wheel by the harbour
+        o+=f'<circle cx="222" cy="520" r="92" fill="none" stroke="{p}" stroke-width="13"/>'
+        for a in range(0,180,30):
+            c,s=92*np.cos(np.radians(a)),92*np.sin(np.radians(a));o+=ln((222-c,520-s),(222+c,520+s),5,p)
+        for a in range(0,360,30):o+=f'<circle cx="{222+92*np.cos(np.radians(a)):.0f}" cy="{520+92*np.sin(np.radians(a)):.0f}" r="10" fill="{hi}"/>'
+        o+=ln((222,520),(174,640),11,p)+ln((222,520),(270,640),11,p)
+        # harbour
+        o+=path(rect(0,630,1600,800),tl)
+        # the junk: three battened sails on a dark hull
+        def sail(x,y,q,z=1):
+            s=f'M{x-60*q} {y} C{x+40*q} {y+14*q} {x+150*q} {y+70*q} {x+176*q} {y+190*q} C{x+190*q} {y+290*q} {x+176*q} {y+370*q} {x+140*q} {y+430*q} L{x-96*q} {y+430*q} C{x-60*q} {y+300*q} {x-44*q} {y+150*q} {x-60*q} {y}Z'
+            u=path(s,rd)
+            for v,l,w in((84,-50,118),(162,-50,160),(240,-58,180),(318,-68,180)):u+=ln((x+l*q,y+v*q+10*q),(x+w*q,y+v*q-8*q),max(6,10*q),dk)
+            return u
+        o+=ln((1120,70),(1120,640),14,k)+ln((910,250),(896,640),11,k)+ln((1372,300),(1384,640),10,k)
+        o+=sail(1100,112,1.08)+sail(912,268,.68)+sail(1366,320,.56)
+        o+=path(P((1120,70),(1190,92),(1120,112)),p)
+        o+=path('M800 560 C830 604 880 616 960 620 H1380 C1430 616 1460 590 1480 540 L1528 544 C1520 630 1480 690 1430 716 H930 C860 696 810 640 800 560Z',k)+path('M846 640 C880 654 920 656 960 656 H1390 C1440 652 1470 636 1490 620 L1482 640 C1460 664 1430 674 1390 676 H960 C910 674 870 664 846 640Z',g_)
+        for x in range(980,1400,70):o+=f'<circle cx="{x}" cy="696" r="9" fill="{g_}"/>'
+        for x in(1010,1180,1330):o+=path(f'M{x-17} 578 C{x-26} 592 {x-26} 606 {x-17} 618 H{x+17} C{x+26} 606 {x+26} 592 {x+17} 578Z',g_)
+        # reflections
+        o+=path('M900 716 H1450 L1420 734 H1300 L1280 752 H1060 L1040 734 H930Z',h((10,92,112)))
+        for x0,x1,y,f in((40,210,672,hi),(300,470,700,hi),(120,300,736,hi),(540,720,668,hi),(620,800,722,hi),(430,560,760,hi),(1010,1180,756,rd),(1220,1360,770,rd),(1500,1580,692,hi),(1470,1560,750,hi),(820,960,764,hi)):o+=ln((x0,y),(x1,y),8,f)
         return o
 elif state=='guilin':
     BG,INK,PALE=(232,82,54),(14,44,54),(255,244,218);GOLD,TEAL,LEAF=(255,206,58),(22,120,118),(52,140,92);b,k,p,g_,tl,lf=map(h,(BG,INK,PALE,GOLD,TEAL,LEAF));w1,w2,far,mid=h((30,138,138)),h((130,204,190)),h((242,138,92)),h((176,66,62))
@@ -1569,6 +1606,9 @@ elif state=='grand-rapids': # glowing embers: soft warm breath, a few bright spa
     a+=(noise(90)*3.2+rnd.normal(0,1.6,a.shape[:2]))[...,None];a+=np.clip(noise(4)-1.75,0,None)[...,None]*np.array([46,26,4],'float32')
 elif state=='keene': # dry leaves: fine branching veins on rough paper
     n=rnd.normal(0,1,a.shape[:2]).astype('float32');v=np.abs(noise(26));a+=(np.clip(.06-v,0,None)*150+cv2.GaussianBlur(n,(0,0),1.1)*7+noise(70)*1.8)[...,None]
+elif state=='hongkong': # the small square tiles of an MTR station wall
+    yy,xx=np.mgrid[:a.shape[0],:a.shape[1]];z=26*Q;r_,c_=yy//z,xx//z;e_=(yy%z<1.5*Q)|(xx%z<1.5*Q);f=rnd.normal(0,3.4,(200,200))[r_%200,c_%200]+3*((yy%z<4*Q)&~e_)-8*e_
+    a+=(f+noise(1)*2+noise(20)*1.6)[...,None]
 elif state=='guilin': # split bamboo: upright strips, a lighter ridge in each and a joint here and there
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]];c_=xx//(30*Q);u=(xx%(30*Q))/(30*Q);of=rnd.integers(0,260*Q,200)[c_%200];jn=((yy+of)%(260*Q))<2.4*Q;f=5*np.sin(u*np.pi)-3-7*(u<.05)+rnd.normal(0,2.2,200)[c_%200]-9*jn
     a+=(f+noise(1)*2.4+noise(22)*2)[...,None]

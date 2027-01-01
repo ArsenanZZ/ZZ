@@ -108,6 +108,33 @@ def guilin(): # 2025: a golden wheel that turns, eight yellow scallops, brown ri
     b+=C(X,Y,116,Y2,13)+C(X,Y,88,'#fff6dc',8)
     b+=''.join(f'<path d="M400 {y} C424 {y-26} 450 {y-22} 462 {y-8} C474 {y+4} 490 {y-2} 502 {y-16}" fill="none" stroke="{c}" stroke-width="15" stroke-linecap="round"/>' for y,c in((578,'#1f63c8'),(604,'#2fa866'),(630,'#f5a623'),(656,RD)))
     return b
+@O('hongkong',900,1040)
+def hongkong(): # 2025: a golden zebra galloping through the open middle, a blue ring crowded with Hong Kong things: towers, the Big Buddha, a museum dome, bauhinia, ferry, taxi, double-decker, double happiness; black ribbon
+    import math
+    X,Y=450,600;at=lambda a,q:(X+q*math.sin(math.radians(a)),Y-q*math.cos(math.radians(a)))
+    b=P('M340 16 H560 V206 H340Z','#23242e',14)+P('M330 190 H570 V250 H540 V218 H360 V250 H330Z','#2f8fd0',11)
+    b+=C(X,Y,386,'#f4b92c',15)+C(X,Y,366,'#1f86cf',8)
+    for q,w in((352,9),(300,9),(252,8)):b+=f'<circle cx="{X}" cy="{Y}" r="{q}" fill="none" stroke="#7fd0f4" stroke-width="{w}" stroke-dasharray="120 70"/>'
+    def put(a,s):x,y=at(a,312);return f'<g transform="translate({x:.0f} {y:.0f}) scale(1.24)">{s}</g>'
+    G,Oe,Yl,Rd,Pu,Pk='#3fb35c','#f47a2a','#ffcf3a','#e02f3a','#8a4fc4','#f46a9c'
+    b+=put(-50,P('M-62 70 V-58 H-18 V-84 H14 V-40 H58 V70Z',G,11)+P('M-40 -30 V40 M-4 -52 V40 M34 -12 V40','none',8))
+    b+=put(-16,P('M-64 62 C-60 20 -34 14 -30 -6 C-40 -40 -22 -66 0 -66 C22 -66 40 -40 30 -6 C34 14 60 20 64 62Z',Oe,11)+P('M-26 26 Q0 44 26 26','none',8))
+    b+=put(18,P('M-70 48 V10 C-60 -50 60 -50 70 10 V48Z',Yl,11)+P('M-44 48 V14 M0 48 V6 M44 48 V14 M0 -38 V-62','none',8))
+    b+=put(52,''.join(f'<g transform="rotate({v*72})">'+P('M0 0 C-34 -22 -28 -66 0 -72 C28 -66 34 -22 0 0Z',Pk,10)+'</g>' for v in range(5))+C(0,0,13,Yl,6))
+    b+=put(90,P('M-70 6 H70 L48 50 H-50Z',Pu,11)+P('M-40 6 V-26 H40 V6Z','#ffffff',10)+P('M-6 -26 V-58 H22 V-26Z',Rd,10))
+    b+=put(128,P('M-76 38 V4 L-44 -4 L-26 -38 H30 L48 -4 L76 6 V38Z',Rd,11)+P('M-26 -4 L-16 -24 H20 L30 -4Z','#dff3ff',7)+C(-42,40,17,'#ffffff',9)+C(44,40,17,'#ffffff',9))
+    b+=put(166,P('M-64 46 C-70 0 -40 -20 -10 -14 C6 -60 60 -62 66 -22 L26 -16 C40 20 30 46 10 46Z',G,11)+C(36,-36,6,K,0))
+    b+=put(204,C(0,0,62,Rd,11)+'<text x="0" y="31" text-anchor="middle" font-size="86" font-weight="900" font-family="Microsoft YaHei,SimHei,sans-serif" fill="#ffe08a">囍</text>')
+    b+=put(240,P('M-72 52 V-54 H66 V52Z',Pu,11)+P('M-56 -38 H50 V-14 H-56Z M-56 4 H20 V26 H-56Z','#fff2c4',7)+C(-40,54,16,'#ffffff',9)+C(36,54,16,'#ffffff',9))
+    b+=put(275,P('M-54 -34 C-50 -66 50 -66 54 -34 C54 0 20 10 12 12 V40 H36 V58 H-36 V40 H-12 V12 C-20 10 -54 0 -54 -34Z',Pk,11)+P('M-26 -30 H26','none',8))
+    b+=C(X,Y,226,'#f4b92c',14)+C(X,Y,198,'#eaf6fc',10)
+    z,st='#f2a91e',9;b+='<g transform="translate(-9 30) scale(.96 .95) translate(28 0)">' # zebra
+    b+=P('M330 560 C296 548 284 572 262 586','none',20)+P('M330 560 C296 548 284 572 262 586','none',0)
+    b+=P('M352 636 L300 690 L262 690 L262 714 H312 L372 668Z M380 646 L352 716 L322 742 L338 758 L378 730 L414 660Z M536 636 L600 648 L628 690 L648 680 L620 626 L556 604Z M516 648 L566 690 L562 734 L586 734 L594 678 L548 630Z',z,12)
+    b+=P('M322 574 C336 536 400 540 448 548 C484 552 506 530 522 490 L516 458 L542 474 C580 482 606 512 618 540 L600 560 L560 548 C566 592 556 640 520 656 C470 668 430 642 388 660 C344 660 308 622 322 574Z',z,13)
+    b+=P('M506 540 C500 500 510 474 524 462 L508 448 C482 470 472 510 474 548Z',K,0)+C(566,508,6,K,0)
+    b+=P('M352 556 Q340 594 356 640 M384 550 Q372 596 390 648 M416 552 Q408 596 424 642 M450 556 Q444 598 458 646 M484 556 Q482 602 494 650 M516 540 Q522 590 528 640 M524 512 L552 536','none',st)+'</g>'
+    return b
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':

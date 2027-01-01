@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter
 R=Path(__file__).resolve().parents[1];Q=3;W,H=300,360;N=84;OL=(28,32,48)
 NAVY,ORANGE,BLUE=(38,52,110),(240,130,40),(40,120,210);# finish poses copied from his own finish photos: both arms up, arms spread, one fist up, the football held overhead
-POSES={**dict.fromkeys(('gl','ls','cx','lps','al','ak','kyl24','kyd21','ks','va','nh','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('xn','wi','nd','vt','kyh','kyd24','kyd25','oh23','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'hb':('one',68,N),'la':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
+POSES={**dict.fromkeys(('gl','ls','cx','lps','al','ak','kyl24','kyd21','ks','va','nh','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('hk','xn','wi','nd','vt','kyh','kyd24','kyd25','oh23','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'hb':('one',68,N),'la':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
 ramp=lambda t,a,b:min(1,max(0,(t-a)/(b-a)));mix=lambda a,b,t:tuple(round(x+(y-x)*t) for x,y in zip(a,b))
 # key: asset folder, start and end colour, what comes off (jacket, cap), sky parts as (name, first frame, last frame)
 RACES={
@@ -21,6 +21,7 @@ RACES={
  'wi':('green-bay-plain-20270105',(28,110,76),(214,148,12),dict(days=((0,'cap'),(56,'race'))),[('sunarc2',0,84)]),
  'mw':('grand-rapids-plain-20270106',(70,84,160),(240,100,30),dict(days=((0,'night'),(30,'race'))),[('moon',0,26),('sunarc2',16,84)]),
  'nh':('keene-plain-20270107',(206,46,58),(30,124,78),dict(days=((0,'red'),(26,'race'))),[('clouds',0,84),('leaves',0,84)]),
+ 'hk':('hongkong-plain-20270127',(44,76,170),(224,50,88),dict(days=((0,'clear'),(40,'race')),word='RunCN'),[('moon',0,22),('sunarc2',36,84),('tunnel',5,17),('tunnel',23,37),('tunnel',56,70)]),
  'gl':('guilin-plain-20270126',(24,130,132),(228,60,44),dict(days=((0,'race'),),word='RunCN'),[('sunarc2',0,84),('spray',44,66)]),
  'xy':('xiangyang-plain-20270125',(206,40,50),(214,150,10),dict(days=((0,'race'),(58,'late')),jacket=((40,42,52),(40,42,52),False),off=16,word='RunCN'),[('clouds',0,68),('sunarc2',52,84)]),
  'hb':('harbin26-plain-20270112',(110,70,200),(226,70,50),dict(days=((0,'race'),(40,'late')),word='RunCN'),[('rain',0,28),('clouds',0,56),('sunarc2',46,84)]),
@@ -204,6 +205,11 @@ def sky(name,t,a,b,back,front):
         for j in range(20):
             x=(j*47+13)%290;y=(j*83+t*17)%210+66;l=15*k
             if l>4 and not(98<x<214 and y<215):f.line((x*Q,y*Q,(x-l*.35)*Q,(y+l)*Q),fill=(70,140,206),width=int(3.6*Q))
+    if name=='tunnel': # the road goes under: a tunnel arch over him, lamps running back along it
+        k=min(ramp(t,a-1,a+4),1-ramp(t,b-4,b));bx=(14*Q,6*Q,286*Q,520*Q);g0=180+90*(1-k);g1=360-90*(1-k);d.arc(bx,g0,g1,fill=(72,82,108),width=17*Q)
+        for v in range(-1,11):
+            g=180+(v*18+t*4.5)%180
+            if g0+3<g<g1-5:d.arc((18.5*Q,10.5*Q,281.5*Q,515.5*Q),g,g+5.5,fill=(255,214,92),width=8*Q)
     if name=='leaves': # maple colours drifting past
         for j in range(9):
             u=((t*1.25+j*31)%112)/112;x=286-250*u+12*math.sin(u*9+j);y=(j*53)%150+96*u+18;z=6.5*k*min(1,u*7,(1-u)*7)

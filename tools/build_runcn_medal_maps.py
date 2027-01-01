@@ -15,6 +15,7 @@ git=lambda p:subprocess.run(['git','show','HEAD:'+p],cwd=ROOT,capture_output=Tru
 # key: station, caption (province, city), arrow, arrow ink, ribbon, ribbon edge, medal side (left for the western races), route in map units (x,y = the city)
 MAPS={
  'liupanshui':(27,('贵州','六盘水'),'road','#1f5fae','#1f63c8','#ffffff','left','M239 965 C420 1024 605 926 ${x-28} ${y+2}'),
+ 'hongkong':(26,('中国','香港'),'diamond','#c22a55','#23242e','#ffffff','right','M1480 1000 C1420 1150 1215 1118 ${x+26} ${y+24}'),
  'guilin':(25,('广西','桂林'),'dots','#15707a','#ffffff','#1e9aa6','right','M1529 712 C1519 1141 1201 975 ${x+32} ${y+2}'),
  'xiangyang':(24,('湖北','襄阳'),'lane','#1c6b4a','#c8242c','#ffd24a','right','M1525 614 C1318 624 1132 619 ${x+30} ${y-10}'),
  'harbin26':(31,('黑龙江','哈尔滨'),'rail','#6b3fb8','#f2602a','#ffd24a','right','M1562 448 C1571 282 1445 224 ${x+36} ${y-2}'),
