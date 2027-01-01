@@ -88,6 +88,26 @@ def xiangyang(): # 2025: a gold coin with scroll handles, the two stadiums, Zhug
     # the green horse
     b+=P('M352 560 C356 520 384 500 412 496 L420 478 L434 498 C456 512 462 552 466 588 C500 598 536 594 552 612 C574 620 578 664 566 690 L552 664 L546 742 H520 L514 682 C490 690 466 688 450 680 L446 742 H418 L414 660 C404 630 408 596 404 574 L372 584Z','#22b573',12)+C(402,530,8,K,0)+P('M440 508 C462 536 470 566 474 588','none',7)
     return b+tx('42.195',X,934,52,'#fff')
+@O('guilin',900,1040)
+def guilin(): # 2025: a golden wheel that turns, eight yellow scallops, brown rippled arcs, four red curved petals, the logo in the hub; white ribbon with teal hills on one edge
+    import math
+    X,Y=450,600;BR,BD,Y2,RD='#d98a3a','#8c4a22','#ffd02e','#e23a24'
+    at=lambda a,q:(X+q*math.cos(math.radians(a)),Y+q*math.sin(math.radians(a)))
+    b=P('M340 16 H560 V240 H340Z','#ffffff',14)+P('M347 23 H392 C420 52 380 70 404 92 C430 112 384 130 410 152 C432 172 396 190 420 214 V233 H347Z','#1e9aa6',0)+P('M347 23 H366 C380 60 356 90 372 130 C384 170 360 200 368 233 H347Z','#bfe6a0',0)+C(478,86,24,'#e23a24',0)+P('M440 140 Q470 104 490 128 Q510 104 536 136','none',9)
+    b+=C(X,Y,404,BR,17)+C(X,Y,366,Y2,11)
+    q=[]
+    for i in range(8): # scalloped window
+        x,y=at(i*45-90,212);q.append(C(round(x),round(y),118,K,0))
+    b+=''.join(q)+''.join(C(round(at(i*45-90,212)[0]),round(at(i*45-90,212)[1]),106,BD,0) for i in range(8))+C(X,Y,214,BD,0)
+    for i in range(8): # rippled arcs
+        a=i*45-70;p0,p1,p2,p3=at(a,96),at(a+28,170),at(a+20,236),at(a-10,284);s=f'M{p0[0]:.0f} {p0[1]:.0f} C{p1[0]:.0f} {p1[1]:.0f} {p2[0]:.0f} {p2[1]:.0f} {p3[0]:.0f} {p3[1]:.0f}'
+        for c,w in((K,46),(BR,30),(BD,5)):b+=f'<path d="{s}" fill="none" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>'
+    for i in range(4): # red petals
+        a=i*90-100;p0,p1,p2,p3,p4=at(a+14,100),at(a+28,190),at(a+2,316),at(a-10,210),at(a-16,104)
+        b+=P(f'M{p0[0]:.0f} {p0[1]:.0f} Q{p1[0]:.0f} {p1[1]:.0f} {p2[0]:.0f} {p2[1]:.0f} Q{p3[0]:.0f} {p3[1]:.0f} {p4[0]:.0f} {p4[1]:.0f}Z',RD,11)
+    b+=C(X,Y,116,Y2,13)+C(X,Y,88,'#fff6dc',8)
+    b+=''.join(f'<path d="M400 {y} C424 {y-26} 450 {y-22} 462 {y-8} C474 {y+4} 490 {y-2} 502 {y-16}" fill="none" stroke="{c}" stroke-width="15" stroke-linecap="round"/>' for y,c in((578,'#1f63c8'),(604,'#2fa866'),(630,'#f5a623'),(656,RD)))
+    return b
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':
