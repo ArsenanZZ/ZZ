@@ -25,6 +25,7 @@ The layout never changes; each state gets its own colours and surface.
   omaha          corn yellow on dry husk: one ear of corn over striped fields
   maine          birch-bark white: a white pine bough over a winding river
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
+  huntsville     olive rocket-plate metal with seams and rivets: the Saturn V before a red sun, smoke like cotton
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
 import io,sys
@@ -37,7 +38,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -64,6 +65,33 @@ if state=='san-antonio':
         f+=path(arch(1150,26,322,384),b)
         f+=path(' '.join(rect(x-24,440,x+24,506) for x in(856,1444)),b)
         return o+f'<g transform="translate(1168 740) scale(1.06) translate(-1150 -640)">{f}</g>'+path(' '.join([wave(757,60,620,0,7),wave(768,430,980,2,5),wave(757,980,1540,1,7)]),p)
+elif state=='huntsville':
+    BG,INK,PALE=(112,112,56),(30,26,34),(250,240,216);RED=(218,58,42);b,k,p,r=map(h,(BG,INK,PALE,RED))
+    TITLE=('阿拉巴马',(48,52,868,308),PALE,34);CITY,YEAR,NO=('亨茨维尔',(456,814,1078,964),60),'2025','RUN50 28'
+    PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
+    def art():
+        o=f'<circle cx="1230" cy="372" r="292" fill="{r}"/>'
+        X=np.arange(-20,1641,10);o+=path(P(*zip(X,664+16*np.sin(X/260+.6)),(1640,820),(-20,820)),k)
+        # the rocket garden far behind
+        for x,z in((560,.62),(668,.46),(770,.54)):o+=path(P((x-15*z,690),(x-15*z,500+(1-z)*120),(x,420+(1-z)*190),(x+15*z,500+(1-z)*120),(x+15*z,690)),p)+path(P((x-34*z,692),(x-15*z,610),(x+15*z,610),(x+34*z,692)),p)+path(rect(x-15*z,590,x+15*z,602),k)
+        f=''
+        def bit(x0,x1,y0,y1,c=p):return path(rect(x0,y0,x1,y1),c)
+        f+=path(P((1172,664),(1126,760),(1172,742)),p)+path(P((1288,664),(1334,760),(1288,742)),p) # fins
+        f+=path(P((1172,742),(1172,452),(1186,426),(1186,286),(1204,246),(1204,196),(1219,150),(1224,148),(1224,112),(1230,70),(1236,112),(1236,148),(1241,150),(1256,196),(1256,246),(1274,286),(1274,426),(1288,452),(1288,742)),p)
+        g=' '.join(rect(*q) for q in((1172,452,1288,464),(1186,286,1274,296),(1204,196,1256,204),(1172,560,1288,570),(1186,408,1230,426),(1172,640,1201,742),(1230,640,1259,742),(1201,570,1230,640),(1259,570,1288,640),(1230,340,1274,408)))
+        f+=path(g,k)+path(rect(1196,476,1206,552),r)
+        o+=f
+        # smoke, round as cotton
+        c=((1040,770,62),(1110,742,58),(1182,770,60),(1262,768,62),(1338,740,60),(1412,772,64),(1490,786,50),(964,790,46))
+        o+=''.join(f'<circle cx="{x}" cy="{y}" r="{q}" fill="{p}"/>' for x,y,q in c)+path(rect(950,780,1520,830),p)
+        o+=''.join(f'<path d="M{x-q*.5:.0f} {y-q*.05:.0f} q{q*.42:.0f} {-q*.62:.0f} {q*.95:.0f} {-q*.12:.0f}" stroke="{k}" stroke-width="6" fill="none" stroke-linecap="round"/>' for x,y,q in c[:6])
+        # cotton on the near side
+        for x,y,z in((110,640,1),(246,690,.8),(384,646,.94)):
+            o+=path(ribbon(spline([(x+18*z,800),(x+6,y+90*z),(x,y+30*z)]),np.full(81,9*z)),p)
+            o+=path(P(*ribbon_pts([(x+8,y+110*z),(x+44*z,y+86*z),(x+78*z,y+92*z)],26*z)),b)+path(P(*ribbon_pts([(x+8,y+128*z),(x-32*z,y+100*z),(x-66*z,y+108*z)],26*z)),b)
+            o+=''.join(f'<circle cx="{x+u*z:.0f}" cy="{y+v*z:.0f}" r="{q*z:.0f}" fill="{p}"/>' for u,v,q in((-26,4,29),(26,4,29),(0,-22,31),(0,20,24)))
+            o+=path(f'M{x-3*z:.0f} {y+44*z:.0f} q{-40*z:.0f} {-6*z:.0f} {-46*z:.0f} {-34*z:.0f} q{26*z:.0f} {2*z:.0f} {46*z:.0f} {20*z:.0f} q{22*z:.0f} {-18*z:.0f} {50*z:.0f} {-20*z:.0f} q{-6*z:.0f} {30*z:.0f} {-50*z:.0f} {34*z:.0f}Z',r)
+        return o
 elif state=='omaha':
     BG,INK,PALE=(242,164,30),(8,38,78),(252,234,196);MID=(214,126,14);b,k,p,m=map(h,(BG,INK,PALE,MID))
     TITLE=('内布拉斯加',(48,52,948,308),INK,30);CITY,YEAR,NO=('奥马哈',(498,814,1036,964),90),'2026','RUN50 36'
@@ -605,6 +633,13 @@ elif state=='atlantic-city': # card-table felt
     a+=(noise(3,.9)*2.6+noise(.9,3)*2.6+noise(.8)*3+noise(36)*2)[...,None]
 elif state=='louisville': # oak barrel: broad upright grain, darker rings
     a+=(noise(1.4,60)*4+noise(12,90)*3+noise(1)*2.4)[...,None]
+elif state=='huntsville': # rocket skin: rolled metal with seams and rivets
+    a+=(noise(1,30)*2.6+noise(.9)*2.6+noise(50)*3)[...,None];m=np.zeros((H,W),'float32')
+    for x in range(200,W,200):
+        m[17:782,x:x+2]=1
+        for y in range(40,780,37):cv2.circle(m,(x+12,y),3,.9,-1)
+    for y in(262,522):m[y:y+2,17:W-17]=1
+    a-=(cv2.resize(m,(W*Q,H*Q))*9)[...,None]
 elif state=='omaha': # dry corn husk: long uneven fibres
     a+=(noise(1,24)*3+noise(6,60)*3+noise(.9)*2.6)[...,None]
 elif state=='maine': # birch bark: short level dashes

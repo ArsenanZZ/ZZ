@@ -1,0 +1,56 @@
+"""Chapter-heading pictures whose runner wears what he wore in that chapter, in step with the opening GIF.
+
+LOOK[key] = (upload folder, five plate colours, five moments of the opening GIF or outfit names). Usage: draw_chapter_runners.py <key> [<key> ...]
+"""
+import sys
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont
+sys.path.insert(0,str(Path(__file__).parent));import draw_runner_story as story
+W,H=1200,310
+LOOK={
+ 'al':('阿拉巴马',((40,128,96),(150,62,44),(214,48,92),(70,86,150),(0,140,160)),('sat','sat','coat','sweater','jersey')),
+ 'ac':('大西洋城',((24,132,82),(196,48,146),(238,128,24),(28,104,198),(14,156,156)),(5,5,5,50,80)),
+ 'ba':('巴尔的摩',((214,62,48),(36,86,178),(92,164,34),(142,72,190),(226,158,10)),(5,5,5,34,80)),
+ 'il':('芝加哥',((0,126,148),(206,32,48),(34,72,160),(196,132,0),(214,60,130)),(5,5,50,60,80)),
+ 'ct':('康涅狄格',((0,146,142),(140,28,58),(48,62,150),(236,164,12),(222,92,150)),(5,5,5,60,80)),
+ 'de':('',((236,122,30),(226,84,132),(36,104,214),(74,134,56),(204,42,44)),(5,5,5,60,80)),
+ 'co':('科罗拉多',((188,92,48),(98,60,150),(208,38,40),(30,92,190),(222,62,128)),(5,5,5,60,80)),
+ 'hi':('夏威夷',((236,98,78),(0,140,160),(70,150,70),(122,70,170),(200,146,20)),(5,5,5,5,80)),
+ 'in':('印第安纳',((58,96,170),(224,148,0),(214,58,130),(120,64,168),(94,146,40)),(5,5,5,5,5)),
+ 'mn':('明尼苏达',((216,78,120),(36,104,184),(44,140,82),(150,88,50),(232,116,32)),(5,5,5,60,80)),
+ 'ms':('密西西比',((206,52,58),(30,104,196),(226,152,20),(122,76,178),(40,150,84)),(5,5,5,32,80)),
+ 'tn':('田纳西',((112,64,176),(226,106,28),(226,74,140),(204,144,12),(32,84,190)),(5,5,5,60,80)),
+ 'om':('奥马哈',((222,84,122),(234,166,14),(106,84,178),(70,146,62),(20,102,196)),(5,5,5,5,80)),
+ 'tx':('德克萨斯',((196,56,140),(206,36,44),(20,156,180),(112,124,48),(236,132,24)),(5,5,60,60,80)),
+ 'wv':('西弗吉尼亚',((58,112,176),(20,132,74),(232,124,36),(204,36,60),(150,80,42)),(5,5,5,5,80)),
+}
+def plate(t,rgb):
+    w,ph,h=176,196,270;m=Image.new('RGBA',(w,h),rgb+(0,));d=ImageDraw.Draw(m)
+    for x in(46,w-46):d.rectangle((x-4,ph-6,x+3,h),fill=rgb+(255,))
+    d.rounded_rectangle((0,0,w-1,ph-1),10,fill=rgb+(255,));z=400
+    while True:
+        f=ImageFont.truetype('C:/Windows/Fonts/impact.ttf',z);b=f.getbbox(t)
+        if b[2]-b[0]<=124 and b[3]-b[1]<=140:break
+        z-=2
+    d.text((w/2-(b[2]+b[0])/2,ph/2-(b[3]+b[1])/2),t,font=f,fill='white');return m
+def dressed(key,sets,t,i):
+    """The runner of step i, wearing what he had on at frame t of the opening GIF."""
+    o=story.RACES[key][3];A,B,_=sets
+    if 'outfits' in o:
+        im=A[t][i];return story.worn(im,i,o,o['lens'][0],None,None,False) if t=='coat' else im
+    im=(B if 'ball' in o and t>=o['ball'] else A)[i];L=o.get('lens');bn=o.get('band');j=o.get('jacket') if t<o.get('off',999) else None
+    return story.worn(im,i,o,L and story.mix(L[0],L[1],story.ramp(t,L[2]-4,L[2]+6)),j,o.get('cap') if t<o.get('capoff',999) else None,bool(j and j[2]),o.get('visor') if t<o.get('visoroff',999) else None,bn and t<bn[1] and bn[0])
+def main(key):
+    name,tones,when=LOOK[key];O=story.R/'assets'/story.RACES[key][0];O.mkdir(exist_ok=True);D=story.R.parent/('素白版-上传图片'+('-'+name if name else ''));D.mkdir(exist_ok=True);sets=story.base(key);y=H-14;rh=236
+    for n in range(5):
+        f=O/f'chapter-{n+1}.png';rgb=tones[n]
+        i=4 if n%2 else 10;a=dressed(key,sets,when[n],i);a=story.edge(a);a=a.crop(a.getbbox());a=a.resize((round(a.width*rh/a.height),rh),Image.LANCZOS);back=n==4
+        if back:a=a.transpose(Image.FLIP_LEFT_RIGHT)
+        sg=plate(str(n+1),rgb);gap=44;x=[0,250,480,W-a.width-gap-sg.width,470][n];sx=x-gap-sg.width if back else x+a.width+gap
+        im=Image.new('RGBA',(W,H),rgb+(0,));d=ImageDraw.Draw(im);done=(x+a.width//2,W) if back else (0,x+a.width//2)
+        for q in range(0,W,40):d.rectangle((q,y,q+18,y+3),fill=rgb+(150,))
+        d.rectangle((done[0],y-1,done[1],y+4),fill=rgb+(255,));im.alpha_composite(a,(x,y-rh+6));im.alpha_composite(sg,(sx,y-sg.height+4))
+        im.quantize(200,method=Image.Quantize.FASTOCTREE).save(f,optimize=True);(D/f'{n+2}-标题序号0{n+1}.png').write_bytes(f.read_bytes())
+    print(key,flush=True)
+if __name__=='__main__':
+    for k in sys.argv[1:]:main(k)

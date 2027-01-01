@@ -9,10 +9,11 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter
 R=Path(__file__).resolve().parents[1];Q=3;W,H=300,360;N=84;OL=(28,32,48)
 NAVY,ORANGE,BLUE=(38,52,110),(240,130,40),(40,120,210);# finish poses copied from his own finish photos: both arms up, arms spread, one fist up, the football held overhead
-POSES={**dict.fromkeys(('ak','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('om','ct','ma','mo','ba'),('wide',68,N)),'ny':('wide',44,61),'ac':('one',68,N),'wv':('one',66,N)}
+POSES={**dict.fromkeys(('al','ak','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('om','ct','ma','mo','ba'),('wide',68,N)),'ny':('wide',44,61),'ac':('one',68,N),'wv':('one',66,N)}
 ramp=lambda t,a,b:min(1,max(0,(t-a)/(b-a)));mix=lambda a,b,t:tuple(round(x+(y-x)*t) for x,y in zip(a,b))
 # key: asset folder, start and end colour, what comes off (jacket, cap), sky parts as (name, first frame, last frame)
 RACES={
+ 'al':('huntsville-plain-20261231',(206,52,84),(20,136,150),dict(outfits=((0,'coat'),(30,'sweater'),(55,'jersey')),lens=((222,230,236),(244,110,40),16)),[('sun',0,84),('wind',4,58)]),
  'ac':('atlantic-city-plain-20261226',(232,112,40),(30,120,76),dict(jacket=((70,178,176),(22,92,84),True),off=30,lens=((255,255,255),(60,66,84),38)),[('sun',0,84),('wind',2,40)]),
  'ak':('anchorage-plain-20261230',(112,128,148),(214,40,50),{},[('clouds',0,50),('sun',34,84)]),
  'ga':('atlanta-plain-20261230',(112,128,148),(34,130,80),{},[('clouds',0,52),('sun',36,84)]),
@@ -61,6 +62,10 @@ def base(key):
     ns['PLAIN']=True;ns['BALL']=False;run=lambda:[ns['frame'](i,12) for i in range(12)]
     def live(i,kind,v):
         state.update(kind=kind,v=v);ball=ns['BALL'];ns['BALL']=False;im=ns['frame'](i,12);ns['BALL']=ball;h=state.get('hand');state.clear();return im,h
+    if key=='al': # three layers in one race, so every layer has its own set of frames
+        b={}
+        for k in('sat','coat','sweater','jersey'):ns['OUTFIT']=k;b[k]=run()
+        return b,ns['flower'],live
     a=run()
     if key=='sf':ns['RED_VEST']=True;return run(),a,live
     if key=='wv':ns['BALL']=True;return a,run(),live
@@ -112,6 +117,16 @@ def flying(kind,o):
     box(d,(46,48,104,124),13,A)
     if B!=A:d.rounded_rectangle((50.5*Q,88*Q,99.5*Q,119.5*Q),8.5*Q,fill=B)
     d.line((75*Q,53*Q,75*Q,119*Q),fill='white',width=int(2.6*Q));return s
+def layer(kind,flower):
+    """A thrown coat with its flowers, or the blue cardigan with its buttons."""
+    C={'coat':(30,30,38),'sweater':(66,82,140)}[kind];s=flying('jacket',dict(jacket=(C,C,False)));d=ImageDraw.Draw(s);q=Q
+    d.line((75*q,54*q,75*q,118*q),fill=C if kind=='coat' else (40,52,100),width=int(3*q))
+    if kind=='coat':
+        for x,y,c in((58,62,(226,52,76)),(80,58,(250,190,60)),(92,74,(236,92,140)),(64,82,(240,240,244)),(82,92,(226,52,76)),(58,104,(250,190,60)),(92,110,(236,92,140)),(28,72,(226,52,76)),(122,54,(250,190,60))):
+            e,f=sketch(40,40);G=flower.__globals__;z=G['Q'];G['Q']=q;flower(f,20,20,c,7);G['Q']=z;s.alpha_composite(e,(int((x-20)*q),int((y-20)*q)))
+    else:
+        for y in(62,76,90,104):d.ellipse((79*q,y*q,84*q,(y+5)*q),fill=(226,232,244))
+    return s
 def football():
     s,d=sketch(60,60);q=[(30+21*math.copysign(abs(math.cos(a))**1.25,math.cos(a)),30+13*math.sin(a)) for a in [v*math.pi/24 for v in range(48)]];q=[(x*Q,y*Q) for x,y in q]
     d.polygon(q,fill=(160,78,36));d.line(q+q[:2],fill=OL,width=4*Q,joint='curve');d.line((22*Q,30*Q,38*Q,30*Q),fill='white',width=2*Q);[d.line((x*Q,26*Q,x*Q,34*Q),fill='white',width=2*Q) for x in(25,30,35)];return s.rotate(20,Image.BICUBIC)
@@ -162,8 +177,9 @@ def edge(im):
 def frames(key):
     _,c0,c1,o,parts=RACES[key];A,B,live=base(key);g=Image.open(R/'tools/runners/img/light.gif');g.seek(g.n_frames-1);w=g.convert('RGBA').crop((0,280,280,335));w=w.crop(w.getbbox());w=w.resize((212,round(212*w.height/w.width)),Image.LANCZOS)
     off,capoff=o.get('off',999),o.get('capoff',999);out=[];fj=flying('tee' if 'tee' in o else 'jacket',o) if 'off' in o else None;fc=flying('cap',o) if 'cap' in o else flying('visor',o) if 'visoroff' in o else None;capoff=o.get('visoroff',capoff)
+    drop=[(s,layer(k,B)) for (_,k),(s,_) in zip(o.get('outfits',()),o.get('outfits',())[1:])]
     for t in range(N):
-        i=t%12;im=(B if key=='sf' and t<off else A)[i]
+        i=t%12;im=(A[[k for s,k in o['outfits'] if s<=t][-1]] if 'outfits' in o else B if key=='sf' and t<off else A)[i]
         if key=='ny' and t>=o['cape']:
             im=B[i].copy();c=o['cape']
             if t<c+4:y=[134,160,186,210][t-c];im.paste(A[i].crop((0,y,W,276)),(0,y))
@@ -177,7 +193,7 @@ def frames(key):
         for m,(x,y,l) in enumerate(((40,92,34),(24,140,46),(48,206,30))):
             s=(i*9+m*17)%30;bd.line(((x-s*.6)*Q,y*Q,(x-s*.6+l)*Q,y*Q),fill=(mix(c0,c1,t/N),(150,166,180),mix(mix(c0,(255,255,255),.35),mix(c1,(255,255,255),.35),t/N))[m],width=6*Q)
         for n,a,b in parts:sky(n,t,a,b,bd,fd)
-        for start,s,sx,sy in((off,fj,146,136),(capoff,fc,150,52)):
+        for start,s,sx,sy in((off,fj,146,136),(capoff,fc,150,52),*((s,z,146,136) for s,z in drop)):
             v=(t-start)/15
             if s and 0<=v<1:z=s.rotate(8+170*v,Image.BICUBIC);x=sx-225*v**1.15;y=sy-(120*v-70*v*v)*(.3 if s is fc else 1);fr.paste(z,(round((x-75)*Q),round((y-75)*Q)),z)
         if 'ball' in o and 0<=t-o['ball']<8: # a volunteer's pass comes in from the front and lands in his arm
