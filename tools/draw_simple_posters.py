@@ -33,7 +33,7 @@ The layout never changes; each state gets its own colours and surface.
   grand-rapids   maroon before dawn, ember sparks: a runner rising from the alchemy furnace, the blue bridge behind
   keene          slate blue, dry leaf veins: a man in a red cape with his fist up, maples, the white church, headstones
   guilin         tomato red, split-bamboo strips: Elephant Trunk Hill drinking from the river, a pagoda on its back, an egg-yolk sun and a raft; no runners
-  xiangyang      jade green, old city-wall brick: a swordsman in a wide hat and red cape on his box, the gate tower, one yellow runner among red ones
+  xiangyang      jade green, old city-wall brick: a swordsman in a wide hat and red cape on his box, the gate tower; no runners
   harbin26       lilac river ice: snowflake wheel, opera house, old iron bridge, a red sausage and a mug of kvass
   xining         sunset-yellow salt print: a mirror lake, pink train, salt camel, wide hat and red shoe covers
   lhasa          cobalt limewash: the Potala under prayer flags, a green train and somebody wiping its window
@@ -228,21 +228,6 @@ elif state=='xiangyang':
         # sword arm up to the right
         o+=rb([(X+50,350),(X+120,350),(X+178,286)],44,34,k)+ln((X+176,294),(X+352,92),17,p)+ln((X+182,292),(X+352,98),4,w2)+ln((X+160,256),(X+212,304),13,g_)+f'<circle cx="{X+182}" cy="284" r="21" fill="{sk}"/>'+ln((X+150,322),(X+172,298),12,r_)
         o+=rb([(X-50,350),(X-104,400),(X-66,446)],42,34,k)+f'<circle cx="{X-58}" cy="448" r="19" fill="{sk}"/>'
-        # the yellow-shirted runner between two red ones on the wall: side view, leaning forward
-        def man(x,y,c,head=0,s=1):
-            v=lambda *q:[(x+a*s,y+b_*s) for a,b_ in q]
-            limb=lambda q,w0,w1,f:path(ribbon(np.array(q,float) if len(q)==2 else spline(q,10),np.linspace(w0*s,w1*s,2 if len(q)==2 else len(spline(q,10)))),f)
-            dot=lambda a,b_,r_0,f:f'<circle cx="{x+a*s}" cy="{y+b_*s}" r="{r_0*s}" fill="{f}"/>'
-            def leg(kx,ky,ax,ay,tx,ty):
-                q=limb(v((0,-74),(kx,ky)),17,13,sk)+dot(kx,ky,6.5,sk)+limb(v((kx,ky),(ax,ay)),13,8,sk)+limb(v((ax-3,ay),(tx,ty)),11,8,p)+dot(ax-2,ay,5.5,p)+dot(tx,ty,4,p)
-                return q+limb(v((0,-76),(kx*.62,-74+(ky+74)*.62)),24,23,k)
-            def arm(ex,ey,hx,hy):return limb(v((10,-116),(ex,ey)),12,10,sk)+dot(ex,ey,5,sk)+limb(v((ex,ey),(hx,hy)),10,7,sk)+dot(hx,hy,5.5,sk)+limb(v((10,-118),(10+(ex-10)*.55,-118+(ey+118)*.55)),16,15,c)
-            q=arm(30,-95,50,-110)+leg(-12,-40,-42,-24,-46,-9)+leg(31,-54,24,-20,39,-15)
-            q+=limb(v((11,-122),(15,-136)),11,11,sk)+path(P(*v((-5,-120),(4,-126),(20,-125),(27,-116),(18,-90),(13,-70),(-13,-71),(-9,-94))),c)
-            q+=dot(18,-144,14,sk)+dot(32,-142,3,sk)+path(P(*v((3,-140),(2,-154),(8,-162),(18,-164),(28,-161),(33,-153),(20,-153),(12,-146),(9,-138))),k)
-            if head:q+=limb(v((3,-149),(33,-150)),6,6,h((40,96,214)))
-            return q+arm(-13,-97,4,-80)
-        for x,y,c,e,s in((642,760,r_,0,.92),(786,762,r_,0,.92),(486,768,g_,1,1.08)):o+=man(x,y,c,e,s)
         return o
 elif state=='harbin26':
     BG,INK,PALE=(122,84,190),(30,24,62),(255,248,236);RED,ORA,ICE=(206,44,48),(250,150,50),(176,222,246);b,k,p,r_,o_,ic=map(h,(BG,INK,PALE,RED,ORA,ICE));riv,lil,gr,sk2,br=h((64,46,128)),h((206,178,244)),h((66,140,110)),h((150,112,216)),h((150,84,40))
