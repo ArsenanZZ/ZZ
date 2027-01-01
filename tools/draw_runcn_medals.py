@@ -38,6 +38,22 @@ def lhasa(): # 2026 half marathon: a blue opera mask with a moon on the forehead
         for k,c in enumerate(('#d8282c','#f2802a','#ffd24a','#1f8a58')):b+=P(f'M{x-38+k*20} 712 L{x-44+k*22} {930-abs(k-1.5)*14} H{x-26+k*22} L{x-20+k*20} 712Z',c,7)
         b+=B(x-44,700,88,24,'#e8a91c',8,10)
     return b
+@O('xining',940,1060)
+def xining(): # 2026: a big gold flower that folds open onto snow mountains and blue waves, 2261 down the middle
+    X=470;b=P('M350 20 H590 V190 H350Z','#1f63c8',14)
+    n=14;b+=''.join(C(X+318*math.sin(2*math.pi*i/n),540-318*math.cos(2*math.pi*i/n),82,'#e8a91c',16) for i in range(n))+C(X,540,350,'#ffd24a',0)+C(X,540,322,'#1f63c8',9)
+    for i in range(-4,5):
+        a=i*.42;q=lambda r,t:f'{X+r*math.sin(a+t):.1f} {540-r*math.cos(a+t):.1f}'
+        b+=P(f'M{q(120,-.3)} L{q(210,-.2)} Q{q(262,-.12)} {q(304,0)} Q{q(262,.12)} {q(210,.2)} L{q(120,.3)}Z','#f2802a',9)+C(X+226*math.sin(a),540-226*math.cos(a),17,'#ffd24a',6)
+    b+=P('M148 540 H792 C792 720 650 862 470 862 C290 862 148 720 148 540Z','#7cc4f2',10)
+    for q in(-1,1):
+        x=lambda v:X+q*v
+        b+=P(f'M{x(60)} 690 L{x(128)} 590 L{x(168)} 632 L{x(232)} 540 L{x(322)} 660 V690Z','#fff',10)+P(f'M{x(232)} 540 L{x(262)} 580 L{x(236)} 600 L{x(206)} 578Z','#9fb9da',6)
+        b+=P(f'M{x(40)} 690 C{x(120)} 650 {x(240)} 650 {x(316)} 672 C{x(290)} 770 {x(190)} 850 {x(40)} 860Z','#1f63c8',10)
+        for cx,cy,rr in((106,742,42),(196,724,38),(128,812,30)):b+=C(x(cx),cy,rr,'#3f9fe6',8)+C(x(cx),cy,rr*.45,'#fff',6)
+    b+=P('M470 330 C560 430 560 520 536 620 C528 720 520 800 470 900 C420 800 412 720 404 620 C380 520 380 430 470 330Z','#ffd24a',13)+P('M470 384 C526 460 526 530 506 620 C500 700 496 764 470 824 C444 764 440 700 434 620 C414 530 414 460 470 384Z','#174a9c',8)
+    for i,c in enumerate('2261'):b+=tx(c,470,516+i*84,80,'#ffe48a')
+    return b
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':
