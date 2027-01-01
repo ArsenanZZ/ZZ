@@ -29,6 +29,7 @@ The layout never changes; each state gets its own colours and surface.
   orlando        lavender with orange-peel dimples: a storybook castle before a sliced orange, rockets going up
   oak-island     shell pink, wet-in-wet salt blooms: the green octopus of the medal holding the three-band lighthouse
   pittsburgh     steel charcoal, brushed scratches: the yellow bridge between stone towers, a pickle running over it, the red incline
+  green-bay      grass green, mown stripes: a cow with the cheese hat holding a football inside the stadium
   greer          butter yellow, warm asphalt grit: a mule sitting down on the lap road, the bearded man pulling
   little-rock    magnolia pink, chipped stone facets: the T. rex of the medal looking down at the white State Capitol
   miami          mint terrazzo with chips: a flamingo before the sun of the medal, an Art Deco hotel
@@ -44,7 +45,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -93,6 +94,29 @@ elif state=='pittsburgh':
         # a pickle running across
         o+=rb([(640,520),(612,556),(580,552)],20,16,pk)+rb([(672,520),(704,548),(700,574)],20,16,pk)+rb([(626,440),(588,462),(578,432)],15,12,pk)+rb([(690,440),(726,458),(748,432)],15,12,pk)
         o+=f'<g transform="rotate(8 658 420)"><rect x="606" y="300" width="104" height="236" rx="52" fill="{pk}"/>'+''.join(f'<circle cx="{x}" cy="{y}" r="8" fill="{lg}"/>' for x,y in((630,350),(688,352),(634,430),(686,442),(654,474),(630,500),(678,502)))+path(rect(604,334,712,352),p)+f'<circle cx="648" cy="384" r="9" fill="{k}"/><circle cx="684" cy="384" r="9" fill="{k}"/>'+rb([(648,408),(666,420),(686,408)],8,8,k)+'</g>'
+        return o
+elif state=='green-bay':
+    BG,INK,PALE=(150,196,110),(18,56,44),(255,246,222);CHE,GRN,RED=(252,196,44),(28,92,66),(226,84,52);b,k,p,c,g,rd=map(h,(BG,INK,PALE,CHE,GRN,RED));dc,br,sk=h((226,154,24)),h((150,76,38)),h((255,214,172))
+    TITLE=('威斯康辛',(54,54,826,274),PALE,18);CITY,YEAR,NO=('绿湾',(560,814,974,964),130),'2024','RUN50 20'
+    PANELS=[(CHE,INK),(INK,PALE),(GRN,PALE)];BAND,LINE=INK,PALE
+    def art():
+        rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f)
+        o=f'<circle cx="1470" cy="150" r="80" fill="{rd}"/>'
+        # the stadium bowl and the field
+        o+=path(P((0,470),(330,400),(1270,400),(1600,470),(1600,640),(0,640)),g)
+        for j in range(3):
+            y=430+j*46;o+=''.join(f'<circle cx="{x}" cy="{y+(x//41%2)*6}" r="11" fill="{[c,p,c,dc][(x//46+j)%4]}"/>' for x in range(20+j*18,1600,46) if not(y<440 and (x<230 or x>1370)))
+        o+=f'<path d="M0 590 H1600 V800 H0Z" fill="{h((74,150,78))}"/>'+''.join(path(P((x,590),(x+10,590),(x+s_+12,800),(x+s_-4,800)),p) for x,s_ in((120,-120),(400,-70),(1190,70),(1470,120)))
+        o+=rb([(96,640),(96,330)],14,14,c)+rb([(20,470),(172,470)],14,14,c)+rb([(24,474),(24,300)],12,12,c)+rb([(168,474),(168,300)],12,12,c)
+        # a cow with the cheese hat, holding the ball
+        cx=1080
+        o+=path(f'M{cx-210} 800 C{cx-220} 640 {cx-130} 590 {cx} 590 C{cx+130} 590 {cx+220} 640 {cx+210} 800Z',g)+path(P((cx-60,596),(cx+60,596),(cx+34,640),(cx-34,640)),c)
+        o+=path(f'M{cx-150} 420 C{cx-250} 380 {cx-290} 420 {cx-280} 470 C{cx-230} 500 {cx-180} 490 {cx-140} 470Z',k)+path(f'M{cx+150} 420 C{cx+250} 380 {cx+290} 420 {cx+280} 470 C{cx+230} 500 {cx+180} 490 {cx+140} 470Z',k)
+        o+=path(f'M{cx-150} 380 C{cx-150} 300 {cx+150} 300 {cx+150} 380 C{cx+150} 470 {cx+120} 620 {cx} 620 C{cx-120} 620 {cx-150} 470 {cx-150} 380Z',p)+path(f'M{cx+30} 322 C{cx+120} 320 {cx+150} 350 {cx+150} 390 C{cx+146} 450 {cx+110} 486 {cx+70} 470 C{cx+30} 450 {cx+20} 380 {cx+30} 322Z',k)
+        o+=f'<ellipse cx="{cx}" cy="562" rx="104" ry="64" fill="{h((246,160,150))}"/><circle cx="{cx-38}" cy="552" r="12" fill="{k}"/><circle cx="{cx+38}" cy="552" r="12" fill="{k}"/>'+rb([(cx-40,590),(cx,604),(cx+40,590)],8,8,k)
+        o+=f'<circle cx="{cx-62}" cy="430" r="20" fill="{k}"/><circle cx="{cx-56}" cy="424" r="6" fill="{p}"/><circle cx="{cx+72}" cy="430" r="26" fill="{p}"/><circle cx="{cx+70}" cy="431" r="17" fill="{k}"/>'
+        o+=path(P((cx-226,330),(cx+236,330),(cx+214,246),(cx-150,150)),c)+path(P((cx-226,330),(cx+236,330),(cx+230,356),(cx-222,356)),dc)+''.join(f'<ellipse cx="{cx+x}" cy="{y}" rx="{w}" ry="{w*.72}" fill="{dc}"/>' for x,y,w in((-96,280,26),(-14,236,18),(44,294,30),(128,270,18),(176,306,16)))
+        o+=rb([(cx-176,700),(cx-120,760),(cx-40,744)],58,48,g)+f'<g transform="rotate(-18 {cx+30} 716)"><path d="M{cx-86} 716 C{cx-40} 646 {cx+100} 646 {cx+146} 716 C{cx+100} 786 {cx-40} 786 {cx-86} 716Z" fill="{br}"/>'+path(rect(cx-10,711,cx+70,719)+' '+' '.join(rect(cx+x,700,cx+x+7,730) for x in(0,18,36,54)),p)+'</g>'+rb([(cx+176,700),(cx+150,770),(cx+96,770)],58,48,g)
         return o
 elif state=='greer':
     BG,INK,PALE=(250,222,116),(28,38,92),(255,249,230);BLU,GRN,COR=(52,86,190),(62,150,92),(232,92,60);b,k,p,bl,gr,co=map(h,(BG,INK,PALE,BLU,GRN,COR));mu,dm,mz=h((112,118,158)),h((78,84,126)),h((240,226,206))
@@ -797,6 +821,8 @@ elif state=='orlando': # orange peel: small soft dimples
     n=noise(2.2);a+=(noise(.9)*2.4+noise(60)*3)[...,None]-np.clip(n-n.std()*1.1,0,None)[...,None]*5
 elif state=='pittsburgh': # brushed steel: long level scratches and a few rivet-dark specks
     n=rnd.normal(0,1,a.shape[:2]).astype('float32');a+=(cv2.blur(n,(91,1))*26+noise(80)*2.2-np.clip(noise(4)-1.5,0,None)*16)[...,None]
+elif state=='green-bay': # mown grass: wide light and dark stripes, fine blades
+    w_=np.floor((np.arange(a.shape[1])+noise(40)*5)/92)%2;n=rnd.normal(0,1,a.shape[:2]).astype('float32');a+=(w_*5-2.5+cv2.blur(n,(1,15))*15+noise(60)*1.6)[...,None]
 elif state=='greer': # sunlit asphalt: coarse light and dark grains, soft sun patches
     a+=(np.clip(noise(3)-1.05,0,None)*13-np.clip(noise(5)-1.15,0,None)*15+noise(70)*2.4)[...,None]
 elif state=='little-rock': # chipped stone: flat facets with fine cracks between them
