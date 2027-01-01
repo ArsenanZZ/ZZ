@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter
 R=Path(__file__).resolve().parents[1];Q=3;W,H=300,360;N=84;OL=(28,32,48)
 NAVY,ORANGE,BLUE=(38,52,110),(240,130,40),(40,120,210);# finish poses copied from his own finish photos: both arms up, arms spread, one fist up, the football held overhead
-POSES={**dict.fromkeys(('al','ak','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('wi','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
+POSES={**dict.fromkeys(('lps','al','ak','nh','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('wi','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
 ramp=lambda t,a,b:min(1,max(0,(t-a)/(b-a)));mix=lambda a,b,t:tuple(round(x+(y-x)*t) for x,y in zip(a,b))
 # key: asset folder, start and end colour, what comes off (jacket, cap), sky parts as (name, first frame, last frame)
 RACES={
@@ -20,6 +20,8 @@ RACES={
  'pa':('pittsburgh-plain-20270104',(70,126,176),(206,148,16),dict(days=((0,'race'),(26,'orange'),(50,'race'))),[('clouds',0,66),('sun2',54,84)]),
  'wi':('green-bay-plain-20270105',(28,110,76),(214,148,12),dict(days=((0,'cap'),(56,'race'))),[('sunarc2',0,84)]),
  'mw':('grand-rapids-plain-20270106',(70,84,160),(240,100,30),dict(days=((0,'night'),(30,'race'))),[('moon',0,26),('sunarc2',16,84)]),
+ 'nh':('keene-plain-20270107',(206,46,58),(30,124,78),dict(days=((0,'red'),(26,'race'))),[('clouds',0,84),('leaves',0,84)]),
+ 'lps':('liupanshui-plain-20270108',(24,128,140),(226,84,40),dict(days=((0,'sleeve'),(16,'race'),(46,'late')),word='RunCN'),[('clouds',0,58),('sunarc2',44,84)]),
  'sc':('greer-plain-20270103',(20,128,146),(214,160,20),dict(days=((0,'race'),(14,'yellow'),(30,'purple'),(46,'pink'),(62,'race'))),[('sunarc2',0,84)]),
  'ar':('little-rock-plain-20270102',(60,140,60),(206,52,60),dict(days=((0,'race'),(58,'back'))),[('moon',0,20),('clouds',14,60),('rain',56,84)]),
  'nc':('oak-island-plain-20270101',(120,92,190),(16,132,120),dict(days=((0,'front'),(52,'back'))),[('sunarc2',0,24),('clouds',16,62),('sun2',54,84)]),
@@ -184,6 +186,11 @@ def sky(name,t,a,b,back,front):
         for j in range(20):
             x=(j*47+13)%290;y=(j*83+t*17)%210+66;l=15*k
             if l>4 and not(98<x<214 and y<215):f.line((x*Q,y*Q,(x-l*.35)*Q,(y+l)*Q),fill=(70,140,206),width=int(3.6*Q))
+    if name=='leaves': # maple colours drifting past
+        for j in range(9):
+            u=((t*1.25+j*31)%112)/112;x=286-250*u+12*math.sin(u*9+j);y=(j*53)%150+96*u+18;z=6.5*k*min(1,u*7,(1-u)*7)
+            if z>1.5 and not(98<x<212):
+                g=t*.16+j;d.polygon([((x+math.cos(g+e*math.pi/5)*(z if e%2==0 else z*.5))*Q,(y+math.sin(g+e*math.pi/5)*(z if e%2==0 else z*.5))*Q) for e in range(10)],fill=((226,92,34),(244,172,40),(200,48,48))[j%3])
     if name=='wind':
         for j,(x,y,l) in enumerate(((212,150,66),(206,196,54),(8,110,58))):
             s=(t*5+j*31)%40;l*=k
@@ -191,8 +198,13 @@ def sky(name,t,a,b,back,front):
                 q=[(x+18-s*.7+v/24*l,y+3*math.sin(v*.35+j)) for v in range(25)];d.line([(u*Q,w*Q) for u,w in q],fill=(120,170,200),width=int(4*Q),joint='curve');u,w=q[0];d.arc(((u-2)*Q,(w-13)*Q,(u+13)*Q,(w+2)*Q),90,330,fill=(120,170,200),width=int(4*Q))
 def edge(im):
     e=im.getchannel('A').point(lambda v:255 if v>90 else 0).filter(ImageFilter.MaxFilter(9));o=Image.new('RGBA',im.size,(255,255,255,0));o.paste((255,255,255,255),(0,0),e);o.alpha_composite(im);o.putalpha(e);return o
+def word(txt,like):
+    """RunCN / RunWorld under the runner, in the plain bold of the series' own intro GIF, as wide as the Run50 mark."""
+    from PIL import ImageFont
+    f=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',200);b=f.getbbox(txt);im=Image.new('RGBA',(b[2]-b[0],b[3]-b[1]),(0,0,0,0));ImageDraw.Draw(im).text((-b[0],-b[1]),txt,font=f,fill=(0,0,0,255))
+    c=Image.new('RGBA',(round(im.height*like.width/like.height),im.height),(0,0,0,0));c.alpha_composite(im.resize((min(im.width,c.width),im.height)),((c.width-min(im.width,c.width))//2,0));return c
 def frames(key):
-    _,c0,c1,o,parts=RACES[key];A,B,live=base(key);g=Image.open(R/'tools/runners/img/light.gif');g.seek(g.n_frames-1);w=g.convert('RGBA').crop((0,280,280,335));w=w.crop(w.getbbox());w=w.resize((212,round(212*w.height/w.width)),Image.LANCZOS)
+    _,c0,c1,o,parts=RACES[key];A,B,live=base(key);g=Image.open(R/'tools/runners/img/light.gif');g.seek(g.n_frames-1);w=g.convert('RGBA').crop((0,280,280,335));w=w.crop(w.getbbox());w=word(o['word'],w) if 'word' in o else w;w=w.resize((212,round(212*w.height/w.width)),Image.LANCZOS)
     off,capoff=o.get('off',999),o.get('capoff',999);out=[];fj=flying('tee' if 'tee' in o else 'jacket',o) if 'off' in o else None;fc=flying('cap',o) if 'cap' in o else flying('visor',o) if 'visoroff' in o else None;capoff=o.get('visoroff',capoff)
     drop=[(s,layer(k,B)) for (_,k),(s,_) in zip(o.get('outfits',()),o.get('outfits',())[1:])]
     for t in range(N):

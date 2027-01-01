@@ -35,3 +35,9 @@ User-confirmed RunCN map and WeChat requirements, 2026-10-22:
 - Map and poster boxes use identical width and no asymmetric padding, including the WeChat copy export.
 - Updated user preference, 2026-10-22: WeChat copying must preserve fetched image bytes without additional resizing or JPEG compression, including all photos and animated GIFs. Show actual clipboard size. Allow original-quality copy; if it reaches 10 MB, advise using the existing chapter-copy selector. Image quality takes priority over the earlier automatic 9 MB compression target.
 - Copied chapter numbers must be native text with theme-appropriate ink and no background, never full-width number PNGs: WeChat can show those images as white bars in dark mode. Keep the website's outlined numbers unchanged. This applies to every numbered chapter, not only 01 and 02.
+
+User-confirmed RunCN rewrite rules, 2026-12-31 (they replace the 2026-10-11 and 2026-10-22 map style rules for rewritten articles; colouring only the provinces visited so far still applies):
+
+- RunCN articles follow the Run50 plain-white (素白版) layout: changing runner GIF, photo GIF, poster joined to the map, cartoon medal, five chapters. Liupanshui (`tools/build_liupanshui_plain.py`) is the sample.
+- Their maps use the texture of the site's own RunCN China map (flat six-colour provinces, handwritten labels, ringed red dots, light blue sea): `tools/build_runcn_medal_maps.py`.
+- Never keep two near-identical photographs (same scene and angle) in one article.

@@ -20,6 +20,7 @@ SHARED=ART # runner and chapter pictures
 TEXT='tools/data/delaware-plain.txt'
 SIZES='tools/data/delaware-plain-sizes.json'
 PREFIX='DE-'
+SERIES='Run50' # or RunCN
 HERO_CREDIT='摄影 / Arsenan、Siqi、官方摄影'
 EDITION='delaware-plain'
 DOC='zh37' # journal reader copy
@@ -96,7 +97,7 @@ def build():
   if line=='@intro':
    # Not class="brand-intro": the publish step swaps those for the older line robot.
    size,n=dims(SHARED[1:]+'runner.gif')
-   add('p','margin:28px 0 0;line-height:0;text-align:center;',f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{SHARED}runner-still.png"><img src="{SHARED}runner.gif" alt="Run50" width="{size[0]}" height="{size[1]}" style="width:104px;height:auto;display:inline-block;"></picture>',n)
+   add('p','margin:28px 0 0;line-height:0;text-align:center;',f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="{SHARED}runner-still.png"><img src="{SHARED}runner.gif" alt="{SERIES}" width="{size[0]}" height="{size[1]}" style="width:104px;height:auto;display:inline-block;"></picture>',n)
   elif line.startswith('@date '):add('p','margin:14px 0 0;padding:0 24px;text-align:center;'+SMALL,line[6:])
   elif line.startswith('@lead '):add('p',f'margin:30px 0 0;padding:0 24px;text-align:center;font-size:16px;line-height:2;color:{INK[0]};',re.sub(MARK,mark,line[6:]))
   elif line.startswith('@hero '):
@@ -121,7 +122,7 @@ def build():
  options=''.join(f'<option value="{i}">{name}{f"（{parts[:i+1].count(name)}/{parts.count(name)}）" if parts.count(name)>1 else ""}</option>' for i,name in enumerate(parts))
  dark=''.join(f'html[data-theme="dark"] #a [style*="color:{light}"]{{color:{night}!important}}' for light,night in [INK,HEAD,MUTED,*TONES.values()])
  link='style="color:inherit"'
- nav=f'''<nav class="copy-tools"><a href="/CN/#run50-series" {link}>Run50 目录</a><a href="/{CLASSIC}" {link}>旧版（摄影杂志版）</a><a href="/{STORY}" data-story-edition {link}>唠嗑版</a><button aria-pressed="true" class="theme-choice" data-theme-choice="light" type="button">白底</button><button aria-pressed="false" class="theme-choice" data-theme-choice="dark" type="button">黑底</button><select id="copy-scope" aria-label="选择全文或分段复制"><option value="all">全文复制</option>{options}</select><select id="copy-images" aria-label="图片复制方式"><option value="embedded">带图片复制</option><option value="links">图片链接（备用）</option></select><button id="copy-wechat" type="button">一键复制到公众号</button><span aria-live="polite" id="copy-status" role="status"></span></nav>'''
+ nav=f'''<nav class="copy-tools"><a href="/CN/#{SERIES.lower()}-series" {link}>{SERIES} 目录</a><a href="/{CLASSIC}" {link}>旧版（摄影杂志版）</a><a href="/{STORY}" data-story-edition {link}>唠嗑版</a><button aria-pressed="true" class="theme-choice" data-theme-choice="light" type="button">白底</button><button aria-pressed="false" class="theme-choice" data-theme-choice="dark" type="button">黑底</button><select id="copy-scope" aria-label="选择全文或分段复制"><option value="all">全文复制</option>{options}</select><select id="copy-images" aria-label="图片复制方式"><option value="embedded">带图片复制</option><option value="links">图片链接（备用）</option></select><button id="copy-wechat" type="button">一键复制到公众号</button><span aria-live="polite" id="copy-status" role="status"></span></nav>'''
  page=f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{TITLE}</title><meta property="og:title" content="{TITLE}"><meta name="description" content="{DESCRIPTION}"><meta property="og:image" content="{COVER}"><style>
 :root{{color-scheme:light}}html[data-theme="dark"]{{color-scheme:dark}}

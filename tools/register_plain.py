@@ -1,15 +1,15 @@
 """Register a new plain-white (素白版) Run50 article: classic copy, reader copy, catalogue, routes, story links.
 
-Usage: register_plain.py <page slug without -modern-rail> <build module>   e.g. miami-marathon build_miami_plain
+Usage: register_plain.py <page slug without -modern-rail> <build module> [editorial]   e.g. miami-marathon build_miami_plain
 Old pages are taken from HEAD. Running it twice changes nothing more. Build the article afterwards.
 """
 import importlib,json,re,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 head=lambda p:subprocess.run(['git','show','HEAD:'+p],capture_output=True,cwd=ROOT,check=True).stdout
-def main(slug,mod):
+def main(slug,mod,kind='modern-rail'):
     m=importlib.import_module(mod).b;title,desc,ver,doc=m.TITLE,m.DESCRIPTION,m.VERSION,m.DOC;idx=int(doc[2:])
-    page=f'run50/wechat/{slug}-modern-rail.html';classic=ROOT/page.replace('.html','-classic.html')
+    page=f'run50/wechat/{slug}-{kind}.html';classic=ROOT/page.replace('.html','-classic.html')
     if classic.exists():print('already registered');return
     D=ROOT/'journal/js/data.js';b=D.read_bytes().decode('utf8')
     i=b.index(f'"cn":"https://zhennanzhang.com/{page}');k=b.rindex('{"t":[',0,i);e=b.index('{"t":[',i) if '{"t":[' in b[i:] else len(b);o=b[k:e]
@@ -29,4 +29,4 @@ def main(slug,mod):
     classic.write_bytes(head(page));(ROOT/f'journal/reader/zh{num}.bin').write_bytes(head(f'journal/reader/{doc}.bin'))
     for f,v in((D,b),(P,p),(R,r),(O,t),(C,c),(ROOT/story,h)):f.write_bytes(v.encode('utf8'))
     print('old',old);print('zh',num,'parents',len(json.loads(re.search(r'ZZParents=(\[.*?\])',p)[1])),'labels',len(eval(re.search(r'altLabels=(\[.*?\])',r)[1])),'old title left in catalogue',b.count(old))
-if __name__=='__main__':main(*sys.argv[1:3])
+if __name__=='__main__':main(*sys.argv[1:4])

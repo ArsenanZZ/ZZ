@@ -9,7 +9,8 @@ from PIL import Image,ImageOps
 FRAME={
  'minnesota':(9,16,(243,200,133),0),'connecticut':(7,13,(238,204,112),0),'rhode-island':(8,14,(222,224,224),0),
  'massachusetts':(13,18,(9,10,9),0),'maine':(12,17,(240,236,218),0),'omaha':(12,17,(252,234,196),0),
- 'pittsburgh':(12,17,(255,242,206),0),'green-bay':(12,17,(255,246,222),0),'grand-rapids':(12,17,(255,236,204),0),'greer':(12,17,(255,249,230),0),'little-rock':(12,17,(255,243,230),0),'oak-island':(12,17,(255,244,230),0),'miami':(12,17,(255,246,228),0),'orlando':(12,17,(255,244,226),0),'buckeye':(12,17,(255,236,204),0),'huntsville':(12,17,(250,240,216),0),'tulsa':(12,17,(252,238,208),0),'louisville':(12,17,(252,236,204),0),'cleveland':(12,17,(242,240,230),0),'new-york':(12,17,(250,238,206),0),'san-francisco':(12,17,(246,240,224),0),'indianapolis':(12,17,(252,242,214),0),'honolulu':(12,17,(255,244,222),0),'atlanta':(12,17,(248,242,214),0),'denver':(12,17,(255,242,224),0),'anchorage':(12,17,(250,251,248),0),'st-joseph':(12,17,(250,238,206),0),'chicago':(12,17,(248,244,232),0),'nashville':(12,17,(240,176,58),0),'west-virginia':(12,17,(244,236,206),0),'san-antonio':(12,17,(250,232,198),0),'baltimore':(12,17,(14,44,66),0),'mississippi':(12,17,(8,74,82),0),'atlantic-city':(7,14,(248,236,200),11)}
+ 'pittsburgh':(12,17,(255,242,206),0),'green-bay':(12,17,(255,246,222),0),'grand-rapids':(12,17,(255,236,204),0),'liupanshui':(12,17,(236,246,240),0),'keene':(12,17,(255,242,214),0),'greer':(12,17,(255,249,230),0),'little-rock':(12,17,(255,243,230),0),'oak-island':(12,17,(255,244,230),0),'miami':(12,17,(255,246,228),0),'orlando':(12,17,(255,244,226),0),'buckeye':(12,17,(255,236,204),0),'huntsville':(12,17,(250,240,216),0),'tulsa':(12,17,(252,238,208),0),'louisville':(12,17,(252,236,204),0),'cleveland':(12,17,(242,240,230),0),'new-york':(12,17,(250,238,206),0),'san-francisco':(12,17,(246,240,224),0),'indianapolis':(12,17,(252,242,214),0),'honolulu':(12,17,(255,244,222),0),'atlanta':(12,17,(248,242,214),0),'denver':(12,17,(255,242,224),0),'anchorage':(12,17,(250,251,248),0),'st-joseph':(12,17,(250,238,206),0),'chicago':(12,17,(248,244,232),0),'nashville':(12,17,(240,176,58),0),'west-virginia':(12,17,(244,236,206),0),'san-antonio':(12,17,(250,232,198),0),'baltimore':(12,17,(14,44,66),0),'mississippi':(12,17,(8,74,82),0),'atlantic-city':(7,14,(248,236,200),11)}
+RUNCN={'liupanshui'} # these maps are plain rectangles with land up to the edge
 SEA=np.array([170,217,243])
 def strip(band,w,h):
     """Tile a piece of the poster's own edge, mirrored, to w x h."""
@@ -27,7 +28,7 @@ def main(state,path):
     o,e,line,cut=FRAME[state]
     m=a[H+5:h-13,14:W-14].copy();mh,mw=m.shape[:2] # map without its old frame
     yy,xx=np.mgrid[:mh,:mw];near=np.minimum(np.minimum(xx,mw-1-xx),np.minimum(yy,mh-1-yy))<34
-    pale=near&(m[...,0]>174)&(m.min(2)>165);m[pale]=SEA # white slivers left by the map's rounded corners
+    pale=near&(m[...,0]>174)&(m.min(2)>165);m[pale&(state not in RUNCN)]=SEA # white slivers left by the map's rounded corners
     mapw=W-2*e;maph=round(mh*mapw/mw);m=Image.fromarray(m.astype('uint8')).resize((mapw,maph),Image.LANCZOS)
     P=im.crop((0,0,W,H-cut));H-=cut;t=e-o
     out=Image.new('RGB',(W,H+t+maph+e),line);out.paste(P,(0,0));T=out.height-H
