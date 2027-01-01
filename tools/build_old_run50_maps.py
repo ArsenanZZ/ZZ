@@ -29,7 +29,7 @@ MAPS={
 'ak':('AK',9,'Anchorage','阿拉斯加 安克雷奇','trail','#d9571a','#d2462c','#ffffff','M1490 800 C1150 880 700 850 ${x+24} ${y-10}'),
 'fl-disney':('FL',15,'Orlando','佛罗里达 奥兰多','bounce','#5a3fb5','#4b3fa8','#9fd04a','M1490 790 C1440 790 1410 805 ${x+24} ${y-6}'),
 'fl-miami':('FL',15,'Miami','佛罗里达 迈阿密','dots','#e2611c','#17305a','#f0702a','M1486 850 C1460 890 1440 912 ${x+24} ${y+0}'),
-'nc':('NC',16,'Oak Island','北卡 橡树岛','wave','#1a7f86','#1c2a5e','#ffffff','M1492 700 C1475 676 1455 664 ${x+24} ${y+6}'),
+'nc':('NC',16,'Oak Island','北卡 橡树岛','wave','#1a7f86','#1f5c3c','#f0c04a','M1492 700 C1475 676 1455 664 ${x+24} ${y+6}'),
 'ar':('AR',17,'Little Rock','阿肯色 小石城','plank','#3b7f2a','#3f8f34','#f0862a','M1500 640 C1350 605 1180 668 ${x+24} ${y+2}'),
 'sc':('SC',18,'Greer','南卡 格里尔','rope','#27419a','#e0b321','#27419a','M1500 630 C1440 625 1370 625 ${x+24} ${y-4}'),
 'pa':('PA',19,'Pittsburgh','宾州 匹兹堡','rail','#2f3a48','#16181c','#f0b51f','M1512 575 C1330 620 1362 502 ${x+18} ${y+25}'),
@@ -60,6 +60,8 @@ def main(k):
     im=m.render('run50-medals/'+k);im=im.resize((1764,round(1764*im.height/im.width)),Image.LANCZOS)
     a=np.asarray(im).astype(int).copy();h,w=a.shape[:2];yy,xx=np.mgrid[:h,:w];near=np.minimum(np.minimum(xx,w-1-xx),np.minimum(yy,h-1-yy))<34
     a[near&(a[...,0]>174)&(a.min(2)>165)]=(170,217,243) # white slivers from the map's rounded corners
+    if k=='nc': # the base map's own NC label shines through beside ours
+        q=a[520:580,1300:1410];g=np.array([156,196,55]) if False else np.median(q[q.sum(2)>330],axis=0);q[abs(q-g).max(2)<48]=g
     OUT.mkdir(parents=True,exist_ok=True);p=OUT/f'{k}.jpg';Image.fromarray(a.astype('uint8')).save(p,quality=93,subsampling=0);fill(p);return k,p.stat().st_size//1024
 if __name__=='__main__':
     with ThreadPoolExecutor(4) as e:

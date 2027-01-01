@@ -27,6 +27,7 @@ The layout never changes; each state gets its own colours and surface.
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
   huntsville     olive rocket-plate metal with seams and rivets: the Saturn V before a red sun, smoke like cotton
   orlando        lavender with orange-peel dimples: a storybook castle before a sliced orange, rockets going up
+  oak-island     shell pink, wet-in-wet salt blooms: the green octopus of the medal holding the three-band lighthouse
   miami          mint terrazzo with chips: a flamingo before the sun of the medal, an Art Deco hotel
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
@@ -40,7 +41,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -67,6 +68,28 @@ if state=='san-antonio':
         f+=path(arch(1150,26,322,384),b)
         f+=path(' '.join(rect(x-24,440,x+24,506) for x in(856,1444)),b)
         return o+f'<g transform="translate(1168 740) scale(1.06) translate(-1150 -640)">{f}</g>'+path(' '.join([wave(757,60,620,0,7),wave(768,430,980,2,5),wave(757,980,1540,1,7)]),p)
+elif state=='oak-island':
+    BG,INK,PALE=(240,184,190),(18,44,62),(255,244,230);GRN,LIM,YEL=(34,122,78),(176,214,74),(250,196,70);b,k,p,r,lm,y_=map(h,(BG,INK,PALE,GRN,LIM,YEL))
+    TITLE=('北卡',(54,54,610,318),INK,34);CITY,YEAR,NO=('橡树岛',(498,814,1036,964),90),'2024','RUN50 16'
+    PANELS=[(GRN,PALE),(INK,PALE),(YEL,INK)];BAND,LINE=INK,PALE
+    def art():
+        X=np.arange(-20,1641,10);o=f'<circle cx="1180" cy="290" r="190" fill="{y_}"/>'
+        for x0,x1,y0 in((800,1010,210),(1370,1560,150),(90,330,430)):o+=f'<path d="M{x0} {y0} Q{(x0+x1)/2} {y0-34} {x1} {y0} Q{(x0+x1)/2} {y0+12} {x0} {y0}Z" fill="{p}"/>'
+        for x,yy,z in((660,330,1),(606,396,.6)):o+=path(ribbon(spline([(x-46*z,yy-16*z),(x-22*z,yy-22*z),(x,yy),(x+22*z,yy-22*z),(x+46*z,yy-16*z)]),[9*z]),k) # gulls
+        # lighthouse: grey, white, black, straight like the real one
+        o+=path(rect(1122,566,1238,800),h((150,156,160)))+path(rect(1122,330,1238,566),p)+path(rect(1122,150,1238,330),k)+path(rect(1104,140,1256,162),k)+path(rect(1136,92,1224,142),y_)+path(' '.join(rect(x,92,x+8,142) for x in(1136,1176,1216)),k)+path(P((1124,94),(1180,56),(1236,94)),k)
+        # octopus in front: the head beside the tower, arms round it
+        arms=[[(900,640),(980,560),(1080,530),(1200,500),(1276,452),(1258,396),(1210,404)],[(900,680),(1000,650),(1120,650),(1250,620),(1330,560),(1352,486),(1312,452),(1280,484)],[(860,720),(980,742),(1120,724),(1260,720),(1380,690),(1450,620),(1436,560),(1392,566)],[(780,700),(690,720),(610,690),(570,620),(590,560),(636,566),(632,606)],[(760,660),(660,640),(600,560),(520,540),(460,590),(484,636),(520,622)],[(800,740),(700,770),(560,760),(440,720),(380,660),(330,670),(340,712)]]
+        L=[]
+        for q in arms:
+            s=spline(q);w=np.linspace(62,16,len(s));L.append(path(ribbon(s,w),r))
+            for i in range(26,len(s)-8,13):L.append(f'<circle cx="{s[i][0]:.1f}" cy="{s[i][1]+w[i]*.16:.1f}" r="{max(3,w[i]*.17):.1f}" fill="{lm}"/>')
+        o+=''.join(L)
+        o+=f'<path d="M720 700 C690 620 700 560 740 530 C690 470 690 370 780 330 C880 290 990 340 1000 440 C1004 490 980 520 956 540 C1000 580 990 660 950 710 C880 760 780 760 720 700Z" fill="{r}"/>'
+        o+=''.join(f'<circle cx="{x}" cy="{yy}" r="{q}" fill="{lm}"/>' for x,yy,q in((800,372,15),(868,352,20),(930,392,13),(760,430,10)))
+        o+=''.join(f'<circle cx="{x}" cy="570" r="30" fill="{p}"/><circle cx="{x+9}" cy="574" r="13" fill="{k}"/>' for x in(794,896))+path(ribbon(spline([(818,636),(848,652),(880,636)]),[9]),k)
+        o+=path(P(*zip(X,742+9*np.sin(X/46)),(1640,820),(-20,820)),h((38,132,150)))+path(P(*zip(X,764+7*np.sin(X/38+2)),(1640,820),(-20,820)),k)+path(' '.join([wave(760,60,420,0,8),wave(752,620,880,1,8),wave(758,1290,1560,2,8)]),p)
+        return o
 elif state=='miami':
     BG,INK,PALE=(140,214,190),(24,40,84),(255,246,228);PNK,SUN=(242,92,138),(252,186,48);b,k,p,r,y_=map(h,(BG,INK,PALE,PNK,SUN))
     TITLE=('佛罗里达',(48,52,868,308),INK,34);CITY,YEAR,NO=('迈阿密',(498,814,1036,964),90),'2024','RUN50 15'
@@ -694,6 +717,8 @@ elif state=='louisville': # oak barrel: broad upright grain, darker rings
     a+=(noise(1.4,60)*4+noise(12,90)*3+noise(1)*2.4)[...,None]
 elif state=='orlando': # orange peel: small soft dimples
     n=noise(2.2);a+=(noise(.9)*2.4+noise(60)*3)[...,None]-np.clip(n-n.std()*1.1,0,None)[...,None]*5
+elif state=='oak-island': # salt air: soft pale blooms with a darker rim, fine sand grain
+    a+=(noise(1)*3+noise(44)*2.4)[...,None];g=noise(13);rim=np.exp(-((g-1.25)/.16)**2);a+=(rim*-7+np.clip((g-1.3)*3,0,1)*8)[...,None]
 elif state=='miami': # terrazzo floor of the old beach hotels: scattered chips
     a+=(noise(1)*2.4+noise(50)*2.2)[...,None]
     for c,q in(((255,246,228),2.9),((240,120,150),3.1),((70,150,140),3.1)):
