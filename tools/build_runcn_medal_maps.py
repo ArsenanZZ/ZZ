@@ -5,7 +5,7 @@ plus the race's cartoon medal on its ribbon and an arrow, as on the Run50 maps.
 Source map: journal/reader/map-18622e9d7709.bin (page) and map-cb86d9e164d9.bin (lettering and colours).
 Usage: python tools/build_runcn_medal_maps.py [key ...]     Output: assets/runcn-medal-maps-20261231/<key>.jpg
 """
-import base64,gzip,json,subprocess,sys,tempfile
+import base64,gzip,json,math,subprocess,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image
@@ -14,24 +14,39 @@ ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'assets/runcn-medal-maps-20261
 git=lambda p:subprocess.run(['git','show','HEAD:'+p],cwd=ROOT,capture_output=True,check=True).stdout
 # key: station, caption (province, city), arrow, arrow ink, ribbon, ribbon edge, medal side (left for the western races), route in map units (x,y = the city)
 MAPS={
- 'liupanshui':(27,('贵州','六盘水'),'road','#1f5fae','#1f63c8','#ffffff','left','M256 800 C470 860 660 700 ${x-28} ${y-2}'),
- 'guilin':(25,('广西','桂林'),'dots','#15707a','#ffffff','#1e9aa6','right','M1480 738 C1440 846 1200 808 ${x+36} ${y-4}'),
- 'xiangyang':(24,('湖北','襄阳'),'lane','#1c6b4a','#c8242c','#ffd24a','right','M1500 690 C1485 500 1283 589 ${x+30} ${y-2}'),
- 'harbin26':(31,('黑龙江','哈尔滨'),'rail','#6b3fb8','#f2602a','#ffd24a','right','M1490 690 C1560 560 1540 330 ${x+38} ${y+12}'),
- 'xining':(30,('青海','西宁'),'wave','#1f63c8','#1f63c8','#ffd24a','left','M256 850 C520 870 690 700 ${x-12} ${y+32}'),
- 'lhasa':(29,('西藏','拉萨'),'road','#1f4fae','#d8a21c','#ffffff','left','M256 850 C400 905 500 880 ${x-16} ${y+28}'),
- 'chuxiong':(28,('云南','楚雄'),'road','#1d7a4f','#d8282c','#ffffff','left','M256 850 C420 930 560 900 ${x-28} ${y+4}'),
+ 'liupanshui':(27,('贵州','六盘水'),'road','#1f5fae','#1f63c8','#ffffff','left','M239 965 C420 1024 605 926 ${x-28} ${y+2}'),
+ 'guilin':(25,('广西','桂林'),'dots','#15707a','#ffffff','#1e9aa6','right','M1529 712 C1519 1141 1201 975 ${x+32} ${y+2}'),
+ 'xiangyang':(24,('湖北','襄阳'),'lane','#1c6b4a','#c8242c','#ffd24a','right','M1525 614 C1318 624 1132 619 ${x+30} ${y-10}'),
+ 'harbin26':(31,('黑龙江','哈尔滨'),'rail','#6b3fb8','#f2602a','#ffd24a','right','M1562 448 C1571 282 1445 224 ${x+36} ${y-2}'),
+ 'xining':(30,('青海','西宁'),'wave','#1f63c8','#1f63c8','#ffd24a','left','M239 926 C547 956 605 770 ${x-10} ${y+34}'),
+ 'lhasa':(29,('西藏','拉萨'),'road','#1f4fae','#d8a21c','#ffffff','left','M239 951 C322 975 390 926 ${x-6} ${y+34}'),
+ 'chuxiong':(28,('云南','楚雄'),'road','#1d7a4f','#d8282c','#ffffff','left','M239 965 C390 1043 547 1004 ${x-30} ${y+2}'),
 }
 STATIONS=json.loads(git('tools/data/runcn-map-timeline.json'))['stations']
+# Albers conic projection (25N, 47N, 105E), the one on Chinese wall maps. The site's own map plots raw longitude and latitude, which makes the country look wide and flat (user 2027-01-01)
+SCALE,X0,Y0=17.3,374,353 # map units per degree, where 105E 36N lands
+_n=(math.sin(math.radians(25))+math.sin(math.radians(47)))/2;_c=math.cos(math.radians(25))**2+2*_n*math.sin(math.radians(25))
+def project(lon,lat):
+    rho=lambda f:math.sqrt(_c-2*_n*math.sin(math.radians(f)))/_n
+    a=_n*math.radians(lon-105);return X0+SCALE*math.degrees(rho(lat)*math.sin(a)),Y0+SCALE*math.degrees(rho(lat)*math.cos(a)-rho(36))
+PROJ='''const SC=@SC,rad=Math.PI/180,pn=@PN,pc=@PC,rho=f=>Math.sqrt(pc-2*pn*Math.sin(f*rad))/pn,P=(X,Y)=>{const a=pn*(70+X/11.8-105)*rad,q=rho(55-Y/15);return [@X0+SC*q*Math.sin(a)/rad,@Y0+SC*(q*Math.cos(a)-rho(36))/rad];};
+ svg.querySelectorAll('path').forEach(p=>/[a-zC]/.test(p.getAttribute('d'))||p.setAttribute('d',p.getAttribute('d').replace(/(-?[\\d.]+)[ ,]+(-?[\\d.]+)/g,(m,a,b)=>P(+a,+b).map(v=>v.toFixed(1)).join(' '))));
+ svg.querySelectorAll('circle').forEach(c=>{const q=P(+c.getAttribute('cx'),+c.getAttribute('cy'));c.setAttribute('cx',q[0].toFixed(1));c.setAttribute('cy',q[1].toFixed(1));});
+ svg.querySelectorAll('text').forEach(e=>{const q=P(+e.getAttribute('x'),+e.getAttribute('y')),n=NUDGE[e.dataset.label||e.textContent.trim()]||[0,0],a=/rotate\\((-?[\\d.]+)/.exec(e.getAttribute('transform')||'');q[0]+=n[0];q[1]+=n[1];
+  for(const z of [e,...e.querySelectorAll('tspan')]){z.setAttribute('x',q[0]);z.setAttribute('y',q[1]);}if(a)e.setAttribute('transform','rotate('+a[1]+' '+q[0]+' '+q[1]+')');
+  if(e.dataset.label)for(const k of ['font-size','textLength'])if(e.hasAttribute(k))e.setAttribute(k,parseFloat(e.getAttribute(k))*1.1);});
+ svg.querySelectorAll('rect').forEach(e=>{for(const [k,v] of [['x',-300],['y',-300],['width',1500],['height',1400]])e.setAttribute(k,v);});
+'''
+NUDGE={'heilongjiang':(9,0),'henan':(-12,-3),'jiangsu':(3,7),'taiwan':(-12,-4),'渤海':(-15,-52),'黄海':(-131,-36),'东海':(-90,16)} # label: shift in map units
 K=934/1722 # the medal, arrow and caption are drawn in Run50 map units (1722 wide)
 def html(key):
     n,cap,style,ink,rib,edge,side,path=MAPS[key];done=[s for s in STATIONS if s['station']<=n];here=next(s for s in STATIONS if s['station']==n)
     photo=ROOT/f'tools/data/runcn-medals/{key}-medal.png';im=Image.open(photo);k=min(250/im.width,235/im.height);href='data:image/png;base64,'+base64.b64encode(photo.read_bytes()).decode()
-    m.LOOK[key]=(style,cap,m.INK,rib,edge);art=f'<path id="route" d="{path}" fill="none"/>'+f'<g transform="translate({-1490 if side=="left" else 0} -82)">'+m.badge(key,href,im.width*k,im.height*k)+'</g>'
+    m.LOOK[key]=(style,cap,m.INK,rib,edge);art=f'<path id="route" d="{path}" fill="none"/>'+f'<g transform="translate({-1490 if side=="left" else 0} {222 if side=="left" else -82})">'+m.badge(key,href,im.width*k,im.height*k)+'</g>'
     arrow=m.ARROW.replace('@NEW',"['trail','dots','diamond','rail','strings','wind','rope','wave','zigzag','bounce','dashdot','kernel','stripe','plank','lane','chute']").replace('@STYLE',style).replace('@INK',ink)
-    x=((here['lon']-70)*11.8+64)/K;y=((55-here['lat'])*15-18)/K
-    js='''window.addEventListener('load',()=>{const svg=document.querySelector('#runcn-china-map-mini svg'),keep=@KEEP,cities=@CITIES;
- svg.querySelectorAll('path[id^="cn_"]').forEach(p=>{if(!keep.includes(p.id))p.setAttribute('fill','#fff8e6');});
+    x,y=project(here['lon'],here['lat']);x,y=(x+64)/K,(y-18)/K
+    js='''window.addEventListener('load',()=>{const svg=document.querySelector('#runcn-china-map-mini svg'),keep=@KEEP,cities=@CITIES,NUDGE=@NUDGE;
+ @PROJ svg.querySelectorAll('path[id^="cn_"]').forEach(p=>{if(!keep.includes(p.id))p.setAttribute('fill','#fff8e6');});
  // China has to stand out at phone size (user 2027-01-01): pale neighbours, cream provinces, one thick dark line round the whole country
  svg.querySelectorAll('path[id^="bg_"]').forEach(p=>{p.setAttribute('fill','#d5dfe2');p.setAttribute('stroke','#b9c6cb');});
  const first=svg.querySelector('path[id^="cn_"]'),rim=document.createElementNS('http://www.w3.org/2000/svg','g');
@@ -40,16 +55,22 @@ def html(key):
  const near=new Set([...svg.querySelectorAll('.city-dot')].map(c=>c.getAttribute('cx')+','+c.getAttribute('cy')));
  svg.querySelectorAll('.city-dot-glow').forEach(c=>{if(!near.has(c.getAttribute('cx')+','+c.getAttribute('cy')))c.remove();});svg.querySelectorAll('.city-hit').forEach(c=>c.remove());svg.querySelectorAll('.city-dot-glow').forEach(c=>{c.setAttribute('fill','#ff3b30');c.setAttribute('fill-opacity','.3');});
  const x=@X,y=@Y,g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform','translate(-64 18) scale(@K)');g.innerHTML=`@ART`;svg.appendChild(g);
- // the whole country: Hainan uncut and the South China Sea down to the Nansha islands (user 2027-01-01); Chinese lettering only
- const sea=[...svg.querySelectorAll('text')].filter(t=>/^(南海|South China Sea)$/.test(t.textContent.trim())),hand=sea.find(t=>getComputedStyle(t).fontStyle!=='italic'||+t.getAttribute('x')>600);
- sea.forEach(t=>{if(t!==hand)t.remove();});
- const word=(s,x,y,z)=>{const t=hand.cloneNode(true);t.textContent=s;t.removeAttribute('transform');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','start');t.style.fontSize=z+'px';t.setAttribute('font-size',z);t.setAttribute('opacity','.62');svg.insertBefore(t,g);};
- word('东沙群岛',571,531.5,9);word('西沙群岛',504,581.5,9);word('中沙群岛',521.5,622,9);word('南沙群岛',529,671.5,9);word('南海',546,603,15);hand.remove();
+ // the South China Sea goes into a small box in the corner, as on printed maps, so the country itself fills the picture (user 2027-01-01: not so much sea)
+ if(@RIGHT)svg.querySelectorAll('text').forEach(t=>{if(t.textContent.trim()==='日本')t.remove();}); // the medal hangs there
+ const sea=[...svg.querySelectorAll('text')].filter(t=>/^(南海|South China Sea)$/.test(t.textContent.trim())),hand=sea[0].cloneNode(true);sea.forEach(t=>t.remove());
+ const NS='http://www.w3.org/2000/svg',mk=(n,o,to)=>{const e=document.createElementNS(NS,n);for(const k in o)e.setAttribute(k,o[k]);to.appendChild(e);return e;};
+ const ix=748,iy=544,iw=110,ih=146,vw=17.4*SC,vh=vw*ih/iw,box=mk('svg',{x:ix,y:iy,width:iw,height:ih,viewBox:[P((114-70)*11.8,0)[0]-vw/2,P((114-70)*11.8,(55-23.4)*15)[1],vw,vh].join(' ')},svg);
+ mk('rect',{x:-500,y:-500,width:3000,height:3000,fill:'#a9d8f0'},box);
+ svg.querySelectorAll('path[id^="bg_"]').forEach(p=>{const q=p.cloneNode(true);q.removeAttribute('id');q.setAttribute('stroke-width','2');box.appendChild(q);});
+ box.appendChild(rim.cloneNode(true));svg.querySelectorAll('path[id^="cn_"]').forEach(p=>{const q=p.cloneNode(true);q.removeAttribute('id');box.appendChild(q);});
+ svg.querySelectorAll('circle[fill="#5588aa"]').forEach(c=>{c.setAttribute('r','5');c.setAttribute('fill','#2b2f3a');c.setAttribute('opacity','.85');box.appendChild(c);});
+ mk('rect',{x:ix,y:iy,width:iw,height:ih,fill:'none',stroke:'#2b2f3a','stroke-width':2.2},svg);
+ hand.textContent='南海诸岛';for(const [k,v] of [['x',ix+iw-6],['y',iy+ih-7],['text-anchor','end'],['font-size',13]])hand.setAttribute(k,v);hand.removeAttribute('transform');hand.style.fontSize='13px';svg.appendChild(hand);
  svg.setAttribute('viewBox','-64 12 934 690');svg.setAttribute('preserveAspectRatio','none');svg.removeAttribute('class');svg.setAttribute('style','position:fixed;left:0;top:0;width:1200px;height:886px;z-index:9');
  document.body.replaceChildren(svg);document.body.style.cssText='margin:0;background:#a9d8f0';@ARROW
  const star=document.createElementNS('http://www.w3.org/2000/svg','path');let d='';for(let i=0;i<10;i++){const r=i%2?8.5:21,a=Math.PI*i/5;d+=(i?'L':'M')+(x+r*Math.sin(a)).toFixed(1)+' '+(y-r*Math.cos(a)).toFixed(1);}
  star.setAttribute('d',d+'Z');star.setAttribute('fill','#ff3b30');star.setAttribute('stroke','#fff');star.setAttribute('stroke-width','4');star.setAttribute('stroke-linejoin','round');star.setAttribute('paint-order','stroke');g.appendChild(star);});'''
-    for a,b in(('@KEEP',json.dumps(sorted({s['province'] for s in done}))),('@CITIES',json.dumps([f"{s['province']}:{s['city']}" for s in done],ensure_ascii=False)),('@X',f'{x:.1f}'),('@Y',f'{y:.1f}'),('@K',f'{K:.5f}'),('@ARROW',arrow),('@ART',art)):js=js.replace(a,b)
+    for a,b in(('@KEEP',json.dumps(sorted({s['province'] for s in done}))),('@CITIES',json.dumps([f"{s['province']}:{s['city']}" for s in done],ensure_ascii=False)),('@X',f'{x:.1f}'),('@Y',f'{y:.1f}'),('@K',f'{K:.5f}'),('@RIGHT',json.dumps(side=='right')),('@NUDGE',json.dumps(NUDGE)),('@PROJ',PROJ.replace('@SC',str(SCALE)).replace('@PN',repr(_n)).replace('@PC',repr(_c)).replace('@X0',str(X0)).replace('@Y0',str(Y0))),('@ARROW',arrow),('@ART',art)):js=js.replace(a,b)
     page=gzip.decompress(git('journal/reader/map-18622e9d7709.bin')).decode();look=gzip.decompress(git('journal/reader/map-cb86d9e164d9.bin')).decode()
     return page.replace('</body>','<script>'+look+'</script><script>'+js+'</script></body>')
 def main(key):

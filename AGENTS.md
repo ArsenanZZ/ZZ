@@ -41,5 +41,5 @@ User-confirmed RunCN rewrite rules, 2026-12-31 (they replace the 2026-10-11 and 
 - RunCN articles follow the Run50 plain-white (素白版) layout: changing runner GIF, photo GIF, poster joined to the map, cartoon medal, five chapters. Liupanshui (`tools/build_liupanshui_plain.py`) is the sample.
 - Their maps use the texture of the site's own RunCN China map (flat six-colour provinces, handwritten labels, ringed red dots, light blue sea): `tools/build_runcn_medal_maps.py`.
 - Never keep two near-identical photographs (same scene and angle) in one article.
-- RunCN maps show the whole country: Hainan uncut and the South China Sea down to the Nansha islands, Chinese lettering only, no overlapping labels (user, 2027-01-01).
+- RunCN maps use the conic projection of Chinese wall maps (never raw longitude and latitude, which looks wide and flat), show the whole country with Hainan uncut, and put the South China Sea islands in one small corner box, not a big stretch of sea. Chinese lettering only, no overlapping labels (user, 2027-01-01).
 - China must stand out from its neighbours on these maps: one thick dark outline round the whole country, cream for provinces not run yet, pale blue-grey neighbours; medal and ribbon never cover the border (user, 2027-01-01).
