@@ -17,7 +17,7 @@ b.TEXT='tools/data/orlando-plain.txt'
 b.SIZES='tools/data/orlando-plain-sizes.json'
 b.PREFIX='FL-';b.EDITION='orlando-plain';b.DOC='zh17'
 b.H1=20
-b.TITLE='Run50 #第15州｜佛罗里达：奥兰多迪士尼马拉松｜四天四场丢了把钥匙'
+b.TITLE='Run50 #第15州｜佛罗里达：奥兰多迪士尼马拉松｜凌晨跑进大城堡子'
 b.DESCRIPTION='第15个州，佛罗里达。先去基韦斯特跨年，再到奥兰多跑迪士尼的呆呆挑战：四天四场，48.6英里，六块奖牌，下雨那天还丢了车钥匙。'
 b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-disney-cn-flat.jpg'
 b.OFFICIAL=set('155 173 174 224 227 228 229 235 236 257 259 268 275 293 298 304 310 311 312 315 324 339 345 366 372'.split())
