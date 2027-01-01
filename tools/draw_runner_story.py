@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter
 R=Path(__file__).resolve().parents[1];Q=3;W,H=300,360;N=84;OL=(28,32,48)
 NAVY,ORANGE,BLUE=(38,52,110),(240,130,40),(40,120,210);# finish poses copied from his own finish photos: both arms up, arms spread, one fist up, the football held overhead
-POSES={**dict.fromkeys(('ls','cx','lps','al','ak','kyd21','ks','va','nh','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('xn','wi','nd','vt','kyh','kyd24','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'hb':('one',68,N),'la':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
+POSES={**dict.fromkeys(('ls','cx','lps','al','ak','kyd21','ks','va','nh','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('xn','wi','nd','vt','kyh','kyd24','kyd25','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'hb':('one',68,N),'la':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
 ramp=lambda t,a,b:min(1,max(0,(t-a)/(b-a)));mix=lambda a,b,t:tuple(round(x+(y-x)*t) for x,y in zip(a,b))
 # key: asset folder, start and end colour, what comes off (jacket, cap), sky parts as (name, first frame, last frame)
 RACES={
@@ -35,6 +35,7 @@ RACES={
  'kyd21':('derby21-plain-20270119',(44,72,160),(214,150,16),dict(days=((0,'race'),)),[('clouds',0,84),('rain',40,84)]),
  'kyd23':('derby23-plain-20270120',(30,120,200),(226,56,110),dict(days=((0,'clear'),(26,'race'))),[('sun',0,30),('clouds',18,84)]),
  'kyd24':('derby24-plain-20270121',(214,56,48),(24,150,150),dict(days=((0,'race'),)),[('sunarc2',0,56),('clouds',46,84)]),
+ 'kyd25':('derby25-plain-20270122',(36,92,190),(240,104,24),dict(days=((0,'fri'),(24,'start'),(42,'mid'),(64,'race'))),[('rain',0,20),('clouds',0,64),('sun2',54,84)]),
  'sc':('greer-plain-20270103',(20,128,146),(214,160,20),dict(days=((0,'race'),(14,'yellow'),(30,'purple'),(46,'pink'),(62,'race'))),[('sunarc2',0,84)]),
  'ar':('little-rock-plain-20270102',(60,140,60),(206,52,60),dict(days=((0,'race'),(58,'back'))),[('moon',0,20),('clouds',14,60),('rain',56,84)]),
  'nc':('oak-island-plain-20270101',(120,92,190),(16,132,120),dict(days=((0,'front'),(52,'back'))),[('sunarc2',0,24),('clouds',16,62),('sun2',54,84)]),
