@@ -25,7 +25,7 @@ def main(slug,mod,kind='modern-rail',folder='wechat'):
     b=re.sub(rf'("path":"/{re.escape(page)}","title":")[^"]*',lambda m:m[1]+title,b) # the edition list names the browser tab
     O=ROOT/'journal/js/originals.js';t=O.read_bytes().decode('utf8');q=re.search(r'\[([\d,]+)\](?=\.includes\(i\)\?\'素白版\')',t);ids=sorted({*map(int,q[1].split(',')),idx});t=t[:q.start()]+'['+','.join(map(str,ids))+']'+t[q.end():]
     C=ROOT/'CN/index.html';c=C.read_bytes().decode('utf8');i=c.index(page);e=c.index('</a>',i);s=c[i:e].replace(old,title);s=re.sub(r'\?v=[\w-]+',f'?v={ver}',s,count=1);s=re.sub(r'<p class="desc">.*?</p>',lambda _:f'<p class="desc">{desc}</p>',s,flags=re.S);c=c[:i]+s+c[e:]
-    story=f'run50/{folder}/{slug}-story.html';h=head(story).decode('utf8');link=f'<a href="/{page}" style="color:inherit">摄影杂志版</a>';assert h.count(link)==1,'story nav'
+    story=f'run50/{folder}/{slug}-story.html';h=head(story).decode('utf8');h=re.sub(rf'(<a href="/{re.escape(page)})\?v=[\w-]+"',r'\1"',h);link=f'<a href="/{page}" style="color:inherit">摄影杂志版</a>';assert h.count(link)==1,'story nav'
     h=h.replace(link,f'<a href="/{page}" style="color:inherit">素白版</a><a href="/{page.replace(".html","-classic.html")}" style="color:inherit">旧版（摄影杂志版）</a>')
     classic.write_bytes(head(page));(ROOT/f'journal/reader/zh{num}.bin').write_bytes(head(f'journal/reader/{doc}.bin'))
     for f,v in((D,b),(P,p),(R,r),(O,t),(C,c),(ROOT/story,h)):f.write_bytes(v.encode('utf8'))
