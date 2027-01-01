@@ -21,6 +21,7 @@ RACES={
  'wi':('green-bay-plain-20270105',(28,110,76),(214,148,12),dict(days=((0,'cap'),(56,'race'))),[('sunarc2',0,84)]),
  'mw':('grand-rapids-plain-20270106',(70,84,160),(240,100,30),dict(days=((0,'night'),(30,'race'))),[('moon',0,26),('sunarc2',16,84)]),
  'nh':('keene-plain-20270107',(206,46,58),(30,124,78),dict(days=((0,'red'),(26,'race'))),[('clouds',0,84),('leaves',0,84)]),
+ 'xy':('xiangyang-plain-20270125',(206,40,50),(214,150,10),dict(days=((0,'race'),(58,'late')),jacket=((40,42,52),(40,42,52),False),off=16,word='RunCN'),[('clouds',0,68),('sunarc2',52,84)]),
  'hb':('harbin26-plain-20270112',(110,70,200),(226,70,50),dict(days=((0,'race'),(40,'late')),word='RunCN'),[('rain',0,28),('clouds',0,56),('sunarc2',46,84)]),
  'xn':('xining-plain-20270111',(184,30,50),(20,120,190),dict(days=((0,'race'),(44,'late')),word='RunCN'),[('rain',0,50),('clouds',0,84)]),
  'ls':('lhasa-plain-20270110',(190,70,180),(20,110,200),dict(days=((0,'coat'),(28,'race')),word='RunCN'),[('rain',0,30),('clouds',0,58),('sunarc2',46,84)]),

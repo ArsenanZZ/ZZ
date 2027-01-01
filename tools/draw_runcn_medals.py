@@ -68,6 +68,26 @@ def harbin26(): # 2026 "ice and snow crown": a gold crown with two handles, a sn
     b+=f+f.replace(K,'#eef6ff').replace('width="30"','width="15"')+C(X,290,26,'#8fd0f5',8)
     for cx,cy,rr in((312,880,32),(372,848,36),(434,882,34),(490,846,36),(546,882,34),(608,848,36),(668,880,32)):b+=''.join(C(cx+rr*.62*math.cos(a),cy+rr*.62*math.sin(a),rr*.5,'#b98ae8',6) for a in(.8,2.36,3.93,5.5))+C(cx,cy,rr*.24,'#ffd24a',4)
     return b
+@O('xiangyang',900,1040)
+def xiangyang(): # 2025: a gold coin with scroll handles, the two stadiums, Zhuge Liang and the Longzhong gate on red, gold waves below, a green horse in the middle that turns
+    X,Y=450,600;G,Y2='#e8a91c','#ffd24a';b=P('M340 16 H560 V200 H340Z','#c8242c',14)+''.join(P(f'M{x} 40 h26 v26 h-26Z M{x} 96 h26 v26 h-26Z','none',6) for x in(372,437,502))
+    for q in(-1,1):
+        x=lambda v:X+q*v
+        b+=f'<path d="M{x(70)} 176 C{x(250)} 150 {x(290)} 300 {x(190)} 292 C{x(140)} 284 {x(150)} 220 {x(196)} 234" fill="none" stroke="{K}" stroke-width="50" stroke-linecap="round"/><path d="M{x(70)} 176 C{x(250)} 150 {x(290)} 300 {x(190)} 292 C{x(140)} 284 {x(150)} 220 {x(196)} 234" fill="none" stroke="{Y2}" stroke-width="25" stroke-linecap="round"/>'
+    b+=C(X,Y,400,Y2,17)+C(X,Y,352,'#c8242c',11)
+    # stadiums on the left, the sage and the gate on the right
+    b+=P('M176 470 C230 380 380 340 440 352 L446 402 C360 420 260 450 196 502Z',G,10)+P('M236 440 L270 470 M290 410 L318 446 M346 386 L366 422 M400 370 L410 408','none',6)
+    b+=P('M122 560 C130 500 300 490 318 548 L312 612 C270 650 160 650 126 620Z',Y2,11)+f'<ellipse cx="220" cy="552" rx="62" ry="20" fill="#c8242c" stroke="{K}" stroke-width="8"/>'
+    b+=P('M566 300 h52 v24 h-52Z',Y2,8)+C(592,346,24,Y2,8)+P('M556 376 C590 360 620 372 636 400 L656 520 H536 L548 410Z',G,10)+P('M560 410 L524 380 L508 340 L540 352 L568 392Z','#fff',7)
+    b+=P('M650 470 L704 440 L764 470 L758 490 H656Z',Y2,8)+''.join(P(f'M{x} 490 h16 v100 h-16Z',G,7) for x in(662,698,736))+P('M650 520 H768','none',8)
+    for q in(-1,1):
+        x=lambda v:X+q*v
+        b+=P(f'M{x(350)} 640 C{x(300)} 620 {x(240)} 690 {x(290)} 736 C{x(180)} 720 {x(190)} 830 {x(110)} 810 C{x(80)} 850 {x(40)} 850 {X} 850 V954 C{x(200)} 950 {x(330)} 820 {x(350)} 640Z',Y2,11)
+        for cx,cy,rr in((262,800,36),(128,876,32)):b+=C(x(cx),cy,rr,'#c8242c',8)+C(x(cx),cy,rr*.45,Y2,6)
+    b+=C(X,Y+20,186,Y2,13)+C(X,Y+20,152,'#7a4a1c',9)
+    # the green horse
+    b+=P('M352 560 C356 520 384 500 412 496 L420 478 L434 498 C456 512 462 552 466 588 C500 598 536 594 552 612 C574 620 578 664 566 690 L552 664 L546 742 H520 L514 682 C490 690 466 688 450 680 L446 742 H418 L414 660 C404 630 408 596 404 574 L372 584Z','#22b573',12)+C(402,530,8,K,0)+P('M440 508 C462 536 470 566 474 588','none',7)
+    return b+tx('42.195',X,934,52,'#fff')
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':
