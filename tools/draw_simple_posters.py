@@ -28,6 +28,7 @@ The layout never changes; each state gets its own colours and surface.
   huntsville     olive rocket-plate metal with seams and rivets: the Saturn V before a red sun, smoke like cotton
   orlando        lavender with orange-peel dimples: a storybook castle before a sliced orange, rockets going up
   oak-island     shell pink, wet-in-wet salt blooms: the green octopus of the medal holding the three-band lighthouse
+  little-rock    magnolia pink, chipped stone facets: the T. rex of the medal looking down at the white State Capitol
   miami          mint terrazzo with chips: a flamingo before the sun of the medal, an Art Deco hotel
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
@@ -41,7 +42,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -68,6 +69,34 @@ if state=='san-antonio':
         f+=path(arch(1150,26,322,384),b)
         f+=path(' '.join(rect(x-24,440,x+24,506) for x in(856,1444)),b)
         return o+f'<g transform="translate(1168 740) scale(1.06) translate(-1150 -640)">{f}</g>'+path(' '.join([wave(757,60,620,0,7),wave(768,430,980,2,5),wave(757,980,1540,1,7)]),p)
+elif state=='little-rock':
+    BG,INK,PALE=(216,112,156),(50,22,48),(255,243,230);GRN,DGR,ORG=(92,158,62),(48,104,52),(250,138,46);b,k,p,r,dg,og=map(h,(BG,INK,PALE,GRN,DGR,ORG))
+    TITLE=('阿肯色',(54,54,678,310),PALE,18);CITY,YEAR,NO=('小石城',(498,814,1036,964),90),'2024','RUN50 17'
+    PANELS=[(ORG,INK),(INK,PALE),(GRN,PALE)];BAND,LINE=INK,PALE
+    def flower(x,y,z,a):
+        g=''.join(f'<path d="M0 0 C-26 -24 -22 -62 0 -78 C22 -62 26 -24 0 0Z" fill="{p}" transform="rotate({t})"/>' for t in(-64,-32,0,32,64))
+        return f'<g transform="translate({x} {y}) rotate({a}) scale({z})">{g}<circle r="13" fill="{og}"/></g>'
+    def art():
+        o=f'<path d="M0 742 L0 640 C200 600 420 640 700 660 C1000 680 1300 640 1600 650 V800 H0Z" fill="{h((104,50,92))}"/><g transform="translate(0 742) scale(1 .88) translate(0 -742)">'
+        # capitol: wings, columns, drum, dome, lantern
+        x=420;o+=path(rect(x-330,606,x+330,742),p)+path(rect(x-342,590,x+342,610),p)+path(rect(x-120,560,x+120,742),p)+path(P((x-140,562),(x,506),(x+140,562)),p)
+        o+=path(' '.join(rect(u,628,u+22,706) for u in[*range(x-312,x-140,42),*range(x+138,x+310,42)]),k)+path(' '.join(rect(x-100+i*42,580,x-100+i*42+16,742) for i in range(6) if i<5),k)
+        o+=path(rect(x-76,452,x+76,512),p)+path(' '.join(rect(x-62+i*28,464,x-62+i*28+12,506) for i in range(5)),k)+path(f'M{x-88} 454 C{x-88} 372 {x-40} 350 {x} 350 C{x+40} 350 {x+88} 372 {x+88} 454Z',p)+path(rect(x-14,318,x+14,354),p)+path(P((x-12,320),(x,286),(x+12,320)),og)+'</g>'
+        # T. rex: far leg, tail and body, near leg, head with open mouth
+        o+=path('M1130 560 C1080 620 1090 660 1110 690 L1104 742 H1010 C1016 716 1040 706 1062 704 C1040 640 1040 560 1090 500Z',dg)
+        o+=path('M1000 300 C1080 240 1150 250 1190 320 C1230 380 1300 400 1380 420 C1480 440 1560 400 1640 320 V420 C1580 520 1500 580 1400 600 C1330 660 1180 660 1100 600 C1020 540 980 440 1000 300Z',r)
+        o+=path('M1010 380 C1040 470 1080 540 1160 590 C1110 590 1060 560 1030 510 C1006 470 1000 420 1010 380Z',h((226,214,120)))
+        o+=path(' '.join(f'M{u} {v} l{w} {q} l-44 -8Z' for u,v,w,q in((1196,328,-10,84),(1256,384,-14,86),(1322,410,-10,84),(1392,426,-4,76),(1462,426,4,64),(1528,402,10,54))),dg)
+        o+=path('M1180 470 C1290 440 1390 500 1380 590 C1374 640 1330 650 1310 672 L1330 742 H1196 C1204 712 1232 704 1256 702 C1250 670 1220 650 1190 610 C1150 560 1150 490 1180 470Z',r)
+        o+=path(' '.join(P((u,742),(u-16,722),(u+18,724)) for u in(1210,1244,1278,1026,1056)),p)
+        o+=path('M800 196 C820 140 880 130 930 120 C960 84 1030 82 1080 110 C1140 140 1160 200 1150 260 C1140 330 1080 380 1020 372 C960 370 880 372 826 350 C816 336 820 322 832 314 C890 316 940 296 966 262 C900 270 830 262 806 240 C796 226 796 210 800 196Z',r)
+        o+=path('M826 250 C880 266 930 268 972 256 C950 300 900 318 838 316Z',h((176,34,48)))+path(' '.join(P((u,v),(u+20,v+3),(u+9,v+27)) for u,v in((824,246),(852,254),(880,259),(908,261),(936,259))),p)+path(' '.join(P((u,v),(u+17,v-2),(u+8,v-22)) for u,v in((846,318),(872,317),(898,311),(922,302))),p)
+        o+=f'<circle cx="990" cy="166" r="27" fill="{p}"/><circle cx="982" cy="172" r="12" fill="{k}"/><path d="M954 138 L1022 126 L1026 146Z" fill="{dg}"/><circle cx="832" cy="196" r="8" fill="{k}"/>'
+        o+=path(ribbon(spline([(1050,470),(1000,500),(960,500),(936,476)]),np.linspace(40,18,len(spline([(1050,470),(1000,500),(960,500),(936,476)])))),r)+path(P((944,484),(916,478),(938,464))+' '+P((950,494),(924,502),(938,480)),p)
+        # magnolia branch in the corner
+        q=spline([(1620,60),(1500,96),(1390,86),(1290,130)]);o+=path(ribbon(q,np.linspace(20,7,len(q))),k)+flower(1300,140,1,-60)+flower(1392,92,1.1,160)+flower(1480,104,.95,10)+flower(1560,78,1.2,170)+flower(1560,250,.01,0)
+        for u,v,t in((1250,250,30),(740,420,-20),(1500,330,60)):o+=f'<path d="M0 0 C-14 -12 -12 -32 0 -42 C12 -32 14 -12 0 0Z" fill="{p}" transform="translate({u} {v}) rotate({t})"/>'
+        return o
 elif state=='oak-island':
     BG,INK,PALE=(240,184,190),(18,44,62),(255,244,230);GRN,LIM,YEL=(34,122,78),(176,214,74),(250,196,70);b,k,p,r,lm,y_=map(h,(BG,INK,PALE,GRN,LIM,YEL))
     TITLE=('北卡',(54,54,610,318),INK,34);CITY,YEAR,NO=('橡树岛',(498,814,1036,964),90),'2024','RUN50 16'
@@ -717,6 +746,8 @@ elif state=='louisville': # oak barrel: broad upright grain, darker rings
     a+=(noise(1.4,60)*4+noise(12,90)*3+noise(1)*2.4)[...,None]
 elif state=='orlando': # orange peel: small soft dimples
     n=noise(2.2);a+=(noise(.9)*2.4+noise(60)*3)[...,None]-np.clip(n-n.std()*1.1,0,None)[...,None]*5
+elif state=='little-rock': # chipped stone: flat facets with fine cracks between them
+    f=np.floor(noise(60)*2.2+noise(24)*.9);e=np.abs(np.diff(f,axis=0,prepend=f[:1]))+np.abs(np.diff(f,axis=1,prepend=f[:,:1]));a+=(f*1.9+noise(1)*3-np.clip(e,0,1)*9)[...,None]
 elif state=='oak-island': # salt air: soft pale blooms with a darker rim, fine sand grain
     a+=(noise(1)*3+noise(44)*2.4)[...,None];g=noise(13);rim=np.exp(-((g-1.25)/.16)**2);a+=(rim*-7+np.clip((g-1.3)*3,0,1)*8)[...,None]
 elif state=='miami': # terrazzo floor of the old beach hotels: scattered chips

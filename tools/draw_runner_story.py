@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter
 R=Path(__file__).resolve().parents[1];Q=3;W,H=300,360;N=84;OL=(28,32,48)
 NAVY,ORANGE,BLUE=(38,52,110),(240,130,40),(40,120,210);# finish poses copied from his own finish photos: both arms up, arms spread, one fist up, the football held overhead
-POSES={**dict.fromkeys(('al','ak','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('om','ct','ma','mo','ba','fl','mi','nc'),('wide',68,N)),'ny':('wide',44,61),'ac':('one',68,N),'wv':('one',66,N)}
+POSES={**dict.fromkeys(('al','ak','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'ac':('one',68,N),'wv':('one',66,N)}
 ramp=lambda t,a,b:min(1,max(0,(t-a)/(b-a)));mix=lambda a,b,t:tuple(round(x+(y-x)*t) for x,y in zip(a,b))
 # key: asset folder, start and end colour, what comes off (jacket, cap), sky parts as (name, first frame, last frame)
 RACES={
@@ -17,6 +17,7 @@ RACES={
  'ac':('atlantic-city-plain-20261226',(232,112,40),(30,120,76),dict(jacket=((70,178,176),(22,92,84),True),off=30,lens=((255,255,255),(60,66,84),38)),[('sun',0,84),('wind',2,40)]),
  'ak':('anchorage-plain-20261230',(112,128,148),(214,40,50),{},[('clouds',0,50),('sun',34,84)]),
  'fl':('orlando-plain-20261231',(24,140,86),(232,150,20),dict(days=((0,'d1'),(21,'d2'),(42,'d3'),(63,'d4'))),[('fireworks',0,24),('moon',0,40),('rain',42,64),('clouds',40,76),('sun2',66,84)]),
+ 'ar':('little-rock-plain-20270102',(60,140,60),(206,52,60),dict(days=((0,'race'),(58,'back'))),[('moon',0,20),('clouds',14,60),('rain',56,84)]),
  'nc':('oak-island-plain-20270101',(120,92,190),(16,132,120),dict(days=((0,'front'),(52,'back'))),[('sunarc2',0,24),('clouds',16,62),('sun2',54,84)]),
  'mi':('miami-plain-20270101',(226,60,130),(28,92,200),dict(days=((0,'night'),(20,'race'))),[('moon',0,22),('sunarc2',12,84),('spray',44,64)]),
  'ga':('atlanta-plain-20261230',(112,128,148),(34,130,80),{},[('clouds',0,52),('sun',36,84)]),
