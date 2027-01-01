@@ -23,7 +23,7 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-blue-ridge-cn-flat
 b.OFFICIAL={'081'}
 b.SIQI={'095', '092'}
 b.STRANGER=set()
-b.UNCREDITED=set()
+b.UNCREDITED={'091'} # both of them are in it; photographer not recorded
 b.CREDITS={'056': '志愿者', '089': '朋友赠图'}
 
 if __name__=='__main__':
