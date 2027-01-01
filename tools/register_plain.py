@@ -17,8 +17,9 @@ def main(slug,mod,kind='modern-rail'):
     P=ROOT/'journal/js/paths.js';p=P.read_bytes().decode('utf8');last=max((tuple(map(int,x)) for x in re.findall(r'"zh/story/(\d+)/(\d+)"',p)),key=lambda q:q[1]);num=last[1]+1
     assert not (ROOT/f'journal/reader/zh{num}.bin').exists(),num
     lp=re.search(rf'"zh/story/{last[0]}/{last[1]}":"[^"]*"',p)[0];route=re.search(rf'"zh/story/{idx}":"([^"]*)"',p)[1]
-    p=p.replace(lp,lp+f',"zh/story/{idx}/{num}":"{route}editions/classic/"',1);p=re.sub(r'(ZZParents=\[[\d,null]*)\]',rf'\g<1>,{idx}]',p,count=1)
-    R=ROOT/'tools/journal/routes.py';r=R.read_bytes().decode('utf8');r=re.sub(r'(oldParents=\[[^\]]*)\]',rf'\g<1>,{idx}]',r,count=1);r=re.sub(r'(altLabels=\[[^\]]*)\]',r"\g<1>,'classic']",r,count=1)
+    label=next(l for l in('classic','magazine','magazine-2') if f'"{route}editions/{l}/"' not in p) # a story may already have a "classic" edition
+    p=p.replace(lp,lp+f',"zh/story/{idx}/{num}":"{route}editions/{label}/"',1);p=re.sub(r'(ZZParents=\[[\d,null]*)\]',rf'\g<1>,{idx}]',p,count=1)
+    R=ROOT/'tools/journal/routes.py';r=R.read_bytes().decode('utf8');r=re.sub(r'(oldParents=\[[^\]]*)\]',rf'\g<1>,{idx}]',r,count=1);r=re.sub(r'(altLabels=\[[^\]]*)\]',rf"\g<1>,'{label}']",r,count=1)
     a=re.search(r'"path":"/run50/wechat/[\w-]+-classic\.html","title":"[^"]*"\}(?=\],"readership")',b);assert a,'classic list'
     b=b[:a.end()]+f',{{"path":"/{page.replace(".html","-classic.html")}","title":"{old}"}}'+b[a.end():]
     b=re.sub(rf'("path":"/{re.escape(page)}","title":")[^"]*',lambda m:m[1]+title,b) # the edition list names the browser tab
