@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter
 R=Path(__file__).resolve().parents[1];Q=3;W,H=300,360;N=84;OL=(28,32,48)
 NAVY,ORANGE,BLUE=(38,52,110),(240,130,40),(40,120,210);# finish poses copied from his own finish photos: both arms up, arms spread, one fist up, the football held overhead
-POSES={**dict.fromkeys(('ls','cx','lps','al','ak','nh','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('xn','wi','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
+POSES={**dict.fromkeys(('ls','cx','lps','al','ak','nh','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('xn','wi','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'hb':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
 ramp=lambda t,a,b:min(1,max(0,(t-a)/(b-a)));mix=lambda a,b,t:tuple(round(x+(y-x)*t) for x,y in zip(a,b))
 # key: asset folder, start and end colour, what comes off (jacket, cap), sky parts as (name, first frame, last frame)
 RACES={
@@ -21,6 +21,7 @@ RACES={
  'wi':('green-bay-plain-20270105',(28,110,76),(214,148,12),dict(days=((0,'cap'),(56,'race'))),[('sunarc2',0,84)]),
  'mw':('grand-rapids-plain-20270106',(70,84,160),(240,100,30),dict(days=((0,'night'),(30,'race'))),[('moon',0,26),('sunarc2',16,84)]),
  'nh':('keene-plain-20270107',(206,46,58),(30,124,78),dict(days=((0,'red'),(26,'race'))),[('clouds',0,84),('leaves',0,84)]),
+ 'hb':('harbin26-plain-20270112',(110,70,200),(226,70,50),dict(days=((0,'race'),(40,'late')),word='RunCN'),[('rain',0,28),('clouds',0,56),('sunarc2',46,84)]),
  'xn':('xining-plain-20270111',(184,30,50),(20,120,190),dict(days=((0,'race'),(44,'late')),word='RunCN'),[('rain',0,50),('clouds',0,84)]),
  'ls':('lhasa-plain-20270110',(190,70,180),(20,110,200),dict(days=((0,'coat'),(28,'race')),word='RunCN'),[('rain',0,30),('clouds',0,58),('sunarc2',46,84)]),
  'cx':('chuxiong-plain-20270109',(24,132,84),(214,54,36),dict(days=((0,'sleeve'),(18,'race'),(50,'late')),word='RunCN'),[('clouds',0,60),('sunarc2',46,84)]),

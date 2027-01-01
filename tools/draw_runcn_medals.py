@@ -54,6 +54,20 @@ def xining(): # 2026: a big gold flower that folds open onto snow mountains and 
     b+=P('M470 330 C560 430 560 520 536 620 C528 720 520 800 470 900 C420 800 412 720 404 620 C380 520 380 430 470 330Z','#ffd24a',13)+P('M470 384 C526 460 526 530 506 620 C500 700 496 764 470 824 C444 764 440 700 434 620 C414 530 414 460 470 384Z','#174a9c',8)
     for i,c in enumerate('2261'):b+=tx(c,470,516+i*84,80,'#ffe48a')
     return b
+@O('harbin26',980,1060)
+def harbin26(): # 2026 "ice and snow crown": a gold crown with two handles, a snowflake on top, the twin towers of the bridge on a disc, lilac flowers below
+    X=490;b=P('M400 20 H580 V200 H400Z','#f2602a',14)
+    for q in(-1,1):
+        x=lambda v:X+q*v
+        b+=P(f'M{x(225)} 420 C{x(330)} 330 {x(440)} 380 {x(440)} 500 C{x(440)} 640 {x(320)} 720 {x(225)} 830 L{x(190)} 770 C{x(270)} 680 {x(372)} 610 {x(372)} 500 C{x(372)} 440 {x(310)} 420 {x(225)} 480Z','#e8a91c',15)
+    b+=P('M490 190 L600 290 L720 330 C740 480 720 640 700 760 L740 960 C580 1010 400 1010 240 960 L280 760 C260 640 240 480 260 330 L380 290Z','#ffd24a',17)
+    b+=P('M490 250 L590 334 L676 364 C694 500 676 640 660 752 H320 C304 640 286 500 304 364 L390 334Z','#c8242c',10)
+    b+=C(X,590,186,'#e8a91c',13)+C(X,590,158,'#ffd24a',8)
+    b+=''.join(P(f'M{x-20} 700 V520 L{x} 462 L{x+20} 520 V700Z','#e8a91c',8) for x in(452,532))+P('M452 560 H532','none',8)+P('M340 690 H640','none',9)+''.join(P(f'M{a} {c} L{d} 690','none',5) for a,c,d in((452,520,366),(452,560,404),(532,520,618),(532,560,578)))
+    f=''.join(f'<g transform="rotate({i*60} {X} 290)">'+f'<path d="M{X} 290 V172 M{X} 226 L{X-32} 196 M{X} 226 L{X+32} 196" fill="none" stroke="{K}" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>'+'</g>' for i in range(6))
+    b+=f+f.replace(K,'#eef6ff').replace('width="30"','width="15"')+C(X,290,26,'#8fd0f5',8)
+    for cx,cy,rr in((312,880,32),(372,848,36),(434,882,34),(490,846,36),(546,882,34),(608,848,36),(668,880,32)):b+=''.join(C(cx+rr*.62*math.cos(a),cy+rr*.62*math.sin(a),rr*.5,'#b98ae8',6) for a in(.8,2.36,3.93,5.5))+C(cx,cy,rr*.24,'#ffd24a',4)
+    return b
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':

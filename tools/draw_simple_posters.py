@@ -32,6 +32,7 @@ The layout never changes; each state gets its own colours and surface.
   green-bay      grass green, mown stripes: a cow with the cheese hat holding a football inside the stadium
   grand-rapids   maroon before dawn, ember sparks: a runner rising from the alchemy furnace, the blue bridge behind
   keene          slate blue, dry leaf veins: a man in a red cape with his fist up, maples, the white church, headstones
+  harbin26       lilac river ice: snowflake wheel, opera house, old iron bridge, a red sausage and a mug of kvass
   xining         sunset-yellow salt print: a mirror lake, pink train, salt camel, wide hat and red shoe covers
   lhasa          cobalt limewash: the Potala under prayer flags, a green train and somebody wiping its window
   chuxiong       flame red cross-stitch: the golden bird before a ten-rayed sun, a green and white caterpillar in a visor
@@ -41,7 +42,7 @@ The layout never changes; each state gets its own colours and surface.
   miami          mint terrazzo with chips: a flamingo before the sun of the medal, an Art Deco hotel
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
-import io,sys
+import io,math,sys
 import cv2,numpy as np,resvg_py
 from PIL import Image,ImageDraw,ImageFont
 W,H,Q=1600,1000,2
@@ -51,7 +52,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -152,6 +153,46 @@ elif state=='grand-rapids':
         for q in(-1,1):o+=rb([(X+q*236,452),(X+q*310,430),(X+q*310,350),(X+q*256,340)],26,26,bd)
         o+=f'<circle cx="{X}" cy="560" r="52" fill="{k}"/>'+fl(X,598,.44,f)+fl(X,598,.24,g)
         o+=fl(X-196,376,.5,f)+fl(X+196,376,.5,f)+fl(X-196,376,.26,g)+fl(X+196,376,.26,g)
+        return o
+elif state=='harbin26':
+    BG,INK,PALE=(122,84,190),(30,24,62),(255,248,236);RED,ORA,ICE=(206,44,48),(250,150,50),(176,222,246);b,k,p,r_,o_,ic=map(h,(BG,INK,PALE,RED,ORA,ICE));riv,lil,gr,sk2,br=h((64,46,128)),h((206,178,244)),h((66,140,110)),h((150,112,216)),h((150,84,40))
+    TITLE=('黑龙江',(54,54,620,270),PALE,20);CITY,YEAR,NO=('哈尔滨',(440,814,1094,964),80),'2026','RUNCN 31'
+    PANELS=[(RED,PALE),(INK,PALE),(ORA,INK)];BAND,LINE=INK,PALE
+    def art():
+        rb=lambda q,w0,w1,c:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),c);ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
+        # far city and the river
+        o=''.join(path(rect(x,y,x+w,620),sk2) for x,y,w in((0,470,70),(80,420,60),(150,500,80),(240,440,54),(640,460,70),(720,400,56),(790,490,90)))
+        # the snowflake wheel
+        X,Y,R=1310,322,236
+        o+=path(P((X-22,Y),(X+22,Y),(X+150,640),(X+104,640),(X,Y+70),(X-104,640),(X-150,640)),lil)
+        o+=f'<circle cx="{X}" cy="{Y}" r="{R}" fill="none" stroke="{p}" stroke-width="18"/><circle cx="{X}" cy="{Y}" r="{R-28}" fill="none" stroke="{p}" stroke-width="5"/>'
+        for i in range(6):
+            a=i*math.pi/3+.26;u=lambda q_,t=0:(X+q_*math.sin(a)+t*math.cos(a),Y-q_*math.cos(a)+t*math.sin(a))
+            o+=ln((X,Y),u(R-30),18,ic)
+            for q_,l in((92,46),(146,40)):
+                for s in(-1,1):o+=ln(u(q_),u(q_+l,s*l),13,ic)
+        o+=f'<circle cx="{X}" cy="{Y}" r="26" fill="{p}"/>'
+        for i in range(18):a=i*math.pi/9;o+=f'<rect x="{X+(R+8)*math.sin(a)-13:.0f}" y="{Y-(R+8)*math.cos(a)-12:.0f}" width="26" height="24" rx="7" fill="{(r_,o_)[i%2]}"/>'
+        # opera house on the far bank
+        o+=path('M0 640 C60 560 120 440 270 404 C420 370 520 470 600 560 C640 604 690 626 740 640Z',p)+path('M120 640 C170 540 250 480 340 490 C430 500 500 560 560 640Z',lil)+path('M210 640 C250 570 300 540 360 548 C420 556 450 590 480 640Z',p)+path('M0 640 C20 590 50 560 90 540 L60 640Z',ic)
+        o+=path(rect(0,632,1600,800),riv)+''.join(path(rect(x,y,x+w,y+7),sk2) for x,y,w in((60,690,150),(330,742,120),(520,676,90),(980,752,170),(1260,770,120)))
+        # old iron bridge
+        T=560;B=640;o+=path(rect(900,T,1600,T+14),k)+path(rect(900,B-10,1600,B+10),k)
+        for x in range(900,1600,100):o+=ln((x,B),(x+50,T+6),12,k)+ln((x+50,T+6),(x+100,B),12,k)+f'<circle cx="{x+50}" cy="{B}" r="7" fill="{o_}"/>'
+        for x in(1060,1300,1540):o+=path(P((x-34,B+10),(x+34,B+10),(x+46,800),(x-46,800)),o_)+path(rect(x-46,B+10,x+46,B+28),p)
+        # him: purple shirt, teal headband, a red sausage and a mug of kvass
+        X,Y=800,560;jr=h((176,130,250));tl=h((40,184,200))
+        o+=rb([(X-26,Y+140),(X-30,Y+200),(X-32,Y+250)],40,36,k)+rb([(X+26,Y+140),(X+30,Y+200),(X+32,Y+250)],40,36,k)
+        o+=f'<rect x="{X-66}" y="{Y-10}" width="132" height="176" rx="30" fill="{jr}"/>'
+        for a,c in(((X-50,Y+20),(X-30,Y+46)),((X+52,Y+14),(X+30,Y+36)),((X-52,Y+80),(X-26,Y+70)),((X+52,Y+84),(X+28,Y+74)),((X-40,Y+150),(X-20,Y+132)),((X+44,Y+150),(X+22,Y+134))):o+=ln(a,c,8,p)
+        o+=f'<rect x="{X-36}" y="{Y+88}" width="72" height="38" rx="5" fill="{r_}"/>'+path(rect(X-24,Y+100,X+24,Y+114),p)
+        o+=f'<rect x="{X-64}" y="{Y-142}" width="128" height="126" rx="28" fill="{p}"/>'+path(P((X-62,Y-130),(X-76,Y-170),(X-44,Y-160),(X-40,Y-196),(X-12,Y-166),(X+6,Y-204),(X+24,Y-166),(X+52,Y-192),(X+54,Y-158),(X+78,Y-162),(X+64,Y-126)),k)+f'<rect x="{X-70}" y="{Y-134}" width="140" height="26" rx="8" fill="{tl}"/>'
+        for x in(X-26,X+30):o+=f'<rect x="{x-22}" y="{Y-98}" width="44" height="31" rx="10" fill="{k}"/>'
+        o+=path(rect(X-8,Y-90,X+10,Y-82),k)
+        o+=rb([(X+56,Y+22),(X+132,Y+40),(X+112,Y-22)],34,28,jr)+f'<circle cx="{X+108}" cy="{Y-34}" r="20" fill="{p}"/>'
+        o+=rb([(X+14,Y-44),(X+70,Y-32),(X+130,Y-38),(X+176,Y-70)],38,38,r_)+ln((X+62,Y-26),(X+74,Y-44),6,h((240,120,100)))+ln((X+132,Y-30),(X+128,Y-52),6,h((240,120,100)))+f'<ellipse cx="{X+14}" cy="{Y-45}" rx="11" ry="19" fill="{h((246,168,150))}"/>'
+        o+=rb([(X-56,Y+22),(X-116,Y+70),(X-150,Y+20)],34,28,jr)
+        o+=f'<rect x="{X-232}" y="{Y-70}" width="86" height="116" rx="12" fill="{br}"/><rect x="{X-238}" y="{Y-92}" width="98" height="40" rx="20" fill="{p}"/><path d="M{X-232} {Y-34} h-22 a14 14 0 0 0 -14 14 v24 a14 14 0 0 0 14 14 h22" fill="none" stroke="{br}" stroke-width="14"/><circle cx="{X-148}" cy="{Y+12}" r="20" fill="{p}"/>'
         return o
 elif state=='xining':
     BG,INK,PALE=(250,194,64),(28,34,78),(255,249,234);RED,TEA,PNK=(222,46,52),(18,132,142),(240,120,160);b,k,p,r_,t_,pk=map(h,(BG,INK,PALE,RED,TEA,PNK));m1,m2,lk,sk,sh_=h((92,112,176)),h((60,76,138)),h((255,222,138)),h((206,128,62)),h((222,206,190))
@@ -1027,6 +1068,8 @@ elif state=='grand-rapids': # glowing embers: soft warm breath, a few bright spa
     a+=(noise(90)*3.2+rnd.normal(0,1.6,a.shape[:2]))[...,None];a+=np.clip(noise(4)-1.75,0,None)[...,None]*np.array([46,26,4],'float32')
 elif state=='keene': # dry leaves: fine branching veins on rough paper
     n=rnd.normal(0,1,a.shape[:2]).astype('float32');v=np.abs(noise(26));a+=(np.clip(.06-v,0,None)*150+cv2.GaussianBlur(n,(0,0),1.1)*7+noise(70)*1.8)[...,None]
+elif state=='harbin26': # river ice: thin pale cracks running through the ink
+    c_=noise(70);e_=noise(44);a+=(noise(1)*2.2+noise(30)*1.8)[...,None]+(((np.abs(c_)<.016)|(np.abs(e_)<.01))*15)[...,None]
 elif state=='xining': # salt print: coarse white crystals over soft tide marks
     c_=noise(1.1);a+=(noise(1)*2.4+noise(40)*2.2)[...,None]+((c_>np.quantile(c_,.985))*16)[...,None]
 elif state=='lhasa': # limewash poured down a wall: broad vertical runs, chalk grain
