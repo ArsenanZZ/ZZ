@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter
 R=Path(__file__).resolve().parents[1];Q=3;W,H=300,360;N=84;OL=(28,32,48)
 NAVY,ORANGE,BLUE=(38,52,110),(240,130,40),(40,120,210);# finish poses copied from his own finish photos: both arms up, arms spread, one fist up, the football held overhead
-POSES={**dict.fromkeys(('al','ak','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('om','ct','ma','mo','ba','fl'),('wide',68,N)),'ny':('wide',44,61),'ac':('one',68,N),'wv':('one',66,N)}
+POSES={**dict.fromkeys(('al','ak','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('om','ct','ma','mo','ba','fl','mi'),('wide',68,N)),'ny':('wide',44,61),'ac':('one',68,N),'wv':('one',66,N)}
 ramp=lambda t,a,b:min(1,max(0,(t-a)/(b-a)));mix=lambda a,b,t:tuple(round(x+(y-x)*t) for x,y in zip(a,b))
 # key: asset folder, start and end colour, what comes off (jacket, cap), sky parts as (name, first frame, last frame)
 RACES={
@@ -17,6 +17,7 @@ RACES={
  'ac':('atlantic-city-plain-20261226',(232,112,40),(30,120,76),dict(jacket=((70,178,176),(22,92,84),True),off=30,lens=((255,255,255),(60,66,84),38)),[('sun',0,84),('wind',2,40)]),
  'ak':('anchorage-plain-20261230',(112,128,148),(214,40,50),{},[('clouds',0,50),('sun',34,84)]),
  'fl':('orlando-plain-20261231',(24,140,86),(232,150,20),dict(days=((0,'d1'),(21,'d2'),(42,'d3'),(63,'d4'))),[('fireworks',0,24),('moon',0,40),('rain',42,64),('clouds',40,76),('sun2',66,84)]),
+ 'mi':('miami-plain-20270101',(226,60,130),(28,92,200),dict(days=((0,'night'),(20,'race'))),[('moon',0,22),('sunarc2',12,84),('spray',44,64)]),
  'ga':('atlanta-plain-20261230',(112,128,148),(34,130,80),{},[('clouds',0,52),('sun',36,84)]),
  'ba':('baltimore-plain-20261226',(90,150,200),(214,154,20),dict(jacket=((112,190,226),(112,190,226),False),off=26,visor=((40,42,50),(222,178,60)),visoroff=48,lens=((255,255,255),(244,140,40),40)),[('clouds',0,84)]),
  'il':('chicago-plain-20261227',(232,112,40),(28,100,190),dict(jacket=((44,86,176),(240,244,250),False),off=30,lens=((255,255,255),(70,190,150),36)),[('sun',0,34),('clouds',26,84),('wind',40,84)]),
@@ -67,9 +68,9 @@ def base(key):
         b={}
         for k in('sat','coat','sweater','jersey'):ns['OUTFIT']=k;b[k]=run()
         return b,ns['flower'],live
-    if key=='fl': # four race days, four shirts
+    if 'WEAR' in ns: # several outfits in one file, each with its own frames
         b={}
-        for k in('trip','d1','d2','d3','d4'):ns['OUTFIT']=k;b[k]=run()
+        for k in ns['WEAR']:ns['OUTFIT']=k;b[k]=run()
         return b,None,live
     a=run()
     if key=='sf':ns['RED_VEST']=True;return run(),a,live
@@ -151,6 +152,11 @@ def sky(name,t,a,b,back,front):
     if name in('sun','sun2'): # it climbs from the horizon, orange to gold
         u=ramp(t,a,min(a+52,N-12)) if name=='sun' else ramp(t,a,a+22);u=1-(1-u)**1.7;sun(34+20*u,222-168*u,(13+5*u)*k,mix((240,92,40),(250,178,34),u),t*3)
     if name=='sunarc':u=ramp(t,0,78);h=math.sin(u*math.pi);sun(34+18*h,222-166*h,14+4*h,mix((238,88,42),(250,178,34),h),t*3) # up in the morning, down again by the finish
+    if name=='sunarc2':u=ramp(t,a,a+40);u=1-(1-u)**1.6;sun(36+10*u,222-164*u,(12+10*u)*k,mix((238,88,42),(252,176,24),u),t*3) # Miami: up fast and then it stays
+    if name=='spray': # a garden hose from the roadside
+        for j in range(16):
+            v=((t*1.0+j)%16)/16;x=292-150*v;y=150-96*v+150*v*v+(j*7%5)*5;z=3.6*k*(1-.3*v)
+            if z>1.2:f.ellipse(((x-z)*Q,(y-z*1.25)*Q,(x+z)*Q,(y+z*1.25)*Q),fill=(78,166,226) if j%3 else (150,206,240))
     if name=='moon':
         x,y=52,52+50*ramp(t,b-14,b);r=18*k
         if r>2:d.ellipse(((x-r)*Q,(y-r)*Q,(x+r)*Q,(y+r)*Q),fill=(248,208,96));[d.ellipse(((x+p*r-q*r)*Q,(y+o*r-q*r)*Q,(x+p*r+q*r)*Q,(y+o*r+q*r)*Q),fill=(226,178,62)) for p,o,q in((-.35,-.2,.2),(.3,.35,.24),(.4,-.4,.13))]

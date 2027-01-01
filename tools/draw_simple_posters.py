@@ -27,6 +27,7 @@ The layout never changes; each state gets its own colours and surface.
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
   huntsville     olive rocket-plate metal with seams and rivets: the Saturn V before a red sun, smoke like cotton
   orlando        lavender with orange-peel dimples: a storybook castle before a sliced orange, rockets going up
+  miami          mint terrazzo with chips: a flamingo before the sun of the medal, an Art Deco hotel
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
 import io,sys
@@ -39,7 +40,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -66,6 +67,35 @@ if state=='san-antonio':
         f+=path(arch(1150,26,322,384),b)
         f+=path(' '.join(rect(x-24,440,x+24,506) for x in(856,1444)),b)
         return o+f'<g transform="translate(1168 740) scale(1.06) translate(-1150 -640)">{f}</g>'+path(' '.join([wave(757,60,620,0,7),wave(768,430,980,2,5),wave(757,980,1540,1,7)]),p)
+elif state=='miami':
+    BG,INK,PALE=(140,214,190),(24,40,84),(255,246,228);PNK,SUN=(242,92,138),(252,186,48);b,k,p,r,y_=map(h,(BG,INK,PALE,PNK,SUN))
+    TITLE=('佛罗里达',(48,52,868,308),INK,34);CITY,YEAR,NO=('迈阿密',(498,814,1036,964),90),'2024','RUN50 15'
+    PANELS=[(PNK,PALE),(INK,PALE),(SUN,INK)];BAND,LINE=INK,PALE
+    def art():
+        cx,cy=1210,380;o='';X=np.arange(-20,1641,10)
+        for n in range(20): # the medal: wavy sun rays
+            m=n*np.pi/10;L=340 if n%2 else 300;c,s=np.cos(m),np.sin(m);at=lambda u,v:(cx+u*c-v*s,cy+u*s+v*c)
+            q=[at(*z) for z in((215,-36),(262,-10),(L,8),(262,24),(215,34))];o+=f'<path d="M{q[0][0]:.1f} {q[0][1]:.1f} Q{q[1][0]:.1f} {q[1][1]:.1f} {q[2][0]:.1f} {q[2][1]:.1f} Q{q[3][0]:.1f} {q[3][1]:.1f} {q[4][0]:.1f} {q[4][1]:.1f}Z" fill="{y_}"/>'
+        o+=f'<circle cx="{cx}" cy="{cy}" r="226" fill="{y_}"/>'
+        # Art Deco hotel: stepped front, fin, eyebrows over the windows
+        o+=path(' '.join([rect(110,520,690,760),rect(210,470,590,530),rect(330,420,470,480)]),p)+path(rect(384,352,416,700),r)+path(' '.join([rect(110,520,330,530),rect(470,520,690,530),rect(210,470,330,480),rect(470,470,590,480)]),r)
+        for yy in(566,636):
+            o+=path(' '.join(rect(x,yy,x+56,yy+34) for x in(140,216,292,452,528,604)),k)+path(' '.join(rect(x,yy-12,x1,yy-5) for x,x1 in((130,360),(440,670))),r)
+        o+=path(' '.join(rect(x,696,x+56,760) for x in(140,216,292,452,528,604)),k)+path(rect(100,680,700,690),r)
+        for x,tp,ln in((742,470,-14),(54,560,10)): # two slim palms beside it
+            o+=path(ribbon([(x,760),(x+ln*.4,(760+tp)/2),(x+ln,tp)],[13,10,8]),k)
+            for a0,l in((-160,86),(-125,76),(-90,62),(-55,76),(-20,86),(15,72),(165,72)):
+                m=np.radians(a0);e=(x+ln+l*np.cos(m),tp+l*np.sin(m)+26);q=(x+ln+l*.6*np.cos(m),tp+l*.75*np.sin(m)-14);o+=f'<path d="M{x+ln} {tp} Q{q[0]:.0f} {q[1]:.0f} {e[0]:.0f} {e[1]:.0f} Q{q[0]:.0f} {q[1]+20:.0f} {x+ln} {tp+8}Z" fill="{k}"/>'
+        o+=path(P(*zip(X,748+5*np.sin(X/60)),(1640,820),(-20,820)),k)
+        # flamingo
+        neck=spline([(1268,430),(1180,400),(1108,350),(1112,270),(1172,226),(1180,160),(1120,126),(1066,150)]);f=path(ribbon(neck,np.interp(np.linspace(0,1,len(neck)),[0,.25,1],[86,46,36])),r)
+        f+=f'<ellipse cx="1066" cy="152" rx="40" ry="30" fill="{r}" transform="rotate(-20 1066 152)"/>'
+        f+=f'<path d="M1046 126 Q1002 138 986 186 Q982 214 996 222 Q1012 190 1056 178Z" fill="{p}"/><path d="M991 172 Q980 200 988 226 Q1004 222 1014 194Z" fill="{k}"/><circle cx="1070" cy="146" r="6.5" fill="{k}"/>'
+        f+=f'<path d="M1150 420 C1180 340 1330 330 1400 400 C1430 430 1462 448 1496 452 C1470 482 1440 486 1420 486 C1380 540 1230 548 1176 498 C1150 474 1142 448 1150 420Z" fill="{r}"/>'
+        f+=''.join(f'<path d="M{x0} {y0} Q{x0+80} {y0+62} {x0+196} {y0+30}" stroke="{p}" stroke-width="8" fill="none" stroke-linecap="round"/>' for x0,y0 in((1216,404),(1222,436),(1240,466)))
+        f+=path(ribbon([(1284,520),(1290,620),(1284,756)],[16,13,13]),r)+path(ribbon([(1330,516),(1392,600),(1296,640)],[16,13,11]),r)+path(P((1250,760),(1284,742),(1326,760)),r)+f'<circle cx="1290" cy="630" r="11" fill="{r}"/>'
+        o+=f+path(' '.join([wave(776,40,560,0,6),wave(770,930,1180,1,6),wave(776,1340,1570,2,6)]),y_)
+        return o
 elif state=='orlando':
     BG,INK,PALE=(164,140,216),(46,26,88),(255,244,226);ORG=(250,140,36);b,k,p,r=map(h,(BG,INK,PALE,ORG))
     TITLE=('佛罗里达',(48,52,868,308),PALE,34);CITY,YEAR,NO=('奥兰多',(498,814,1036,964),90),'2024','RUN50 15'
@@ -664,6 +694,10 @@ elif state=='louisville': # oak barrel: broad upright grain, darker rings
     a+=(noise(1.4,60)*4+noise(12,90)*3+noise(1)*2.4)[...,None]
 elif state=='orlando': # orange peel: small soft dimples
     n=noise(2.2);a+=(noise(.9)*2.4+noise(60)*3)[...,None]-np.clip(n-n.std()*1.1,0,None)[...,None]*5
+elif state=='miami': # terrazzo floor of the old beach hotels: scattered chips
+    a+=(noise(1)*2.4+noise(50)*2.2)[...,None]
+    for c,q in(((255,246,228),2.9),((240,120,150),3.1),((70,150,140),3.1)):
+        g=noise(3.2);sp=np.clip((g-q)*5,0,.5);a=a*(1-sp[...,None])+np.array(c)*sp[...,None]
 elif state=='huntsville': # rocket skin: rolled metal with seams and rivets
     a+=(noise(1,30)*2.6+noise(.9)*2.6+noise(50)*3)[...,None];m=np.zeros((H,W),'float32')
     for x in range(200,W,200):
