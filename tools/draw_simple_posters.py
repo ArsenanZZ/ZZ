@@ -28,6 +28,7 @@ The layout never changes; each state gets its own colours and surface.
   huntsville     olive rocket-plate metal with seams and rivets: the Saturn V before a red sun, smoke like cotton
   orlando        lavender with orange-peel dimples: a storybook castle before a sliced orange, rockets going up
   oak-island     shell pink, wet-in-wet salt blooms: the green octopus of the medal holding the three-band lighthouse
+  pittsburgh     steel charcoal, brushed scratches: the yellow bridge between stone towers, a pickle running over it, the red incline
   greer          butter yellow, warm asphalt grit: a mule sitting down on the lap road, the bearded man pulling
   little-rock    magnolia pink, chipped stone facets: the T. rex of the medal looking down at the white State Capitol
   miami          mint terrazzo with chips: a flamingo before the sun of the medal, an Art Deco hotel
@@ -43,7 +44,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -70,6 +71,29 @@ if state=='san-antonio':
         f+=path(arch(1150,26,322,384),b)
         f+=path(' '.join(rect(x-24,440,x+24,506) for x in(856,1444)),b)
         return o+f'<g transform="translate(1168 740) scale(1.06) translate(-1150 -640)">{f}</g>'+path(' '.join([wave(757,60,620,0,7),wave(768,430,980,2,5),wave(757,980,1540,1,7)]),p)
+elif state=='pittsburgh':
+    BG,INK,PALE=(44,48,58),(22,24,30),(255,242,206);GLD,RIV,STL=(246,190,36),(70,126,176),(132,146,160);b,k,p,g,rv,sl=map(h,(BG,INK,PALE,GLD,RIV,STL));pk,lg,hl=h((118,168,62)),h((176,208,104)),h((62,100,78))
+    TITLE=('宾州',(54,54,610,318),GLD,34);CITY,YEAR,NO=('匹兹堡',(498,814,1036,964),90),'2024','RUN50 19'
+    PANELS=[(GLD,INK),(INK,PALE),(RIV,PALE)];BAND,LINE=INK,PALE
+    def art():
+        rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f)
+        o=''
+        for x,w,t in((690,70,330),(770,90,210),(870,64,290),(942,100,150),(1052,70,260),(1130,88,330)):o+=path(rect(x,t,x+w,600),sl)+''.join(path(rect(x+12+c*(w-24)/3,y,x+12+c*(w-24)/3+(w-24)/3-8,y+14),b) for c in range(3) for y in range(t+24,560,38))
+        o+=path(P((942,152),(992,84),(1042,152)),sl)
+        o+=f'<path d="M1180 640 C1260 420 1400 300 1600 250 V640Z" fill="{hl}"/>'+rb([(1250,610),(1400,450),(1600,300)],12,12,p)
+        o+=f'<g transform="translate(1420 424) rotate(-39)">'+path(rect(-62,-66,62,-4),h((206,62,46)))+path(rect(-46,-54,-18,-28)+' '+rect(-12,-54,14,-28)+' '+rect(20,-54,46,-28),p)+'</g>'
+        o+=f'<path d="M0 610 H1600 V800 H0Z" fill="{rv}"/>'+''.join(path(wave(y,x0,x1,q,7),p) for y,x0,x1,q in((690,40,420,1),(742,520,980,2),(700,1180,1560,3),(760,120,360,4),(764,1120,1420,5)))
+        # the yellow bridge between its stone towers
+        T=np.linspace(0,1,15);X=250+T*900;top=560-250*np.sin(np.pi*T);bot=560-170*np.sin(np.pi*T)
+        o+=path(ribbon(np.stack([X,top],1),np.full(15,24)),g)+path(ribbon(np.stack([X,bot],1),np.full(15,18)),g)
+        for i in range(1,14):o+=path(ribbon(np.array([[X[i],top[i]],[X[i],590]]),np.full(2,9)),g)
+        for i in range(1,13):o+=path(ribbon(np.array([[X[i],top[i]],[X[i+1],bot[i+1]]]) if i<7 else np.array([[X[i],bot[i]],[X[i+1],top[i+1]]]),np.full(2,8)),g)
+        o+=path(rect(0,576,1300,610),g)+path(rect(0,610,1300,620),k)
+        for x in(200,1160):o+=path(P((x-54,760),(x+54,760),(x+44,380),(x-44,380)),p)+path(rect(x-62,362,x+62,390)+' '+rect(x-64,560,x+64,584),p)+path(arch(x,18,452,540),b)+f'<circle cx="{x}" cy="338" r="24" fill="{g}"/>'
+        # a pickle running across
+        o+=rb([(640,520),(612,556),(580,552)],20,16,pk)+rb([(672,520),(704,548),(700,574)],20,16,pk)+rb([(626,440),(588,462),(578,432)],15,12,pk)+rb([(690,440),(726,458),(748,432)],15,12,pk)
+        o+=f'<g transform="rotate(8 658 420)"><rect x="606" y="300" width="104" height="236" rx="52" fill="{pk}"/>'+''.join(f'<circle cx="{x}" cy="{y}" r="8" fill="{lg}"/>' for x,y in((630,350),(688,352),(634,430),(686,442),(654,474),(630,500),(678,502)))+path(rect(604,334,712,352),p)+f'<circle cx="648" cy="384" r="9" fill="{k}"/><circle cx="684" cy="384" r="9" fill="{k}"/>'+rb([(648,408),(666,420),(686,408)],8,8,k)+'</g>'
+        return o
 elif state=='greer':
     BG,INK,PALE=(250,222,116),(28,38,92),(255,249,230);BLU,GRN,COR=(52,86,190),(62,150,92),(232,92,60);b,k,p,bl,gr,co=map(h,(BG,INK,PALE,BLU,GRN,COR));mu,dm,mz=h((112,118,158)),h((78,84,126)),h((240,226,206))
     TITLE=('南卡',(54,54,610,318),INK,34);CITY,YEAR,NO=('格里尔',(498,814,1036,964),90),'2024','RUN50 18'
@@ -771,6 +795,8 @@ elif state=='louisville': # oak barrel: broad upright grain, darker rings
     a+=(noise(1.4,60)*4+noise(12,90)*3+noise(1)*2.4)[...,None]
 elif state=='orlando': # orange peel: small soft dimples
     n=noise(2.2);a+=(noise(.9)*2.4+noise(60)*3)[...,None]-np.clip(n-n.std()*1.1,0,None)[...,None]*5
+elif state=='pittsburgh': # brushed steel: long level scratches and a few rivet-dark specks
+    n=rnd.normal(0,1,a.shape[:2]).astype('float32');a+=(cv2.blur(n,(91,1))*26+noise(80)*2.2-np.clip(noise(4)-1.5,0,None)*16)[...,None]
 elif state=='greer': # sunlit asphalt: coarse light and dark grains, soft sun patches
     a+=(np.clip(noise(3)-1.05,0,None)*13-np.clip(noise(5)-1.15,0,None)*15+noise(70)*2.4)[...,None]
 elif state=='little-rock': # chipped stone: flat facets with fine cracks between them
