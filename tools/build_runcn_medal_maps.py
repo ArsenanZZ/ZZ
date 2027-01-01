@@ -32,7 +32,12 @@ def html(key):
  const near=new Set([...svg.querySelectorAll('.city-dot')].map(c=>c.getAttribute('cx')+','+c.getAttribute('cy')));
  svg.querySelectorAll('.city-dot-glow').forEach(c=>{if(!near.has(c.getAttribute('cx')+','+c.getAttribute('cy')))c.remove();});svg.querySelectorAll('.city-hit').forEach(c=>c.remove());svg.querySelectorAll('.city-dot-glow').forEach(c=>{c.setAttribute('fill','#ff3b30');c.setAttribute('fill-opacity','.3');});
  const x=@X,y=@Y,g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('transform','translate(-64 18) scale(@K)');g.innerHTML=`@ART`;svg.appendChild(g);
- svg.setAttribute('viewBox','-64 18 934 534');svg.setAttribute('preserveAspectRatio','none');svg.removeAttribute('class');svg.setAttribute('style','position:fixed;left:0;top:0;width:1200px;height:686px;z-index:9');
+ // the whole country: Hainan uncut and the South China Sea down to the Nansha islands (user 2027-01-01); Chinese lettering only
+ const sea=[...svg.querySelectorAll('text')].filter(t=>/^(南海|South China Sea)$/.test(t.textContent.trim())),hand=sea.find(t=>getComputedStyle(t).fontStyle!=='italic'||+t.getAttribute('x')>600);
+ sea.forEach(t=>{if(t!==hand)t.remove();});
+ const word=(s,x,y,z)=>{const t=hand.cloneNode(true);t.textContent=s;t.removeAttribute('transform');t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor','start');t.style.fontSize=z+'px';t.setAttribute('font-size',z);t.setAttribute('opacity','.62');svg.insertBefore(t,g);};
+ word('东沙群岛',571,531.5,9);word('西沙群岛',504,581.5,9);word('中沙群岛',521.5,622,9);word('南沙群岛',529,671.5,9);word('南海',546,603,15);hand.remove();
+ svg.setAttribute('viewBox','-64 12 934 690');svg.setAttribute('preserveAspectRatio','none');svg.removeAttribute('class');svg.setAttribute('style','position:fixed;left:0;top:0;width:1200px;height:886px;z-index:9');
  document.body.replaceChildren(svg);document.body.style.cssText='margin:0;background:#a9d8f0';@ARROW
  const star=document.createElementNS('http://www.w3.org/2000/svg','path');let d='';for(let i=0;i<10;i++){const r=i%2?8.5:21,a=Math.PI*i/5;d+=(i?'L':'M')+(x+r*Math.sin(a)).toFixed(1)+' '+(y-r*Math.cos(a)).toFixed(1);}
  star.setAttribute('d',d+'Z');star.setAttribute('fill','#ff3b30');star.setAttribute('stroke','#fff');star.setAttribute('stroke-width','4');star.setAttribute('stroke-linejoin','round');star.setAttribute('paint-order','stroke');g.appendChild(star);});'''
@@ -42,8 +47,8 @@ def html(key):
 def main(key):
     OUT.mkdir(exist_ok=True);tmp=Path(tempfile.mkdtemp());page=html(key)
     page=page.replace('ZZLANG','zh').replace('ZZTHEME','light').replace('ZZPROGRESS','updated');(tmp/'map.html').write_text(page,'utf8')
-    subprocess.run([str(m.maps.CHROME),'--headless=new','--disable-gpu','--hide-scrollbars','--no-first-run',f'--user-data-dir={tmp/"profile"}','--force-device-scale-factor=2','--window-size=1200,686','--virtual-time-budget=6000',f'--screenshot={tmp/"map.png"}',(tmp/'map.html').as_uri()],check=True,timeout=60,capture_output=True)
-    im=Image.open(tmp/'map.png').convert('RGB').resize((1764,1009),Image.LANCZOS);im.save(OUT/f'{key}.jpg',quality=95,subsampling=0);return key,im.size
+    subprocess.run([str(m.maps.CHROME),'--headless=new','--disable-gpu','--hide-scrollbars','--no-first-run',f'--user-data-dir={tmp/"profile"}','--force-device-scale-factor=2','--window-size=1200,886','--virtual-time-budget=6000',f'--screenshot={tmp/"map.png"}',(tmp/'map.html').as_uri()],check=True,timeout=60,capture_output=True)
+    im=Image.open(tmp/'map.png').convert('RGB').resize((1764,1303),Image.LANCZOS);im.save(OUT/f'{key}.jpg',quality=95,subsampling=0);return key,im.size
 if __name__=='__main__':
     with ThreadPoolExecutor(3) as e:
         for r in e.map(main,sys.argv[1:] or MAPS):print(*r)
