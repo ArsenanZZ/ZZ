@@ -13,7 +13,7 @@ b.SERIES='RunCN'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'modern-rail.html',NAME+'modern-rail-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/hongkong/full-20270127/' # /assets photos are recompressed on publish
 b.VERSION='20270127-plain'
-b.ART=b.SHARED='/assets/hongkong-plain-20270127/' # runner goes through the tunnels from moonlight to sun in the black and gold shirt
+b.ART=b.SHARED='/assets/hongkong-plain-20270127/' # runner runs from moonlight into the sun in the black and gold shirt
 b.TEXT='tools/data/hongkong-plain.txt'
 b.SIZES='tools/data/hongkong-plain-sizes.json'
 b.PREFIX='HK-';b.EDITION='hongkong-plain';b.DOC='zh64'
