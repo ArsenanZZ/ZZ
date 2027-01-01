@@ -9,13 +9,14 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter
 R=Path(__file__).resolve().parents[1];Q=3;W,H=300,360;N=84;OL=(28,32,48)
 NAVY,ORANGE,BLUE=(38,52,110),(240,130,40),(40,120,210);# finish poses copied from his own finish photos: both arms up, arms spread, one fist up, the football held overhead
-POSES={**dict.fromkeys(('al','ak','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('om','ct','ma','mo','ba'),('wide',68,N)),'ny':('wide',44,61),'ac':('one',68,N),'wv':('one',66,N)}
+POSES={**dict.fromkeys(('al','ak','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('om','ct','ma','mo','ba','fl'),('wide',68,N)),'ny':('wide',44,61),'ac':('one',68,N),'wv':('one',66,N)}
 ramp=lambda t,a,b:min(1,max(0,(t-a)/(b-a)));mix=lambda a,b,t:tuple(round(x+(y-x)*t) for x,y in zip(a,b))
 # key: asset folder, start and end colour, what comes off (jacket, cap), sky parts as (name, first frame, last frame)
 RACES={
  'al':('huntsville-plain-20261231',(206,52,84),(20,136,150),dict(outfits=((0,'coat'),(30,'sweater'),(55,'jersey')),lens=((222,230,236),(244,110,40),16)),[('sun',0,84),('wind',4,58)]),
  'ac':('atlantic-city-plain-20261226',(232,112,40),(30,120,76),dict(jacket=((70,178,176),(22,92,84),True),off=30,lens=((255,255,255),(60,66,84),38)),[('sun',0,84),('wind',2,40)]),
  'ak':('anchorage-plain-20261230',(112,128,148),(214,40,50),{},[('clouds',0,50),('sun',34,84)]),
+ 'fl':('orlando-plain-20261231',(24,140,86),(232,150,20),dict(days=((0,'d1'),(21,'d2'),(42,'d3'),(63,'d4'))),[('fireworks',0,24),('moon',0,40),('rain',42,64),('clouds',40,76),('sun2',66,84)]),
  'ga':('atlanta-plain-20261230',(112,128,148),(34,130,80),{},[('clouds',0,52),('sun',36,84)]),
  'ba':('baltimore-plain-20261226',(90,150,200),(214,154,20),dict(jacket=((112,190,226),(112,190,226),False),off=26,visor=((40,42,50),(222,178,60)),visoroff=48,lens=((255,255,255),(244,140,40),40)),[('clouds',0,84)]),
  'il':('chicago-plain-20261227',(232,112,40),(28,100,190),dict(jacket=((44,86,176),(240,244,250),False),off=30,lens=((255,255,255),(70,190,150),36)),[('sun',0,34),('clouds',26,84),('wind',40,84)]),
@@ -66,6 +67,10 @@ def base(key):
         b={}
         for k in('sat','coat','sweater','jersey'):ns['OUTFIT']=k;b[k]=run()
         return b,ns['flower'],live
+    if key=='fl': # four race days, four shirts
+        b={}
+        for k in('trip','d1','d2','d3','d4'):ns['OUTFIT']=k;b[k]=run()
+        return b,None,live
     a=run()
     if key=='sf':ns['RED_VEST']=True;return run(),a,live
     if key=='wv':ns['BALL']=True;return a,run(),live
@@ -179,7 +184,9 @@ def frames(key):
     off,capoff=o.get('off',999),o.get('capoff',999);out=[];fj=flying('tee' if 'tee' in o else 'jacket',o) if 'off' in o else None;fc=flying('cap',o) if 'cap' in o else flying('visor',o) if 'visoroff' in o else None;capoff=o.get('visoroff',capoff)
     drop=[(s,layer(k,B)) for (_,k),(s,_) in zip(o.get('outfits',()),o.get('outfits',())[1:])]
     for t in range(N):
-        i=t%12;im=(A[[k for s,k in o['outfits'] if s<=t][-1]] if 'outfits' in o else B if key=='sf' and t<off else A)[i]
+        i=t%12;im=(A[[k for s,k in o['days'] if s<=t][-1]] if 'days' in o else A[[k for s,k in o['outfits'] if s<=t][-1]] if 'outfits' in o else B if key=='sf' and t<off else A)[i]
+        for (_,k0),(s,k1) in zip(o.get('days',()),o.get('days',())[1:]): # the next day's clothes fade in over the same stride
+            if s-4<=t<s+4:im=Image.blend(A[k0][i],A[k1][i],(t-s+4.5)/8)
         if key=='ny' and t>=o['cape']:
             im=B[i].copy();c=o['cape']
             if t<c+4:y=[134,160,186,210][t-c];im.paste(A[i].crop((0,y,W,276)),(0,y))
@@ -205,7 +212,7 @@ def main(key,out=None):
     fr=frames(key);O=Path(out) if out else R/'assets'/RACES[key][0];O.mkdir(parents=True,exist_ok=True)
     REF=Image.new('RGB',(W*7,H),'white')
     for j in range(7):REF.paste(fr[2+j*13].convert('RGB'),(j*W,0))
-    REF=REF.quantize(96,method=Image.Quantize.MEDIANCUT,dither=0);ps=[]
+    REF=REF.quantize(200 if 'days' in RACES[key][3] else 96,method=Image.Quantize.MEDIANCUT,dither=0);ps=[]
     for f in fr:q=f.convert('RGB').quantize(palette=REF,dither=0);q.paste(255,mask=f.getchannel('A').point(lambda v:0 if v else 255));q.info['transparency']=255;ps.append(q)
     ps[0].save(O/'runner.gif',save_all=True,append_images=ps[1:],duration=65,loop=0,transparency=255,disposal=2);fr[60].save(O/'runner-still.png');print(key,(O/'runner.gif').stat().st_size//1024,'KB',flush=True)
 if __name__=='__main__':main(*sys.argv[1:])

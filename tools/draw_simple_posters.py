@@ -26,6 +26,7 @@ The layout never changes; each state gets its own colours and surface.
   maine          birch-bark white: a white pine bough over a winding river
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
   huntsville     olive rocket-plate metal with seams and rivets: the Saturn V before a red sun, smoke like cotton
+  orlando        lavender with orange-peel dimples: a storybook castle before a sliced orange, rockets going up
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
 import io,sys
@@ -38,7 +39,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -65,6 +66,34 @@ if state=='san-antonio':
         f+=path(arch(1150,26,322,384),b)
         f+=path(' '.join(rect(x-24,440,x+24,506) for x in(856,1444)),b)
         return o+f'<g transform="translate(1168 740) scale(1.06) translate(-1150 -640)">{f}</g>'+path(' '.join([wave(757,60,620,0,7),wave(768,430,980,2,5),wave(757,980,1540,1,7)]),p)
+elif state=='orlando':
+    BG,INK,PALE=(164,140,216),(46,26,88),(255,244,226);ORG=(250,140,36);b,k,p,r=map(h,(BG,INK,PALE,ORG))
+    TITLE=('佛罗里达',(48,52,868,308),PALE,34);CITY,YEAR,NO=('奥兰多',(498,814,1036,964),90),'2024','RUN50 15'
+    PANELS=[(ORG,INK),(INK,PALE),(ORG,INK)];BAND,LINE=INK,PALE
+    def art():
+        cx,cy=1180,410;o=f'<circle cx="{cx}" cy="{cy}" r="330" fill="{r}"/><circle cx="{cx}" cy="{cy}" r="302" fill="{p}"/>'
+        for n in range(10): # orange segments with rounded corners
+            m=np.radians(n*36+18);q=[(cx+30*np.cos(m)+u*np.cos(m+v),cy+30*np.sin(m)+u*np.sin(m+v)) for u,v in((8,0),(238,-.262),(246,-.13),(248,0),(246,.13),(238,.262))]
+            o+=f'<path d="{P(*q)}" fill="{r}" stroke="{r}" stroke-width="18" stroke-linejoin="round"/>'
+        f='';X=np.arange(-20,1641,10)
+        def tower(x,w,top,bot,cone,c=k,flag=True): # shaft, flared head, cone roof
+            g=path(rect(x-w,top,x+w,bot),c)+path(P((x-w,top+40),(x-w-12,top+16),(x-w-12,top),(x+w+12,top),(x+w+12,top+16),(x+w,top+40)),c)+path(P((x-w-18,top+2),(x,top-cone),(x+w+18,top+2)),c)
+            if flag:g+=path(rect(x-2.5,top-cone-34,x+2.5,top-cone+10),c)+path(P((x+2,top-cone-34),(x+34,top-cone-24),(x+2,top-cone-14)),c)
+            return g
+        f+=tower(1180,40,310,700,170)+tower(1106,27,420,700,120)+tower(1254,27,420,700,120)+tower(1028,30,512,720,118)+tower(1332,30,512,720,118)+tower(962,22,590,720,88,flag=False)+tower(1398,22,590,720,88,flag=False)
+        f+=path(rect(962,604,1398,760),k)+path(' '.join(rect(x,586,x+22,610) for x in range(968,1390,38)),k)
+        f+=path(P((1100,604),(1180,500),(1260,604)),k)
+        f+=path(arch(1180,46,682,770),p)+path(arch(1180,32,686,770),r)
+        f+=path(' '.join([arch(1180,10,352,394),arch(1180,10,432,474),arch(1106,7,462,496),arch(1254,7,462,496),arch(1028,7,552,586),arch(1332,7,552,586),arch(1080,8,648,690),arch(1280,8,648,690),arch(1012,7,650,688),arch(1348,7,650,688)]),p)
+        o+=f+path(P(*zip(X,742+12*np.sin(X/210+1)),(1640,820),(-20,820)),k)
+        # the running road up to the gate
+        o+=path(P((1150,752),(1210,752),(1080,800),(820,800)),p)
+        for x,y,z in((250,500,104),(560,430,74),(742,590,50)): # fireworks over the left side
+            c=(p,r,p)[(x//10)%3]
+            for n in range(14):
+                m=n*np.pi/7+.1;d=(np.cos(m),np.sin(m));o+=f'<line x1="{x+d[0]*z*.36:.1f}" y1="{y+d[1]*z*.36:.1f}" x2="{x+d[0]*z*.82:.1f}" y2="{y+d[1]*z*.82:.1f}" stroke="{p if n%2 else r}" stroke-width="{z*.085:.1f}" stroke-linecap="round"/><circle cx="{x+d[0]*z:.1f}" cy="{y+d[1]*z:.1f}" r="{z*.05:.1f}" fill="{p if n%2 else r}"/>'
+            o+=f'<path d="M{x} {y+z*1.3:.0f} Q{x+6} {(y+z*1.3+745)/2:.0f} {x+22} 745" stroke="{p}" stroke-width="5" fill="none" stroke-dasharray="3 15" stroke-linecap="round"/>'
+        return o
 elif state=='huntsville':
     BG,INK,PALE=(112,112,56),(30,26,34),(250,240,216);RED=(218,58,42);b,k,p,r=map(h,(BG,INK,PALE,RED))
     TITLE=('阿拉巴马',(48,52,868,308),PALE,34);CITY,YEAR,NO=('亨茨维尔',(456,814,1078,964),60),'2025','RUN50 28'
@@ -633,6 +662,8 @@ elif state=='atlantic-city': # card-table felt
     a+=(noise(3,.9)*2.6+noise(.9,3)*2.6+noise(.8)*3+noise(36)*2)[...,None]
 elif state=='louisville': # oak barrel: broad upright grain, darker rings
     a+=(noise(1.4,60)*4+noise(12,90)*3+noise(1)*2.4)[...,None]
+elif state=='orlando': # orange peel: small soft dimples
+    n=noise(2.2);a+=(noise(.9)*2.4+noise(60)*3)[...,None]-np.clip(n-n.std()*1.1,0,None)[...,None]*5
 elif state=='huntsville': # rocket skin: rolled metal with seams and rivets
     a+=(noise(1,30)*2.6+noise(.9)*2.6+noise(50)*3)[...,None];m=np.zeros((H,W),'float32')
     for x in range(200,W,200):
