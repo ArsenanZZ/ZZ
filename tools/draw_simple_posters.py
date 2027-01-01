@@ -22,6 +22,8 @@ The layout never changes; each state gets its own colours and surface.
   atlanta        soft peach-leaf green: the skyline from the bridge, a peach for the sun
   buckeye        desert dusk pink with sand ripples: a giant saguaro, a low sun and a skydiver over the runway
   tulsa          Route 66 sign red on asphalt grit: the Golden Driller with a hand on his derrick
+  omaha          corn yellow on dry husk: one ear of corn over striped fields
+  maine          birch-bark white: a white pine bough over a winding river
   nashville      night indigo with record grooves: a guitar-pick sun over the footbridge
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
@@ -35,7 +37,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -62,6 +64,47 @@ if state=='san-antonio':
         f+=path(arch(1150,26,322,384),b)
         f+=path(' '.join(rect(x-24,440,x+24,506) for x in(856,1444)),b)
         return o+f'<g transform="translate(1168 740) scale(1.06) translate(-1150 -640)">{f}</g>'+path(' '.join([wave(757,60,620,0,7),wave(768,430,980,2,5),wave(757,980,1540,1,7)]),p)
+elif state=='omaha':
+    BG,INK,PALE=(242,164,30),(8,38,78),(252,234,196);MID=(214,126,14);b,k,p,m=map(h,(BG,INK,PALE,MID))
+    TITLE=('内布拉斯加',(48,52,948,308),INK,30);CITY,YEAR,NO=('奥马哈',(498,814,1036,964),90),'2026','RUN50 36'
+    PANELS=[(INK,PALE),(PALE,INK),(INK,BG)];BAND,LINE=INK,PALE
+    def art():
+        X=np.arange(-20,1641,10);hill=lambda y,c:path(P(*zip(X,y),(1640,820),(-20,820)),c)
+        o=hill(430+26*np.sin(X/230),p)+hill(500+22*np.sin(X/260+1),b)+hill(556+20*np.sin(X/210+2.2),k)+hill(618+16*np.sin(X/240+.6),p)+hill(672+12*np.sin(X/200+1.8),b)+hill(722+8*np.sin(X/180),k)
+        leaf=lambda pts,w,c:path(P(*ribbon_pts(pts,w)),c)
+        g=leaf([(-70,420),(-170,250),(-215,40),(-190,-170)],150,p)+leaf([(-70,420),(-170,250),(-215,40),(-190,-170)],126,k)
+        g+=leaf([(70,420),(190,280),(250,90),(262,-130)],158,p)+leaf([(70,420),(190,280),(250,90),(262,-130)],134,k)
+        ys=np.linspace(-352,420,60);ww=150*np.clip(1-((-ys-10)/352).clip(0)**2.4,0,1)**.5
+        cob=P(*zip(ww+13,ys),*zip(-ww[::-1]-13,ys[::-1]));g+=path(cob,k)
+        for j,y in enumerate(np.arange(-318,430,48)):
+            w=np.interp(y+22,ys,ww)
+            for i in range(6):
+                u0,u1=(np.sin((i/6-.5)*np.pi*.98+e) for e in(.03,np.pi/6-.03));x0,x1=u0*w,u1*w
+                if x1-x0<7:continue
+                dy=12*(1-((i-2.5)/2.5)**2);g+=f'<rect x="{x0:.1f}" y="{y+dy:.1f}" width="{x1-x0:.1f}" height="41" rx="{min(15,(x1-x0)/2.4):.1f}" fill="{p if i<4 else b}"/>'
+                if i<4:g+=f'<path d="M{x0+(x1-x0)*.72:.1f} {y+dy+8:.1f} q6 14 -2 26" stroke="{b}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+        for q,w in(([(-30,470),(-130,390),(-176,270),(-236,170)],120),([(40,470),(120,400),(176,300),(300,190)],130),([(0,480),(-30,420),(-20,330),(-64,250)],96)):
+            g+=leaf(q,w+22,p)+leaf(q,w,k)+leaf([(x+4,y) for x,y in q],7,b)
+        return o+f'<g transform="translate(1262 400) rotate(13)">{g}</g>'
+elif state=='maine':
+    BG,INK,PALE=(240,236,218),(8,48,42),(240,236,218);b,k,p=map(h,(BG,INK,PALE))
+    TITLE=('缅因',(48,52,588,308),INK,34);CITY,YEAR,NO=('桑福德',(498,814,1036,964),90),'2026','RUN50 35'
+    PANELS=[(PALE,INK),(INK,PALE),(PALE,INK)];BAND,LINE=INK,PALE
+    def art():
+        X=np.arange(-20,1641,10);o=path(P(*zip(X,470+34*np.sin(X/420+1.2)+30*(X/1600)),(1640,820),(-20,820)),k)
+        r=spline([(60,540),(420,548),(700,566),(520,606),(250,640),(330,690),(800,690),(1160,712),(1290,760),(1040,830)]);o+=path(ribbon(r,np.interp(np.linspace(0,1,len(r)),np.linspace(0,1,6),[4,16,30,52,92,150])),p)
+        o+=path(' '.join(wave(y,x0,x1,q,5) for y,x0,x1,q in((668,300,560,0),(700,520,900,1),(728,900,1180,2),(752,1000,1260,0))),k)+path(' '.join(wave(y,x0,x1,q,5) for y,x0,x1,q in((520,900,1060,0),(740,40,330,1),(762,60,240,2),(600,1330,1540,0))),p)
+        def bough(pts,L,w): # a stem with long needles swept towards its tip
+            s=spline(pts,26);d=np.gradient(s,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;g=[]
+            for i in range(3,len(s)-1):
+                t=i/len(s);l=L*(1-.5*t)*(.8+.3*rnd.random())
+                for side in(-1,1):
+                    a=np.arctan2(d[i,1],d[i,0])+side*(.62+.2*rnd.random());e=s[i]+l*np.array([np.cos(a),np.sin(a)]);n=np.array([-np.sin(a),np.cos(a)])*w
+                    g.append(P(s[i]-n,s[i]+(e-s[i])*.6-n*.9,e,s[i]+(e-s[i])*.6+n*.9,s[i]+n))
+            return path(' '.join(g),k)+path(ribbon(s,np.linspace(11,3,len(s))),k)+path(ribbon(s,np.linspace(4,.8,len(s))),p)
+        main=[(1640,20),(1400,120),(1120,200),(800,330),(640,392)]
+        for q in([(1480,86),(1340,70),(1230,40)],[(1300,142),(1130,92),(990,86)],[(1100,206),(930,176),(790,196)],[(1560,54),(1500,200),(1420,330),(1330,450)],[(1610,40),(1590,220),(1540,400),(1470,590)],[(1340,132),(1280,240),(1180,350)],[(1140,196),(1080,310),(970,430)],[(930,272),(870,370),(800,440)]):o+=bough(q,92,5.4)
+        return o+bough(main,86,5.4)
 elif state=='nashville':
     BG,INK,PALE=(52,40,112),(26,19,60),(246,232,204);GOLD,ROSE=(240,176,58),(196,54,104);b,k,p,s=map(h,(BG,INK,PALE,GOLD))
     TITLE=('田纳西',(48,52,672,308),PALE,34);CITY,YEAR,NO=('纳什维尔',(472,814,1062,964),64),'2023','RUN50 12'
@@ -562,6 +605,10 @@ elif state=='atlantic-city': # card-table felt
     a+=(noise(3,.9)*2.6+noise(.9,3)*2.6+noise(.8)*3+noise(36)*2)[...,None]
 elif state=='louisville': # oak barrel: broad upright grain, darker rings
     a+=(noise(1.4,60)*4+noise(12,90)*3+noise(1)*2.4)[...,None]
+elif state=='omaha': # dry corn husk: long uneven fibres
+    a+=(noise(1,24)*3+noise(6,60)*3+noise(.9)*2.6)[...,None]
+elif state=='maine': # birch bark: short level dashes
+    a+=(noise(1.2)*2.6+noise(40)*2)[...,None];g=noise(11,.9);sp=np.clip((g-2.5)*1.4,0,.35);a=a*(1-sp[...,None])+np.array((120,140,120))*sp[...,None]
 elif state=='tulsa': # old asphalt: hard grit and pale chips
     a+=(noise(.7)*5+noise(2.2)*2.6+noise(55)*2.2)[...,None];g=noise(1.5);sp=np.clip((g-2.7)*1.6,0,.45);a=a*(1-sp[...,None])+np.array(PALE)*sp[...,None]
 elif state=='buckeye': # wind ripples on sand
