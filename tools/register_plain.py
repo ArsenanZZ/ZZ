@@ -21,6 +21,7 @@ def main(slug,mod):
     R=ROOT/'tools/journal/routes.py';r=R.read_bytes().decode('utf8');r=re.sub(r'(oldParents=\[[^\]]*)\]',rf'\g<1>,{idx}]',r,count=1);r=re.sub(r'(altLabels=\[[^\]]*)\]',r"\g<1>,'classic']",r,count=1)
     a=re.search(r'"path":"/run50/wechat/[\w-]+-classic\.html","title":"[^"]*"\}(?=\],"readership")',b);assert a,'classic list'
     b=b[:a.end()]+f',{{"path":"/{page.replace(".html","-classic.html")}","title":"{old}"}}'+b[a.end():]
+    b=re.sub(rf'("path":"/{re.escape(page)}","title":")[^"]*',lambda m:m[1]+title,b) # the edition list names the browser tab
     O=ROOT/'journal/js/originals.js';t=O.read_bytes().decode('utf8');q=re.search(r'\[([\d,]+)\](?=\.includes\(i\)\?\'素白版\')',t);ids=sorted({*map(int,q[1].split(',')),idx});t=t[:q.start()]+'['+','.join(map(str,ids))+']'+t[q.end():]
     C=ROOT/'CN/index.html';c=C.read_bytes().decode('utf8');i=c.index(page);e=c.index('</a>',i);s=c[i:e].replace(old,title);s=re.sub(r'\?v=[\w-]+',f'?v={ver}',s,count=1);s=re.sub(r'<p class="desc">.*?</p>',lambda _:f'<p class="desc">{desc}</p>',s,flags=re.S);c=c[:i]+s+c[e:]
     story=f'run50/wechat/{slug}-story.html';h=head(story).decode('utf8');link=f'<a href="/{page}" style="color:inherit">摄影杂志版</a>';assert h.count(link)==1,'story nav'
