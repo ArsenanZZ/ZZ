@@ -30,6 +30,7 @@ The layout never changes; each state gets its own colours and surface.
   oak-island     shell pink, wet-in-wet salt blooms: the green octopus of the medal holding the three-band lighthouse
   pittsburgh     steel charcoal, brushed scratches: the yellow bridge between stone towers, a pickle running over it, the red incline
   green-bay      grass green, mown stripes: a cow with the cheese hat holding a football inside the stadium
+  grand-rapids   maroon before dawn, ember sparks: a runner rising from the alchemy furnace, the blue bridge behind
   greer          butter yellow, warm asphalt grit: a mule sitting down on the lap road, the bearded man pulling
   little-rock    magnolia pink, chipped stone facets: the T. rex of the medal looking down at the white State Capitol
   miami          mint terrazzo with chips: a flamingo before the sun of the medal, an Art Deco hotel
@@ -45,7 +46,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -117,6 +118,35 @@ elif state=='green-bay':
         o+=f'<circle cx="{cx-62}" cy="430" r="20" fill="{k}"/><circle cx="{cx-56}" cy="424" r="6" fill="{p}"/><circle cx="{cx+72}" cy="430" r="26" fill="{p}"/><circle cx="{cx+70}" cy="431" r="17" fill="{k}"/>'
         o+=path(P((cx-226,330),(cx+236,330),(cx+214,246),(cx-150,150)),c)+path(P((cx-226,330),(cx+236,330),(cx+230,356),(cx-222,356)),dc)+''.join(f'<ellipse cx="{cx+x}" cy="{y}" rx="{w}" ry="{w*.72}" fill="{dc}"/>' for x,y,w in((-96,280,26),(-14,236,18),(44,294,30),(128,270,18),(176,306,16)))
         o+=rb([(cx-176,700),(cx-120,760),(cx-40,744)],58,48,g)+f'<g transform="rotate(-18 {cx+30} 716)"><path d="M{cx-86} 716 C{cx-40} 646 {cx+100} 646 {cx+146} 716 C{cx+100} 786 {cx-40} 786 {cx-86} 716Z" fill="{br}"/>'+path(rect(cx-10,711,cx+70,719)+' '+' '.join(rect(cx+x,700,cx+x+7,730) for x in(0,18,36,54)),p)+'</g>'+rb([(cx+176,700),(cx+150,770),(cx+96,770)],58,48,g)
+        return o
+elif state=='grand-rapids':
+    BG,INK,PALE=(122,38,62),(48,14,34),(255,236,204);FIR,BLU,GLD=(250,120,40),(62,130,214),(252,200,64);b,k,p,f,u,g=map(h,(BG,INK,PALE,FIR,BLU,GLD));br,bd,gr=h((196,132,58)),h((140,84,38)),h((66,112,72))
+    TITLE=('密歇根',(54,54,678,290),GLD,26);CITY,YEAR,NO=('大急流城',(470,814,1064,964),54),'2024','RUN50 21'
+    PANELS=[(FIR,INK),(INK,PALE),(BLU,PALE)];BAND,LINE=INK,PALE
+    def art():
+        rb=lambda q,w0,w1,c:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),c)
+        o=''
+        # the blue bridge over the river
+        o+=f'<path d="M0 560 H1600 V800 H0Z" fill="{h((40,74,134))}"/>'+''.join(path(wave(y,x0,x1,q,7),p) for y,x0,x1,q in((612,30,300,1),(640,1250,1560,2)))
+        for s_ in range(6):
+            x=-60+s_*290;o+=path(P((x,520),(x+44,430),(x+246,430),(x+290,520),(x+274,520),(x+236,446),(x+54,446),(x+16,520)),u)+''.join(path(ribbon(np.array([[x+a_,c_],[x+b_,d_]]),np.full(2,9)),u) for a_,c_,b_,d_ in((50,440,98,516),(98,516,146,440),(146,440,194,516),(194,516,242,440)))+path(rect(x-12,530,x+14,600),p)
+        o+=path(rect(0,512,1600,534),u)
+        o+=f'<path d="M0 700 C300 650 1300 650 1600 700 V800 H0Z" fill="{gr}"/>'
+        for x,y,z in((50,744,1),(128,716,.8),(210,752,1.1),(310,724,.85),(400,758,1),(486,736,.8),(1290,736,.9),(1370,760,1.1),(1450,722,.85),(1530,752,1)):
+            o+=path(rect(x-3,y,x+3,y+44),h((120,160,80)))+''.join(f'<ellipse cx="{x+13*z*np.cos(t):.1f}" cy="{y+13*z*np.sin(t):.1f}" rx="{8*z}" ry="{8*z}" fill="{g}"/>' for t in np.arange(6)*np.pi/3)+f'<circle cx="{x}" cy="{y}" r="{7*z}" fill="{bd}"/>'
+        # fire under and above the furnace
+        fl=lambda x,y,z,c:path(f'M{x-50*z} {y} C{x-76*z} {y-70*z} {x-30*z} {y-96*z} {x-26*z} {y-150*z} C{x+4*z} {y-126*z} {x+12*z} {y-100*z} {x+14*z} {y-84*z} C{x+30*z} {y-96*z} {x+34*z} {y-112*z} {x+34*z} {y-122*z} C{x+74*z} {y-76*z} {x+62*z} {y-26*z} {x+48*z} {y}Z',c)
+        X=930
+        o+=fl(X-120,776,1.0,f)+fl(X+120,776,1.0,f)+fl(X,784,1.35,f)+fl(X,784,.78,g)+fl(X-120,776,.5,g)+fl(X+120,776,.5,g)
+        o+=rb([(X-170,600),(X-206,690),(X-190,778)],56,34,bd)+rb([(X+170,600),(X+206,690),(X+190,778)],56,34,bd)
+        # runner rising from the furnace, arms up
+        o+=rb([(X-46,300),(X-104,220),(X-96,130)],34,26,p)+rb([(X+46,300),(X+104,220),(X+96,130)],34,26,p)+path(rect(X-64,262,X+64,420),h((248,228,186)))+''.join(rb([(X+a_,y),(X+a_+22,y-6),(X+a_+46,y+2)],8,6,c) for a_,y,c in((-56,292,h(BG)),(6,300,h((34,44,92))),(-52,326,h((34,44,92))),(10,334,h(BG))))
+        o+=path(P((X-62,150),(X-70,84),(X-40,112),(X-30,60),(X-4,104),(X+14,52),(X+32,104),(X+60,70),(X+62,150)),k)+f'<rect x="{X-62}" y="118" width="124" height="130" rx="26" fill="{p}"/>'+path(rect(X-68,126,X+68,158),h((34,44,92)))+''.join(f'<circle cx="{X+v}" cy="142" r="5" fill="{p}"/>' for v in(-48,-24,0,24,48))
+        o+=f'<rect x="{X-50}" y="168" width="46" height="30" rx="8" fill="{g}"/><rect x="{X+6}" y="168" width="46" height="30" rx="8" fill="{g}"/>'+path(rect(X-8,178,X+10,185),k)+rb([(X-18,218),(X,228),(X+22,216)],8,8,k)
+        o+=path(f'M{X-236} 400 C{X-260} 560 {X-180} 660 {X} 660 C{X+180} 660 {X+260} 560 {X+236} 400Z',br)+path(rect(X-262,372,X+262,418),bd)+path(rect(X-232,470,X+232,486),bd)
+        for q in(-1,1):o+=rb([(X+q*236,452),(X+q*310,430),(X+q*310,350),(X+q*256,340)],26,26,bd)
+        o+=f'<circle cx="{X}" cy="560" r="52" fill="{k}"/>'+fl(X,598,.44,f)+fl(X,598,.24,g)
+        o+=fl(X-196,376,.5,f)+fl(X+196,376,.5,f)+fl(X-196,376,.26,g)+fl(X+196,376,.26,g)
         return o
 elif state=='greer':
     BG,INK,PALE=(250,222,116),(28,38,92),(255,249,230);BLU,GRN,COR=(52,86,190),(62,150,92),(232,92,60);b,k,p,bl,gr,co=map(h,(BG,INK,PALE,BLU,GRN,COR));mu,dm,mz=h((112,118,158)),h((78,84,126)),h((240,226,206))
@@ -823,6 +853,8 @@ elif state=='pittsburgh': # brushed steel: long level scratches and a few rivet-
     n=rnd.normal(0,1,a.shape[:2]).astype('float32');a+=(cv2.blur(n,(91,1))*26+noise(80)*2.2-np.clip(noise(4)-1.5,0,None)*16)[...,None]
 elif state=='green-bay': # mown grass: wide light and dark stripes, fine blades
     w_=np.floor((np.arange(a.shape[1])+noise(40)*5)/92)%2;n=rnd.normal(0,1,a.shape[:2]).astype('float32');a+=(w_*5-2.5+cv2.blur(n,(1,15))*15+noise(60)*1.6)[...,None]
+elif state=='grand-rapids': # glowing embers: soft warm breath, a few bright sparks
+    a+=(noise(90)*3.2+rnd.normal(0,1.6,a.shape[:2]))[...,None];a+=np.clip(noise(4)-1.75,0,None)[...,None]*np.array([46,26,4],'float32')
 elif state=='greer': # sunlit asphalt: coarse light and dark grains, soft sun patches
     a+=(np.clip(noise(3)-1.05,0,None)*13-np.clip(noise(5)-1.15,0,None)*15+noise(70)*2.4)[...,None]
 elif state=='little-rock': # chipped stone: flat facets with fine cracks between them

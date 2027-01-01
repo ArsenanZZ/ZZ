@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter
 R=Path(__file__).resolve().parents[1];Q=3;W,H=300,360;N=84;OL=(28,32,48)
 NAVY,ORANGE,BLUE=(38,52,110),(240,130,40),(40,120,210);# finish poses copied from his own finish photos: both arms up, arms spread, one fist up, the football held overhead
-POSES={**dict.fromkeys(('al','ak','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('wi','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
+POSES={**dict.fromkeys(('al','ak','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('wi','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
 ramp=lambda t,a,b:min(1,max(0,(t-a)/(b-a)));mix=lambda a,b,t:tuple(round(x+(y-x)*t) for x,y in zip(a,b))
 # key: asset folder, start and end colour, what comes off (jacket, cap), sky parts as (name, first frame, last frame)
 RACES={
@@ -19,6 +19,7 @@ RACES={
  'fl':('orlando-plain-20261231',(24,140,86),(232,150,20),dict(days=((0,'d1'),(21,'d2'),(42,'d3'),(63,'d4'))),[('fireworks',0,24),('moon',0,40),('rain',42,64),('clouds',40,76),('sun2',66,84)]),
  'pa':('pittsburgh-plain-20270104',(70,126,176),(206,148,16),dict(days=((0,'race'),(26,'orange'),(50,'race'))),[('clouds',0,66),('sun2',54,84)]),
  'wi':('green-bay-plain-20270105',(28,110,76),(214,148,12),dict(days=((0,'cap'),(56,'race'))),[('sunarc2',0,84)]),
+ 'mw':('grand-rapids-plain-20270106',(70,84,160),(240,100,30),dict(days=((0,'night'),(30,'race'))),[('moon',0,26),('sunarc2',16,84)]),
  'sc':('greer-plain-20270103',(20,128,146),(214,160,20),dict(days=((0,'race'),(14,'yellow'),(30,'purple'),(46,'pink'),(62,'race'))),[('sunarc2',0,84)]),
  'ar':('little-rock-plain-20270102',(60,140,60),(206,52,60),dict(days=((0,'race'),(58,'back'))),[('moon',0,20),('clouds',14,60),('rain',56,84)]),
  'nc':('oak-island-plain-20270101',(120,92,190),(16,132,120),dict(days=((0,'front'),(52,'back'))),[('sunarc2',0,24),('clouds',16,62),('sun2',54,84)]),
