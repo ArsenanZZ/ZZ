@@ -24,7 +24,7 @@ b.OFFICIAL=set('014 041 042 043 072'.split())
 b.SIQI=set('001 091'.split())
 b.STRANGER=set()
 b.UNCREDITED=set()
-b.CREDITS={'006':'资料图'}
+b.CREDITS={'006':'资料图','003':'制图 / Arsenan','011':'资料图'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

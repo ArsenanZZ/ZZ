@@ -16,7 +16,7 @@ b.ART=b.SHARED='/assets/denver-plain-20261230/' # runner wears this race's jerse
 b.TEXT='tools/data/denver-plain.txt'
 b.SIZES='tools/data/denver-plain-sizes.json'
 b.PREFIX='CO-';b.EDITION='denver-plain';b.DOC='zh10'
-b.TITLE='Run50 #第8州｜科罗拉多：丹佛Colfax马拉松｜为了川菜跑个马'
+b.TITLE='Run50 #第8州｜科罗拉多：丹佛马拉松｜跑在一英里高的城市'
 b.DESCRIPTION='第8个州，科罗拉多。老同学在丹佛请吃川菜，我和Siqi顺便跑了个Colfax马拉松，路上穿过一座消防站，还两次跑进了野马队的体育场。'
 b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-denver-cn-flat.jpg'
 b.OFFICIAL=set('059 069 077 078 079 091 109 110 113 126 128 136'.split())
