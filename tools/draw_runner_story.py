@@ -33,6 +33,7 @@ RACES={
  'vt':('mad-river-plain-20270117',(40,70,170),(40,150,80),dict(days=((0,'race'),)),[('clouds',0,84),('rain',58,84)]),
  'kyh':('hatfield-plain-20270118',(70,120,214),(236,60,124),dict(days=((0,'race'),)),[('fog',0,38),('sun',16,84)]),
  'kyd21':('derby21-plain-20270119',(44,72,160),(214,150,16),dict(days=((0,'race'),)),[('clouds',0,84),('rain',40,84)]),
+ 'kyd23':('derby23-plain-20270120',(30,120,200),(226,56,110),dict(days=((0,'clear'),(26,'race'))),[('sun',0,30),('clouds',18,84)]),
  'sc':('greer-plain-20270103',(20,128,146),(214,160,20),dict(days=((0,'race'),(14,'yellow'),(30,'purple'),(46,'pink'),(62,'race'))),[('sunarc2',0,84)]),
  'ar':('little-rock-plain-20270102',(60,140,60),(206,52,60),dict(days=((0,'race'),(58,'back'))),[('moon',0,20),('clouds',14,60),('rain',56,84)]),
  'nc':('oak-island-plain-20270101',(120,92,190),(16,132,120),dict(days=((0,'front'),(52,'back'))),[('sunarc2',0,24),('clouds',16,62),('sun2',54,84)]),

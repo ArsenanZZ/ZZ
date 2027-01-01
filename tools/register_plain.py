@@ -1,15 +1,15 @@
 """Register a new plain-white (素白版) Run50 article: classic copy, reader copy, catalogue, routes, story links.
 
-Usage: register_plain.py <page slug without -modern-rail> <build module> [editorial]   e.g. miami-marathon build_miami_plain
+Usage: register_plain.py <page slug without -modern-rail> <build module> [editorial|modern-rail] [wechat-new]   e.g. miami-marathon build_miami_plain
 Old pages are taken from HEAD. Running it twice changes nothing more. Build the article afterwards.
 """
 import importlib,json,re,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 head=lambda p:subprocess.run(['git','show','HEAD:'+p],capture_output=True,cwd=ROOT,check=True).stdout
-def main(slug,mod,kind='modern-rail'):
+def main(slug,mod,kind='modern-rail',folder='wechat'):
     m=importlib.import_module(mod).b;title,desc,ver,doc=m.TITLE,m.DESCRIPTION,m.VERSION,m.DOC;idx=int(doc[2:])
-    page=f'run50/wechat/{slug}-{kind}.html';classic=ROOT/page.replace('.html','-classic.html')
+    page=f'run50/{folder}/{slug}-{kind}.html';classic=ROOT/page.replace('.html','-classic.html')
     if classic.exists():print('already registered');return
     D=ROOT/'journal/js/data.js';b=D.read_bytes().decode('utf8')
     i=b.index(f'"cn":"https://zhennanzhang.com/{page}');k=b.rindex('{"t":[',0,i);e=b.index('{"t":[',i) if '{"t":[' in b[i:] else len(b);o=b[k:e]
@@ -20,14 +20,14 @@ def main(slug,mod,kind='modern-rail'):
     label=next(l for l in('classic','magazine','magazine-2') if f'"{route}editions/{l}/"' not in p) # a story may already have a "classic" edition
     p=p.replace(lp,lp+f',"zh/story/{idx}/{num}":"{route}editions/{label}/"',1);p=re.sub(r'(ZZParents=\[[\d,null]*)\]',rf'\g<1>,{idx}]',p,count=1)
     R=ROOT/'tools/journal/routes.py';r=R.read_bytes().decode('utf8');r=re.sub(r'(oldParents=\[[^\]]*)\]',rf'\g<1>,{idx}]',r,count=1);r=re.sub(r'(altLabels=\[[^\]]*)\]',rf"\g<1>,'{label}']",r,count=1)
-    a=re.search(r'"path":"/run50/wechat/[\w-]+-classic\.html","title":"[^"]*"\}(?=\],"readership")',b);assert a,'classic list'
+    a=re.search(r'"path":"/run50/wechat(?:-new)?/[\w-]+-classic\.html","title":"[^"]*"\}(?=\],"readership")',b);assert a,'classic list'
     b=b[:a.end()]+f',{{"path":"/{page.replace(".html","-classic.html")}","title":"{old}"}}'+b[a.end():]
     b=re.sub(rf'("path":"/{re.escape(page)}","title":")[^"]*',lambda m:m[1]+title,b) # the edition list names the browser tab
     O=ROOT/'journal/js/originals.js';t=O.read_bytes().decode('utf8');q=re.search(r'\[([\d,]+)\](?=\.includes\(i\)\?\'素白版\')',t);ids=sorted({*map(int,q[1].split(',')),idx});t=t[:q.start()]+'['+','.join(map(str,ids))+']'+t[q.end():]
     C=ROOT/'CN/index.html';c=C.read_bytes().decode('utf8');i=c.index(page);e=c.index('</a>',i);s=c[i:e].replace(old,title);s=re.sub(r'\?v=[\w-]+',f'?v={ver}',s,count=1);s=re.sub(r'<p class="desc">.*?</p>',lambda _:f'<p class="desc">{desc}</p>',s,flags=re.S);c=c[:i]+s+c[e:]
-    story=f'run50/wechat/{slug}-story.html';h=head(story).decode('utf8');link=f'<a href="/{page}" style="color:inherit">摄影杂志版</a>';assert h.count(link)==1,'story nav'
+    story=f'run50/{folder}/{slug}-story.html';h=head(story).decode('utf8');link=f'<a href="/{page}" style="color:inherit">摄影杂志版</a>';assert h.count(link)==1,'story nav'
     h=h.replace(link,f'<a href="/{page}" style="color:inherit">素白版</a><a href="/{page.replace(".html","-classic.html")}" style="color:inherit">旧版（摄影杂志版）</a>')
     classic.write_bytes(head(page));(ROOT/f'journal/reader/zh{num}.bin').write_bytes(head(f'journal/reader/{doc}.bin'))
     for f,v in((D,b),(P,p),(R,r),(O,t),(C,c),(ROOT/story,h)):f.write_bytes(v.encode('utf8'))
     print('old',old);print('zh',num,'parents',len(json.loads(re.search(r'ZZParents=(\[.*?\])',p)[1])),'labels',len(eval(re.search(r'altLabels=(\[.*?\])',r)[1])),'old title left in catalogue',b.count(old))
-if __name__=='__main__':main(*sys.argv[1:4])
+if __name__=='__main__':main(*sys.argv[1:5])

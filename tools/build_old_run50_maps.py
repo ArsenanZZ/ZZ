@@ -14,13 +14,13 @@ LOU2='M1499 655 C1410 612 1290 634 1112 652 C1084 654 1084 600 ${x-26} ${y+18}' 
 MAPS={
 'ky-louisville':('KY',1,'Louisville','肯塔基 路易斯维尔','trail','#1f4fa0','#3a46a8','#ffffff',LOU),
 'ky-derby21':('KY',1,'Louisville','肯塔基 路易斯维尔','stripe','#23315f','#1f6fb5','#f08a24',LOU2),
-'ky-derby23':('KY',1,'Louisville','肯塔基 路易斯维尔','dots','#1667b0','#8d97a5','#2f7fd0',LOU2),
-'ky-derby24':('KY',1,'Louisville','肯塔基 路易斯维尔','wave','#b3202e','#c0212f','#ffffff',LOU2),
+'ky-derby23':('KY',7,'Louisville','肯塔基 路易斯维尔','dots','#1667b0','#8d97a5','#2f7fd0',LOU2),
+'ky-derby24':('KY',18,'Louisville','肯塔基 路易斯维尔','wave','#b3202e','#c0212f','#ffffff',LOU2),
 'ky-hatfield':('KY',20,'Williamson','肯塔基 威廉姆森','dashdot','#2b2f8f','#17191d','#f0c419','M1512 575 C1400 572 1340 578 ${x+24} ${y+8}'),
 'ky-louisville24':('KY',22,'Louisville','肯塔基 路易斯维尔','kernel','#a8741a','#17191d','#d9962e',LOU2),
 'ky-derby25':('KY',24,'Louisville','肯塔基 路易斯维尔','plank','#1f5fae','#1f5fae','#f0824a',LOU2),
 'oh-cleveland':('OH',2,'Cleveland','俄亥俄 克利夫兰','strings','#2a4aa5','#eceaf0','#7a7f95','M1512 575 C1330 620 1345 500 ${x+22} ${y+18}'),
-'oh-cincinnati':('OH',2,'Cincinnati','俄亥俄 辛辛那提','bounce','#c2557a','#2f63b5','#ffffff','M1512 568 C1400 580 1310 548 ${x+22} ${y+10}'),
+'oh-cincinnati':('OH',7,'Cincinnati','俄亥俄 辛辛那提','bounce','#c2557a','#2f63b5','#ffffff','M1512 568 C1400 580 1310 548 ${x+22} ${y+10}'),
 'ny':('NY',3,'New York City','纽约州 纽约市','rail','#e07a12','#24479f','#ffffff','M1650 512 C1690 440 1620 424 ${x+78} ${y+2}'),
 'ca':('CA',4,'San Francisco','加州 旧金山','wind','#c43d1c','#1f4bb0','#ffffff','M1490 759 C1000 728 360 772 ${x+10} ${y+28}'),
 'in':('IN',5,'Indianapolis','印第安纳 印第安纳波利斯','stripe','#1c3f94','#1c3f94','#ffffff','M1512 575 C1300 600 1150 655 ${x+12} ${y+30}'),
@@ -51,11 +51,14 @@ for k,(code,n,city,cap,style,ink,rib,edge,path) in MAPS.items():
 lock=threading.Lock();html=m.maps.build_html
 def build_html(cfg): # Cincinnati is a bonus race: its dot belongs to its own map only
     with lock:
-        extra=[('OH','Cincinnati',39.1031,-84.5120)]*(MAPS_CITY(cfg)=='Cincinnati');m.maps.CITY_DOTS.extend(extra)
+        extra=[('OH','Cincinnati',39.1031,-84.5120)]*(MAPS_CITY(cfg)=='Cincinnati');m.maps.CITY_DOTS.extend(extra);dots=list(m.maps.CITY_DOTS)
+        if EARLY(cfg):m.maps.CITY_DOTS[:]=[x for x in dots if x[1]!='Williamson'] # the second Kentucky town came after state 20
         try:return html(cfg)
         finally:
+            m.maps.CITY_DOTS[:]=dots
             if extra:m.maps.CITY_DOTS.pop()
 def MAPS_CITY(cfg):return getattr(cfg,'city',None) or list(vars(cfg).values())[3]
+def EARLY(cfg):return next((v for v in vars(cfg).values() if isinstance(v,int) and not isinstance(v,bool)),99)<20
 m.maps.build_html=build_html
 def main(k):
     im=m.render('run50-medals/'+k);im=im.resize((1764,round(1764*im.height/im.width)),Image.LANCZOS)
