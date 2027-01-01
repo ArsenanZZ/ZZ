@@ -19,13 +19,13 @@ b.SIZES='tools/data/xiangyang-plain-sizes.json'
 b.PREFIX='XY-';b.EDITION='xiangyang-plain';b.DOC='zh62'
 b.H1=20
 b.TITLE='RunCN #第24站｜湖北：襄阳马拉松｜每公里都站着大侠'
-b.DESCRIPTION='回国补办婚礼，胖了十几斤，还是忍不住跑了个马。冒雨骑东湖，逛襄阳古城，第二天穿着黄球衣，两次跑过汉江，追上四小时的兔子。'
+b.DESCRIPTION='隔了五年零九个月回国，老毛病又犯了，周末跑了个马。冒雨骑东湖，逛襄阳古城，第二天穿着黄球衣，两次跑过汉江，追上四小时的兔子。'
 b.COVER='https://zhennanzhang.com/assets/cover-medal-xiangyang.jpg?v=20260628-hubei-abstract'
 b.OFFICIAL={'076','078','083','087','107','112','116','119'}
 b.SIQI=set()
 b.STRANGER=set()
 b.UNCREDITED=set()
-b.CREDITS={**{k:'摄影 / 婚礼摄影师' for k in('006','008','009','010','011','012','013','014')},'032':'摄影 / 武大校友','044':'摄影 / 路人','124':'摄影 / 志愿者'}
+b.CREDITS={**{k:'摄影 / 婚礼摄影师' for k in('006','014')},'032':'摄影 / 武大校友','044':'摄影 / 路人','124':'摄影 / 志愿者'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}
