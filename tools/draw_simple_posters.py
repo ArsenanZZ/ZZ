@@ -341,8 +341,8 @@ elif state=='keene':
             for i in range(n):
                 x=(i+.5)*1600/n+R.uniform(-20,20);r=58*z+R.uniform(-8,10);o+=path(rect(x-5,y,x+5,y+90),h((96,62,44)))+f'<ellipse cx="{x:.0f}" cy="{y-10+R.uniform(-14,14):.0f}" rx="{r:.0f}" ry="{r*1.12:.0f}" fill="{[og,g,rd,gr,og,g][R.integers(6)]}"/>'
         o+=f'<path d="M0 610 C400 580 1200 580 1600 610 V800 H0Z" fill="{gr}"/>'
-        # white church
-        o+=path(rect(250,470,470,660),p)+path(P((232,474),(488,474),(360,392)),k)+path(rect(322,330,398,420),p)+path(P((314,334),(406,334),(360,206)),k)+path(rect(354,176,366,216),p)+path(arch(360,20,560,660),k)+path(arch(288,13,540,606),b)+path(arch(432,13,540,606),b)+f'<circle cx="360" cy="376" r="15" fill="{b}"/>'
+        # white church, its steeple well below the title
+        o+='<g transform="translate(330 664) scale(.84) translate(-360 -660)">'+path(rect(250,470,470,660),p)+path(P((232,474),(488,474),(360,392)),k)+path(rect(322,330,398,420),p)+path(P((314,334),(406,334),(360,206)),k)+path(rect(354,176,366,216),p)+path(arch(360,20,560,660),k)+path(arch(288,13,540,606),b)+path(arch(432,13,540,606),b)+f'<circle cx="360" cy="376" r="15" fill="{b}"/></g>'
         # headstones
         for x,y,z in((560,690,1),(640,672,.85),(716,696,1.05)):o+=path(f'M{x-28*z} {y+44*z} V{y-20*z} C{x-28*z} {y-56*z} {x+28*z} {y-56*z} {x+28*z} {y-20*z} V{y+44*z}Z',st)+path(rect(x-14*z,y-16*z,x+14*z,y-9*z)+' '+rect(x-14*z,y,x+14*z,y+7*z),h((110,122,132)))
         # road
