@@ -21,8 +21,8 @@ b.HERO_CREDIT='摄影 / Arsenan、Siqi、赛事官方'
 b.OFFICIAL=set("17-2 22-1-2 28-8-4 28-99-1 50-11".split())
 b.SIQI=set("02 51 54".split())
 b.STRANGER=set()
-b.UNCREDITED={'55'} # both of them are in it; photographer not recorded
-b.CREDITS={'44':'摄影 / 志愿者'}
+b.UNCREDITED=set()
+b.CREDITS={'44': '摄影 / 志愿者', '55': '摄影 / Arsenan、Siqi'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES

@@ -23,8 +23,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-louisville-2024-cn
 b.OFFICIAL={'007', '008', '062', '024', '025', '023'}
 b.SIQI={'107'}
 b.STRANGER=set()
-b.UNCREDITED={'064', '071', '072', '075', '076', '077', '078', '079', '080', '083', '084', '085', '086', '088', '089', '090', '092', '096', '097', '099', '102', '103', '104', '105', '106', '108', '110', '111', '112', '113', '114', '115'} # family and friends took these; photographer not recorded
-b.CREDITS={'053': '摄影 / 志愿者'}
+b.UNCREDITED=set()
+b.CREDITS={'053': '摄影 / 志愿者', '064': '摄影 / Arsenan、家人', '071': '摄影 / Arsenan、家人', '072': '摄影 / Arsenan、家人', '075': '摄影 / Arsenan、家人', '077': '摄影 / Arsenan、家人', '078': '摄影 / Arsenan、家人', '079': '摄影 / Arsenan、家人', '080': '摄影 / Arsenan、家人', '083': '摄影 / Arsenan、家人', '084': '摄影 / Arsenan、家人', '086': '摄影 / Arsenan、家人', '088': '摄影 / Arsenan、家人', '089': '摄影 / Arsenan、家人', '090': '摄影 / Arsenan、家人', '092': '摄影 / Arsenan、家人', '097': '摄影 / Arsenan、家人', '099': '摄影 / Arsenan、家人', '102': '摄影 / Arsenan、家人', '103': '摄影 / Arsenan、家人', '104': '摄影 / Arsenan、家人', '105': '摄影 / Arsenan、家人', '106': '摄影 / Arsenan、家人', '108': '摄影 / Arsenan、家人', '110': '摄影 / Arsenan、家人', '111': '摄影 / Arsenan、家人', '112': '摄影 / Arsenan、家人', '113': '摄影 / Arsenan、家人', '114': '摄影 / Arsenan、家人', '115': '摄影 / Arsenan、家人', '085': '摄影 / Arsenan、朋友', '096': '摄影 / 我爸'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

@@ -23,8 +23,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-kentucky-derby-marathon-
 b.OFFICIAL={'097', '088', '041', '093', '052', '030', '051', '089', '006', '032', '031', '090', '098', '102', '091'}
 b.SIQI={'022', '099'}
 b.STRANGER=set()
-b.UNCREDITED={'084'} # he is in it and it is not a selfie; photographer not recorded
-b.CREDITS={}
+b.UNCREDITED=set()
+b.CREDITS={'084': '摄影 / Arsenan、朋友'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

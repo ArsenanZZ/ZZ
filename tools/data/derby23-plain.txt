@@ -126,4 +126,4 @@ Cindy已经回家了，小蘑菇还在做志愿者，[[b|Siqi]]早就跑完了�
 我也老拉着朋友们去跑步。[[g|Sumit]]去年跑个五公里，还气喘吁吁的，倒数前几。这一年我总叫他去上单车课，现在一路领头。
 土耳其朋友[[r_|Fatih]]回了伊斯坦布尔，也跑了好多小比赛。我们约好，有一天一起去跑伊斯坦布尔马拉松。
 @102 我和Siqi
-%撰文 / Arsenan<br>设计 / Arsenan × AI<br>图片 / Arsenan、Siqi、官方摄影
+%撰文 / Arsenan<br>设计 / Arsenan × AI<br>图片 / Arsenan、Siqi、官方摄影、朋友

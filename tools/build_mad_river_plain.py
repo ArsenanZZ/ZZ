@@ -23,8 +23,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-mad-marathon-cn-fl
 b.OFFICIAL={'050', '098', '100'}
 b.SIQI={'110', '115', '116'}
 b.STRANGER=set()
-b.UNCREDITED={'112','123'} # both of them are in it; photographer not recorded
-b.CREDITS={}
+b.UNCREDITED=set()
+b.CREDITS={'112': '摄影 / Arsenan、Siqi', '123': '摄影 / Arsenan、Siqi'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

@@ -22,8 +22,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-anchorage-cn-flat.
 b.OFFICIAL=set('157 161'.split())
 b.SIQI=set('030 059 100 150 156 164'.split())
 b.STRANGER=set()
-b.UNCREDITED={'090'}
-b.CREDITS={'001':'资料图','004':'资料图','129':'志愿者','132':'路边的人','151':'资料图 / Facebook','172':'资料图 / Facebook'}
+b.UNCREDITED=set()
+b.CREDITS={'001': '资料图', '004': '资料图', '129': '志愿者', '132': '路边的人', '151': '资料图 / Facebook', '172': '资料图 / Facebook', '090': '摄影 / Arsenan、Siqi'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

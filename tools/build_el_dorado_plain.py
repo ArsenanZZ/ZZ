@@ -23,8 +23,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-hell-on-gravel-cn-
 b.OFFICIAL={'078', '077', '070', '059', '047', '062', '071', '066', '039', '067', '069', '063', '051', '068', '080', '076'}
 b.SIQI={'092', '086'}
 b.STRANGER=set()
-b.UNCREDITED={'085','089'} # photographer not recorded
-b.CREDITS={}
+b.UNCREDITED=set()
+b.CREDITS={'085': '摄影 / Arsenan、朋友', '089': '摄影 / Arsenan'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

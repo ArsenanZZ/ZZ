@@ -21,8 +21,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-san-antonio-cn-fla
 b.OFFICIAL=set('123 149 203 204 219 222'.split())
 b.SIQI=set('057 099 230 236 246'.split())
 b.STRANGER=set()
-b.UNCREDITED={'069','237'} # both of them are in it; photographer not recorded
-b.CREDITS={}
+b.UNCREDITED=set()
+b.CREDITS={'069': '摄影 / Arsenan、Siqi', '237': '摄影 / Arsenan、Siqi'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

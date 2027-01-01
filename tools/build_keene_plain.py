@@ -23,8 +23,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-new-hampshire-cn-f
 b.OFFICIAL={'096'}
 b.SIQI={'007', '015', '104', '103', '006'}
 b.STRANGER=set()
-b.UNCREDITED={'004','005'}
-b.CREDITS={'068': 'Penny Roll 视频截图'}
+b.UNCREDITED=set()
+b.CREDITS={'068': 'Penny Roll 视频截图', '004': '摄影 / Arsenan、Siqi'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

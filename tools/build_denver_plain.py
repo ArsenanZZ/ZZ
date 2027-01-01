@@ -22,8 +22,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-denver-cn-flat.jpg
 b.OFFICIAL=set('059 069 077 078 079 091 109 110 113 126 128 136'.split())
 b.SIQI=set('007 008 033 034 147'.split())
 b.STRANGER=set()
-b.UNCREDITED={'009'}
-b.CREDITS={'004':'资料图','027':'资料图','029':'工作人员','100':'路人'}
+b.UNCREDITED=set()
+b.CREDITS={'004': '资料图', '027': '资料图', '029': '工作人员', '100': '路人', '009': '摄影 / Arsenan、Siqi、朋友'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

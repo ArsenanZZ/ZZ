@@ -24,8 +24,8 @@ b.COVER='https://zhennanzhang.com/assets/runcn-liupanshui-cover-20261009.jpg'
 b.OFFICIAL={'048','049','050','051','052','053','055','057','059','065','070','071','072','073'}
 b.SIQI=set()
 b.STRANGER=set()
-b.UNCREDITED={'006','017','024','025','026','027','028','035','064','069','074','076','077'}
-b.CREDITS={}
+b.UNCREDITED=set()
+b.CREDITS={'006': '摄影 / Arsenan、朋友', '017': '摄影 / Arsenan、朋友', '024': '摄影 / Arsenan、朋友', '025': '摄影 / Arsenan、朋友', '026': '摄影 / Arsenan、朋友', '027': '摄影 / Arsenan、朋友', '028': '摄影 / Arsenan、朋友', '035': '摄影 / Arsenan、朋友', '064': '摄影 / Arsenan、朋友', '069': '摄影 / Arsenan、朋友', '074': '摄影 / Arsenan、朋友', '076': '摄影 / Arsenan、朋友', '077': '摄影 / Arsenan、朋友'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

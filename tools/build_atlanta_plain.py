@@ -22,8 +22,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-atlanta-cn-flat.jp
 b.OFFICIAL=set('025 028 042 046 048 049'.split())
 b.SIQI=set('003 054'.split())
 b.STRANGER={'053'}
-b.UNCREDITED=set('036 051'.split()) # Arsenan is in them; the photographer is not recorded
-b.CREDITS={'014':'资料图','029':'志愿者','040':'志愿者','060':'Facebook'}
+b.UNCREDITED=set()
+b.CREDITS={'014': '资料图', '029': '志愿者', '040': '志愿者', '060': 'Facebook', '036': '摄影 / Arsenan、朋友', '051': '摄影 / Arsenan、朋友'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

@@ -23,8 +23,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-michigan-meadows-c
 b.OFFICIAL={'001','030','031','212','213'}
 b.SIQI={'084','036','025'}
 b.STRANGER=set()
-b.UNCREDITED={'006'}
-b.CREDITS={}
+b.UNCREDITED=set()
+b.CREDITS={'006': '摄影 / Arsenan、Siqi'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

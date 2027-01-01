@@ -24,8 +24,8 @@ b.COVER='https://zhennanzhang.com/assets/runcn-chuxiong-cover-20261011.jpg'
 b.OFFICIAL={'001','066','067','073','078','087','101','105','112','115'}
 b.SIQI=set()
 b.STRANGER=set()
-b.UNCREDITED={'003','015','016','024','037','044','045','057','111'}
-b.CREDITS={}
+b.UNCREDITED=set()
+b.CREDITS={'003': '摄影 / Arsenan、朋友', '015': '摄影 / Arsenan、朋友', '016': '摄影 / Arsenan、朋友', '024': '摄影 / Arsenan、朋友', '037': '摄影 / Arsenan、朋友', '044': '摄影 / Arsenan、朋友', '045': '摄影 / Arsenan、朋友', '057': '摄影 / Arsenan、朋友', '111': '摄影 / Arsenan、朋友'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

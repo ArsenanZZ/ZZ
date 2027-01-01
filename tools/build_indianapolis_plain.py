@@ -22,8 +22,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-indianapolis-cn-fl
 b.OFFICIAL=set('044 045 113'.split())
 b.SIQI=set('122 123'.split())
 b.STRANGER=set()
-b.UNCREDITED=set('204'.split()) # photographer not recorded
-b.CREDITS={'001':'资料图','200':'摄影 / DC Timing','202':'摄影 / 朋友'}
+b.UNCREDITED=set()
+b.CREDITS={'001': '资料图', '200': '摄影 / DC Timing', '202': '摄影 / 朋友', '204': '摄影 / Arsenan、朋友'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

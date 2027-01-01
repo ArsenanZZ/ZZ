@@ -23,8 +23,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-kentucky-derby-cn-
 b.OFFICIAL={'086', '068', '087', '038', '027', '089', '072', '088', '069', '040', '071', '012', '018', '046', '061', '019', '020'}
 b.SIQI={'082', '081'}
 b.STRANGER=set()
-b.UNCREDITED={'080','083','084'} # he and Siqi are both in them; photographer not recorded
-b.CREDITS={'058': '摄影 / Jackie'}
+b.UNCREDITED=set()
+b.CREDITS={'058': '摄影 / Jackie', '080': '摄影 / Arsenan、Siqi', '083': '摄影 / Arsenan、Siqi', '084': '摄影 / Arsenan、Siqi'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

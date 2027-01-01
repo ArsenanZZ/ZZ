@@ -23,8 +23,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-williamson-cn-flat
 b.OFFICIAL={'031', '073', '093', '096'}
 b.SIQI=set()
 b.STRANGER=set()
-b.UNCREDITED={'101','103','117'} # both of them are in it; photographer not recorded
-b.CREDITS={}
+b.UNCREDITED=set()
+b.CREDITS={'101': '摄影 / Arsenan、Siqi', '103': '摄影 / Arsenan、Siqi', '117': '摄影 / Arsenan、Siqi'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

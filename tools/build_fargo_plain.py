@@ -23,8 +23,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-fargo-cn-flat.jpg'
 b.OFFICIAL={'026', '087', '094', '090', '086'}
 b.SIQI={'107', '099'}
 b.STRANGER=set()
-b.UNCREDITED={'096'} # both of them are in it; photographer not recorded
-b.CREDITS={}
+b.UNCREDITED=set()
+b.CREDITS={'096': '摄影 / Arsenan、Siqi'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}

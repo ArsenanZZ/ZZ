@@ -23,8 +23,8 @@ b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-cincinnati-cn-flat
 b.OFFICIAL={'120', '074', '117', '068', '116', '033', '032', '006', '083', '079', '118', '078', '069'}
 b.SIQI={'093', '088', '017', '087'}
 b.STRANGER=set()
-b.UNCREDITED={'018','084'} # both of us are in them; photographer not recorded
-b.CREDITS={'013': '资料图', '022': '资料图'}
+b.UNCREDITED=set()
+b.CREDITS={'013': '资料图', '022': '资料图', '018': '摄影 / Arsenan、Siqi', '084': '摄影 / Arsenan、Siqi'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES;found={}
