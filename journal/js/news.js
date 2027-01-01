@@ -30,7 +30,8 @@ let freshStories=[]
 const normalizePath=url=>new URL(url).pathname.replace(/-(?:modern-rail|editorial|d-rail)\.html$/,'.html').split('/').pop()
 function newsCard(s,small=false){
  const info=cn||!s.en?s:s.en
- return ext(info.url,heroimg(s.src,'')+(small?`<strong>${label('New','新作')}${esc(info.title)}</strong>`:`<div class="meta"><span>${label('New','新作')} ${esc(cn&&s.number||s.series)}</span></div><h3>${esc(info.title).replace(/^(.+?｜)/,'<span class="seriesStart">$1</span>')}</h3>${cn&&s.desc?'<p class="zh-deck">'+esc(s.desc)+'</p>':''}`),small?'mini':'tile')
+ const medal=!small&&picMode==='medals'
+ return ext(info.url,heroimg(medal?s.src:s.photo||s.src,'',medal?'medal':'')+(small?`<strong>${label('New','新作')}${esc(info.title)}</strong>`:`<div class="meta"><span>${label('New','新作')} ${esc(cn&&s.number||s.series)}</span></div><h3>${esc(info.title).replace(/^(.+?｜)/,'<span class="seriesStart">$1</span>')}</h3>${cn&&s.desc?'<p class="zh-deck">'+esc(s.desc)+'</p>':''}`),small?'mini':'tile')
 }
 function storyCards(text,base){
  const t=document.createElement('template')
@@ -39,11 +40,12 @@ function storyCards(text,base){
   try{
    const dest=new URL(card.getAttribute('href'),base)
    const src=new URL(card.querySelector('img[src]').getAttribute('src'),base)
+   const pic=new URL(card.querySelector('img[src]').dataset.photo||src.href,base)
    const title=card.querySelector('h3').textContent.trim()
-   if(dest.origin!==ROOT||src.origin!==ROOT||!dest.pathname.startsWith('/run50/')||!title)return []
+   if(dest.origin!==ROOT||src.origin!==ROOT||pic.origin!==ROOT||!dest.pathname.startsWith('/run50/')||!title)return []
    const series=(card.textContent.match(/Run(?:50|CN|World)/i)||['Run50'])[0].toLowerCase()
    const date=card.querySelector('.meta')?.textContent.match(/20\d\d[.-]\d\d[.-]\d\d/)?.[0]?.replaceAll('.','-')||''
-   return [{url:dest.href,src:src.href,title,series:({runcn:'RunCN',runworld:'RunWorld',run50:'Run50'})[series],date,number:card.querySelector('.story-number')?.textContent.trim()||'',desc:card.querySelector('.desc')?.textContent.trim()||''}]
+   return [{url:dest.href,src:src.href,photo:pic.href,title,series:({runcn:'RunCN',runworld:'RunWorld',run50:'Run50'})[series],date,number:card.querySelector('.story-number')?.textContent.trim()||'',desc:card.querySelector('.desc')?.textContent.trim()||''}]
   }catch{return []}
  })
 }

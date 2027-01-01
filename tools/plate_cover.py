@@ -43,6 +43,6 @@ def build(key):
     x=np.linspace(0,1,W)[None];sheen=18*np.sin((x+y)*9)
     metal=np.array(rim,np.float32)[None,None]+(lm+sheen)[...,None]
     inner=cv2.GaussianBlur(255-i,(0,0),11).astype(np.float32)/255;f*=(1-.55*inner)[...,None]
-    f=f*(1-ring[...,None])+metal*ring[...,None];f*=(o/255.)[...,None]
+    f=f*(1-ring[...,None])+metal*ring[...,None];k=(o/255.)[...,None];f=f*k+255*(1-k)
     return Image.fromarray(np.clip(f,0,255).astype(np.uint8))
 if __name__=='__main__':build(sys.argv[1]).save(sys.argv[2],quality=92,subsampling=0)
