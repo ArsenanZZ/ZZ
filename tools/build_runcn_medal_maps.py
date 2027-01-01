@@ -15,6 +15,7 @@ git=lambda p:subprocess.run(['git','show','HEAD:'+p],cwd=ROOT,capture_output=Tru
 # key: station, caption (province, city), arrow, arrow ink, ribbon, ribbon edge, medal side (left for the western races), route in map units (x,y = the city)
 MAPS={
  'liupanshui':(27,('贵州','六盘水'),'road','#1f5fae','#1f63c8','#ffffff','left','M318 800 C470 860 660 700 ${x-28} ${y-2}'),
+ 'chuxiong':(28,('云南','楚雄'),'road','#1d7a4f','#d8282c','#ffffff','left','M318 850 C420 930 560 900 ${x-28} ${y+4}'),
 }
 STATIONS=json.loads(git('tools/data/runcn-map-timeline.json'))['stations']
 K=934/1722 # the medal, arrow and caption are drawn in Run50 map units (1722 wide)
