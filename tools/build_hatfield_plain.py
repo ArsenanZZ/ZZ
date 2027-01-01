@@ -17,7 +17,7 @@ b.TEXT='tools/data/hatfield-plain.txt'
 b.SIZES='tools/data/hatfield-plain-sizes.json'
 b.PREFIX='HM-';b.EDITION='hatfield-plain';b.DOC='zh25'
 b.H1=20
-b.TITLE='Run50 #第1州｜肯塔基#2：哈特菲尔德–麦考伊马拉松｜两家人为了一头猪'
+b.TITLE='Run50 #第1州｜肯塔基#2：哈特菲尔德–麦考伊马拉松｜一头猪结下的世仇'
 b.DESCRIPTION='又是肯塔基，这次去最东边的山里。两家人隔着一条河，因为一头猪，结了几十年的仇。从超市门口起跑，过一座嘎吱响的吊桥，终点站着拿长枪的白胡子。'
 b.COVER='https://zhennanzhang.com/assets/cover-medal-zh-index-williamson-cn-flat.jpg'
 b.OFFICIAL={'031', '073', '093', '096'}

@@ -9,15 +9,16 @@ import build_medal_maps as m
 from fill_alaska_gap import fill
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'assets/run50-medal-maps-20261230'
 LOU='M1500 660 C1350 555 1040 760 ${x-6} ${y+26}'
+LOU2='M1499 655 C1410 612 1290 634 1112 652 C1084 654 1084 600 ${x-26} ${y+18}' # goes round the TN letters
 # key: state, states coloured so far, star city, caption, arrow, arrow ink, ribbon, ribbon edge, route
 MAPS={
 'ky-louisville':('KY',1,'Louisville','肯塔基 路易斯维尔','trail','#1f4fa0','#3a46a8','#ffffff',LOU),
-'ky-derby21':('KY',1,'Louisville','肯塔基 路易斯维尔','stripe','#23315f','#1f6fb5','#f08a24',LOU),
-'ky-derby23':('KY',1,'Louisville','肯塔基 路易斯维尔','dots','#1667b0','#8d97a5','#2f7fd0',LOU),
-'ky-derby24':('KY',1,'Louisville','肯塔基 路易斯维尔','wave','#b3202e','#c0212f','#ffffff',LOU),
-'ky-hatfield':('KY',1,'Williamson','肯塔基 威廉姆森','dashdot','#2b2f8f','#17191d','#f0c419','M1512 575 C1400 572 1340 578 ${x+24} ${y+8}'),
-'ky-louisville24':('KY',22,'Louisville','肯塔基 路易斯维尔','kernel','#a8741a','#17191d','#d9962e',LOU),
-'ky-derby25':('KY',24,'Louisville','肯塔基 路易斯维尔','plank','#1f5fae','#1f5fae','#f0824a',LOU),
+'ky-derby21':('KY',1,'Louisville','肯塔基 路易斯维尔','stripe','#23315f','#1f6fb5','#f08a24',LOU2),
+'ky-derby23':('KY',1,'Louisville','肯塔基 路易斯维尔','dots','#1667b0','#8d97a5','#2f7fd0',LOU2),
+'ky-derby24':('KY',1,'Louisville','肯塔基 路易斯维尔','wave','#b3202e','#c0212f','#ffffff',LOU2),
+'ky-hatfield':('KY',20,'Williamson','肯塔基 威廉姆森','dashdot','#2b2f8f','#17191d','#f0c419','M1512 575 C1400 572 1340 578 ${x+24} ${y+8}'),
+'ky-louisville24':('KY',22,'Louisville','肯塔基 路易斯维尔','kernel','#a8741a','#17191d','#d9962e',LOU2),
+'ky-derby25':('KY',24,'Louisville','肯塔基 路易斯维尔','plank','#1f5fae','#1f5fae','#f0824a',LOU2),
 'oh-cleveland':('OH',2,'Cleveland','俄亥俄 克利夫兰','strings','#2a4aa5','#eceaf0','#7a7f95','M1512 575 C1330 620 1345 500 ${x+22} ${y+18}'),
 'oh-cincinnati':('OH',2,'Cincinnati','俄亥俄 辛辛那提','bounce','#c2557a','#2f63b5','#ffffff','M1512 568 C1400 580 1310 548 ${x+22} ${y+10}'),
 'ny':('NY',3,'New York City','纽约州 纽约市','rail','#e07a12','#24479f','#ffffff','M1650 512 C1690 440 1620 424 ${x+78} ${y+2}'),

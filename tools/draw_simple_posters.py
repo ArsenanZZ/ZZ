@@ -43,6 +43,7 @@ The layout never changes; each state gets its own colours and surface.
   el-dorado      tornado-sky mint, loose gravel: a twister carrying off a farmhouse and red shoes, a huge sunflower, a turtle by the straight white road
   mad-river      pear green, patchwork quilt with stitches: a red covered bridge over the river, the medal rooster, a watermelon rising behind the mountains
   hatfield       misty periwinkle, feed-sack weave: a pink pig on the swinging bridge, a bearded man of each family on either bank
+  derby21        lemon yellow, rain rings: a bay horse in the zigzag club vest, visor and dark glasses, red arch bridge and Louisville in the rain
   greer          butter yellow, warm asphalt grit: a mule sitting down on the lap road, the bearded man pulling
   little-rock    magnolia pink, chipped stone facets: the T. rex of the medal looking down at the white State Capitol
   miami          mint terrazzo with chips: a flamingo before the sun of the medal, an Art Deco hotel
@@ -58,7 +59,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"derby21":2101,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -580,6 +581,40 @@ elif state=='hatfield':
             q+=el(X(-20),y+22,8,9,k)+el(X(36),y+22,8,9,k)+ln((X(-40),y+2),(X(-6),y+10),9,k)+ln((X(22),y+10),(X(56),y+2),9,k)
             return q+path(f'M{X(-66)} {y-2} C{X(-70)} {y-90} {X(-40)} {y-112} {X(0)} {y-92} C{X(40)} {y-112} {X(70)} {y-90} {X(66)} {y-2}Z',hat)+path(f'M{X(-132)} {y-16} C{X(-60)} {y+22} {X(60)} {y+22} {X(132)} {y-16} C{X(60)} {y-6} {X(-60)} {y-6} {X(-132)} {y-16}Z',hat,f'stroke="{hat}" stroke-width="14" stroke-linejoin="round"')+rb([(X(-66),y-24),(x,y-12),(X(66),y-24)],18,18,rd)
         return o+man(190,470,p,k,h((74,48,44)),150,1)+man(1410,440,k,h((118,114,136)),h((246,246,250)),262,-1)
+elif state=='derby21':
+    BG,INK,PALE=(250,218,48),(28,40,98),(255,249,232);RED,BAY,DBAY,RIV,CITY1,CITY2=(214,62,50),(150,84,50),(112,58,36),(62,128,196),(150,160,150),(112,126,140);b,k,p,rd,by,db,rv,c1,c2=map(h,(BG,INK,PALE,RED,BAY,DBAY,RIV,CITY1,CITY2))
+    TITLE=('肯塔基',(54,54,690,300),INK,16);CITY,YEAR,NO=('路易斯维尔',(446,824,1088,954),40),'2021','RUN50 1'
+    PANELS=[(RED,PALE),(INK,PALE),(RIV,PALE)];BAND,LINE=INK,PALE
+    def art():
+        rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f);ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f);el=lambda x,y,a,c,f:f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{c}" fill="{f}"/>'
+        o=''
+        # heavy cloud and rain
+        for x,y,z in((878,156,.86),(1076,112,.72)):o+=''.join(el(x+a*z,y+c*z,r_*z,r_*z*.8,c1) for a,c,r_ in((-80,10,60),(0,-16,80),(84,8,62)))+path(rect(x-120*z,y+10*z,x+130*z,y+56*z),c1)
+        # Louisville across the river
+        for x,w,t in((90,70,470),(176,58,420),(246,80,500),(340,66,392),(424,74,468),(512,52,430),(576,84,506),(674,60,446),(748,76,496)):o+=path(rect(x,t,x+w,690),c2 if t%4 else c1)+''.join(path(rect(x+12+u*22,t+18+v*34,x+22+u*22,t+34+v*34),b) for u in range(int((w-14)//22)) for v in range(4))
+        o+=el(373,392,33,30,c2)+ln((373,366),(373,338),6,c2)
+        # river and the red arches of the medal
+        o+=path(rect(-20,676,1620,820),rv)+''.join(rb([(x,y),(x+44,y-7),(x+92,y)],4,4,p) for x,y in((70,760),(300,776),(520,752),(760,772),(930,748)))
+        for i in range(4):
+            x=10+i*250;a=[(x+125-118*math.cos(t),672-112*math.sin(t)) for t in np.linspace(0,math.pi,24)];o+=path(ribbon(np.array(a),np.full(24,17)),rd)+''.join(ln((x+u,672),(x+u,672-112*math.sin(math.acos((125-u)/118))),6,rd) for u in(50,88,125,162,200))+path(rect(x-9,664,x+18,742),h((120,112,104)))
+        o+=path(rect(-20,662,1040,682),rd)
+        # the horse that calls itself a legendary runner: club vest, visor, dark glasses
+        o+=path('M1180 800 C1210 730 1236 660 1222 590 L1400 190 C1520 250 1600 420 1620 560 V820 H1180Z',by)
+        o+=path('M1356 150 C1480 160 1580 290 1624 430 V560 C1590 430 1500 300 1396 244Z',db)
+        o+=path(P((1290,196),(1300,62),(1356,160)),by)+path(P((1352,188),(1382,58),(1426,178)),by)+path(P((1308,170),(1310,100),(1338,160)),db)
+        o+=path('M1262 190 C1230 250 1130 380 1040 470 C1000 512 1000 566 1036 590 C1076 614 1124 604 1160 584 C1216 606 1300 606 1360 560 C1440 496 1440 300 1400 190 C1366 140 1300 144 1262 190Z',by)
+        o+=path('M1040 470 C1000 512 1000 566 1036 590 C1076 614 1124 604 1160 584 C1150 540 1100 480 1060 450Z',db)+el(1050,520,12,18,k)+rb([(1046,574),(1090,568),(1138,548)],8,6,k)+path(P((1236,246),(1268,230),(1150,420),(1112,432)),p)
+        o+=path('M1176 820 C1190 740 1228 690 1240 640 C1340 690 1480 650 1620 560 V820Z',k)
+        for d_ in(0,62,124):o+=path(ribbon(np.array([(1190+j*48,720+d_-(j%2)*38-j*9) for j in range(10)],float),np.full(10,24)),b)
+        o+=el(1290,716,44,44,b)+el(1290,716,34,34,k)+path(P((1290,690),(1300,712),(1320,716),(1300,722),(1290,744),(1280,722),(1260,716),(1280,712)),b)
+        o+=path('M1236 224 C1290 262 1370 262 1424 226 L1432 270 C1370 306 1280 304 1222 262Z',k)+path('M1226 252 C1180 262 1120 300 1088 340 C1140 320 1200 312 1250 318 L1262 274Z',p,f'stroke="{k}" stroke-width="9" stroke-linejoin="round"')
+        o+=path('M1196 330 C1240 312 1300 316 1330 336 C1334 384 1300 412 1260 408 C1220 404 1194 372 1196 330Z',k)+ln((1326,344),(1414,330),14,k)+rb([(1220,346),(1240,336),(1262,338)],9,6,p)
+        rr=np.random.default_rng(408)
+        for i in range(70):
+            x,y=rr.uniform(20,1600),rr.uniform(20,760)
+            if x<730 and y<330:continue
+            o+=ln((x,y),(x-13,y+44),5,p if i%3 else rv)
+        return o
 elif state=='greer':
     BG,INK,PALE=(250,222,116),(28,38,92),(255,249,230);BLU,GRN,COR=(52,86,190),(62,150,92),(232,92,60);b,k,p,bl,gr,co=map(h,(BG,INK,PALE,BLU,GRN,COR));mu,dm,mz=h((112,118,158)),h((78,84,126)),h((240,226,206))
     TITLE=('南卡',(54,54,610,318),INK,34);CITY,YEAR,NO=('格里尔',(498,814,1036,964),90),'2024','RUN50 18'
@@ -1316,6 +1351,11 @@ elif state=='mad-river': # Vermont quilt: soft square patches, each a touch ligh
 elif state=='hatfield': # old feed sack: a coarse over-and-under weave, a few thicker threads
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]].astype('float32');c=8*Q;u=((xx//c).astype(int)+(yy//c).astype(int))%2;rr=np.random.default_rng(101);tv=rr.normal(0,2.6,a.shape[1]//c+2)[(xx//c).astype(int)];th=rr.normal(0,2.6,a.shape[0]//c+2)[(yy//c).astype(int)]
     a+=(np.where(u==0,np.sin(xx*np.pi/c)**2*9+tv,np.sin(yy*np.pi/c)**2*9+th)-5+noise(1.1)*2)[...,None]
+elif state=='derby21': # a wet road: rings where the drops land, over a fine grit
+    yy,xx=np.mgrid[:a.shape[0],:a.shape[1]].astype('float32');rr=np.random.default_rng(2121);f=np.zeros(a.shape[:2],'float32')
+    for _ in range(260):
+        cx,cy,rad=rr.uniform(0,a.shape[1]),rr.uniform(0,a.shape[0]),rr.uniform(10,34)*Q;x0,x1,y0,y1=int(max(cx-rad,0)),int(min(cx+rad,a.shape[1])),int(max(cy-rad,0)),int(min(cy+rad,a.shape[0]));u=np.hypot(xx[y0:y1,x0:x1]-cx,(yy[y0:y1,x0:x1]-cy)*1.5);f[y0:y1,x0:x1]+=np.where(u<rad,np.sin(u/(2.6*Q))*6*(1-u/rad),0)
+    a+=(f+noise(1)*3.4)[...,None]
 elif state=='greer': # sunlit asphalt: coarse light and dark grains, soft sun patches
     a+=(np.clip(noise(3)-1.05,0,None)*13-np.clip(noise(5)-1.15,0,None)*15+noise(70)*2.4)[...,None]
 elif state=='little-rock': # chipped stone: flat facets with fine cracks between them
