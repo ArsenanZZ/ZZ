@@ -32,6 +32,7 @@ The layout never changes; each state gets its own colours and surface.
   green-bay      grass green, mown stripes: a cow with the cheese hat holding a football inside the stadium
   grand-rapids   maroon before dawn, ember sparks: a runner rising from the alchemy furnace, the blue bridge behind
   keene          slate blue, dry leaf veins: a man in a red cape with his fist up, maples, the white church, headstones
+  lhasa          cobalt limewash: the Potala under prayer flags, a green train and somebody wiping its window
   chuxiong       flame red cross-stitch: the golden bird before a ten-rayed sun, a green and white caterpillar in a visor
   liupanshui     deep teal batik with wax cracks: the Beipanjiang bridge tower in the clouds over karst peaks, a horse, a torch
   greer          butter yellow, warm asphalt grit: a mule sitting down on the lap road, the bearded man pulling
@@ -49,7 +50,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"keene":2222,"liupanshui":2727,"chuxiong":2828,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -150,6 +151,42 @@ elif state=='grand-rapids':
         for q in(-1,1):o+=rb([(X+q*236,452),(X+q*310,430),(X+q*310,350),(X+q*256,340)],26,26,bd)
         o+=f'<circle cx="{X}" cy="560" r="52" fill="{k}"/>'+fl(X,598,.44,f)+fl(X,598,.24,g)
         o+=fl(X-196,376,.5,f)+fl(X+196,376,.5,f)+fl(X-196,376,.26,g)+fl(X+196,376,.26,g)
+        return o
+elif state=='lhasa':
+    BG,INK,PALE=(28,84,168),(22,26,52),(255,250,236);GLD,RED,MAR=(250,190,50),(212,48,44),(134,30,42);b,k,p,u,r_,mr=map(h,(BG,INK,PALE,GLD,RED,MAR));m1,m2,g,sh,nv=h((74,128,200)),h((52,100,120)),h((92,148,78)),h((222,226,236)),h((20,52,120))
+    TITLE=('西藏',(54,54,470,290),PALE,26);CITY,YEAR,NO=('拉萨',(520,814,1014,964),110),'2026','RUNCN 29'
+    PANELS=[(RED,PALE),(INK,PALE),(GLD,INK)];BAND,LINE=INK,PALE
+    def art():
+        rb=lambda q,w0,w1,c:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),c)
+        # snow peaks
+        o=path(P((0,470),(150,330),(300,430),(470,300),(640,470),(820,360),(1000,450),(1200,290),(1380,400),(1500,330),(1600,420),(1600,700),(0,700)),m1)+path(P((470,300),(528,358),(500,352),(470,376),(444,350),(414,346)),p)+path(P((1200,290),(1262,342),(1230,340),(1202,366),(1172,340),(1136,338)),p)+path(P((150,330),(196,362),(150,372),(112,366)),p)
+        # the palace on its hill
+        o+=path('M330 700 C420 560 560 500 700 470 H1260 C1380 500 1500 580 1600 690 V720 H330Z',m2)
+        w=lambda x0,x1,y0,y1,s:P((x0+s,y0),(x1-s,y0),(x1,y1),(x0,y1))
+        def win(xs,ys,c,z=1):return ''.join(path(rect(x-9*z,y,x+9*z,y+22*z)+' '+rect(x-13*z,y-5*z,x+13*z,y),c) for x in xs for y in ys)
+        o+=path(w(560,800,330,560,14),p)+path(w(1130,1400,350,560,14),p)+path(w(760,1180,290,590,18),p)
+        o+=path(rect(570,318,792,336)+' '+rect(1140,338,1390,356),mr)+path(rect(780,276,1162,294),mr)
+        o+=win(range(604,780,36),(360,410,460),k)+win(range(1216,1390,36),(380,430,480),k)
+        o+=path(w(846,1110,176,470,16),mr)+path(rect(852,164,1104,184),k)+win(range(888,1090,34),(208,254,300,346,392),p,.8)
+        for x,z in((906,1),(980,1.25),(1054,1)):o+=path(P((x-44*z,166),(x+44*z,166),(x+26*z,166-26*z),(x-26*z,166-26*z)),u)+path(P((x-5*z,166-24*z),(x+5*z,166-24*z),(x,166-58*z)),u)
+        for x in(620,740,1190,1340):o+=path(P((x-26,(318 if x<800 else 338)),(x+26,(318 if x<800 else 338)),(x+14,(300 if x<800 else 320)),(x-14,(300 if x<800 else 320))),u)
+        # zigzag stairs
+        for a,c in(((690,650),(980,552)),((1270,650),(980,552)),((980,560),(980,470))):o+=path(ribbon(np.array([a,c],float),np.full(2,34)),p)+path(ribbon(np.array([a,c],float),np.full(2,6)),mr)
+        o+=path('M0 640 C300 612 700 640 1000 632 C1300 626 1500 640 1600 632 V800 H0Z',g)
+        # prayer flags from the title to the far side
+        q=spline([(506,30),(800,60),(1200,60),(1600,24)]);o+=path(ribbon(q,np.full(len(q),4)),p);n=len(q)
+        for i in range(17):
+            x,y=q[int((i+.5)*n/17)];o+=path(P((x-25,y+2),(x+25,y+2),(x+22,y+46),(x-27,y+42)),(nv,p,r_,g,u)[i%5])
+        # the train, and somebody outside wiping a window
+        o+=path(rect(0,764,1600,772),k)+''.join(path(rect(x,772,x+34,782),k) for x in range(0,1600,70))
+        o+=path(P((0,650),(1120,650),(1230,676),(1262,740),(1262,752),(0,752)),h((24,92,72)))+path(rect(0,722,1256,734),u)+path(rect(0,650,1130,658),u)
+        for x in range(60,1060,170):o+=f'<rect x="{x}" y="672" width="104" height="42" rx="8" fill="{p}"/><rect x="{x+6}" y="678" width="92" height="30" rx="5" fill="{b}"/>'
+        o+=path(P((1130,668),(1190,680),(1216,712),(1130,712)),b)
+        for x in range(90,1240,110):o+=f'<circle cx="{x}" cy="758" r="13" fill="{k}"/>'
+        X,Y=330,640;jk=h((40,176,226))
+        o+=rb([(X-14,716),(X-18,752),(X-20,784)],24,20,k)+rb([(X+16,716),(X+20,752),(X+22,784)],24,20,k)+f'<rect x="{X-36}" y="{Y+6}" width="72" height="84" rx="18" fill="{jk}"/>'+rb([(X+26,Y+28),(X+66,Y+34),(X+92,Y+54)],20,16,jk)+f'<rect x="{X+80}" y="{Y+40}" width="40" height="26" rx="6" fill="{u}"/>'+rb([(X-28,Y+28),(X-50,Y+56),(X-34,Y+78)],20,16,jk)
+        o+=f'<rect x="{X-40}" y="{Y-66}" width="80" height="74" rx="18" fill="{p}"/>'+path(f'M{X-44} {Y-40} C{X-44} {Y-92} {X+44} {Y-92} {X+44} {Y-40}Z',k)+path(rect(X+20,Y-48,X+74,Y-38),k)
+        for x in(X+2,X+30):o+=f'<rect x="{x-14}" y="{Y-32}" width="26" height="20" rx="6" fill="none" stroke="{k}" stroke-width="6"/>'
         return o
 elif state=='chuxiong':
     BG,INK,PALE=(206,58,38),(44,20,30),(255,240,210);GLD,GRN,TEA=(252,190,48),(24,104,76),(40,178,160);b,k,p,u,g,tl=map(h,(BG,INK,PALE,GLD,GRN,TEA));d1,d2,or_,sl=h((160,36,34)),h((120,26,34)),h((240,120,36)),h((226,206,170))
@@ -955,6 +992,8 @@ elif state=='grand-rapids': # glowing embers: soft warm breath, a few bright spa
     a+=(noise(90)*3.2+rnd.normal(0,1.6,a.shape[:2]))[...,None];a+=np.clip(noise(4)-1.75,0,None)[...,None]*np.array([46,26,4],'float32')
 elif state=='keene': # dry leaves: fine branching veins on rough paper
     n=rnd.normal(0,1,a.shape[:2]).astype('float32');v=np.abs(noise(26));a+=(np.clip(.06-v,0,None)*150+cv2.GaussianBlur(n,(0,0),1.1)*7+noise(70)*1.8)[...,None]
+elif state=='lhasa': # limewash poured down a wall: broad vertical runs, chalk grain
+    c_=noise(26)[:1]*3.4+noise(7)[:1]*1.6;a+=(np.repeat(c_,a.shape[0],0)*(.7+.3*np.clip(noise(120),-1,1))+noise(1)*2.6+noise(60)*2)[...,None]
 elif state=='chuxiong': # Yi embroidery: a fine grid of cross-stitches on cloth
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]];s_=11;u_=np.abs((xx%s_)-s_/2);v_=np.abs((yy%s_)-s_/2);a+=(np.clip(1.5-np.abs(u_-v_),0,None)*5.2-np.clip(u_+v_-8.5,0,None)*5+noise(1)*2+noise(70)*2.6)[...,None]
 elif state=='liupanshui': # wax-resist cloth: pale cracks where the wax broke, soft dye
