@@ -1883,7 +1883,7 @@
             <div class="eyebrow">RunCN · 中国站点</div>
             <h2>中国马拉松系列</h2>
           </div>
-          <p>27 篇 · 按站点与年份整理</p>
+          <p>28 篇 · 按站点与年份整理</p>
         </div>
 
         <div class="stories" aria-label="RunCN 中国马拉松微信公众号故事">
@@ -1895,6 +1895,17 @@
               <h3>RunCN #第1站｜湖北：远安半马｜传奇从油菜花里开始</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">从东北到武汉读研究生，194斤，出门跑了三个月，报了人生第一个半马。三月的远安全是油菜花，跑完手都拍红了。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/wuhan-half-marathon-2017-editorial.html?v=20270201-plain1">
+            <img src="/assets/wuhan2017-plain-20270201/cover.jpg?v=20270201-plain1" data-photo="/run50/wechat-new/media/wuhan2017/full-20270201/WUH-163.webp" alt="RunCN #第2站｜湖北：武汉半马｜大雨里跑过长江大桥封面">
+            <div class="story-body">
+              <span class="story-number">RunCN · 第2站</span>
+              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
+              <h3>RunCN #第2站｜湖北：武汉半马｜大雨里跑过长江大桥</h3>
+              <div class="meta">RunCN · 中国跑马故事</div>
+              <p class="desc">2017年的汉马，满城都是黄衣服。从江汉路起跑，到长江大桥上下起了大雨，江城的人打着伞，一路喊着加油。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
@@ -2448,6 +2459,7 @@
         return mapLanguage() === 'en';
       }
       function storyHref(slug) {
+        if (slug === 'wuhan-half-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/wuhan-half-marathon-2017-editorial.html?v=20270201-plain1', location.href).href;
         if (slug === 'yuanan-marathon') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/yuanan-marathon-editorial.html?v=20270131-plain2', location.href).href;
         if (slug === 'guangan-marathon') return isEnglishMap() ? storyHref('three-city-pilgrimage') : new URL('/run50/wechat/guangan-marathon-editorial.html?v=20270128-plain12', location.href).href;
         if (slug === 'yichang-marathon') return isEnglishMap() ? storyHref('three-city-pilgrimage') : new URL('/run50/wechat/yichang-marathon-editorial.html?v=20270129-plain12', location.href).href;

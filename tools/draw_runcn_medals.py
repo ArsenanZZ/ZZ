@@ -188,6 +188,29 @@ def yuanan(): # 2017, the author's first medal: antique gold, Leizu holds up a l
     b+=P(f'M{X-250} {Y+236} C{X-226} {Y+180} {X-232} {Y+130} {X-236} {Y+84}','none',15).replace('#17202C','#3f7d3a')
     for x,y in((X-276,Y+120),(X-204,Y+112),(X-262,Y+186),(X-186,Y+174),(X-234,Y+86)):b+=G(f'translate({x} {y})',''.join(C(20*math.sin(math.radians(a)),-20*math.cos(math.radians(a)),18,'#ffd21f',9) for a in(45,135,225,315))+C(0,0,8,'#a8762a',0))
     return b+tx('2017',X-36,Y+306,74,190,16,'#5f9a3a') if False else b+f'<text x="{X-20}" y="{Y+312}" text-anchor="middle" font-size="70" font-weight="900" font-family="Microsoft YaHei,SimHei,sans-serif" fill="#8a4a12" stroke="#fff0c4" stroke-width="9" paint-order="stroke">2017 远安</text>'
+@O('wuhan17',900,1040)
+def wuhan17(): # 2017: dark silver, blue and yellow swirl like the two rivers, the Yangtze bridge with its bridgehead towers, two plum blossoms; yellow ribbon
+    X,Y=450,630;K_='#17202C';sv,hi,lo='#aeb6c2','#dfe4ea','#7d8796'
+    b=P('M300 14 H600 V160 H300Z','#ffd21f',14)+P('M300 14 H330 V160 H300Z M570 14 H600 V160 H570Z','#1f5fd0',0)+P('M300 14 H600 V160 H300Z','none',14)
+    for s in(-1,1): # the two steel towers that hold the ribbon bar
+        q=lambda x,y:f'{X+s*x} {y}';b+=P(f'M{q(226,136)} L{q(176,136)} L{q(206,340)} L{q(290,360)}Z',sv,14)+P(f'M{q(190,170)} L{q(258,250)} L{q(200,262)} L{q(276,330)}','none',9)
+    b+=B(262,150,376,52,'#ffd21f',26,13)
+    b+=C(X,Y,372,sv,17)+C(X,Y,336,'#1f5fd0',10)
+    for a,c in((0,'#ffd21f'),(70,'#ffffff'),(122,'#ffd21f'),(190,'#ffffff'),(244,'#ffd21f'),(310,'#ffffff')):
+        b+=G(f'translate({X} {Y}) rotate({a})',P('M0 -150 C120 -166 250 -110 318 -70 C330 -40 332 -20 330 6 C270 -60 150 -100 60 -120Z',c,8))
+    b+=C(X,Y-34,176,sv,13)+C(X,Y-34,150,hi,7)
+    tt=lambda s,y,z:f'<text x="{X}" y="{y}" text-anchor="middle" font-size="{z}" font-weight="900" font-family="Microsoft YaHei,SimHei,sans-serif" fill="{K_}">{s}</text>'
+    b+=tt('2017',Y-92,60)+tt('武汉',Y-14,84)+tt('马拉松',Y+52,56)
+    # the bridge
+    b+=P(f'M{X-366} {Y+196} H{X+366} V{Y+250} H{X-366}Z',sv,13)+P(f'M{X-366} {Y+122} H{X+366} V{Y+150} H{X-366}Z',hi,11)
+    for i in range(9):x=X-350+i*78;b+=P(f'M{x} {Y+196} L{x+39} {Y+150} L{x+78} {Y+196}','none',10)
+    for x,z in((X-236,1),(X+262,.78)):
+        q=lambda u,v:f'{x+u*z} {Y+250+v*z}'
+        b+=P(f'M{q(-44,0)} V{Y+250-196*z} H{x+44*z} V{Y+250}Z',hi,12)+P(f'M{q(-66,-196)} L{q(-36,-236)} H{x+36*z} L{q(66,-196)}Z',lo,11)+P(f'M{q(-28,-236)} L{q(0,-282)} L{q(28,-236)}Z',sv,11)+P(f'M{q(-14,-160)} V{Y+250-40*z} M{q(14,-160)} V{Y+250-40*z}','none',9)
+    b+=P(f'M{X-330} {Y+250} H{X+330} L{X+300} {Y+328} H{X-300}Z',hi,14)+f'<text x="{X}" y="{Y+307}" text-anchor="middle" font-size="46" font-weight="900" font-family="Microsoft YaHei,SimHei,sans-serif" fill="{K_}">长江大桥六十周年</text>'
+    for x,y,z in((X+206,Y-238,1),(X+286,Y-176,.74)): # plum blossoms
+        b+=G(f'translate({x} {y}) scale({z})',''.join(C(36*math.sin(math.radians(a)),-36*math.cos(math.radians(a)),30,'#ffffff',12) for a in range(0,360,72))+C(0,0,36,'#ffffff',0)+''.join(P(f'M0 0 L{26*math.sin(math.radians(a)):.1f} {-26*math.cos(math.radians(a)):.1f}','none',6) for a in range(36,396,72))+C(0,0,10,'#ffd21f',7))
+    return b
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':

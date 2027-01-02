@@ -68,7 +68,12 @@ function archive(){""")
     # the combined page points to the new ones, in the page and in its reader copy
     page=f'run50/wechat/{old}-modern-rail.html';h=subprocess.run(['git','show','HEAD:'+page],capture_output=True,cwd=R,check=True).stdout.decode('utf8');z=gzip.decompress((R/f'journal/reader/zh{parent}.bin').read_bytes()).decode('utf8')
     note='<p class="byline">'+('单独成篇的：' if more else '这篇已经拆成'+str(len(S))+'篇：')+'、'.join(f'<a href="{s["path"]}">{s["city"]}</a>' for s in S)+'</p>';k='<p class="byline">文字 / Arsenan</p>'
-    (R/page).parent.mkdir(exist_ok=True,parents=True);wr(page,sub(h,k,k+note));o=io.BytesIO()
-    with gzip.GzipFile(fileobj=o,mode='wb',mtime=0) as g:g.write(sub(z,k,k+note).encode('utf8'))
+    add='、'.join(f'<a href="{s["path"]}">{s["city"]}</a>' for s in S)
+    def noted(x): # a race split later joins the line that is already there
+        a=x.find('<p class="byline">单独成篇的：')
+        if a<0:return sub(x,k,k+note)
+        b=x.index('</p>',a);return x[:b]+'、'+add+x[b:]
+    (R/page).parent.mkdir(exist_ok=True,parents=True);wr(page,noted(h));o=io.BytesIO()
+    with gzip.GzipFile(fileobj=o,mode='wb',mtime=0) as g:g.write(noted(z).encode('utf8'))
     (R/f'journal/reader/zh{parent}.bin').write_bytes(o.getvalue());print([(s['doc'],s['slug'],s['title']) for s in S])
 if __name__=='__main__':main(*[x for x in sys.argv[1:] if x!='--more'],more='--more' in sys.argv)

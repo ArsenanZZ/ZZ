@@ -1,6 +1,6 @@
 """grade2.py <article> [ids...]: level, crop and colour one article's photos from the untouched originals.
-Plan line: id dir:srcno [x0,y0,x1,y1] [pre=x0,y0,x1,y1 crop before levelling] [rot=deg, + when uprights lean right] [vk=deg, keystone]
-  [k=sun|rain|water|night|indoor|food|face|paper] [ev=] [haze=0..1] [wb=] [vib=] [warm=] [dn=]
+Plan line: id dir:srcno [x0,y0,x1,y1] [pre=x0,y0,x1,y1 crop before levelling] [rot=deg, + when uprights lean right, - when they lean left] [vk=deg, keystone]
+  [k=sun|rain|water|night|indoor|food|face|paper] [ev=] [haze=0..1] [wb=] [vib=] [warm=] [dn=] [grey=0..1, takes the lilac or cream out of a cloudy sky; .85 for k=rain] [flip=1, turns a mirrored selfie back so writing reads right]
 Order follows the tutorials: level -> crop -> white balance -> haze -> light -> colour -> a touch of sharpening.
 Light, colour and geometry only: nothing in a picture is added, removed or reshaped."""
 import sys;from pathlib import Path;from concurrent.futures import ThreadPoolExecutor
@@ -58,6 +58,9 @@ def look(m,o):
     mx,mn=x.max(2),x.min(2);sat=(mx-mn)/(mx+.03);red=S(x[...,0]-np.maximum(x[...,1],x[...,2]),.22,.5)
     skin=S(x[...,0]-x[...,2],.06,.16)*(x[...,0]>x[...,1])*(x[...,1]>x[...,2])*(1-S(sat,.55,.75))
     Y=(x@W)[...,None];k=1+f('vib')*S(sat,.05,.16)*(1-sat)*(1-.7*skin)-.10*red;x=fit(Y+(x-Y)*k[...,None]);x=x*np.array([1+float(o.get('warm',0)),1,1-float(o.get('warm',0))],np.float32)
+    gr=float(o.get('grey',.85 if o.get('k')=='rain' else 0))
+    if gr:                                       # an overcast sky is grey: take the phone's lilac or cream cast out of bright, almost colourless areas
+        Y=x@W;sa=(x.max(2)-x.min(2))/(x.max(2)+.03);m=S(Y,.45,.72)*(1-S(sa,.13,.24))*np.clip(1.6-np.linspace(0,2.2,h),0,1)[:,None];m=cv2.GaussianBlur(m.astype(np.float32),(0,0),R/300)[...,None]*gr;x=x*(1-m)+Y[...,None]*np.array([.985,1,1.02],np.float32)*m
     sk=float(o.get('sky',0))
     if sk:
         Y=(x@W);bright=S(Y,.50,.80)*(1-S((x.max(2)-x.min(2))/(x.max(2)+.03),.16,.34));v=np.linspace(1,0,h)[:,None]**.9;m=cv2.GaussianBlur((bright*v).astype(np.float32),(0,0),R/50)*bright;x=x*(1-sk*m)[...,None]*(1+m[...,None]*sk*np.array([-.10,0,.14],np.float32))
@@ -74,6 +77,7 @@ def cut(m,t):x0,y0,x1,y1=map(float,t.split(','));w,h=m.size;return m.crop((int(w
 def one(l):
     q=l.split();i,s=q[:2];d,s=s.split(':');o=dict(x.split('=') for x in q[2:] if '=' in x);c=[x for x in q[2:] if '=' not in x]
     m=ImageOps.exif_transpose(Image.open(I[d][s])).convert('RGB')
+    if 'flip' in o:m=ImageOps.mirror(m)      # selfies saved mirrored: writing reads the right way round again
     if 'turn' in o:m=m.rotate(float(o['turn']),expand=True)
     if 'pre' in o:m=cut(m,o['pre'])
     m=level(m,o)
