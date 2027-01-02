@@ -370,6 +370,22 @@ def harbin18(): # 2018: a gold crown with two open handles, a silver snowflake o
     b+=''.join(star(x,y,r,sv) if 0 else G(f'translate({x} {y})',P(f'M0 {-r} L{r*.24} {-r*.24} L{r} 0 L{r*.24} {r*.24} L0 {r} L{-r*.24} {r*.24} L{-r} 0 L{-r*.24} {-r*.24}Z','#f2f5f8',5)) for x,y,r in((380,478,26),(470,458,22),(560,478,20),(340,548,18),(560,640,22),(548,736,18)))
     f=''.join(f'<g transform="rotate({i*60} {X} 268)"><path d="M{X} 268 V134 M{X} 196 L{X-36} 160 M{X} 196 L{X+36} 160" fill="none" stroke="{K}" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></g>' for i in range(6))
     return b+f+f.replace(K,hi).replace('width="42"','width="27"')+f.replace(K,'#dfe6ee').replace('width="42"','width="13"')+C(X,268,20,'#fff',7)
+@O('guiyang',900,1060)
+def guiyang(): # 2018, the 5th: a pewter disc, two cheerful monkeys on a pair of pine cones, a plain band over and under; red ribbon with white letters
+    hi,g,dk,pit='#dfe6ea','#a9b6bf','#5d6b76','#7f8e99';X,Y=450,640
+    b=P('M330 10 H570 V250 H330Z','#d8282c',14)+L('M392 40 V214',16,'#ffffff')+L('M508 40 V214',5,'#ffd9d2')+P('M300 236 H600 V330 H300Z',g,16)+B(338,262,224,30,K,0,14)
+    b+=C(X,Y,374,g,20)+C(X,Y,338,pit,9)+P(f'M{X-310} {Y-96} A324 324 0 0 1 {X+310} {Y-96} L{X+236} {Y-96} A248 248 0 0 0 {X-236} {Y-96}Z',hi,9)+P(f'M{X-310} {Y+120} A332 332 0 0 0 {X+310} {Y+120} L{X+236} {Y+120} A262 262 0 0 1 {X-236} {Y+120}Z',hi,9)
+    b+=f'<defs><path id="gya" d="M{X-286} {Y} A286 286 0 0 1 {X+286} {Y}"/></defs><text font-size="56" font-weight="900" font-family="Microsoft YaHei" fill="{K}"><textPath href="#gya" startOffset="50%" text-anchor="middle" textLength="470">爽爽贵阳 生态领跑</textPath></text>'
+    b+=f'<defs><path id="gyb" d="M{X-312} {Y} A312 312 0 0 0 {X+312} {Y}"/></defs><text font-size="48" font-weight="900" font-family="Impact" fill="{K}"><textPath href="#gyb" startOffset="50%" text-anchor="middle" textLength="380">2018 · 7 · 22</textPath></text>'
+    b+=C(X-322,Y+14,20,hi,9)+C(X+322,Y+14,20,hi,9)+tx('5th',X+104,Y-104,96,130,12,hi)
+    cone=lambda x,y,r_:G(f'translate({x} {y}) rotate({r_})',E(0,0,112,38,g,11)+L('M-60 -26 L-30 30 M-22 -34 L10 34 M18 -34 L50 26 M-64 20 L-30 -30 M-22 34 L14 -32 M22 32 L52 -24',6,dk))
+    b+=cone(X-82,Y+190,10)+cone(X+96,Y+186,-16)
+    def ape(x,y,z):
+        s=L('M58 96 C120 92 134 40 104 14 C90 4 78 20 90 30',20)+L('M58 96 C120 92 134 40 104 14 C90 4 78 20 90 30',9,g)
+        s+=L('M-34 64 L-98 40 M34 62 L92 -2',32)+L('M-34 64 L-98 40 M34 62 L92 -2',17,hi)+P('M-46 50 C-56 120 -40 156 0 156 C42 156 56 120 46 50Z',g,11)+L('M-26 148 L-44 176 M26 148 L46 176',30)+L('M-26 148 L-44 176 M26 148 L46 176',15,hi)
+        s+=C(-82,-30,24,g,11)+C(82,-30,24,g,11)+P('M-26 -96 L-8 -132 L4 -104 L22 -126 L26 -92Z',g,10)+E(0,-26,82,76,g,11)+P('M0 -48 C-22 -80 -70 -60 -62 -22 C-58 4 -46 30 0 36 C46 30 58 4 62 -22 C70 -60 22 -80 0 -48Z',hi,8)
+        return G(f'translate({x} {y}) scale({z})',s+C(-26,-22,11,K,0)+C(26,-22,11,K,0)+L('M-24 8 C-10 24 10 24 24 8',8))
+    return b+ape(X-96,Y+2,1.06)+ape(X+112,Y+66,.68)
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':

@@ -21,6 +21,7 @@ MAPS={
  'changzhi17':(4,('山西','长治'),'kernel','#c2501a','#2f9a4e','#ffffff','right','M1525 614 C1440 668 1330 672 1220 660 S1080 634 ${x+34} ${y+14}'),
  'wuhan18':(12,('湖北','武汉'),'plank','#d6412e','#ffd21f','#1f54bd','right','M1525 614 C1470 732 1400 740 1330 742 C1230 748 1180 860 ${x+34} ${y+24}'),
  'xian':(13,('陕西','西安'),'plank','#8a2f5c','#2450c8','#8fc63a','left','M239 940 C330 752 600 716 ${x-34} ${y+3}'),
+ 'guiyang':(15,('贵州','贵阳'),'bounce','#1d7a4f','#d8282c','#ffffff','left','M239 965 C400 1050 620 1010 ${x-30} ${y+6}'),
  'lanzhou':(14,('甘肃','兰州'),'wave','#b8651a','#2a7fd0','#f4c23a','left','M239 940 C420 985 560 800 ${x-30} ${y+14}'),
  'wuxi':(11,('江苏','无锡'),'dots','#c2407e','#1f4fb8','#f4d84a','right','M1526 722 C1470 736 1400 733 ${x+34} ${y+1}'),
  'xiamen':(10,('福建','厦门'),'wave','#1c5f9e','#3a9fd0','#f29a2c','right','M1529 712 C1568 930 1420 892 ${x+36} ${y-16}'),
@@ -39,7 +40,7 @@ MAPS={
  'chuxiong':(28,('云南','楚雄'),'road','#1d7a4f','#d8282c','#ffffff','left','M239 965 C390 1043 547 1004 ${x-30} ${y+2}'),
 }
 RAN=(4,5,6,7,9,10,11,12,14,15,17,18,20,23,24,25,26,27,28,29,30,31) # old station ids that stay in RunCN
-FULL={'harbin18':(4,5,6,7,9,10,11,12,14)} # finished full marathons only, in the order he ran them (user 2027-01-02: RunCN keeps full marathons and Lhasa)
+FULL={'guiyang':(4,5,6,7,9,10,11,12,14,15),'harbin18':(4,5,6,7,9,10,11,12,14)} # finished full marathons only, in the order he ran them (user 2027-01-02: RunCN keeps full marathons and Lhasa)
 STATIONS=json.loads(git('tools/data/runcn-map-timeline.json'))['stations']
 # Albers conic projection (25N, 47N, 105E), the one on Chinese wall maps. The site's own map plots raw longitude and latitude, which makes the country look wide and flat (user 2027-01-01)
 SCALE,X0,Y0=17.3,374,353 # map units per degree, where 105E 36N lands
