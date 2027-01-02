@@ -18,66 +18,75 @@
 8524 wx:8524 0,0,1,.80 k=face tex=.3
 8530 wx:8530 .10,0,.96,.85 k=face tex=.3
 7024 wx:7024 0,0,1,1 k=food tex=.6
-0004 wx:0004 0,0,1,1 k=indoor tex=.6 cool=.3 nmid=.45
+0003 wxn:0003 0,0,1,1 raw=1
 0005 wx:0005 0,0,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
 0009 wx:0009 0,.05,1,.95 k=indoor tex=.3
-0018 wx:0018 0,.12,1,.96 k=night tex=.5
-0024 wx:0024 0,0,.64,.92 k=night tex=.5
-0034 wx:0034 0,0,1,1 k=indoor tex=.6
+0018 wxn:0018 0,0,1,1 raw=1
+0034 wxn:0034 0,0,1,1 raw=1
+0037 wxn:0037 0,0,1,1 raw=1
 0039 wx:0039 0,0,1,1 k=indoor tex=.5 yaw=10 turn=180
-0047 wx:0047 0,0,1,1 k=night tex=.5 up=.14,.06,.09,.95/.99,.1,.99,.9
+0047 wxn:0047 0,0,1,1 raw=1
 0049 wx:0049 0,0,1,1 k=night tex=.5 rot=-1
-0063 wx:0063 0,.05,1,1 k=dawn tex=.6 nmid=.42 grey=.6
-0064 wx:0064 0,.05,1,1 k=dawn tex=.6 nmid=.42 grey=.6
-0066 wx:0066 0,0,1,1 k=dawn tex=.6 nmid=.42 grey=.5
-0090 wx:0090 0,0,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
+0054 wxn:0054 0,0,1,1 raw=1
+0062 wxn:0062 0,0,1,1 raw=1
+0070 wxn:0070 0,0,1,1 raw=1
+0076 wxn:0076 0,0,1,1 raw=1
+0088 wxn:0088 0,0,1,1 raw=1
 0097 wx:0097 0,0,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45 up=.185,.08,.065,.9/.695,.15,.81,.85 hz=.185,.07,.70,.15/.06,.87,.81,.87
-0106 wx:0106 .05,.28,.95,1 k=face tex=.3
+0101 wxn:0101 0,0,1,1 raw=1
+0110 wxn:0110 0,0,1,1 raw=1
+0106 wxn:0106 0,0,1,1 raw=1
 0120 wx:0120 0,0,1,.95 k=face tex=.3 flip=1
-0130 wx:0130 0,0,1,1 k=face tex=.3 flip=1
-0124 wx:0124 0,.1,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
-0154 wx:0154 0,.08,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
-0157 wx:0157 0,0,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
-0178 wx:0178 0,.05,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45 haze=.3
-0184 wx:0184 0,0,1,1 k=sun nmid=.55 tex=.5 grey=.45 nvib=0.1
-0189 wx:0189 .05,.20,.98,.95 k=sun nvib=.18 grey=.45 haze=.3 nmid=0.62 tex=0.3 nlift=0.5 ncon=0.34
-0202 wx:0202 0,.02,1,.92 k=sun nvib=.18 grey=.45 nmid=0.62 tex=0.3 nlift=0.5 ncon=0.34
-0196 wx:0196 .04,.18,.98,1 k=sun nvib=.18 grey=.45 nmid=0.62 tex=0.3 nlift=0.5 ncon=0.34
-0188 wx:0188 0,.20,.95,.95 k=sun nvib=.18 grey=.45 haze=.3 nmid=0.62 tex=0.3 nlift=0.5 ncon=0.34
-0192 wx:0192 0,0,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
+0130 wxn:0130 0,0,1,1 raw=1 flip=1
+0125 wxn:0125 0,0,1,1 raw=1
+0123 wxn:0123 0,0,1,1 raw=1
+0133 wxn:0133 0,0,1,1 raw=1
+0154 wxn:0154 0,0,1,1 raw=1
+0157 wxn:0157 0,0,1,1 raw=1
+0482 wxn:0482 0,0,1,1 raw=1
+0170 wxn:0170 0,0,1,1 raw=1
+0185 wxn:0185 0,0,1,1 raw=1
+0173 wxn:0173 0,0,1,1 raw=1
+0176 wxn:0176 0,0,1,1 raw=1
+0189 wxn:0189 0,0,1,1 raw=1
+0202 wxn:0202 0,0,1,1 raw=1
+0196 wxn:0196 0,0,1,1 raw=1
+0192 wxn:0192 0,0,1,1 raw=1
+0200 wxn:0200 0,0,1,1 raw=1
 0221 wx:0221 0,0,1,1 k=sun nvib=.18 grey=.45 nmid=0.62 tex=0.3 nlift=0.5 ncon=0.34
-0245 wx:0245 0,.15,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
-0255 wx:0255 0,.08,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
-0247 wx:0247 0,.03,1,.80 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45 hz=.24,.28,.64,.33/.24,.655,.60,.655
-0252 wx:0252 .06,.14,.97,.97 k=face tex=.3
-0276 wx:0276 0,.08,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=0.8
-0304 wx:0304 0,.10,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
-0296 wx:0296 0,.12,1,1 k=sun nvib=.18 grey=.45 haze=.3 nmid=0.62 tex=0.3 nlift=0.5 ncon=0.34
-0297 wx:0297 0,.15,1,.92 k=sun nvib=.18 grey=.45 haze=.3 nmid=0.62 tex=0.3 nlift=0.5 ncon=0.34
-0299 wx:0299 0,0,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
-0311 wx:0311 .05,.26,.80,.84 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
+0245 wxn:0245 0,0,1,1 raw=1
+0255 wxn:0255 0,0,1,1 raw=1
+0253 wxn:0253 0,0,1,1 raw=1
+0276 wxn:0276 0,0,1,1 raw=1
+0305 wxn:0305 0,0,1,1 raw=1
+0291 wxn:0291 0,0,1,1 raw=1
+0297 wxn:0297 0,0,1,1 raw=1
+0301 wxn:0301 0,0,1,1 raw=1
+0310 wxn:0310 0,0,1,1 raw=1
 0325 wx:0325 0,0,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
-0333 wx:0333 0,0,1,1 k=sun tex=.8 shad=.05 nvib=.16 grey=.35 nmid=.48
-0350 wx:0350 0,.05,1,1 k=sun tex=.8 shad=.05 nvib=.16 grey=.35 nmid=.48
-0340 wx:0340 .05,0,1,1 k=face tex=.3
-0316 wx:0316 .05,0,.95,1 k=face tex=.3 hz=.29,.27,.66,.28/.28,.59,.65,.55
-0324 wx:0324 0,0,1,1 k=face tex=.3 hz=.28,.37,.66,.40/.28,.70,.65,.73
-0544 wx:0544 .03,.06,.83,.96 k=face tex=.3
-0336 wx:0336 0,0,1,1 k=sun tex=.8 shad=.05 nvib=.16 grey=.35 nmid=.48
-0535 wx:0535 .08,0,.97,.85 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45 lift=.5
-0536 wx:0536 .20,.04,.97,.79 k=face tex=.3
-0367 wx:0367 0,0,1,1 k=food tex=.6
+0332 wxn:0332 0,0,1,1 raw=1
+0350 wxn:0350 0,0,1,1 raw=1
+0341 wxn:0341 0,0,1,1 raw=1
+0316 wxn:0316 0,0,1,1 raw=1
+0324 wxn:0324 0,0,1,1 raw=1
+0314 wxn:0314 0,0,1,1 raw=1
+0539 wxn:0539 .115,.02,.845,1 raw=1
+0336 wxn:0336 0,0,1,1 raw=1
+0535 wxn:0535 .08,0,.97,.85 raw=1
+0536 wxn:0536 .20,.04,.97,.79 raw=1
+0538 wxn:0538 .22,0,.865,.97 raw=1
+0367 wxn:0367 0,0,1,1 raw=1
 0366 wx:0366 .05,.08,.95,1 k=food tex=.6 hz=.24,.39,.63,.35/.26,.72,.62,.66 yaw=12
-0364 wx:0364 0,.10,1,.86 k=sun nmid=.55 tex=.5 nvib=.18 grey=0.8
-0369 wx:0369 0,0,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
-0379 wx:0379 0,0,1,1 k=face tex=.3
+0365 wxn:0365 0,0,1,1 raw=1
+0369 wxn:0369 0,0,1,1 raw=1
+0379 wxn:0379 0,0,1,1 raw=1
 0382 wx:0382 0,.05,1,.85 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
-0385 wx:0385 0,0,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
-0399 wx:0399 0,0,1,.92 k=food tex=.6
+0383 wxn:0383 0,0,1,1 raw=1
+0385 wxn:0385 0,0,1,1 raw=1
+0400 wxn:0400 0,0,1,1 raw=1
 0410 wx:0410 0,0,1,1 k=indoor tex=.5 hz=0,.235,1,.19
-0423 wx:0423 0,0,1,.95 k=indoor tex=.3 flip=1
+0388 wxn:0388 0,0,1,1 raw=1
+0447 wxn:0447 0,0,1,1 raw=1
+0424 wxn:0424 0,0,1,1 raw=1 flip=1
 0442 wx:0442 0,0,1,1 k=indoor tex=.5 nmid=.42
 0475 wx:0475 0,0,1,1 k=food tex=.6
-0414 wx:0414 0,0,1,1 k=food tex=.6
-0416 wx:0416 0,0,1,1 k=food tex=.6
-0201 wx:0201 0,0,1,1 k=sun nmid=.55 tex=.5 nvib=.18 grey=.45
