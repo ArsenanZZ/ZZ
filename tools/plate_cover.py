@@ -21,19 +21,18 @@ def build(key):
     up=np.zeros((H,W),bool)
     if key=='tulsa':up=cream|gold
     elif key in('guangan','yichang','changsha','yuanan','wuhan17','changzhi17','ordos17','hefei17'):
-        up=cream|gold;k=(R<60)&(G<70)&(B<80)
-        if key=='yichang':up[:rail,:int(W*.34)]|=k[:rail,:int(W*.34)];up[rail:,:int(W*.25)]|=k[rail:,:int(W*.25)]
-        if key=='yuanan':up=cream|((R>215)&(G<120));up[rail:]|=((R>190)&(G>130)&(B<120))[rail:]&(np.arange(W)>W*.26)[None];up[rail:,int(W*.7):]&=cream[rail:,int(W*.7):];up[:rail,:int(W*.31)]|=k[:rail,:int(W*.31)];up[rail:,:int(W*.25)]|=k[rail:,:int(W*.25)]
-        if key=='wuhan17': # title, canopy, pagoda roofs and bridge; the panel of the year and its dark figures are told apart by place
-            x0=np.arange(W)[None];up=(cream&((G<235)|(B<238)))|((R>205)&(G>140)&(B<110));up[:int(H*.64),int(W*.3):int(W*.96)]&=~((B>225)&(R<215))[:int(H*.64),int(W*.3):int(W*.96)];up[rail:,:int(W*.25)]=((R<90)&(B<150))[rail:,:int(W*.25)]
-        if key=='changzhi17': # dark title and year, the roofs, the pale sun, the lime city name
-            w0=np.arange(W)[None];up=cream|((R<80)&(G>80)&(G<150)&(B>70)&(B<140));up[:rail,:int(W*.31)]|=((R<85)&(G<75))[:rail,:int(W*.31)];up[int(H*.33):rail,:int(W*.455)]=False;up[:int(H*.06)]&=(w0>W*.4);up[rail:]=cream[rail:]&(w0>W*.7);up[rail:,:int(W*.25)]|=((R<110)&(G<90))[rail:,:int(W*.25)];up[rail:]|=((R>150)&(G>170)&(B<130))[rail:]&(w0>W*.25)&(w0<W*.71)
-        if key=='ordos17': # title and stars, the yurt and the pale camels, the melon; the sand stays flat
-            up=cream|((R>215)&(G>180)&(G<235)&(B<130));up[:int(H*.46),int(W*.55):int(W*.93)]|=((R>200)&(G<110)&(B<120))[:int(H*.46),int(W*.55):int(W*.93)];up[rail:,:int(W*.25)]|=k[rail:,:int(W*.25)]
-        if key=='hefei17': # title, white walls, the red sun with its crayfish sunk in, the words of the panels
-            w0=np.arange(W)[None];up=cream|((R>165)&(G<90)&(B<80)&(np.arange(H)[:,None]<H*.6));up[:int(H*.37),:int(W*.34)]|=k[:int(H*.37),:int(W*.34)]
-        if key=='guangan':up[:rail]|=k[:rail]
-        if key=='changsha':up|=(R>225)&(G>110)&(G<175)&(B<90)
+        # the flat posters: cream shapes, the title and the city name, and one main shape stand up; everything else stays flat
+        # key: (title colour, colour of the city name, [(colour of the main shape, x0, y0, x1, y1)])
+        near=lambda c,d=58:np.abs(s-np.array(c)).sum(2)<d;y0=np.arange(H)[:,None];x0=np.arange(W)[None];box=lambda a,b,c,d:(x0>W*a)&(y0>H*b)&(x0<W*c)&(y0<H*d)
+        PALE_,INK_,main={'yuanan':((250,240,214),(24,58,52),[]),'wuhan17':((244,238,222),(22,34,54),[((232,178,58),.5,0,1,.6)]),'changzhi17':((252,232,190),(44,26,28),[((246,190,86),.45,0,1,.75)]),
+         'ordos17':((252,236,208),(20,20,46),[]),'guangan':((246,234,208),(30,26,32),[((30,26,32),.42,.2,.69,.64)]),'yichang':((250,242,220),(16,50,60),[((204,76,48),.5,.3,.72,.72)]),
+         'changsha':((250,242,222),(32,52,56),[((232,118,36),.45,0,.9,.68),((62,112,74),.6,0,.9,.2)]),'hefei17':((250,240,216),(28,40,48),[((200,52,38),.5,0,.95,.6)])}[key]
+        up=near(PALE_,44)|(near(INK_,90)&box(0,0,.36,.37)&(key in('yuanan','yichang','changsha','hefei17')))|(near(INK_,90)&box(.26,.79,.7,1))
+        for c_,*b_ in main:
+            w_=near(c_,80)&box(*b_)
+            if key=='guangan':w_=cv2.morphologyEx(w_.astype(np.uint8),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)))>0 # the wood grain leaves pinholes in the black cat
+            up|=w_
+        if key in('hefei17','yichang','changsha'):up[rail:]=near(PALE_,70)[rail:] # pale city name on a coloured panel
     else:
         dark=(R<70)&(G<125);up[:rail]=dark[:rail]|gold[:rail];up[rail:]=cream[rail:]
         mid=(np.arange(W)>W*.25)&(np.arange(W)<W*.71);up[rail:,mid]=dark[rail:,mid]

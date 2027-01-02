@@ -11,7 +11,7 @@ import build_delaware_plain as b
 b.SERIES='RunCN'
 b.PAGE='run50/wechat/yichang-marathon-editorial.html'
 b.PHOTOS='run50/wechat-new/media/yichang/full-20270129/' # /assets photos are recompressed on publish
-b.VERSION='20270129-plain12'
+b.VERSION='20270129-plain13'
 b.ART=b.SHARED='/assets/yichang-plain-20270129/'
 b.TEXT='tools/data/yichang-plain.txt'
 b.SIZES='tools/data/yichang-plain-sizes.json'

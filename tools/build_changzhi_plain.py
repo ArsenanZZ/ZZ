@@ -11,7 +11,7 @@ import build_delaware_plain as b
 b.SERIES='RunCN'
 b.PAGE='run50/wechat/changzhi-marathon-2017-editorial.html'
 b.PHOTOS='run50/wechat-new/media/changzhi/full-20270202/' # /assets photos are recompressed on publish
-b.VERSION='20270202-plain1'
+b.VERSION='20270202-plain2'
 b.ART=b.SHARED='/assets/changzhi-plain-20270202/'
 b.TEXT='tools/data/changzhi-plain.txt'
 b.SIZES='tools/data/changzhi-plain-sizes.json'

@@ -11,7 +11,7 @@ import build_delaware_plain as b
 b.SERIES='RunCN'
 b.PAGE='run50/wechat/guangan-marathon-editorial.html'
 b.PHOTOS='run50/wechat-new/media/guangan/full-20270128/' # /assets photos are recompressed on publish
-b.VERSION='20270128-plain12'
+b.VERSION='20270128-plain13'
 b.ART=b.SHARED='/assets/guangan-plain-20270128/'
 b.TEXT='tools/data/guangan-plain.txt'
 b.SIZES='tools/data/guangan-plain-sizes.json'
