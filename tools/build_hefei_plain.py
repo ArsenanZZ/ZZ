@@ -8,18 +8,18 @@ import json,re
 from PIL import Image
 import build_delaware_plain as b
 
-b.SERIES='RunCN'
+b.SERIES='Travel'
 b.PAGE='run50/wechat/hefei-marathon-2017-editorial.html'
 b.PHOTOS='run50/wechat-new/media/hefei/full-20270204/' # /assets photos are recompressed on publish
-b.VERSION='20270204-plain2'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/hefei-plain-20270204/'
 b.TEXT='tools/data/hefei-plain.txt'
 b.SIZES='tools/data/hefei-plain-sizes.json'
 b.PREFIX='HEF-';b.EDITION='hefei-plain';b.DOC='zh239';b.SPLIT_PHOTO='0174'
 b.H1=20
-b.TITLE='RunCN #第3站｜安徽：合肥半程马拉松｜母亲节，也是我生日'
+b.TITLE='Travel｜安徽：合肥半程马拉松｜母亲节，也是我生日'
 b.DESCRIPTION='2017年5月14日，母亲节，也是我的生日。我从武汉坐动车去合肥跑大圩半马，赛前逛了中科大，还吃了一大盆小龙虾。净成绩1小时31分43秒，到今天还是我的半马PB。'
-b.COVER='https://zhennanzhang.com/assets/hefei-plain-20270204/cover.jpg'
+b.COVER='https://zhennanzhang.com/assets/hefei-plain-20270204/cover.jpg?v=20270220-province'
 b.OFFICIAL=set()
 b.SIQI=set()
 b.STRANGER={'0141'}

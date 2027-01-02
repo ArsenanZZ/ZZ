@@ -11,15 +11,15 @@ import build_delaware_plain as b
 b.SERIES='RunCN'
 b.PAGE='run50/wechat/changsha-marathon-editorial.html'
 b.PHOTOS='run50/wechat-new/media/changsha/full-20270106/' # /assets photos are recompressed on publish
-b.VERSION='20270106-plain1'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/changsha-plain-20270130/'
 b.TEXT='tools/data/changsha-plain.txt'
 b.SIZES='tools/data/changsha-plain-sizes.json'
 b.PREFIX='CSH-';b.EDITION='changsha-plain';b.DOC='zh234';b.SPLIT_PHOTO='025'
 b.H1=20
-b.TITLE='RunCN #第9站｜湖南：长沙马拉松｜橘子洲头断了腰包'
+b.TITLE='RunCN #第5省｜湖南：长沙马拉松｜橘子洲头断了腰包'
 b.DESCRIPTION='第一次去长沙跑马拉松，赶上大风大雨。松哥骑着小电动来接我，橘子洲头断了腰包，手表上还是又破了四。'
-b.COVER='https://zhennanzhang.com/assets/changsha-plain-20270130/cover.jpg'
+b.COVER='https://zhennanzhang.com/assets/changsha-plain-20270130/cover.jpg?v=20270220-province'
 b.OFFICIAL={'031','102','104', '059', '058', '060', '057', '074', '030', '056', '040'}
 b.SIQI=set()
 b.STRANGER=set()

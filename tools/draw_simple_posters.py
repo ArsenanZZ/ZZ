@@ -82,7 +82,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"cincinnati":1104,"xiangyang":2424,"guilin":2525,"hongkong":2626,"yuanan":101,"wuhan17":202,"changzhi17":404,"ordos17":505,"hefei17":303,"harbin17":606,"xiamen":1010,"wuxi":1111,"wuhan18":1212,"guangan":707,"yichang":808,"changsha":909,"louisville24":1103,"derby25":2505,"derby24":2404,"derby23":2303,"derby21":2101,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"cincinnati":1104,"xiangyang":2424,"guilin":2525,"hongkong":2626,"yuanan":101,"wuhan17":202,"changzhi17":404,"ordos17":505,"hefei17":303,"harbin17":606,"harbin18":303,"xiamen":1010,"wuxi":1111,"wuhan18":1212,"guangan":707,"yichang":808,"changsha":909,"louisville24":1103,"derby25":2505,"derby24":2404,"derby23":2303,"derby21":2101,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -172,7 +172,7 @@ elif state=='grand-rapids':
         return o
 elif state=='guiyang': # Fanjing mountain: one rock split at the top, a small temple on each half, clouds below
     BG,INK,PALE=(96,150,128),(18,46,44),(250,246,228);C1,C2,C3=(214,78,52),(62,116,100),(150,190,168);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('贵州',(54,54,470,290),PALE,26);CITY,YEAR,NO=('贵阳',(520,814,1014,964),110),'2018','RUNCN 15'
+    TITLE=('贵州',(54,54,470,290),PALE,26);CITY,YEAR,NO=('贵阳',(520,814,1014,964),110),'2018','RUNCN 10'
     PANELS=[(INK,PALE),(C1,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         o=path('M0 800 V520 C160 440 300 470 440 560 C600 480 760 520 900 600 H1600 V800Z',v_)+path('M1300 800 V470 C1400 410 1500 440 1600 400 V800Z',v_)
@@ -183,7 +183,7 @@ elif state=='guiyang': # Fanjing mountain: one rock split at the top, a small te
         return o+path(rect(0,756,1600,800),p)
 elif state=='haikou': # an arcade street of old Haikou and two coconut palms
     BG,INK,PALE=(70,178,178),(20,52,66),(255,246,224);C1,C2,C3=(240,136,84),(246,204,110),(44,140,146);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('海南',(54,54,470,290),INK,26);CITY,YEAR,NO=('海口',(520,814,1014,964),110),'2019','RUNCN 16'
+    TITLE=('海南',(54,54,470,290),INK,26);CITY,YEAR,NO=('海口',(520,814,1014,964),110),'2019','TRAVEL'
     PANELS=[(INK,PALE),(C1,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         o=path(rect(0,690,1600,800),k)
@@ -201,7 +201,7 @@ elif state=='haikou': # an arcade street of old Haikou and two coconut palms
         return o+palm(330,500,.84,1)+palm(130,590,.6,-1)
 elif state=='wuhan19': # the Yellow Crane Tower filling the height of the sheet, one crane crossing
     BG,INK,PALE=(226,120,62),(56,24,32),(255,242,214);C1,C2,C3=(250,196,76),(188,74,44),(238,154,84);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('湖北',(54,54,470,290),PALE,26);CITY,YEAR,NO=('武汉',(520,814,1014,964),110),'2019','RUNCN 17'
+    TITLE=('湖北',(54,54,470,290),PALE,26);CITY,YEAR,NO=('武汉',(520,814,1014,964),110),'2019','RUNCN 8'
     PANELS=[(INK,PALE),(C1,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         # a bowl of hot dry noodles: the taste of the last spring in Wuhan (the Yellow Crane Tower is on the 2017 sheet already)
@@ -216,7 +216,7 @@ elif state=='wuhan19': # the Yellow Crane Tower filling the height of the sheet,
         return o+''.join(rbn([(x,270),(x-26,220),(x+18,170),(x-10,110)],6,20,p) for x in(960,1060,1160))
 elif state=='dalian': # rows of cut waves and a sea cliff with a hole in it
     BG,INK,PALE=(232,206,160),(16,48,82),(252,248,234);C1,C2,C3=(40,110,150),(98,166,182),(200,96,60);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('辽宁',(54,54,470,290),INK,26);CITY,YEAR,NO=('大连',(520,814,1014,964),110),'2019','RUNCN 18'
+    TITLE=('辽宁',(54,54,470,290),INK,26);CITY,YEAR,NO=('大连',(520,814,1014,964),110),'2019','RUNCN 11'
     PANELS=[(C3,PALE),(INK,PALE),(C1,PALE)];BAND,LINE=INK,PALE
     def art():
         o=path('M880 800 V300 C930 240 1010 232 1080 250 C1160 190 1300 170 1400 210 C1490 190 1560 220 1600 210 V800Z',w_)+path('M1030 800 V560 C1040 470 1160 450 1196 540 C1210 600 1200 700 1204 800Z',b)
@@ -228,7 +228,7 @@ elif state=='dalian': # rows of cut waves and a sea cliff with a hole in it
         return o
 elif state=='beijing': # a night trail run at Phoenix Ridge: headlamps in a zigzag up the dark mountain
     BG,INK,PALE=(40,56,104),(14,18,44),(255,244,214);C1,C2,C3=(252,196,72),(66,92,150),(28,38,78);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('北京',(54,54,470,290),PALE,26);CITY,YEAR,NO=('凤凰岭',(500,820,1034,958),70),'2019','RUNCN 19'
+    TITLE=('北京',(54,54,470,290),PALE,26);CITY,YEAR,NO=('凤凰岭',(500,820,1034,958),70),'2019','夜|跑'
     PANELS=[(INK,PALE),(C1,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         o=path('M0 800 V520 L120 440 L210 490 L340 360 L460 470 L560 420 L700 560 L900 640 H1600 V800Z',v_)
@@ -241,7 +241,7 @@ elif state=='beijing': # a night trail run at Phoenix Ridge: headlamps in a zigz
         return o+path('M0 800 V700 C200 660 380 720 520 800Z',k)+path('M1180 800 C1300 740 1460 730 1600 700 V800Z',k)
 elif state=='harbin19': # the Flood Control Monument with its ring of columns on the Songhua river
     BG,INK,PALE=(160,206,220),(24,52,92),(255,250,236);C1,C2,C3=(222,84,62),(74,140,176),(120,178,200);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('黑龙江',(54,54,652,290),INK,26);CITY,YEAR,NO=('哈尔滨',(500,820,1034,958),70),'2019','RUNCN 20'
+    TITLE=('黑龙江',(54,54,652,290),INK,26);CITY,YEAR,NO=('哈尔滨',(500,820,1034,958),70),'2019','RUNCN 3'
     PANELS=[(INK,PALE),(C1,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         X=1090;o=path('M0 640 V580 C200 560 400 590 600 570 C900 550 1300 590 1600 560 V640Z',w_)
@@ -253,7 +253,7 @@ elif state=='harbin19': # the Flood Control Monument with its ring of columns on
         return o+''.join(dash(x,y,w,p) for x,y,w in((260,706,260),(560,744,200),(900,716,240),(1260,748,260),(1480,706,160),(120,764,180)))
 elif state=='hangzhou': # one stone lantern of the Three Pools standing close in West Lake, Leifeng pagoda small behind
     BG,INK,PALE=(198,212,160),(30,62,54),(250,248,226);C1,C2,C3=(232,120,96),(124,166,134),(160,190,146);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('浙江',(54,54,470,290),INK,26);CITY,YEAR,NO=('杭州',(520,814,1014,964),110),'2019','RUNCN 21'
+    TITLE=('浙江',(54,54,470,290),INK,26);CITY,YEAR,NO=('杭州',(520,814,1014,964),110),'2019','半马|21K'
     PANELS=[(INK,PALE),(C1,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         o=path('M0 560 V470 C160 410 300 430 440 480 C600 420 760 440 900 500 C1100 440 1400 430 1600 480 V560Z',w_)+path(rect(0,548,1600,800),v_)
@@ -266,7 +266,7 @@ elif state=='hangzhou': # one stone lantern of the Three Pools standing close in
         return o+''.join(dash(x,y,w,c) for x,y,w,c in((X,724,420,p),(X,752,300,u),(X,776,200,u),(420,620,300,p),(200,690,240,p),(640,724,260,p),(1500,640,180,p)))
 elif state=='shanghai': # Shanghai Tower so tall it runs off the sheet, its stairs wound round it
     BG,INK,PALE=(240,196,186),(40,32,78),(255,246,234);C1,C2,C3=(226,70,88),(122,108,176),(206,160,180);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('上海',(54,54,470,290),INK,26);CITY,YEAR,NO=('上海中心',(480,824,1054,954),40),'2019','RUNCN 22'
+    TITLE=('上海',(54,54,470,290),INK,26);CITY,YEAR,NO=('上海中心',(480,824,1054,954),40),'2019','3398|级'
     PANELS=[(INK,PALE),(C1,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         o=''.join(path(rect(x,t,x+w,800),w_) for x,w,t in((470,90,600),(580,70,520),(670,110,640),(1380,90,560),(1480,120,620)))
@@ -278,7 +278,7 @@ elif state=='shanghai': # Shanghai Tower so tall it runs off the sheet, its stai
         return o+path(rect(0,770,1600,800),k)
 elif state=='ningbo': # a bicycle stopped by Dongqian lake
     BG,INK,PALE=(70,110,150),(18,30,52),(250,246,230);C1,C2,C3=(250,178,70),(44,80,118),(120,160,186);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('浙江',(54,54,470,290),PALE,26);CITY,YEAR,NO=('宁波',(520,814,1014,964),110),'2019','RUNCN 23'
+    TITLE=('浙江',(54,54,470,290),PALE,26);CITY,YEAR,NO=('宁波',(520,814,1014,964),110),'2019','RUNCN 12'
     PANELS=[(INK,PALE),(C1,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         o=path('M0 470 C200 380 360 400 520 450 C700 370 900 390 1080 440 C1280 370 1460 390 1600 430 V560 H0Z',w_)+path(rect(0,520,1600,700),v_)+''.join(dash(x,y,w,p) for x,y,w in((180,580,240),(480,620,200),(1480,570,180),(300,656,160)))
@@ -339,7 +339,7 @@ elif state=='pisa': # the Leaning Tower, leaning
         return o+f'<g transform="translate(1130 704) rotate(6.5)">{g}</g>'+path('M940 720 C1060 690 1220 690 1320 716 C1400 740 1200 760 1120 756 C1040 756 960 744 940 720Z',k)
 elif state=='yuanan':
     BG,INK,PALE=(156,190,188),(24,58,52),(250,240,214);GOLD,MID=(238,184,44),(70,118,104);b,k,p,g,m=map(h,(BG,INK,PALE,GOLD,MID));g2=h((214,154,30))
-    TITLE=('湖北',(48,52,470,308),INK,20);CITY,YEAR,NO=('远安',(552,814,982,964),90),'2017','RUNCN 1'
+    TITLE=('湖北',(48,52,470,308),INK,20);CITY,YEAR,NO=('远安',(552,814,982,964),90),'2017','半马|21K'
     PANELS=[(INK,PALE),(GOLD,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         o=path('M0 800 V470 C90 430 170 330 270 352 C360 372 420 452 520 440 C640 424 700 240 820 206 C900 186 940 286 1010 300 C1090 314 1130 196 1230 176 C1340 156 1400 300 1480 318 C1540 330 1570 300 1600 286 V800Z',m)
@@ -348,7 +348,7 @@ elif state=='yuanan':
         return o+path('M884 541 C830 570 1010 596 960 640 C900 690 640 700 560 800 H900 C930 720 1130 690 1120 630 C1110 584 880 580 896 541Z',p)
 elif state=='wuhan17':
     BG,INK,PALE=(74,104,134),(22,34,54),(244,238,222);GOLD,MID=(232,178,58),(52,78,106);b,k,p,g,m=map(h,(BG,INK,PALE,GOLD,MID))
-    TITLE=('湖北',(48,52,470,308),PALE,20);CITY,YEAR,NO=('武汉',(552,814,982,964),90),'2017','RUNCN 2'
+    TITLE=('湖北',(48,52,470,308),PALE,20);CITY,YEAR,NO=('武汉',(552,814,982,964),90),'2017','半马|21K'
     PANELS=[(INK,PALE),(GOLD,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f);X=1130;o=''
@@ -367,7 +367,7 @@ elif state=='wuhan17':
         return o+''.join(dash(x,y,w,p) for x,y,w in((330,758,170),(700,770,120),(1120,758,200),(1440,772,120)))
 elif state=='changzhi17':
     BG,INK,PALE=(208,92,44),(44,26,28),(252,232,190);SUN,MID=(246,190,86),(172,66,36);b,k,p,s_,m=map(h,(BG,INK,PALE,SUN,MID))
-    TITLE=('山西',(54,54,470,290),PALE,26);CITY,YEAR,NO=('长治',(552,814,982,964),90),'2017','RUNCN 4'
+    TITLE=('山西',(54,54,470,290),PALE,26);CITY,YEAR,NO=('长治',(552,814,982,964),90),'2017','RUNCN 1'
     PANELS=[(INK,PALE),(SUN,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         X=1090;o=path('M640 800 V470 L700 452 L716 330 L792 318 L806 210 L900 196 L912 128 L1040 118 L1052 84 L1240 92 L1252 150 L1350 158 L1366 262 L1450 268 L1462 352 L1600 366 V800Z',s_)  # the Taihang cliffs, step upon step
@@ -381,7 +381,7 @@ elif state=='changzhi17':
         return o+path('M0 800 V742 C360 720 760 668 1090 630 C1300 606 1460 590 1600 560 V800Z',k)+''.join(path(ribbon(np.array([[x,800-(x/1600)*196-4],[x+96,800-((x+96)/1600)*200-6]]),np.array([7,7])),s_) for x in range(250,1600,190))
 elif state=='wuhan18':
     BG,INK,PALE=(250,206,62),(22,40,104),(255,246,214);RED,LAKE,HILL=(228,82,46),(52,104,186),(236,170,40);b,k,p,r_,la,hl=map(h,(BG,INK,PALE,RED,LAKE,HILL))
-    TITLE=('湖北',(48,52,470,308),INK,20);CITY,YEAR,NO=('武汉',(552,814,982,964),90),'2018','RUNCN 12'
+    TITLE=('湖北',(48,52,470,308),INK,20);CITY,YEAR,NO=('武汉',(552,814,982,964),90),'2018','RUNCN 8'
     PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         # the Chu City gate above East Lake at sunset, and the students' kayaks lined up in a fan on the water
@@ -405,7 +405,7 @@ elif state=='wuhan18':
         return o
 elif state=='xian': # flat silhouettes: the Big Wild Goose Pagoda before a big moon, the city wall with its battlements, a row of red lanterns
     BG,INK,PALE=(66,40,78),(26,18,36),(255,244,220);GOLD,RED,FAR,MOON=(226,162,58),(206,58,44),(92,58,98),(246,226,184);b,k,p,g_,r_,f_,m_=map(h,(BG,INK,PALE,GOLD,RED,FAR,MOON))
-    TITLE=('陕西',(54,54,470,290),PALE,26);CITY,YEAR,NO=('西安',(520,814,1014,964),110),'2019','RUNCN 13'
+    TITLE=('陕西',(54,54,470,290),PALE,26);CITY,YEAR,NO=('西安',(520,814,1014,964),110),'2019','半马|21K'
     PANELS=[(RED,PALE),(INK,PALE),(GOLD,INK)];BAND,LINE=INK,GOLD
     def art():
         X=930;o=''.join(path(P((X-10,600),(X+10,600),(a+c,0),(a-c,0)),m_,'opacity="%.2f"'%q) for a,c,q in((480,70,.16),(700,54,.26),(1180,58,.26),(1420,76,.16)))  # the light beams of the night show
@@ -423,7 +423,7 @@ elif state=='xian': # flat silhouettes: the Big Wild Goose Pagoda before a big m
         return o
 elif state=='lanzhou': # flat silhouettes like the Hefei and Minnesota posters: one big Yellow River water wheel, the old iron bridge, the white pagoda on its hill
     BG,INK,PALE=(228,196,138),(44,30,26),(255,248,230);RIV,TEA,FAR,SUN=(178,98,44),(16,104,112),(196,150,92),(250,236,198);b,k,p,r_,t_,f_,s_=map(h,(BG,INK,PALE,RIV,TEA,FAR,SUN))
-    TITLE=('甘肃',(54,54,470,290),INK,26);CITY,YEAR,NO=('兰州',(520,814,1014,964),110),'2018','RUNCN 14'
+    TITLE=('甘肃',(54,54,470,290),INK,26);CITY,YEAR,NO=('兰州',(520,814,1014,964),110),'2018','RUNCN 9'
     PANELS=[(TEA,PALE),(INK,PALE),(RIV,PALE)];BAND,LINE=INK,PALE
     def art():
         X,Y,R_=1170,420,404  # the wheel fills the sheet and runs off its top
@@ -441,7 +441,7 @@ elif state=='lanzhou': # flat silhouettes like the Hefei and Minnesota posters: 
         return o+w+path('M700 800 V752 C880 730 1040 736 1180 726 C1340 714 1480 690 1600 696 V800Z',k)
 elif state=='wuxi':
     BG,INK,PALE=(184,202,184),(34,62,58),(250,240,232);PINK,LAKE,FAR=(232,128,154),(120,158,150),(152,180,166);b,k,p,pk,la,fr_=map(h,(BG,INK,PALE,PINK,LAKE,FAR))
-    TITLE=('江苏',(48,52,470,308),INK,20);CITY,YEAR,NO=('无锡',(552,814,982,964),90),'2018','RUNCN 11'
+    TITLE=('江苏',(48,52,470,308),INK,20);CITY,YEAR,NO=('无锡',(552,814,982,964),90),'2018','RUNCN 7'
     PANELS=[(INK,PALE),(PINK,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         o=''
@@ -470,7 +470,7 @@ elif state=='wuxi':
         return o
 elif state=='xiamen':
     BG,INK,PALE=(126,156,178),(22,38,70),(246,241,226);COR,SEA,FAR=(232,90,70),(66,106,136),(98,132,158);b,k,p,c_,se,fr_=map(h,(BG,INK,PALE,COR,SEA,FAR))
-    TITLE=('福建',(48,52,470,308),INK,20);CITY,YEAR,NO=('厦门',(552,814,982,964),90),'2018','RUNCN 10'
+    TITLE=('福建',(48,52,470,308),INK,20);CITY,YEAR,NO=('厦门',(552,814,982,964),90),'2018','RUNCN 6'
     PANELS=[(INK,PALE),(COR,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f);o=''
@@ -491,9 +491,28 @@ elif state=='xiamen':
         o+=path(rect(X-210,566,X+210,574),p)+path(rect(X-60,434,X+60,441),p)
         o+=''.join(path(arch(X+j*104,26,712,800),p if j%2 else c_) for j in range(-3,4))+''.join(path(rect(X+j*64-11,538,X+j*64+11,560),p) for j in range(-2,3))
         return o
+elif state=='harbin18': # a tray of dumplings and a rolling pin: the dumpling stand at kilometre 38
+    BG,INK,PALE=(36,138,184),(18,34,70),(255,246,226);C1,C2,C3=(206,44,46),(226,160,86),(20,104,150);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
+    TITLE=('黑龙江',(54,54,652,268),PALE,26);CITY,YEAR,NO=('哈尔滨',(508,820,1026,958),80),'2018','RUNCN 3'
+    PANELS=[(C1,PALE),(INK,PALE),(C1,PALE)];BAND,LINE=INK,PALE
+    def art():
+        o=path('M0 610 H1600 V800 H0Z',u)+path(rect(0,604,1600,616),p)
+        def dump(x,y,z,c=p,f=k): # half-moon body under a pleated rim
+            T=np.linspace(0,1,15);rim=[(x+(-178+356*t)*z,y+(-8-128*np.sin(np.pi*t)**.8-(13 if i%2 else 0))*z) for i,t in enumerate(T)]
+            s=path('M%.0f %.0f '%rim[0]+' '.join('L%.0f %.0f'%q for q in rim[1:])+f' C{x+196*z:.0f} {y+52*z:.0f} {x+120*z:.0f} {y+74*z:.0f} {x:.0f} {y+74*z:.0f} C{x-120*z:.0f} {y+74*z:.0f} {x-196*z:.0f} {y+52*z:.0f} {rim[0][0]:.0f} {rim[0][1]:.0f}Z',c)
+            for t in(.2,.32,.44,.56,.68,.8):X_=x+(-178+356*t)*z;Y_=y+(-112*np.sin(np.pi*t)**.8)*z;s+=path(ribbon(np.array([[X_,Y_+10*z],[x+(X_-x)*.86,Y_+52*z]]),np.array([9*z,2])),f)
+            return s
+        # the board, seen from the side, with two rows of dumplings on it
+        o+=path('M690 622 H1560 L1520 676 H730Z',v_)+path(rect(760,676,820,712),k)+path(rect(1430,676,1490,712),k)
+        o+=''.join(dump(x,470,.66,h((188,224,236)),w_) for x in(960,1210,1440))
+        o+=''.join(dump(x,566,.84) for x in(860,1130,1400))
+        # the rolling pin in front
+        o+='<g transform="translate(350 668) rotate(-7)">'+path('M-176 -34 C-120 -46 120 -46 176 -34 V34 C120 46 -120 46 -176 34Z',v_)+path(rect(-252,-13,-176,13)+' '+rect(176,-13,252,13),k)+path(rect(-176,-34,-164,34)+' '+rect(164,-34,176,34),k)+'</g>'
+        for x,y,w in((470,752,260),(980,752,300),(1380,742,220),(640,690,90)):o+=dash(x,y,w,p,8)
+        return o
 elif state=='harbin17':
     BG,INK,PALE=(230,164,152),(20,58,54),(252,240,222);RED,FAR,WET=(190,52,46),(204,122,118),(52,98,92);b,k,p,rd,fr_,we=map(h,(BG,INK,PALE,RED,FAR,WET))
-    TITLE=('黑龙江',(54,54,652,268),INK,26);CITY,YEAR,NO=('哈尔滨',(508,820,1026,958),80),'2017','RUNCN 6'
+    TITLE=('黑龙江',(54,54,652,268),INK,26);CITY,YEAR,NO=('哈尔滨',(508,820,1026,958),80),'2017','RUNCN 3'
     PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         X=1080;o=''
@@ -521,7 +540,7 @@ elif state=='harbin17':
         return o
 elif state=='hefei17': # flat cut-paper shapes as in the Minnesota poster: no outlines, four colours (user 2027-01-01: the last ones were too cartoonish)
     BG,INK,PALE=(226,168,66),(28,40,48),(250,240,216);RED,FAR=(200,52,38),(206,138,46);b,k,p,rd,fr=map(h,(BG,INK,PALE,RED,FAR))
-    TITLE=('安徽',(54,54,490,290),INK,26);CITY,YEAR,NO=('合肥',(552,814,982,964),90),'2017','RUNCN 3'
+    TITLE=('安徽',(54,54,490,290),INK,26);CITY,YEAR,NO=('合肥',(552,814,982,964),90),'2017','半马|21K'
     PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f)
@@ -554,7 +573,7 @@ elif state=='hefei17': # flat cut-paper shapes as in the Minnesota poster: no ou
         return o
 elif state=='ordos17':
     BG,INK,PALE=(44,40,92),(20,20,46),(252,236,208);SUN,DUSK,PLUM=(240,142,56),(196,82,72),(112,58,98);b,k,p,s_,d_,pl=map(h,(BG,INK,PALE,SUN,DUSK,PLUM))
-    TITLE=('内蒙古',(54,54,652,268),PALE,26);CITY,YEAR,NO=('鄂尔多斯',(452,826,1084,954),70),'2017','RUNCN 5'
+    TITLE=('内蒙古',(54,54,652,268),PALE,26);CITY,YEAR,NO=('鄂尔多斯',(452,826,1084,954),70),'2017','RUNCN 2'
     PANELS=[(INK,PALE),(SUN,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         # from daylight into the dark: four flat bands of sky, a thin moon, one camel train on the ridge
@@ -570,7 +589,7 @@ elif state=='ordos17':
         return o+rbn([(0,742),(260,716),(520,726),(760,770)],3,7,pl)+rbn([(1010,790),(1180,716),(1380,672),(1600,640)],7,3,pl)
 elif state=='guangan':
     BG,INK,PALE=(178,50,44),(30,26,32),(246,234,208);FAR,GOLD=(148,36,38),(226,170,74);b,k,p,f_,g=map(h,(BG,INK,PALE,FAR,GOLD))
-    TITLE=('四川',(48,52,470,308),PALE,20);CITY,YEAR,NO=('广安',(552,814,982,964),90),'2017','RUNCN 7'
+    TITLE=('四川',(48,52,470,308),PALE,20);CITY,YEAR,NO=('广安',(552,814,982,964),90),'2017','RUNCN 4'
     PANELS=[(INK,PALE),(GOLD,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         # a black cat and a white cat seen from behind, looking at the hills
@@ -585,7 +604,7 @@ elif state=='guangan':
         return o
 elif state=='yichang':
     BG,INK,PALE=(214,222,200),(16,50,60),(250,242,220);T1,T2,T3,RED=(150,184,170),(84,136,130),(38,90,94),(204,76,48);b,k,p,a1,a2,a3,rd=map(h,(BG,INK,PALE,T1,T2,T3,RED))
-    TITLE=('湖北',(48,52,470,308),INK,20);CITY,YEAR,NO=('宜昌',(552,814,982,964),90),'2017','RUNCN 8'
+    TITLE=('湖北',(48,52,470,308),INK,20);CITY,YEAR,NO=('宜昌',(552,814,982,964),90),'2017','半马|21K'
     PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         # the gorge: cliffs one behind another, closing on the river, and one red sail
@@ -596,7 +615,7 @@ elif state=='yichang':
         return o+''.join(dash(x,y,w,c) for x,y,w,c in((950,748,150,rd),(950,766,90,rd),(620,706,180,a1),(700,752,140,a1),(1180,760,150,a1),(330,770,180,a1)))
 elif state=='changsha':
     BG,INK,PALE=(232,220,192),(32,52,56),(250,242,222);OR,WAT,LEAF=(232,118,36),(70,120,124),(62,112,74);b,k,p,o_,wa,lf=map(h,(BG,INK,PALE,OR,WAT,LEAF))
-    TITLE=('湖南',(48,52,470,308),INK,20);CITY,YEAR,NO=('长沙',(552,814,982,964),90),'2017','RUNCN 9'
+    TITLE=('湖南',(48,52,470,308),INK,20);CITY,YEAR,NO=('长沙',(552,814,982,964),90),'2017','RUNCN 5'
     PANELS=[(INK,PALE),(OR,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         # an orange for a sun, going down behind Orange Island
@@ -608,7 +627,7 @@ elif state=='changsha':
         return o
 elif state=='hongkong':
     BG,INK,PALE=(238,72,124),(28,24,62),(255,243,226);GOLD,TEAL,RED=(255,204,70),(18,150,166),(206,30,40);b,k,p,g_,tl,rd=map(h,(BG,INK,PALE,GOLD,TEAL,RED));far,hi,dk=h((176,44,118)),h((64,196,204)),h((140,18,40))
-    TITLE=('香港',(48,52,470,308),PALE,20);CITY,YEAR,NO=('街马',(552,814,982,964),90),'2025','RUNCN 26'
+    TITLE=('香港',(48,52,470,308),PALE,20);CITY,YEAR,NO=('街马',(552,814,982,964),90),'2025','RUNCN 14'
     PANELS=[(GOLD,INK),(INK,GOLD),(TEAL,PALE)];BAND,LINE=INK,PALE
     def art():
         ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
@@ -644,7 +663,7 @@ elif state=='hongkong':
         return o
 elif state=='guilin':
     BG,INK,PALE=(232,82,54),(14,44,54),(255,244,218);GOLD,TEAL,LEAF=(255,206,58),(22,120,118),(52,140,92);b,k,p,g_,tl,lf=map(h,(BG,INK,PALE,GOLD,TEAL,LEAF));w1,w2,far,mid=h((30,138,138)),h((130,204,190)),h((242,138,92)),h((176,66,62))
-    TITLE=('广西',(48,52,470,308),PALE,20);CITY,YEAR,NO=('桂林',(552,814,982,964),90),'2025','RUNCN 25'
+    TITLE=('广西',(48,52,470,308),PALE,20);CITY,YEAR,NO=('桂林',(552,814,982,964),90),'2025','RUNCN 13'
     PANELS=[(GOLD,INK),(INK,GOLD),(TEAL,PALE)];BAND,LINE=INK,PALE
     def art():
         ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
@@ -677,7 +696,7 @@ elif state=='guilin':
         return o
 elif state=='xiangyang':
     BG,INK,PALE=(54,160,112),(18,38,40),(255,246,226);RED,GOLD,DK=(212,40,46),(252,202,48),(26,100,76);b,k,p,r_,g_,dk=map(h,(BG,INK,PALE,RED,GOLD,DK));mt,wl,w2,sk=h((38,130,94)),h((70,92,96)),h((104,130,130)),h((18,38,40))
-    TITLE=('湖北',(48,52,470,308),PALE,20);CITY,YEAR,NO=('襄阳',(552,814,982,964),90),'2025','RUNCN 24'
+    TITLE=('湖北',(48,52,470,308),PALE,20);CITY,YEAR,NO=('襄阳',(552,814,982,964),90),'2025','RUNCN 8'
     PANELS=[(RED,PALE),(INK,GOLD),(GOLD,INK)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,c:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),c);ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
@@ -704,7 +723,7 @@ elif state=='xiangyang':
         return o
 elif state=='harbin26':
     BG,INK,PALE=(122,84,190),(30,24,62),(255,248,236);RED,ORA,ICE=(206,44,48),(250,150,50),(176,222,246);b,k,p,r_,o_,ic=map(h,(BG,INK,PALE,RED,ORA,ICE));riv,lil,gr,sk2,br=h((64,46,128)),h((206,178,244)),h((66,140,110)),h((150,112,216)),h((150,84,40))
-    TITLE=('黑龙江',(54,54,620,270),PALE,20);CITY,YEAR,NO=('哈尔滨',(440,814,1094,964),80),'2026','RUNCN 31'
+    TITLE=('黑龙江',(54,54,620,270),PALE,20);CITY,YEAR,NO=('哈尔滨',(440,814,1094,964),80),'2026','RUNCN 3'
     PANELS=[(RED,PALE),(INK,PALE),(ORA,INK)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,c:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),c);ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
@@ -731,7 +750,7 @@ elif state=='harbin26':
         return o
 elif state=='xining': # flat silhouettes like the Hefei and Ordos posters (user 2027-01-02: the last one still looked like a comic)
     BG,INK,PALE=(168,198,190),(18,42,52),(255,249,234);RED,LAKE,FAR=(206,70,44),(34,104,116),(104,150,150);b,k,p,r_,l_,f_=map(h,(BG,INK,PALE,RED,LAKE,FAR))
-    TITLE=('青海',(54,54,470,290),INK,26);CITY,YEAR,NO=('西宁',(520,814,1014,964),110),'2026','RUNCN 30'
+    TITLE=('青海',(54,54,470,290),INK,26);CITY,YEAR,NO=('西宁',(520,814,1014,964),110),'2026','RUNCN 17'
     PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         # a yak on the shore of Qinghai Lake, in front of a low sun
@@ -747,7 +766,7 @@ elif state=='xining': # flat silhouettes like the Hefei and Ordos posters (user 
         return o+f'<g transform="translate(1150 668) scale(1.16)">{y_}</g>'
 elif state=='lhasa': # flat silhouettes like the Hefei and Minnesota posters (user 2027-01-02: the last one still looked like a comic)
     BG,INK,PALE=(36,70,104),(16,26,44),(255,250,236);GLD,MAR,FAR=(232,172,70),(132,36,38),(64,102,134);b,k,p,u,mr,f_=map(h,(BG,INK,PALE,GLD,MAR,FAR))
-    TITLE=('西藏',(54,54,470,290),PALE,26);CITY,YEAR,NO=('拉萨',(520,814,1014,964),110),'2026','RUNCN 29'
+    TITLE=('西藏',(54,54,470,290),PALE,26);CITY,YEAR,NO=('拉萨',(520,814,1014,964),110),'2026','RUNCN 16'
     PANELS=[(INK,PALE),(MAR,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         # the Potala in front of a big sun: the city of sunlight
@@ -764,7 +783,7 @@ elif state=='lhasa': # flat silhouettes like the Hefei and Minnesota posters (us
         return o+path('M0 800 V724 C200 716 380 690 560 636 C700 596 840 570 1040 566 C1220 568 1380 600 1500 640 C1540 654 1570 668 1600 676 V800Z',k)
 elif state=='chuxiong':
     BG,INK,PALE=(206,58,38),(44,20,30),(255,240,210);GLD,GRN,TEA=(252,190,48),(24,104,76),(40,178,160);b,k,p,u,g,tl=map(h,(BG,INK,PALE,GLD,GRN,TEA));d1,d2,or_,sl=h((160,36,34)),h((120,26,34)),h((240,120,36)),h((226,206,170))
-    TITLE=('云南',(54,54,470,290),PALE,26);CITY,YEAR,NO=('楚雄',(520,814,1014,964),110),'2026','RUNCN 28'
+    TITLE=('云南',(54,54,470,290),PALE,26);CITY,YEAR,NO=('楚雄',(520,814,1014,964),110),'2026','RUNCN 15'
     PANELS=[(GLD,INK),(INK,PALE),(GRN,PALE)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,c:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),c)
@@ -785,7 +804,7 @@ elif state=='chuxiong':
         return o
 elif state=='liupanshui':
     BG,INK,PALE=(20,104,112),(12,40,52),(236,246,240);FIR,GLD,GRN=(240,92,36),(252,196,60),(120,176,72);b,k,p,f,u,g=map(h,(BG,INK,PALE,FIR,GLD,GRN));m1,m2,m3,br=h((74,150,152)),h((38,126,124)),h((24,84,84)),h((170,92,40))
-    TITLE=('贵州',(54,54,470,290),PALE,26);CITY,YEAR,NO=('六盘水',(480,814,1054,964),70),'2026','RUNCN 27'
+    TITLE=('贵州',(54,54,470,290),PALE,26);CITY,YEAR,NO=('六盘水',(480,814,1054,964),70),'2026','RUNCN 10'
     PANELS=[(GRN,INK),(INK,PALE),(FIR,PALE)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,c:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),c)
@@ -1783,7 +1802,11 @@ def R(x0,y0,x1,y1,col):a[y0*Q:y1*Q,x0*Q:x1*Q]=col
 words(TITLE[0],CN,*TITLE[1:])
 R(0,782,W,H,LINE)
 for (x0,x1),(bg,_) in zip(((17,392),(398,1136),(1142,1583)),PANELS):R(x0,787,x1,983,bg)
-words(YEAR,EN,(58,816,350,956),PANELS[0][1],22);words(CITY[0],CN,CITY[1],PANELS[1][1],CITY[2],3);words(NO,EN,(1172,816,1554,956),PANELS[2][1],16)
+words(YEAR,EN,(58,816,350,956),PANELS[0][1],22);words(CITY[0],CN,CITY[1],PANELS[1][1],CITY[2],3)
+if '|' in NO: # Travel posters say what the race was instead of a station number
+    u,v_=NO.split('|');split=1350 if len(u)<4 else 1416
+    words(u,CN if ord(u[0])>255 else EN,(1180,820,split-12,952),PANELS[2][1],3 if ord(u[0])>255 else 16);words(v_,CN if ord(v_[0])>255 else EN,(split+12,820,1546,952),PANELS[2][1],3 if ord(v_[0])>255 else 16)
+else:words(NO,EN,(1172,816,1554,956) if NO[-2]!=' ' else (1186,816,1540,956),PANELS[2][1],16)
 noise=lambda sx,sy=None:(lambda n:(n-n.mean())/n.std())(cv2.GaussianBlur(rnd.random((H*Q,W*Q)).astype('float32'),(0,0),sx,sigmaY=sy or sx))
 a0=a.copy()
 if state=='san-antonio': # dry adobe: blotches, grit and worn ink
@@ -1858,6 +1881,12 @@ elif state=='wuxi': # loose Jiangnan silk: fine threads both ways, soft uneven d
 elif state=='xiamen': # sea silk: long soft ripples
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]/Q
     a+=(3.4*np.sin(yy/5.2+2.2*np.sin(xx/90)+1.6*noise(30))+noise(1.2)*2.6+noise(50)*2.6)[...,None]
+elif state=='harbin18': # flour on a board: loose drifts of fine powder, thicker in places
+    f=np.zeros(a.shape[:2],'float32');d_=np.clip(noise(46)+.3,0,2.4)
+    for _ in range(9000):
+        x,y=int(rnd.integers(0,W*Q)),int(rnd.integers(0,H*Q))
+        if rnd.random()<d_[y,x]/2:cv2.circle(f,(x,y),int(rnd.uniform(.5,2.3)*Q),float(rnd.uniform(14,34)),-1,cv2.LINE_AA)
+    a+=(f+d_*5-6+noise(1)*1.6)[...,None]
 elif state=='harbin17': # cobbles of Central Street: a very soft grid of small rounded stones
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]/Q;rw=np.floor(yy/21);u=np.minimum(np.abs((xx+rw%2*17)%34-17),17);v=np.abs(yy%21-10.5)
     a+=((-5*(u>14.6)-5*(v>8.6))*(.5+.5*(noise(18)>0))+noise(1.3)*2.4+noise(44)*2.6)[...,None]

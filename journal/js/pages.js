@@ -45,11 +45,11 @@ function titlebar(name,sub=''){return `<div class="titlebar"><h1>${name}</h1>${s
 function tabs(list,sel){return `<div class="tabs">${list.map(([k,t])=>link(k,t,sel===k?'selected':'')).join('')}</div>`}
 // Long lists carry on by themselves: this empty mark sits under the cards and growList() in nav.js adds the next ones as it comes near.
 const listEnd=max=>page<max?'<div class="listend"></div>':''
-// The small number over a RunCN card follows the station in its title.
-const zhNumber=a=>{const n=a.series==='RunCN'&&a.zhTitle.match(/#第(\d+)站/);return n?'RunCN · 第'+n[1]+'站':esc(a.zhNumber)}
+// The small number over a RunCN card follows its title: 第3省, and 第14站 for Hong Kong.
+const zhNumber=a=>{const n=a.series==='RunCN'&&a.zhTitle.match(/#(第\d+[省站])/);return a.travel?'Travel':n?'RunCN · '+n[1]:esc(a.zhNumber)}
 function archiveCard(i){
  const a=A[i]
- return link('story/'+i,heroimg(picMode==='medals'?(cn?a.zhCover:ROOT+a.medal):posterOf(a.cn)||i,place(i),picMode==='medals'?'medal':posterOf(a.cn)?'poster':'')+`<div class="meta"><span>${cn?zhNumber(a):a.series+' / '+place(i)}</span>${viewLabel(i)}</div><h3>${cn?cardTitle(i):headline(i)}</h3>${cn?'<p class="zh-deck">'+esc(a.desc)+'</p>':''}`,'tile')
+ return link('story/'+i,heroimg(picMode==='medals'?(cn?a.zhCover:ROOT+a.medal):posterOf(a.cn)||i,place(i),picMode==='medals'?'medal':posterOf(a.cn)?'poster':'')+`<div class="meta"><span>${cn?zhNumber(a):(a.travel?'Travel':a.series)+' / '+place(i)}</span>${viewLabel(i)}</div><h3>${cn?cardTitle(i):headline(i)}</h3>${cn?'<p class="zh-deck">'+esc(a.desc)+'</p>':''}`,'tile')
 }
 // Combined stories that now have one Chinese article per race: the lists show those articles, the combined page stays at its address.
 const splitsOf=i=>(data.splits||[]).filter(s=>s.parent===i)
@@ -60,15 +60,21 @@ function splitCard(s,small=false){
  if(small)return link(to,title,'textlink')
  return link(to,heroimg(picMode==='medals'?s.cover:posterOf(ROOT+s.path)||s.photo,s.city,picMode==='medals'?'medal':posterOf(ROOT+s.path)?'poster':'')+`<div class="meta"><span>${esc(s.number)}</span></div><h3>${title}</h3><p class="zh-deck">${esc(s.desc)}</p>`,'tile')
 }
-const storyCardsFor=i=>cn&&splitsOf(i).length?[...(keepsCard(i)?[archiveCard(i)]:[]),...splitsOf(i).slice().reverse().map(s=>splitCard(s))]:[archiveCard(i)]
+// RunCN holds finished full marathons and Lhasa; the races marked "travel" (halves, a night run, a tower) are listed on the travel page instead.
+const homeOf=(i,doc)=>(doc!=null&&(data.splits||[]).find(s=>s.doc===+doc)||A[i]).travel?'life':A[i].series.toLowerCase()
+function listed(section){
+ const fits=(i,doc)=>section==='stories'||homeOf(i,doc)===section
+ return order.flatMap(i=>[
+  ...((!cn||!splitsOf(i).length||keepsCard(i))&&fits(i)?[()=>archiveCard(i)]:[]),
+  ...(cn?(data.splits||[]).filter(s=>(s.after??s.parent)===i&&fits(s.parent,s.doc)).reverse().map(s=>()=>splitCard(s)):[])])
+}
 const coverTabs=()=>`<div class="covertabs" role="group" aria-label="${tr('Cover pictures','封面样式')}">${[['photos',tr('Photos','实拍照片')],['medals',tr('Medal covers','勋章封面')],...(cn?[['posters','海报封面']]:[])].map(([k,t])=>`<button data-action="artwork" data-covers="${k}" aria-pressed="${k===(cn||picMode!=='posters'?picMode:'photos')}">${t}</button>`).join('')}</div>`
 function archive(){
  const additions=freshStories.filter(s=>route==='stories'||s.series.toLowerCase()===route)
- const cards=order.filter(i=>route==='stories'||A[i].series.toLowerCase()===route).flatMap(storyCardsFor)
- const extra=k=>cn?[...new Set((data.splits||[]).map(s=>s.parent))].filter(i=>k==='stories'||A[i].series.toLowerCase()===k).reduce((n,i)=>n+splitsOf(i).length-(keepsCard(i)?0:1),0):0
+ const cards=listed(route)
  return `<div class="wrap inside">${titlebar(dirs()[route],coverTabs())}
- ${tabs(['stories','run50','runcn','runworld'].map((k,i)=>[k,dirs()[k]+' '+([74,46,24,4][i]+extra(k)+freshStories.filter(s=>i===0||s.series.toLowerCase()===k).length)]),route)}
- ${sectionMeter()}<div class="row3 archive">${additions.map(s=>newsCard(s)).join('')}${cards.slice(0,page).join('')}</div>${listEnd(cards.length)}</div>`
+ ${tabs(['stories','run50','runcn','runworld'].map((k,i)=>[k,dirs()[k]+' '+(listed(k).length+freshStories.filter(s=>i===0||s.series.toLowerCase()===k).length)]),route)}
+ ${sectionMeter()}<div class="row3 archive">${additions.map(s=>newsCard(s)).join('')}${cards.slice(0,page).map(card=>card()).join('')}</div>${listEnd(cards.length)}</div>`
 }
 function biliDirectory(){
  const vertical=route==='vertical'
@@ -103,6 +109,7 @@ function life(){
  return `<div class="wrap inside">${titlebar(dirs().life)}
  <div class="split"><div>${tile(69,'69-157',headline(69),cn?esc(A[69].desc):'I was due to fly out on Monday. The Harbin Marathon was on Sunday. That gave me one more night at home.')}</div>
  <div>${tile(11,11)}${textStory(42)}${textStory(63)}${textStory(73)}${ext(ROOT+'/run50/mainly-marathons-new-england-2026-guide.html',label('Guide','攻略')+tr('Six days in New England','新英格兰六日跑旅行程')+ico('external',14),'textlink')}</div></div>
+ <section class="below"><div class="bar"><h2>${tr('Races along the way','路上的比赛')}</h2></div><div class="row3">${listed('life').map(card=>card()).join('')}</div></section>
  ${films?`<section class="below">${bar(tr('Travel films','旅行视频'),'watch/life')}<div class="row3">${films}</div></section>`:''}
  ${clips?`<section class="below">${bar(tr('Everyday life','生活片段'),'vertical/life')}<div class="row5">${clips}</div></section>`:''}</div>`
 }

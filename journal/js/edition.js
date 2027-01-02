@@ -25,7 +25,7 @@ function issue(day=editionDay()){
   if(companions[i]!=null)related.unshift(companions[i])
   return {lead:i,r:take(related,1,0)[0]}
  })
- const [c1,c2]=take([67,68,63,64,57,59,52,66,62,50,61,53,65,47,46,54,56,55,49,51,60,48,58],2)
+ const [c1,c2]=take([67,68,63,64,57,59,52,66,62,50,61,53,65,47,46,54,56,55,49,51,60,48,58].filter(i=>!A[i].travel),2)
  const [u1,u2]=take([11,6,44,43,13,10,4,3,29,26,36,22,5,16,21,19,42,41,8,7,12,34,28,35,32,30,2,0,14,37,20,9,18,17,1,39,23,15,24,25,27,31,33,38,40],2)
  const travel=take([63,57,70,4,52,64,72,60,3,11,68,6,59,62,67],1)[0]
  const roll=(a,count)=>Array.from({length:count},(_,j)=>cycle(a,day*count+j))
@@ -35,7 +35,7 @@ function issue(day=editionDay()){
  const shorts=roll([117,118,121,124,130,...allIds(V).filter(i=>V[i].vertical&&![117,118,121,124,130].includes(i))],5)
  const world=[72,70,71]
  const worldStories=world.map((_,n)=>cycle(world,day+n)).filter(i=>!picked.has(i))
- const series=[roll(order.filter(i=>i<46&&!picked.has(i)),3),roll(order.filter(i=>i>45&&i<69&&!picked.has(i)&&!(cn&&splitsOf(i).length&&!keepsCard(i))),3),worldStories]
+ const series=[roll(order.filter(i=>i<46&&!picked.has(i)),3),roll(order.filter(i=>i>45&&i<69&&!A[i].travel&&!picked.has(i)&&!(cn&&splitsOf(i).length&&!keepsCard(i))),3),worldStories]
  return {slides,c1,c2,u1,u2,travel,voices,vids,shorts,series}
 }
 // Captions describe the photograph, which may have been taken outside the host city.

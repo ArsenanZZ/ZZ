@@ -11,15 +11,15 @@ import build_delaware_plain as b
 b.SERIES='RunCN'
 b.PAGE='run50/wechat/ordos-marathon-2017-editorial.html'
 b.PHOTOS='run50/wechat-new/media/ordos/full-20270203/' # /assets photos are recompressed on publish
-b.VERSION='20270203-plain3'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/ordos-plain-20270203/'
 b.TEXT='tools/data/ordos-plain.txt'
 b.SIZES='tools/data/ordos-plain-sizes.json'
 b.PREFIX='ORD-';b.EDITION='ordos-plain';b.DOC='zh238';b.SPLIT_PHOTO='0842'
 b.H1=20
-b.TITLE='RunCN #第5站｜内蒙古：鄂尔多斯马拉松｜从天亮跑到天黑'
+b.TITLE='RunCN #第2省｜内蒙古：鄂尔多斯马拉松｜从天亮跑到天黑'
 b.DESCRIPTION='2017年8月，我从北京坐硬座去鄂尔多斯。下午五点起跑，跑过日落，跑到满城亮灯，二十八公里岔气撞墙，最后靠一块西瓜跑到终点。第二天还去响沙湾骑了骆驼。'
-b.COVER='https://zhennanzhang.com/assets/ordos-plain-20270203/cover.jpg'
+b.COVER='https://zhennanzhang.com/assets/ordos-plain-20270203/cover.jpg?v=20270220-province'
 b.OFFICIAL={'1540','0010'}
 b.SIQI=set()
 b.STRANGER={'0912'}

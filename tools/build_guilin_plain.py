@@ -12,15 +12,15 @@ NAME='run50/wechat/guilin-marathon-'
 b.SERIES='RunCN'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'modern-rail.html',NAME+'modern-rail-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/guilin/full-20270126/' # /assets photos are recompressed on publish
-b.VERSION='20270126-plain'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/guilin-plain-20270126/' # runner wears the red Arsenal shirt under a fast-climbing sun and passes the water spray
 b.TEXT='tools/data/guilin-plain.txt'
 b.SIZES='tools/data/guilin-plain-sizes.json'
 b.PREFIX='GL-';b.EDITION='guilin-plain';b.DOC='zh63'
 b.H1=20
-b.TITLE='RunCN #第25站｜广西：桂林马拉松｜甲天下的山水太晒了'
+b.TITLE='RunCN #第13省｜广西：桂林马拉松｜甲天下的山水太晒了'
 b.DESCRIPTION='修了一个月的牙，临走前来桂林跑个马，爸妈和大娘都来加油。前一天摸黑爬山看日出，比赛那天晒得跑跑走走，最后和一位穿梅西球衣的山东老哥一起冲了线。'
-b.COVER='https://zhennanzhang.com/assets/cover-medal-guilin.jpg?v=20260628-runcn-distinct-v1'
+b.COVER='https://zhennanzhang.com/assets/cover-medal-guilin.jpg?v=20270220-province'
 b.OFFICIAL={'051','052','054','055','056','057','058','059','060','063','064','065','067','074','075','076','079','080','081','116','117'}
 b.SIQI=set()
 b.STRANGER=set()

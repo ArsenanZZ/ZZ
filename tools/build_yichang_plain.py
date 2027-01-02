@@ -8,18 +8,18 @@ import json,re
 from PIL import Image
 import build_delaware_plain as b
 
-b.SERIES='RunCN'
+b.SERIES='Travel'
 b.PAGE='run50/wechat/yichang-marathon-editorial.html'
 b.PHOTOS='run50/wechat-new/media/yichang/full-20270106/' # /assets photos are recompressed on publish
-b.VERSION='20270106-plain1'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/yichang-plain-20270129/'
 b.TEXT='tools/data/yichang-plain.txt'
 b.SIZES='tools/data/yichang-plain-sizes.json'
 b.PREFIX='YIC-';b.EDITION='yichang-plain';b.DOC='zh233';b.SPLIT_PHOTO='297'
 b.H1=20
-b.TITLE='RunCN #第8站｜湖北：宜昌半马｜导师老家桥真多'
+b.TITLE='Travel｜湖北：宜昌半马｜导师老家桥真多'
 b.DESCRIPTION='去研究生导师的老家，陪朋友跑人生第一个半马。长江上的大桥一座接一座，第二天坐船去了清江画廊。'
-b.COVER='https://zhennanzhang.com/assets/yichang-plain-20270129/cover.jpg'
+b.COVER='https://zhennanzhang.com/assets/yichang-plain-20270129/cover.jpg?v=20270220-province'
 b.OFFICIAL={'600','601','602'}
 b.SIQI=set()
 b.STRANGER=set()

@@ -25,6 +25,7 @@ MAPS={
  'wuxi':(11,('江苏','无锡'),'dots','#c2407e','#1f4fb8','#f4d84a','right','M1526 722 C1470 736 1400 733 ${x+34} ${y+1}'),
  'xiamen':(10,('福建','厦门'),'wave','#1c5f9e','#3a9fd0','#f29a2c','right','M1529 712 C1568 930 1420 892 ${x+36} ${y-16}'),
  'harbin17':(6,('黑龙江','哈尔滨'),'dash','#d8262c','#f2b52e','#ffffff','right','M1562 448 C1571 282 1445 224 ${x+36} ${y-2}'),
+ 'harbin18':(6,('黑龙江','哈尔滨'),'dash','#1c6fb0','#d8262c','#ffffff','right','M1562 448 C1571 282 1445 224 ${x+36} ${y-2}'),
  'hefei17':(3,('安徽','合肥'),'zigzag','#c8282e','#5cc01e','#1f4fb4','right','M1525 606 C1440 586 1330 600 1280 660 S1220 744 ${x+34} ${y+2}'),
  'ordos17':(5,('内蒙古','鄂尔多斯'),'bounce','#b8323c','#3a424e','#ffc83a','right','M1525 600 C1450 480 1330 444 1190 438 S1070 462 ${x+32} ${y-8}'),
  'guangan':(7,('四川','广安'),'road','#b3262f','#f2b91e','#ffffff','left','M239 965 C420 1080 640 1010 ${x-26} ${y+20}'),
@@ -37,6 +38,8 @@ MAPS={
  'lhasa':(29,('西藏','拉萨'),'road','#1f4fae','#d8a21c','#ffffff','left','M239 951 C322 975 390 926 ${x-6} ${y+34}'),
  'chuxiong':(28,('云南','楚雄'),'road','#1d7a4f','#d8282c','#ffffff','left','M239 965 C390 1043 547 1004 ${x-30} ${y+2}'),
 }
+RAN=(4,5,6,7,9,10,11,12,14,15,17,18,20,23,24,25,26,27,28,29,30,31) # old station ids that stay in RunCN
+FULL={'harbin18':(4,5,6,7,9,10,11,12,14)} # finished full marathons only, in the order he ran them (user 2027-01-02: RunCN keeps full marathons and Lhasa)
 STATIONS=json.loads(git('tools/data/runcn-map-timeline.json'))['stations']
 # Albers conic projection (25N, 47N, 105E), the one on Chinese wall maps. The site's own map plots raw longitude and latitude, which makes the country look wide and flat (user 2027-01-01)
 SCALE,X0,Y0=17.3,374,353 # map units per degree, where 105E 36N lands
@@ -55,7 +58,7 @@ PROJ='''const SC=@SC,rad=Math.PI/180,pn=@PN,pc=@PC,rho=f=>Math.sqrt(pc-2*pn*Math
 NUDGE={'heilongjiang':(9,0),'henan':(-12,-3),'jiangsu':(3,7),'taiwan':(-12,-4),'渤海':(-15,-52),'黄海':(-131,-36),'东海':(-90,16)} # label: shift in map units
 K=934/1722 # the medal, arrow and caption are drawn in Run50 map units (1722 wide)
 def html(key):
-    n,cap,style,ink,rib,edge,side,path=MAPS[key];done=[s for s in STATIONS if s['station']<=n];here=next(s for s in STATIONS if s['station']==n)
+    n,cap,style,ink,rib,edge,side,path=MAPS[key];done=[s for s in STATIONS if s['station'] in (FULL.get(key) or [x for x in RAN if x<=n])];here=next(s for s in STATIONS if s['station']==n)
     photo=ROOT/f'tools/data/runcn-medals/{key}-medal.png';im=Image.open(photo);k=min(250/im.width,235/im.height);href='data:image/png;base64,'+base64.b64encode(photo.read_bytes()).decode()
     m.LOOK[key]=(style,cap,m.INK,rib,edge);art=f'<path id="route" d="{path}" fill="none"/>'+f'<g transform="translate({-1490 if side=="left" else 0} {222 if side=="left" else -82})">'+m.badge(key,href,im.width*k,im.height*k)+'</g>'
     arrow=m.ARROW.replace('@NEW',"['trail','dots','diamond','rail','strings','wind','rope','wave','zigzag','bounce','dashdot','kernel','stripe','plank','lane','chute']").replace('@STYLE',style).replace('@INK',ink)

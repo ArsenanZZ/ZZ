@@ -106,7 +106,10 @@ def build():
    add('p','margin:-34px 0 44px;padding:0 24px;text-align:left;'+SMALL,caption) # photographers are named under each photo and at the end
   elif line.startswith('@map '):
    size,n=dims(ART[1:]+'poster-map.jpg')
-   figure(ART+'poster-map.jpg',line[5:],line[5:]+' · 海报与制图 / Arsenan × AI',size,n,False)
+   cap,_,who=line[5:].partition('|') # Travel: a photo instead of the map, with its own credit
+   figure(ART+'poster-map.jpg',cap,cap+' · '+(who or '海报与制图 / Arsenan × AI'),size,n,False)
+  elif line.startswith('@@'): # a photo of another article: @@/path.webp|caption and credit
+   src,cap=line[2:].split('|');size,n=dims(src[1:]);figure(src,cap.split(' · ')[0],cap,size,n)
   elif line[0]=='@':
    key,caption=line[1:].split(' ',1);w,h,n=sizes[key]
    credit=CREDITS[key] if key in CREDITS else '官方摄影' if key in OFFICIAL else '摄影 / Siqi' if key in SIQI else '摄影 / 现场跑友' if key in STRANGER else '摄影 / Arsenan'
@@ -117,7 +120,7 @@ def build():
    add('p','margin:88px 24px 0;line-height:0;',image(f'{SHARED}chapter-{chapters}.png',str(chapters),size),n)
    add('h2',f'margin:18px 0 36px;padding:0 24px;font-size:20px;line-height:1.4;font-weight:600;color:{HEAD[0]};',line[2:])
   elif line[0]=='%':add('p','margin:44px 0 48px;padding:0 24px;text-align:left;'+SMALL,line[1:])
-  else:add('p',f'margin:0 0 28px;padding:0 24px;font-size:16px;line-height:2;color:{INK[0]};',re.sub(MARK,mark,line))
+  else:add('p',f'margin:0 0 28px;padding:0 24px;font-size:16px;line-height:2;color:{INK[0]};',re.sub(r'\{\{([^|]+)\|(.+?)\}\}',r'<a href="\1" style="color:inherit;text-underline-offset:5px;">\2</a>',re.sub(MARK,mark,line)))
  assert '[[' not in ''.join(blocks)
  options=''.join(f'<option value="{i}">{name}{f"（{parts[:i+1].count(name)}/{parts.count(name)}）" if parts.count(name)>1 else ""}</option>' for i,name in enumerate(parts))
  dark=''.join(f'html[data-theme="dark"] #a [style*="color:{light}"]{{color:{night}!important}}' for light,night in [INK,HEAD,MUTED,*TONES.values()])

@@ -11,15 +11,15 @@ import build_delaware_plain as b
 b.SERIES='RunCN'
 b.PAGE='run50/wechat/harbin-marathon-2017-editorial.html'
 b.PHOTOS='run50/wechat-new/media/harbin2017/full-20270205/' # /assets photos are recompressed on publish
-b.VERSION='20270205-plain1'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/harbin2017-plain-20270205/'
 b.TEXT='tools/data/harbin17-plain.txt'
 b.SIZES='tools/data/harbin17-plain-sizes.json'
 b.PREFIX='H17-';b.EDITION='harbin17-plain';b.DOC='zh240';b.SPLIT_PHOTO='0252'
 b.H1=20
-b.TITLE='RunCN #第6站｜黑龙江：哈尔滨马拉松｜回家吃了四十二公里'
+b.TITLE='RunCN #第3省｜黑龙江：哈尔滨马拉松｜回家吃了四十二公里'
 b.DESCRIPTION='2017年8月26日，鄂尔多斯跑完才七天，我回家乡跑哈马。红肠、马迭尔、格瓦斯，一路吃过去，爸妈在终点加油。净成绩4小时19分57秒，第一次从头跑到尾。'
-b.COVER='https://zhennanzhang.com/assets/harbin2017-plain-20270205/cover.jpg'
+b.COVER='https://zhennanzhang.com/assets/harbin2017-plain-20270205/cover.jpg?v=20270220-province'
 b.OFFICIAL=set()
 b.SIQI=set()
 b.STRANGER={'0370','0393','0395','0396','0397','0398','0399','0400','0403','0338'}

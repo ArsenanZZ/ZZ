@@ -5,7 +5,7 @@
 (function(){
  const q=new URLSearchParams(location.search)
  if(window.self!==window.top||q.has('embed')||q.has('original'))return
- const targets={'run50-series':'run50/','runcn-series':'runcn/','runworld-series':'runworld/',score:'maps/',featured:'stories/','run50-us-card':'maps/us/','runcn-map':'maps/china/'}
+ const targets={'run50-series':'run50/','runcn-series':'runcn/','travel-series':'life/','runworld-series':'runworld/',score:'maps/',featured:'stories/','run50-us-card':'maps/us/','runcn-map':'maps/china/'}
  const key=location.hash.slice(1)
  const to=Object.hasOwn(targets,key)?targets[key]:''
  location.replace('/zh/'+to+location.search+(to?'':location.hash))
@@ -1883,348 +1883,372 @@
             <div class="eyebrow">RunCN · 中国站点</div>
             <h2>中国马拉松系列</h2>
           </div>
-          <p>31 篇 · 按站点与年份整理</p>
+          <p>23 篇 · 全马和拉萨半马</p>
         </div>
 
         <div class="stories" aria-label="RunCN 中国马拉松微信公众号故事">
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/yuanan-marathon-editorial.html?v=20270131-plain3">
-            <img src="/assets/yuanan-plain-20270131/cover.jpg?v=20270131-plain3" data-photo="/run50/wechat-new/media/yuanan/full-20270106/YUA-150.webp" alt="RunCN #第1站｜湖北：远安半马｜传奇从油菜花里开始封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/changzhi-marathon-2017-editorial.html?v=20270220-province">
+            <img src="/assets/changzhi-plain-20270202/cover.jpg?v=20270220-province" data-photo="/run50/wechat-new/media/changzhi/full-20270106/CZH-335.webp" alt="RunCN #第1省｜山西：长治马拉松｜首个全马，越跑越黑封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 第1站</span>
+              <span class="story-number">RunCN · 第1省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第1站｜湖北：远安半马｜传奇从油菜花里开始</h3>
-              <div class="meta">RunCN · 中国跑马故事</div>
-              <p class="desc">从东北到武汉读研究生，194斤，出门跑了三个月，报了人生第一个半马。三月的远安全是油菜花，跑完手都拍红了。</p>
-              <div class="open">Open Chinese Story →</div>
-            </div>
-          </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/wuhan-half-marathon-2017-editorial.html?v=20270201-plain2">
-            <img src="/assets/wuhan2017-plain-20270201/cover.jpg?v=20270201-plain2" data-photo="/run50/wechat-new/media/wuhan2017/full-20270106/WUH-163.webp" alt="RunCN #第2站｜湖北：武汉半马｜大雨里跑过长江大桥封面">
-            <div class="story-body">
-              <span class="story-number">RunCN · 第2站</span>
-              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第2站｜湖北：武汉半马｜大雨里跑过长江大桥</h3>
-              <div class="meta">RunCN · 中国跑马故事</div>
-              <p class="desc">2017年的汉马，满城都是黄衣服。从江汉路起跑，到长江大桥上下起了大雨，江城的人打着伞，一路喊着加油。</p>
-              <div class="open">Open Chinese Story →</div>
-            </div>
-          </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/hefei-marathon-2017-editorial.html?v=20270204-plain1">
-            <img src="/assets/hefei-plain-20270204/cover.jpg?v=20270204-plain1" data-photo="/run50/wechat-new/media/hefei/full-20270204/HEF-0174.webp" alt="RunCN #第3站｜安徽：合肥半程马拉松｜母亲节，也是我生日封面">
-            <div class="story-body">
-              <span class="story-number">RunCN · 第3站</span>
-              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第3站｜安徽：合肥半程马拉松｜母亲节，也是我生日</h3>
-              <div class="meta">RunCN · 中国跑马故事</div>
-              <p class="desc">2017年5月14日，母亲节，也是我的生日。我从武汉坐动车去合肥跑大圩半马，赛前逛了中科大，还吃了一大盆小龙虾。净成绩1小时31分43秒，到今天还是我的半马PB。</p>
-              <div class="open">Open Chinese Story →</div>
-            </div>
-          </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/changzhi-marathon-2017-editorial.html?v=20270202-plain2">
-            <img src="/assets/changzhi-plain-20270202/cover.jpg?v=20270202-plain2" data-photo="/run50/wechat-new/media/changzhi/full-20270106/CZH-335.webp" alt="RunCN #第4站｜山西：长治马拉松｜首个全马，越跑越黑封面">
-            <div class="story-body">
-              <span class="story-number">RunCN · 第4站</span>
-              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第4站｜山西：长治马拉松｜首个全马，越跑越黑</h3>
+              <h3>RunCN #第1省｜山西：长治马拉松｜首个全马，越跑越黑</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">2017年7月，我以为山西凉快，就把第一个全马放在了长治。逛了上党门和城隍庙，二十一公里以后大太阳、大上坡，撞了墙，走走跑跑到了终点。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/ordos-marathon-2017-editorial.html?v=20270203-plain2">
-            <img src="/assets/ordos-plain-20270203/cover.jpg?v=20270203-plain2" data-photo="/run50/wechat-new/media/ordos/full-20270203/ORD-0842.webp" alt="RunCN #第5站｜内蒙古：鄂尔多斯马拉松｜从天亮跑到天黑封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/ordos-marathon-2017-editorial.html?v=20270220-province">
+            <img src="/assets/ordos-plain-20270203/cover.jpg?v=20270220-province" data-photo="/run50/wechat-new/media/ordos/full-20270203/ORD-1470.webp" alt="RunCN #第2省｜内蒙古：鄂尔多斯马拉松｜从天亮跑到天黑封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 第5站</span>
+              <span class="story-number">RunCN · 第2省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第5站｜内蒙古：鄂尔多斯马拉松｜从天亮跑到天黑</h3>
+              <h3>RunCN #第2省｜内蒙古：鄂尔多斯马拉松｜从天亮跑到天黑</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">2017年8月，我从北京坐硬座去鄂尔多斯。下午五点起跑，跑过日落，跑到满城亮灯，二十八公里岔气撞墙，最后靠一块西瓜跑到终点。第二天还去响沙湾骑了骆驼。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/harbin-marathon-2017-editorial.html?v=20270205-plain1">
-            <img src="/assets/harbin2017-plain-20270205/cover.jpg?v=20270205-plain1" data-photo="/run50/wechat-new/media/harbin2017/full-20270205/H17-0252.webp" alt="RunCN #第6站｜黑龙江：哈尔滨马拉松｜回家吃了四十二公里封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/harbin-marathon-2017-editorial.html?v=20270220-province">
+            <img src="/assets/harbin2017-plain-20270205/cover.jpg?v=20270220-province" data-photo="/run50/wechat-new/media/harbin2017/full-20270205/H17-0252.webp" alt="RunCN #第3省｜黑龙江：哈尔滨马拉松｜回家吃了四十二公里封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 第6站</span>
+              <span class="story-number">RunCN · 第3省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第6站｜黑龙江：哈尔滨马拉松｜回家吃了四十二公里</h3>
+              <h3>RunCN #第3省｜黑龙江：哈尔滨马拉松｜回家吃了四十二公里</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">2017年8月26日，鄂尔多斯跑完才七天，我回家乡跑哈马。红肠、马迭尔、格瓦斯，一路吃过去，爸妈在终点加油。净成绩4小时19分57秒，第一次从头跑到尾。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/guangan-marathon-editorial.html?v=20270128-plain13">
-            <img src="/assets/guangan-plain-20270128/cover.jpg?v=20270128-plain13" data-photo="/run50/wechat-new/media/guangan/full-20270106/GAN-042.webp" alt="RunCN #第7站｜四川：广安马拉松｜小平老家发了只猫封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/guangan-marathon-editorial.html?v=20270220-province">
+            <img src="/assets/guangan-plain-20270128/cover.jpg?v=20270220-province" data-photo="/run50/wechat-new/media/guangan/full-20270106/GAN-042.webp" alt="RunCN #第4省｜四川：广安马拉松｜小平老家发了只猫封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 第7站</span>
+              <span class="story-number">RunCN · 第4省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第7站｜四川：广安马拉松｜小平老家发了只猫</h3>
+              <h3>RunCN #第4省｜四川：广安马拉松｜小平老家发了只猫</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">写论文写不下去，我一个人坐火车去了广安。下着小雨，起点就在邓小平故里门口，参赛包里有块猫形的牌子，跟着四小时的兔子跑了一个红色马拉松。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/yichang-marathon-editorial.html?v=20270129-plain13">
-            <img src="/assets/yichang-plain-20270129/cover.jpg?v=20270129-plain13" data-photo="/run50/wechat-new/media/yichang/full-20270106/YIC-297.webp" alt="RunCN #第8站｜湖北：宜昌半马｜导师老家桥真多封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/changsha-marathon-editorial.html?v=20270220-province">
+            <img src="/assets/changsha-plain-20270130/cover.jpg?v=20270220-province" data-photo="/run50/wechat-new/media/changsha/full-20270106/CSH-025.webp" alt="RunCN #第5省｜湖南：长沙马拉松｜橘子洲头断了腰包封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 第8站</span>
+              <span class="story-number">RunCN · 第5省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第8站｜湖北：宜昌半马｜导师老家桥真多</h3>
-              <div class="meta">RunCN · 中国跑马故事</div>
-              <p class="desc">去研究生导师的老家，陪朋友跑人生第一个半马。长江上的大桥一座接一座，第二天坐船去了清江画廊。</p>
-              <div class="open">Open Chinese Story →</div>
-            </div>
-          </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/changsha-marathon-editorial.html?v=20270130-plain13">
-            <img src="/assets/changsha-plain-20270130/cover.jpg?v=20270130-plain13" data-photo="/run50/wechat-new/media/changsha/full-20270106/CSH-025.webp" alt="RunCN #第9站｜湖南：长沙马拉松｜橘子洲头断了腰包封面">
-            <div class="story-body">
-              <span class="story-number">RunCN · 第9站</span>
-              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第9站｜湖南：长沙马拉松｜橘子洲头断了腰包</h3>
+              <h3>RunCN #第5省｜湖南：长沙马拉松｜橘子洲头断了腰包</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">第一次去长沙跑马拉松，赶上大风大雨。松哥骑着小电动来接我，橘子洲头断了腰包，手表上还是又破了四。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/xiamen-marathon-modern-rail.html?v=20270206-plain1">
-            <img src="/assets/cover-medal-xiamen-marathon.jpg?v=20260628-xiamen-fujian-v5" alt="RunCN #第10站｜福建：厦门马拉松｜环岛路大雨跑进340封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/xiamen-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-xiamen-marathon.jpg?v=20270220-province" alt="RunCN #第6省｜福建：厦门马拉松｜环岛路大雨跑进340封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 03</span>
+              <span class="story-number">RunCN · 第6省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第10站｜福建：厦门马拉松｜环岛路大雨跑进340</h3>
+              <h3>RunCN #第6省｜福建：厦门马拉松｜环岛路大雨跑进340</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">2018年的第一个马拉松。半夜骑车到曾厝垵，雨里逛厦大，右胳膊写武大，左胳膊写珞珈。大雨下了一路，手机也泡坏了，净成绩3小时39分33秒，PB快了一刻钟还多。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/wuhan-wuxi-marathon-notes-modern-rail.html?v=20270213-plain4">
-            <img src="/assets/cover-medal-wuhan-wuxi-marathon-notes.jpg?v=20260628-gpd-v1-lanzhou-wuxi" alt="RunCN #第11站｜江苏：无锡马拉松｜樱花树下慢慢跑封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/wuhan-wuxi-marathon-notes-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-wuhan-wuxi-marathon-notes.jpg?v=20270220-province" alt="RunCN #第7省｜江苏：无锡马拉松｜樱花树下慢慢跑封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 04</span>
+              <span class="story-number">RunCN · 第7省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第11站｜江苏：无锡马拉松｜樱花树下慢慢跑</h3>
+              <h3>RunCN #第7省｜江苏：无锡马拉松｜樱花树下慢慢跑</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">从武汉坐火车到无锡，陪学姐跑完全马。穿过鼋头渚的樱花和江南大学，八根香蕉，593张照片，五小时十分钟。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/wuhan-marathon-2018-modern-rail.html?v=20270208-plain1">
-            <img src="/assets/cover-medal-wuhan-marathon-2018.jpg?v=20260628-hubei-abstract" alt="RunCN #第12站｜湖北：武汉马拉松｜跑过宿舍门口封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/wuhan-marathon-2018-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-wuhan-marathon-2018.jpg?v=20270220-province" alt="RunCN #第8省｜湖北：武汉马拉松｜跑过宿舍门口封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 05</span>
+              <span class="story-number">RunCN · 第8省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第12站｜湖北：武汉马拉松｜跑过宿舍门口</h3>
+              <h3>RunCN #第8省｜湖北：武汉马拉松｜跑过宿舍门口</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">2018年武汉马拉松，第一次在武汉跑全马。过长江大桥，进东湖，室友和师弟等在宿舍门口。衣服背后印着八个字，别跑太快，咱得吃饱。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/xian-city-wall-marathon-modern-rail.html?v=20270214-plain">
-            <img src="/assets/cover-medal-xian-city-wall-marathon.jpg?v=20260628-xian-dalian-clean-a" alt="RunCN #第13站｜陕西：西安城墙马拉松｜一公里换一个朝代封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/lanzhou-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-lanzhou-marathon.jpg?v=20270220-province" alt="RunCN #第9省｜甘肃：兰州马拉松｜跑在黄河边，先吃牛肉面封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 06</span>
+              <span class="story-number">RunCN · 第9省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第13站｜陕西：西安城墙马拉松｜一公里换一个朝代</h3>
-              <div class="meta">RunCN · 中国跑马故事</div>
-              <p class="desc">先看兵马俑和大雁塔，再冒着雨在西安老城墙上跑半马，晚上去爬华山，最后看壶口的黄河。</p>
-              <div class="open">Open Chinese Story →</div>
-            </div>
-          </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/lanzhou-marathon-modern-rail.html?v=20270213-plain">
-            <img src="/assets/cover-medal-lanzhou-marathon.jpg?v=20260628-gpd-v1-lanzhou-wuxi" alt="RunCN #第14站｜甘肃：兰州马拉松｜跑在黄河边，先吃牛肉面封面">
-            <div class="story-body">
-              <span class="story-number">RunCN · 07</span>
-              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第14站｜甘肃：兰州马拉松｜跑在黄河边，先吃牛肉面</h3>
+              <h3>RunCN #第9省｜甘肃：兰州马拉松｜跑在黄河边，先吃牛肉面</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">从武汉坐十九个小时火车到兰州，吃牛肉面，走黄河铁桥，再沿着黄河跑一个全马。每座天桥都站满了人。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/guiyang-marathon-climb-modern-rail.html?v=20261022-maps">
-            <img src="/assets/cover-medal-guiyang-marathon-climb.jpg?v=20260628-guiyang-v9" alt="RunCN #第15站｜贵阳马拉松：夜郎漫行，此心光明封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/harbin-marathon-2018-editorial.html?v=20270220-province">
+            <img src="/assets/harbin2018-plain-20270218/cover.jpg?v=20270220-province" data-photo="/run50/wechat-new/media/harbin2018/full-20270218/H18-8024.webp" alt="RunCN #第3省｜黑龙江#2：哈尔滨马拉松｜三十八公里有饺子封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 08</span>
+              <span class="story-number">RunCN · 第3省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第15站｜贵阳马拉松：夜郎漫行，此心光明</h3>
+              <h3>RunCN #第3省｜黑龙江#2：哈尔滨马拉松｜三十八公里有饺子</h3>
+              <div class="meta">RunCN · 中国跑马故事</div>
+              <p class="desc">2018年8月26日，我坐绿皮车回哈尔滨考雅思，顺便跑了第二次哈马。红肠、菇娘儿、格瓦斯，一路吃到三十八公里，坐下来吃了一碗饺子，五个多小时跑到太阳岛。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/guiyang-marathon-climb-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-guiyang-marathon-climb.jpg?v=20270220-province" alt="RunCN #第10省｜贵州：贵阳马拉松｜夜郎漫行，此心光明封面">
+            <div class="story-body">
+              <span class="story-number">RunCN · 第10省</span>
+              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
+              <h3>RunCN #第10省｜贵州：贵阳马拉松｜夜郎漫行，此心光明</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">从青岩古镇、花溪夜郎谷到贵阳马拉松和梵净山，在“Climb”的爬升里，把身体和心都带去贵州修行。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/haikou-marathon-modern-rail.html?v=20261022-maps">
-            <img src="/assets/cover-medal-haikou-marathon.jpg?v=20260628-runcn-haikou-v2" alt="RunCN #第16站｜海口：诗和远方与星沉大海封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/wuhan-han-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-wuhan-han-marathon.jpg?v=20270220-province" alt="RunCN #第8省｜湖北#2：武汉马拉松｜独家记忆封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 09</span>
+              <span class="story-number">RunCN · 第8省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第16站｜海口：诗和远方与星沉大海</h3>
-              <div class="meta">RunCN · 中国跑马故事</div>
-              <p class="desc">错过三亚，又跑丢海口，但骑楼老街、海风、芳华小院和2019的开篇仍然值得留下。</p>
-              <div class="open">Open Chinese Story →</div>
-            </div>
-          </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/wuhan-han-marathon-modern-rail.html?v=20261022-maps">
-            <img src="/assets/cover-medal-wuhan-han-marathon.jpg?v=20260628-hubei-abstract" alt="RunCN #第17站｜武汉汉马：独家记忆封面">
-            <div class="story-body">
-              <span class="story-number">RunCN · 10</span>
-              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第17站｜武汉汉马：独家记忆</h3>
+              <h3>RunCN #第8省｜湖北#2：武汉马拉松｜独家记忆</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">即将离开武汉的人，也会有乡愁。汉马、武大和江城三年的断片，被拼成一篇独家记忆。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/dalian-trail-modern-rail.html?v=20261022-maps">
-            <img src="/assets/cover-medal-dalian-trail.jpg?v=20260628-xian-dalian-clean-a" alt="RunCN #第18站｜大连越野：越过山丘，在大连封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/dalian-trail-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-dalian-trail.jpg?v=20270220-province" alt="RunCN #第11省｜辽宁：大连越野50公里｜越过山丘封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 11</span>
+              <span class="story-number">RunCN · 第11省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第18站｜大连越野：越过山丘，在大连</h3>
+              <h3>RunCN #第11省｜辽宁：大连越野50公里｜越过山丘</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">第一场真正意义上的越野赛，去大连西海岸，越过山丘，也看见东北的自由与斑驳。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/wuhan-graduation-modern-rail.html?v=20261022-maps">
-            <img src="/assets/cover-medal-wuhan-graduation.jpg?v=20260628-beijing-abstract" alt="RunCN #第19站｜北京凤凰岭夜跑：毕业图话，迟到了两年封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/harbin-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-harbin-marathon.jpg?v=20270220-province" alt="RunCN #第3省｜黑龙江#3：哈尔滨马拉松｜那年，我在东北老家跑哈马封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 12</span>
+              <span class="story-number">RunCN · 第3省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第19站｜北京凤凰岭夜跑：毕业图话，迟到了两年</h3>
-              <div class="meta">RunCN · 中国跑马故事</div>
-              <p class="desc">迟到两年的毕业图话，把爸妈、武大、东湖、毕业典礼和那段武汉时光收进同一篇回忆。</p>
-              <div class="open">Open Chinese Story →</div>
-            </div>
-          </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/harbin-marathon-modern-rail.html?v=20261022-maps">
-            <img src="/assets/cover-medal-harbin-marathon.jpg?v=20260628-runcn-harbin-confident-v1" alt="RunCN #第20站｜哈尔滨马拉松：那年，我在东北老家跑哈马封面">
-            <div class="story-body">
-              <span class="story-number">RunCN · 13</span>
-              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第20站｜哈尔滨马拉松：那年，我在东北老家跑哈马</h3>
+              <h3>RunCN #第3省｜黑龙江#3：哈尔滨马拉松｜那年，我在东北老家跑哈马</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">因为 check 多跑了一次哈马。松花江、黑土地、老家和疫情前那些快活的流浪日子，都在这篇里。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/west-lake-half-marathon-modern-rail.html?v=20261022-maps">
-            <img src="/assets/cover-medal-west-lake-half-marathon.jpg?v=20260628-runcn-distinct-v1" alt="RunCN #第21站｜西湖半马：我去西湖跑半马，偶遇跑者施一公封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/ningbo-dongqian-lake-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-ningbo-dongqian-lake-marathon.jpg?v=20270220-province" alt="RunCN #第12省｜浙江：宁波东钱湖马拉松｜东钱湖边的聚会封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 14</span>
+              <span class="story-number">RunCN · 第12省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第21站｜西湖半马：我去西湖跑半马，偶遇跑者施一公</h3>
-              <div class="meta">RunCN · 中国跑马故事</div>
-              <p class="desc">从上海到杭州，去西湖边甩肉，跑一场半马，也偶遇了跑者施一公。</p>
-              <div class="open">Open Chinese Story →</div>
-            </div>
-          </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/shanghai-vertical-marathon-modern-rail.html?v=20261022-maps">
-            <img src="/assets/cover-medal-shanghai-vertical-marathon.jpg?v=20260628-runcn-shanghai-ratio-v2" alt="RunCN #第22站｜上海中心垂直马拉松封面">
-            <div class="story-body">
-              <span class="story-number">RunCN · 15</span>
-              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第22站｜上海中心垂直马拉松</h3>
-              <div class="meta">RunCN · 中国跑马故事</div>
-              <p class="desc">在签证等待的特殊时期，爬上119层、3398级台阶，在632米高处俯瞰浦江两岸。</p>
-              <div class="open">Open Chinese Story →</div>
-            </div>
-          </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/ningbo-dongqian-lake-marathon-modern-rail.html?v=20261022-maps">
-            <img src="/assets/cover-medal-ningbo-dongqian-lake-marathon.jpg?v=20260628-runcn-distinct-v1" alt="RunCN #第23站｜宁波东钱湖马拉松：宁波，东钱湖边的聚会封面">
-            <div class="story-body">
-              <span class="story-number">RunCN · 16</span>
-              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第23站｜宁波东钱湖马拉松：宁波，东钱湖边的聚会</h3>
+              <h3>RunCN #第12省｜浙江：宁波东钱湖马拉松｜东钱湖边的聚会</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">2019 年岁末，在浙江最大的天然湖泊东钱湖边，骑行、跑马、见老友，也走进奉化的历史深处。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/xiangyang-marathon-modern-rail.html?v=20270125-plain">
-            <img src="/assets/cover-medal-xiangyang.jpg?v=20260628-hubei-abstract" alt="RunCN #第24站｜湖北：襄阳马拉松｜每公里都站着大侠封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/xiangyang-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-xiangyang.jpg?v=20270220-province" alt="RunCN #第8省｜湖北#3：襄阳马拉松｜每公里都站着大侠封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 17</span>
+              <span class="story-number">RunCN · 第8省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第24站｜湖北：襄阳马拉松｜每公里都站着大侠</h3>
+              <h3>RunCN #第8省｜湖北#3：襄阳马拉松｜每公里都站着大侠</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">隔了五年零九个月回国，老毛病又犯了，周末跑了个马。冒雨骑东湖，逛襄阳古城，第二天穿着黄球衣，两次跑过汉江，追上四小时的兔子。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/guilin-marathon-modern-rail.html?v=20270126-plain">
-            <img src="/assets/cover-medal-guilin.jpg?v=20260628-runcn-distinct-v1" alt="RunCN #第25站｜广西：桂林马拉松｜甲天下的山水太晒了封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/guilin-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-guilin.jpg?v=20270220-province" alt="RunCN #第13省｜广西：桂林马拉松｜甲天下的山水太晒了封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 18</span>
+              <span class="story-number">RunCN · 第13省</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第25站｜广西：桂林马拉松｜甲天下的山水太晒了</h3>
+              <h3>RunCN #第13省｜广西：桂林马拉松｜甲天下的山水太晒了</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">修了一个月的牙，临走前来桂林跑个马，爸妈和大娘都来加油。前一天摸黑爬山看日出，比赛那天晒得跑跑走走，最后和一位穿梅西球衣的山东老哥一起冲了线。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/hong-kong-marathon-modern-rail.html?v=20270127-plain">
-            <img src="/assets/cover-medal-hk.jpg?v=20260628-runcn-hk-ratio-v2" alt="RunCN #第26站｜香港：嘉里街道马拉松｜一个早上钻六次隧道封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/hong-kong-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-hk.jpg?v=20270220-province" alt="RunCN #第14站｜香港：嘉里街道马拉松｜一个早上钻六次隧道封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 19</span>
+              <span class="story-number">RunCN · 第14站</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第26站｜香港：嘉里街道马拉松｜一个早上钻六次隧道</h3>
+              <h3>RunCN #第14站｜香港：嘉里街道马拉松｜一个早上钻六次隧道</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">香港本地的跑马大神都没听过这场比赛。早上五点起跑，在高架和隧道里钻进钻出六次，中间有个像美食市集一样的补给站，跑完回胶囊旅馆眯一会，直接去机场飞回美国。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="/run50/wechat/liupanshui-marathon-editorial.html?v=20270108-plain">
-            <img src="/assets/runcn-liupanshui-cover-20261009.jpg" alt="RunCN第27站：贵州六盘水，2026火把与乌蒙山封面" loading="lazy">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/liupanshui-marathon-editorial.html?v=20270220-province">
+            <img src="/assets/runcn-liupanshui-cover-20261009.jpg?v=20270220-province" alt="RunCN #第10省｜贵州#2：六盘水马拉松｜凉都把我晒黑了封面" loading="lazy">
             <div class="story-body">
-              <span class="story-number">RunCN · 20</span>
+              <span class="story-number">RunCN · 第10省</span>
               <div class="eyebrow">RUNCN DISPATCH · GUIZHOU</div>
-              <h3>RunCN #第27站｜贵州：六盘水马拉松｜凉都把我晒黑了</h3>
+              <h3>RunCN #第10省｜贵州#2：六盘水马拉松｜凉都把我晒黑了</h3>
               <div class="meta">贵州六盘水 · 2026.07.19</div>
               <p class="desc">2018年没中签，2026年补上。回国不到一周，去贵州六盘水跑马拉松，前一天还钻了趟乌蒙山。都说这里十九度，前半程，是。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="/run50/wechat/chuxiong-marathon-editorial.html?v=20270109-plain">
-            <img src="/assets/runcn-chuxiong-cover-20261011.jpg?v=20261024-art-scale" alt="云南楚雄，福塔与金色展翅鸟，2026 RunCN第28站" loading="lazy">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/chuxiong-marathon-editorial.html?v=20270220-province">
+            <img src="/assets/runcn-chuxiong-cover-20261011.jpg?v=20270220-province" alt="RunCN #第15省｜云南：楚雄马拉松｜穿成毛毛虫跑火城封面" loading="lazy">
             <div class="story-body">
-              <span class="story-number">RunCN · 21</span>
+              <span class="story-number">RunCN · 第15省</span>
               <div class="eyebrow">RUNCN DISPATCH · YUNNAN</div>
-              <h3>RunCN #第28站｜云南：楚雄马拉松｜穿成毛毛虫跑火城</h3>
+              <h3>RunCN #第15省｜云南：楚雄马拉松｜穿成毛毛虫跑火城</h3>
               <div class="meta">云南楚雄 · 2026.08.02</div>
               <p class="desc">凉都跑完，来了火城。拖着箱子去起点，像搬家；一道绿一道白，像条毛毛虫。没赶上火把节，从羊汤锅一条街跑过去两回，跑完还得赶下午两点的高铁。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="/run50/wechat/lhasa-half-marathon-editorial.html?v=20270110-plain2">
-            <img src="/assets/runcn-lhasa-cover-20261011.jpg" alt="西藏拉萨，布达拉宫、抽象雪山与藏戏面具，2026 RunCN第29站" loading="lazy">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/lhasa-half-marathon-editorial.html?v=20270220-province">
+            <img src="/assets/runcn-lhasa-cover-20261011.jpg?v=20270220-province" alt="RunCN #第16省｜西藏：拉萨半程马拉松｜跑向那个大大的房子封面" loading="lazy">
             <div class="story-body">
-              <span class="story-number">RunCN · 22</span>
+              <span class="story-number">RunCN · 第16省</span>
               <div class="eyebrow">RUNCN DISPATCH · TIBET</div>
-              <h3>RunCN #第29站｜西藏：拉萨半程马拉松｜跑向那个大大的房子</h3>
+              <h3>RunCN #第16省｜西藏：拉萨半程马拉松｜跑向那个大大的房子</h3>
               <div class="meta">西藏拉萨 · 2026.08.23</div>
               <p class="desc">坐火车进藏，下车先擦玻璃。爬布达拉宫，一晚上去了三个派出所找相机。第二天的半马，没跑进关门时间，来之前我还嫌它是个半马。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="/run50/wechat/qinghai-xining-marathon-editorial.html?v=20270111-plain2">
-            <img src="/assets/runcn-qinghai-cover-20261011.jpg?v=20261024-art-scale" width="1600" height="1000" style="aspect-ratio:16/10;object-fit:cover" alt="青海西宁，湖蓝盐白、茶卡小火车与经幡，2026 RunCN第30站" loading="lazy">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/qinghai-xining-marathon-editorial.html?v=20270220-province">
+            <img src="/assets/runcn-qinghai-cover-20261011.jpg?v=20270220-province" width="1600" height="1000" style="aspect-ratio:16/10;object-fit:cover" alt="RunCN #第17省｜青海：西宁高原马拉松｜踩着盐湖水跑全马封面" loading="lazy">
             <div class="story-body">
-              <span class="story-number">RunCN · 23</span>
+              <span class="story-number">RunCN · 第17省</span>
               <div class="eyebrow">RUNCN DISPATCH · QINGHAI</div>
-              <h3>RunCN #第30站｜青海：西宁高原马拉松｜踩着盐湖水跑全马</h3>
+              <h3>RunCN #第17省｜青海：西宁高原马拉松｜踩着盐湖水跑全马</h3>
               <div class="meta">青海西宁 · 2026.09.06</div>
               <p class="desc">就带了一双鞋。前一天在日月山湿了一次，在茶卡盐湖又湿了一次，第二天穿着它，在西宁的小雨里跑完一场全马。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="/run50/wechat/harbin-marathon-2026-editorial.html?v=20270112-plain">
-            <img src="/assets/runcn-harbin-2026/cover.jpg?v=20261024-tall-rail" alt="黑龙江哈尔滨，紫色雨中双桥、大剧院和防洪纪念塔，2026 RunCN31" loading="lazy">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/harbin-marathon-2026-editorial.html?v=20270220-province">
+            <img src="/assets/runcn-harbin-2026/cover.jpg?v=20270220-province" alt="RunCN #第3省｜黑龙江#4：哈尔滨马拉松｜一口红肠一口格瓦斯封面" loading="lazy">
             <div class="story-body">
-              <span class="story-number">RunCN · 24</span>
+              <span class="story-number">RunCN · 第3省</span>
               <div class="eyebrow">RUNCN DISPATCH · HARBIN</div>
-              <h3>RunCN #第31站｜黑龙江：哈尔滨马拉松｜一口红肠一口格瓦斯</h3>
+              <h3>RunCN #第3省｜黑龙江#4：哈尔滨马拉松｜一口红肠一口格瓦斯</h3>
               <div class="meta">黑龙江哈尔滨 · 2026.09.13</div>
               <p class="desc">九月打车去冰雪大世界，领一张号码布。第二天嚼着红肠，端着格瓦斯，从江南跑到太阳岛，爸妈在栏杆那头等我。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section class="story-section run-cn-zone" id="travel-series">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Travel · 半马与路上</div>
+            <h2>Travel</h2>
+          </div>
+          <p>9 篇 · 半马、夜跑和爬楼</p>
+        </div>
+
+        <div class="stories" aria-label="Travel 半马与路上的故事">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/yuanan-marathon-editorial.html?v=20270220-province">
+            <img src="/assets/yuanan-plain-20270131/cover.jpg?v=20270220-province" data-photo="/run50/wechat-new/media/yuanan/full-20270106/YUA-150.webp" alt="Travel｜湖北：远安半马｜传奇从油菜花里开始封面">
+            <div class="story-body">
+              <span class="story-number">Travel</span>
+              <div class="eyebrow">RUN50 DISPATCH · TRAVEL</div>
+              <h3>Travel｜湖北：远安半马｜传奇从油菜花里开始</h3>
+              <div class="meta">Travel · 半马与路上</div>
+              <p class="desc">从东北到武汉读研究生，194斤，出门跑了三个月，报了人生第一个半马。三月的远安全是油菜花，跑完手都拍红了。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/wuhan-half-marathon-2017-editorial.html?v=20270220-province">
+            <img src="/assets/wuhan2017-plain-20270201/cover.jpg?v=20270220-province" data-photo="/run50/wechat-new/media/wuhan2017/full-20270106/WUH-163.webp" alt="Travel｜湖北：武汉半马｜大雨里跑过长江大桥封面">
+            <div class="story-body">
+              <span class="story-number">Travel</span>
+              <div class="eyebrow">RUN50 DISPATCH · TRAVEL</div>
+              <h3>Travel｜湖北：武汉半马｜大雨里跑过长江大桥</h3>
+              <div class="meta">Travel · 半马与路上</div>
+              <p class="desc">2017年的汉马，满城都是黄衣服。从江汉路起跑，到长江大桥上下起了大雨，江城的人打着伞，一路喊着加油。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/hefei-marathon-2017-editorial.html?v=20270220-province">
+            <img src="/assets/hefei-plain-20270204/cover.jpg?v=20270220-province" data-photo="/run50/wechat-new/media/hefei/full-20270204/HEF-0174.webp" alt="Travel｜安徽：合肥半程马拉松｜母亲节，也是我生日封面">
+            <div class="story-body">
+              <span class="story-number">Travel</span>
+              <div class="eyebrow">RUN50 DISPATCH · TRAVEL</div>
+              <h3>Travel｜安徽：合肥半程马拉松｜母亲节，也是我生日</h3>
+              <div class="meta">Travel · 半马与路上</div>
+              <p class="desc">2017年5月14日，母亲节，也是我的生日。我从武汉坐动车去合肥跑大圩半马，赛前逛了中科大，还吃了一大盆小龙虾。净成绩1小时31分43秒，到今天还是我的半马PB。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/yichang-marathon-editorial.html?v=20270220-province">
+            <img src="/assets/yichang-plain-20270129/cover.jpg?v=20270220-province" data-photo="/run50/wechat-new/media/yichang/full-20270106/YIC-297.webp" alt="Travel｜湖北：宜昌半马｜导师老家桥真多封面">
+            <div class="story-body">
+              <span class="story-number">Travel</span>
+              <div class="eyebrow">RUN50 DISPATCH · TRAVEL</div>
+              <h3>Travel｜湖北：宜昌半马｜导师老家桥真多</h3>
+              <div class="meta">Travel · 半马与路上</div>
+              <p class="desc">去研究生导师的老家，陪朋友跑人生第一个半马。长江上的大桥一座接一座，第二天坐船去了清江画廊。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/xian-city-wall-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-xian-city-wall-marathon.jpg?v=20270220-province" alt="Travel｜陕西：西安城墙马拉松｜一公里换一个朝代封面">
+            <div class="story-body">
+              <span class="story-number">Travel</span>
+              <div class="eyebrow">RUN50 DISPATCH · TRAVEL</div>
+              <h3>Travel｜陕西：西安城墙马拉松｜一公里换一个朝代</h3>
+              <div class="meta">Travel · 半马与路上</div>
+              <p class="desc">先看兵马俑和大雁塔，再冒着雨在西安老城墙上跑半马，晚上去爬华山，最后看壶口的黄河。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/haikou-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-haikou-marathon.jpg?v=20270220-province" alt="Travel｜海南：海口马拉松｜诗和远方与星沉大海封面">
+            <div class="story-body">
+              <span class="story-number">Travel</span>
+              <div class="eyebrow">RUN50 DISPATCH · TRAVEL</div>
+              <h3>Travel｜海南：海口马拉松｜诗和远方与星沉大海</h3>
+              <div class="meta">Travel · 半马与路上</div>
+              <p class="desc">错过三亚，又跑丢海口，但骑楼老街、海风、芳华小院和2019的开篇仍然值得留下。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/wuhan-graduation-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-wuhan-graduation.jpg?v=20270220-province" alt="Travel｜北京：凤凰岭夜跑｜毕业图话，迟到了两年封面">
+            <div class="story-body">
+              <span class="story-number">Travel</span>
+              <div class="eyebrow">RUN50 DISPATCH · TRAVEL</div>
+              <h3>Travel｜北京：凤凰岭夜跑｜毕业图话，迟到了两年</h3>
+              <div class="meta">Travel · 半马与路上</div>
+              <p class="desc">迟到两年的毕业图话，把爸妈、武大、东湖、毕业典礼和那段武汉时光收进同一篇回忆。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/west-lake-half-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-west-lake-half-marathon.jpg?v=20270220-province" alt="Travel｜浙江：西湖半马｜偶遇跑者施一公封面">
+            <div class="story-body">
+              <span class="story-number">Travel</span>
+              <div class="eyebrow">RUN50 DISPATCH · TRAVEL</div>
+              <h3>Travel｜浙江：西湖半马｜偶遇跑者施一公</h3>
+              <div class="meta">Travel · 半马与路上</div>
+              <p class="desc">从上海到杭州，去西湖边甩肉，跑一场半马，也偶遇了跑者施一公。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/shanghai-vertical-marathon-modern-rail.html?v=20270220-province">
+            <img src="/assets/cover-medal-shanghai-vertical-marathon.jpg?v=20270220-province" alt="Travel｜上海：上海中心垂直马拉松｜3398级台阶封面">
+            <div class="story-body">
+              <span class="story-number">Travel</span>
+              <div class="eyebrow">RUN50 DISPATCH · TRAVEL</div>
+              <h3>Travel｜上海：上海中心垂直马拉松｜3398级台阶</h3>
+              <div class="meta">Travel · 半马与路上</div>
+              <p class="desc">在签证等待的特殊时期，爬上119层、3398级台阶，在632米高处俯瞰浦江两岸。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
@@ -2434,14 +2458,14 @@
         cn_yunnan: ['云南', '#ed7553'],
         cn_heilongjiang: ['黑龙江', '#f06a4f'], cn_hubei: ['湖北', '#5fc36f'],
         cn_sichuan: ['四川', '#f4a83a'], cn_innermongolia: ['内蒙古', '#39abc0'],
-        cn_anhui: ['安徽', '#f4a83a'],
+
         cn_shanxi: ['山西', '#add64f'], cn_hunan: ['湖南', '#a678dc'],
         cn_fujian: ['福建', '#39abc0'], cn_gansu: ['甘肃', '#f06a4f'],
         cn_jiangsu: ['江苏', '#add64f'], cn_guizhou: ['贵州', '#5fc36f'],
-        cn_shaanxi: ['陕西', '#f4a83a'], cn_zhejiang: ['浙江', '#a678dc'],
-        cn_hainan: ['海南', '#39abc0'], cn_liaoning: ['辽宁', '#f06a4f'],
-        cn_shanghai: ['上海', '#5fc36f'], cn_guangxi: ['广西', '#f4a83a'],
-        cn_hongkong: ['香港', '#a678dc'], cn_beijing: ['北京', '#e89838']
+ cn_zhejiang: ['浙江', '#a678dc'],
+ cn_liaoning: ['辽宁', '#f06a4f'],
+ cn_guangxi: ['广西', '#f4a83a'],
+        cn_hongkong: ['香港', '#a678dc']
       };
 
       const CHINA_NAMES_EN = {
@@ -2449,12 +2473,12 @@
         cn_tibet: 'Tibet',
         cn_yunnan: 'Yunnan',
         cn_heilongjiang: 'Heilongjiang', cn_hubei: 'Hubei', cn_sichuan: 'Sichuan',
-        cn_anhui: 'Anhui',
+
         cn_innermongolia: 'Inner Mongolia', cn_shanxi: 'Shanxi', cn_hunan: 'Hunan',
         cn_fujian: 'Fujian', cn_gansu: 'Gansu', cn_jiangsu: 'Jiangsu', cn_guizhou: 'Guizhou',
-        cn_shaanxi: 'Shaanxi', cn_zhejiang: 'Zhejiang', cn_hainan: 'Hainan',
-        cn_liaoning: 'Liaoning', cn_shanghai: 'Shanghai', cn_guangxi: 'Guangxi',
-        cn_hongkong: 'Hong Kong', cn_beijing: 'Beijing'
+ cn_zhejiang: 'Zhejiang',
+        cn_liaoning: 'Liaoning', cn_guangxi: 'Guangxi',
+        cn_hongkong: 'Hong Kong'
       };
 
       const CHINA_CITY_NAMES_EN_BY_SLUG = {
@@ -2494,6 +2518,7 @@
         return mapLanguage() === 'en';
       }
       function storyHref(slug) {
+        if (slug === 'harbin-marathon-2018') return isEnglishMap() ? storyHref('harbin-marathon') : new URL('/run50/wechat/harbin-marathon-2018-editorial.html?v=20270220-province', location.href).href;
         if (slug === 'harbin-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/harbin-marathon-2017-editorial.html?v=20270205-plain1', location.href).href;
         if (slug === 'hefei-half-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/hefei-marathon-2017-editorial.html?v=20270204-plain1', location.href).href;
         if (slug === 'ordos-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/ordos-marathon-2017-editorial.html?v=20270203-plain2', location.href).href;
@@ -2586,33 +2611,33 @@
         cn_hubei: storyHref('wuhan-marathon-2018'),
         cn_sichuan: storyHref('guangan-marathon'),
         cn_innermongolia: storyHref('ordos-marathon-2017'),
-        cn_anhui: storyHref('hefei-half-marathon-2017'),
+
         cn_shanxi: storyHref('changzhi-marathon-2017'),
         cn_hunan: storyHref('changsha-marathon'),
         cn_fujian: storyHref('xiamen-marathon'),
         cn_gansu: storyHref('lanzhou-marathon'),
         cn_jiangsu: storyHref('wuhan-wuxi-marathon-notes'),
         cn_guizhou: storyHref('guiyang-marathon-climb'),
-        cn_shaanxi: storyHref('xian-city-wall-marathon'),
-        cn_zhejiang: storyHref('west-lake-half-marathon'),
-        cn_hainan: storyHref('haikou-marathon'),
+
+        cn_zhejiang: storyHref('ningbo-dongqian-lake-marathon'),
+
         cn_liaoning: storyHref('dalian-trail'),
-        cn_shanghai: storyHref('shanghai-vertical-marathon'),
+
         cn_guangxi: storyHref('guilin-marathon'),
-        cn_hongkong: storyHref('hong-kong-marathon'),
-        cn_beijing: storyHref('wuhan-graduation')
+        cn_hongkong: storyHref('hong-kong-marathon')
+
       };
 
       const CHINA_PROVINCE_STORY_GROUPS = {
         cn_guizhou: ['guiyang-marathon-climb', 'liupanshui-marathon'],
         cn_hubei: [
           'wuhan-marathon-2018',
-          'yichang-marathon',
-          'yuanan-marathon',
+
+
           'xiangyang-marathon',
           'wuhan-han-marathon'
         ],
-        cn_zhejiang: ['west-lake-half-marathon', 'ningbo-dongqian-lake-marathon']
+        cn_zhejiang: [ 'ningbo-dongqian-lake-marathon']
       };
       Object.keys(CHINA_PROVINCE_STORY_GROUPS).forEach(province => {
         CHINA_PROVINCE_STORY_GROUPS[province] = CHINA_PROVINCE_STORY_GROUPS[province].map(storyHref);
@@ -2624,11 +2649,8 @@
         ['楚雄', 'cn_yunnan', 25.0329, 101.5458, storyHref('chuxiong-marathon')],
         ['哈尔滨', 'cn_heilongjiang', 45.8038, 126.5350, storyHref('harbin-marathon-2026')],
         ['鄂尔多斯', 'cn_innermongolia', 39.6086, 109.7813, storyHref('ordos-marathon-2017')],
-        ['合肥', 'cn_anhui', 31.8206, 117.2272, storyHref('hefei-half-marathon-2017')],
         ['长治', 'cn_shanxi', 36.1954, 113.1163, storyHref('changzhi-marathon-2017')],
         ['武汉', 'cn_hubei', 30.5928, 114.3055, storyHref('wuhan-marathon-2018')],
-        ['远安', 'cn_hubei', 31.0600, 111.6400, storyHref('yuanan-marathon')],
-        ['宜昌', 'cn_hubei', 30.6919, 111.2865, storyHref('yichang-marathon')],
         ['襄阳', 'cn_hubei', 32.0090, 112.1224, storyHref('xiangyang-marathon')],
         ['广安', 'cn_sichuan', 30.4564, 106.6332, storyHref('guangan-marathon')],
         ['长沙', 'cn_hunan', 28.2282, 112.9388, storyHref('changsha-marathon')],
@@ -2637,15 +2659,10 @@
         ['无锡', 'cn_jiangsu', 31.4912, 120.3119, storyHref('wuhan-wuxi-marathon-notes')],
         ['贵阳', 'cn_guizhou', 26.6470, 106.6302, storyHref('guiyang-marathon-climb')],
         ['六盘水', 'cn_guizhou', 26.5900, 104.8300, storyHref('liupanshui-marathon')],
-        ['西安', 'cn_shaanxi', 34.3416, 108.9398, storyHref('xian-city-wall-marathon')],
-        ['杭州', 'cn_zhejiang', 30.2741, 120.1551, storyHref('west-lake-half-marathon')],
         ['宁波', 'cn_zhejiang', 29.8683, 121.5440, storyHref('ningbo-dongqian-lake-marathon')],
-        ['海口', 'cn_hainan', 20.0440, 110.1999, storyHref('haikou-marathon')],
         ['大连', 'cn_liaoning', 38.9140, 121.6147, storyHref('dalian-trail')],
-        ['上海', 'cn_shanghai', 31.2304, 121.4737, storyHref('shanghai-vertical-marathon')],
         ['桂林', 'cn_guangxi', 25.2345, 110.1799, storyHref('guilin-marathon')],
-        ['香港', 'cn_hongkong', 22.3193, 114.1694, storyHref('hong-kong-marathon')],
-        ['北京', 'cn_beijing', 40.0799, 116.2100, storyHref('wuhan-graduation')]
+        ['香港', 'cn_hongkong', 22.3193, 114.1694, storyHref('hong-kong-marathon')]
       ];
 
       const CHINA_LABEL_OFFSETS = {

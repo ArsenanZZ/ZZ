@@ -8,18 +8,18 @@ import json,re
 from PIL import Image
 import build_delaware_plain as b
 
-b.SERIES='RunCN'
+b.SERIES='Travel'
 b.PAGE='run50/wechat/yuanan-marathon-editorial.html'
 b.PHOTOS='run50/wechat-new/media/yuanan/full-20270106/' # /assets photos are recompressed on publish
-b.VERSION='20270106-plain1'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/yuanan-plain-20270131/'
 b.TEXT='tools/data/yuanan-plain.txt'
 b.SIZES='tools/data/yuanan-plain-sizes.json'
 b.PREFIX='YUA-';b.EDITION='yuanan-plain';b.DOC='zh235';b.SPLIT_PHOTO='150'
 b.H1=20
-b.TITLE='RunCN #第1站｜湖北：远安半马｜传奇从油菜花里开始'
+b.TITLE='Travel｜湖北：远安半马｜传奇从油菜花里开始'
 b.DESCRIPTION='从东北到武汉读研究生，194斤，出门跑了三个月，报了人生第一个半马。三月的远安全是油菜花，跑完手都拍红了。'
-b.COVER='https://zhennanzhang.com/assets/yuanan-plain-20270131/cover.jpg'
+b.COVER='https://zhennanzhang.com/assets/yuanan-plain-20270131/cover.jpg?v=20270220-province'
 b.OFFICIAL={'371'}
 b.SIQI=set()
 b.STRANGER={'359','403'}

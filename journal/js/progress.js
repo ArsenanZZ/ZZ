@@ -1,10 +1,10 @@
 const raceMetrics=()=>{
  const us=new Set(G.dots.filter(x=>x.area===0).map(d=>d.key)).size
- const china=new Set(G.dots.filter(x=>x.area===1).map(d=>d.key)).size
+ const china=new Set(G.dots.filter(x=>x.area===1&&!x.half).map(d=>d.key)).size
  const world=new Set(G.dots.map(d=>d.area===2?d.key:d.area)).size
  return {
  us:{title:'Run50',done:us,goal:50,label:tr('U.S. states','美国 50 州'),line:tr('Marathons across the United States','美国 50 州马拉松')},
- cn:{title:'RunCN',done:china,goal:34,label:tr('Province-level regions','中国省级地区'),line:tr('31 stops across China','中国跑旅 · 31 站')},
+ cn:{title:'RunCN',done:china,goal:34,label:tr('Province-level regions','中国省级地区'),line:tr('23 races across China','中国跑马 · 23 场')},
  world:{title:'RunWorld',done:world,goal:195,label:tr('Countries and race cities','国家与跑步城市'),line:tr(G.dots.length+' race cities around the world','全球 '+G.dots.length+' 座跑步城市')}
  }
 }

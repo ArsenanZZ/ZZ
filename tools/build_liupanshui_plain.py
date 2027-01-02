@@ -12,15 +12,15 @@ NAME='run50/wechat/liupanshui-marathon-'
 b.SERIES='RunCN'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'editorial.html',NAME+'editorial-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/liupanshui/full-20270108/' # /assets photos are recompressed on publish
-b.VERSION='20270108-plain'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/liupanshui-plain-20270108/' # runner wears the navy pinstripe Spain shirt
 b.TEXT='tools/data/liupanshui-plain.txt'
 b.SIZES='tools/data/liupanshui-plain-sizes.json'
 b.PREFIX='LPS-';b.EDITION='liupanshui-plain';b.DOC='zh65'
 b.H1=20
-b.TITLE='RunCN #第27站｜贵州：六盘水马拉松｜凉都把我晒黑了'
+b.TITLE='RunCN #第10省｜贵州#2：六盘水马拉松｜凉都把我晒黑了'
 b.DESCRIPTION='2018年没中签，2026年补上。回国不到一周，去贵州六盘水跑马拉松，前一天还钻了趟乌蒙山。都说这里十九度，前半程，是。'
-b.COVER='https://zhennanzhang.com/assets/runcn-liupanshui-cover-20261009.jpg'
+b.COVER='https://zhennanzhang.com/assets/runcn-liupanshui-cover-20261009.jpg?v=20270220-province'
 b.OFFICIAL={'048','049','050','051','052','053','055','057','059','065','070','071','072','073'}
 b.SIQI=set()
 b.STRANGER=set()

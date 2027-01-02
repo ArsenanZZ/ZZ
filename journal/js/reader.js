@@ -3,7 +3,7 @@ function story(i){
  const area=['us','cn','world'][['run50','runcn','runworld'].indexOf(to)]
  const dot=G.dots.findIndex(d=>d.ids.includes(i)&&(d.area!==0||d.n===a.n))
  return `<article class="reader journal">
- <div class="crumb">${link(to,ico('back')+a.series)}<span>${esc(place(i))}${place(i)===pair(a.region)||i===46||i===47?'':' · '+esc(pair(a.region))}</span></div>
+ <div class="crumb">${link(homeOf(i),ico('back')+dirs()[homeOf(i)])}<span>${esc(place(i))}${place(i)===pair(a.region)||i===46||i===47?'':' · '+esc(pair(a.region))}</span></div>
  <h1>${esc(headline(i))}</h1>
  <div class="by"><span>By Zhennan Zhang · ${a.words} words</span>${statsLink(i)}</div>
  ${heroimg(i,place(i),'readimg','',true)}${i===18?'<figcaption>Venetian Causeway, Miami · Official race photo</figcaption>':''}

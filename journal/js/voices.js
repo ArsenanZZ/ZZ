@@ -344,14 +344,14 @@ function syncVoiceAtlas(frame,legacy){
     block.scrollIntoView({block:'start',behavior:'instant'})
    }
  }
- const shortcuts={us:[['v0',40],['v2',39],[45,38]],cn:[[69,31],[68,30],[67,29]]}
+ const shortcuts={us:[['v0',40],['v2',39],[45,38]],cn:[[69,3],[68,17],[67,16]]}
  for(const [area,places] of Object.entries(shortcuts)){
    const row=board.querySelector('[data-places="'+area+'"]')
    for(const [id,n] of places){
      const city=G.dots.find(d=>d.ids.includes(id))?.city[Number(zh)]
      if(!city)continue
      const item=doc.createElement('a')
-     const film=typeof id==='string',seq=zh?'第'+n+(area==='us'?'州':'站'):'#'+n
+     const film=typeof id==='string',seq=zh?'第'+n+(area==='us'?'州':'省'):'#'+n
      if(film&&zh){
        const video=biliMatch(Number(id.slice(1)))
        item.href=video?biliUrl(video):biliSpace

@@ -5,7 +5,7 @@ function statsGraphic(area, showCities = area === 'world') {
   const {dots,paths} = G
   const world = ix === 2
   const box = ['-70 -18 1140 670','-60 -18 925 610','-42 -22 1164 535'][ix]
-  const points = world ? dots : dots.filter(d=>d.area===ix)
+  const points = world ? dots : dots.filter(d=>d.area===ix&&!d.half)
   const countries = d=>d.area===0?'usa':d.area===1?(d.key==='cn_hongkong'?'hkg':'chn'):d.key
   const visited = new Set(points.map(d=>world?countries(d):d.key))
   const layers = [[],[]]

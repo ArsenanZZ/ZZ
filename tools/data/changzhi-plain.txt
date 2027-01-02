@@ -5,7 +5,7 @@
 @lead 从长治县出发，<br>先往北，再往南，<br>二十一公里以后，没有遮挡。
 @lead 我的[[r_|第一个全马]]，<br>也是晒得最黑的一个。
 @hero 长治的奖牌，和越跑越黑的我
-@map 长治 · RunCN 第4站
+@map 长治 · RunCN 第1省
 # 去山西凉快凉快
 合肥跑完，两个月没跑马。到了七月，武汉跟[[r|蒸笼]]一样。各地都放暑假了，不过研究生嘛……
 @038 走之前，武汉的傍晚
@@ -121,4 +121,12 @@
 @413 半年里跑的几场比赛
 第一次跑全马，我才真正知道它的厉害。半马咬咬牙就过去了，全马后面那一半，[[o|完全是另外一回事]]。
 不过全马的魅力，可能就在这儿吧，[[r_|累并快乐着]]。
-%撰文 / Arsenan<br>设计 / Arsenan × AI<br>图片 / Arsenan、现场跑友、长治县新闻中心
+[[k|跑长治之前，我跑过三个半马。]]
+三月，[[g|远安]]。第一次跑马拉松，路两边全是油菜花。{{/run50/wechat/yuanan-marathon-editorial.html|去看远安这篇}}
+@@/run50/wechat-new/media/yuanan/full-20270106/YUA-118.webp|远安，葡萄园那头的村子 · 摄影 / Arsenan
+@@/run50/wechat-new/media/yuanan/full-20270106/YUA-371.webp|远安的街上 · 官方摄影
+四月，[[b|武汉]]。一半的路都在下大雨，长江大桥是淋着雨跑过去的。{{/run50/wechat/wuhan-half-marathon-2017-editorial.html|去看武汉这篇}}
+@@/run50/wechat-new/media/wuhan2017/full-20270106/WUH-172-174.webp|长江大桥上 · 官方摄影
+五月，[[r|合肥]]。那天是母亲节，也是我生日，晚上还有小龙虾。{{/run50/wechat/hefei-marathon-2017-editorial.html|去看合肥这篇}}
+@@/run50/wechat-new/media/hefei/full-20270204/HEF-0174.webp|合肥，路边全是大树 · 摄影 / 风从草原走过
+%撰文 / Arsenan<br>设计 / Arsenan × AI<br>图片 / Arsenan、现场跑友、风从草原走过、长治县新闻中心、赛事官方

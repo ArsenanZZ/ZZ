@@ -12,15 +12,15 @@ NAME='run50/wechat/qinghai-xining-marathon-'
 b.SERIES='RunCN'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'editorial.html',NAME+'editorial-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/xining/full-20270111/' # /assets photos are recompressed on publish
-b.VERSION='20270111-plain2'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/xining-plain-20270111/' # runner wears the red University of Louisville shirt, cap then headband
 b.TEXT='tools/data/xining-plain.txt'
 b.SIZES='tools/data/xining-plain-sizes.json'
 b.PREFIX='XN-';b.EDITION='xining-plain';b.DOC='zh68'
 b.H1=20
-b.TITLE='RunCN #第30站｜青海：西宁高原马拉松｜踩着盐湖水跑全马'
+b.TITLE='RunCN #第17省｜青海：西宁高原马拉松｜踩着盐湖水跑全马'
 b.DESCRIPTION='就带了一双鞋。前一天在日月山湿了一次，在茶卡盐湖又湿了一次，第二天穿着它，在西宁的小雨里跑完一场全马。'
-b.COVER='https://zhennanzhang.com/assets/runcn-qinghai-cover-20261011.jpg?v=20261024-art-scale'
+b.COVER='https://zhennanzhang.com/assets/runcn-qinghai-cover-20261011.jpg?v=20270220-province'
 b.OFFICIAL={'093','097','098','106','109','111','114'}
 b.SIQI=set()
 b.STRANGER=set()

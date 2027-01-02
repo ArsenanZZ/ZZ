@@ -8,18 +8,18 @@ import json,re
 from PIL import Image
 import build_delaware_plain as b
 
-b.SERIES='RunCN'
+b.SERIES='Travel'
 b.PAGE='run50/wechat/wuhan-half-marathon-2017-editorial.html'
 b.PHOTOS='run50/wechat-new/media/wuhan2017/full-20270106/' # /assets photos are recompressed on publish
-b.VERSION='20270106-plain1'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/wuhan2017-plain-20270201/'
 b.TEXT='tools/data/wuhan2017-plain.txt'
 b.SIZES='tools/data/wuhan2017-plain-sizes.json'
 b.PREFIX='WUH-';b.EDITION='wuhan2017-plain';b.DOC='zh236';b.SPLIT_PHOTO='163'
 b.H1=20
-b.TITLE='RunCN #第2站｜湖北：武汉半马｜大雨里跑过长江大桥'
+b.TITLE='Travel｜湖北：武汉半马｜大雨里跑过长江大桥'
 b.DESCRIPTION='2017年的汉马，满城都是黄衣服。从江汉路起跑，到长江大桥上下起了大雨，江城的人打着伞，一路喊着加油。'
-b.COVER='https://zhennanzhang.com/assets/wuhan2017-plain-20270201/cover.jpg'
+b.COVER='https://zhennanzhang.com/assets/wuhan2017-plain-20270201/cover.jpg?v=20270220-province'
 b.OFFICIAL={'172-174','175','354','180-183','222-187','189-193','198'}
 b.SIQI=set()
 b.STRANGER={'253','252','265','251','275','213','207'}

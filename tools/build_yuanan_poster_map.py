@@ -1,11 +1,11 @@
-"""Yuan'an, Hubei (RunCN 1) poster-map: simple poster above the China map.
+"""Yuan'an, Hubei (Travel) poster-map: simple poster above a wide photo of the race, no map and no number (user 2027-01-02).
 
 Usage: build_yuanan_poster_map.py <poster.png from draw_simple_posters.py yuanan>
 Then:  match_map_frame.py yuanan=<poster-map.jpg>.
 """
 import sys
-from PIL import Image,ImageDraw
+from PIL import Image,ImageDraw,ImageOps
 import build_medal_maps as maps
-P=Image.open(sys.argv[1]).convert('RGB');M=Image.open(maps.ROOT/'assets/runcn-medal-maps-20261231/yuanan.jpg').convert('RGB');W,H=P.size;b=12;iw=W-2*b;ih=round(M.height*iw/M.width);M=M.resize((iw,ih),Image.LANCZOS)
+P=Image.open(sys.argv[1]).convert('RGB');M=Image.open(maps.ROOT/'run50/wechat-new/media/yuanan/full-20270106/YUA-110.webp').convert('RGB');W,H=P.size;M=ImageOps.fit(M,(1440,960),Image.LANCZOS) if M.width/M.height>1.5 else M;b=12;iw=W-2*b;ih=round(M.height*iw/M.width);M=M.resize((iw,ih),Image.LANCZOS)
 o=Image.new('RGB',(W,H+ih+b),(24,58,52));o.paste(P,(0,0));ImageDraw.Draw(o).rectangle((b-4,H-1,W-b+3,H+ih+3),fill=(196,158,98));o.paste(M,(b,H+3))
 o.save(maps.ROOT/'assets/yuanan-plain-20270131/poster-map.jpg',quality=95,subsampling=0);print(o.size)

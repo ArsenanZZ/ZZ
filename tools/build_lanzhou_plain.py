@@ -12,15 +12,15 @@ NAME='run50/wechat/lanzhou-marathon-'
 b.SERIES='RunCN'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'modern-rail.html',NAME+'modern-rail-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/lanzhou/full-20270213/' # /assets photos are recompressed on publish
-b.VERSION='20270213-plain'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/lanzhou-plain-20270213/' # runner goes from the white T-shirt at the river to the teal race vest, then turns his cap round, sun all day
 b.TEXT='tools/data/lanzhou-plain.txt'
 b.SIZES='tools/data/lanzhou-plain-sizes.json'
 b.PREFIX='LZ-';b.EDITION='lanzhou-plain';b.DOC='zh52'
 b.H1=20
-b.TITLE='RunCN #第14站｜甘肃：兰州马拉松｜跑在黄河边，先吃牛肉面'
+b.TITLE='RunCN #第9省｜甘肃：兰州马拉松｜跑在黄河边，先吃牛肉面'
 b.DESCRIPTION='从武汉坐十九个小时火车到兰州，吃牛肉面，走黄河铁桥，再沿着黄河跑一个全马。每座天桥都站满了人。'
-b.COVER='https://zhennanzhang.com/assets/cover-medal-lanzhou-marathon.jpg?v=20260628-gpd-v1-lanzhou-wuxi'
+b.COVER='https://zhennanzhang.com/assets/cover-medal-lanzhou-marathon.jpg?v=20270220-province'
 b.OFFICIAL={'2496','2498','2499','2500','2505','2409','2505-2409'}
 b.SIQI=set()
 b.STRANGER={'2399','2403','2426','2494','2692-2456'}

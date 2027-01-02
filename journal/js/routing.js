@@ -41,7 +41,7 @@ function routeHere(){
  let path=sitePath(location.pathname)
  let key=journalRoutes.get(path)||'en/home'
  if(old){
-  const aliases={'run50-series':'run50','runcn-series':'runcn','runworld-series':'runworld',more:'others',score:'map',featured:'stories','runcn-map':'map/cn','run50-us-card':'map/us'}
+  const aliases={'run50-series':'run50','runcn-series':'runcn','travel-series':'life','runworld-series':'runworld',more:'others',score:'map',featured:'stories','runcn-map':'map/cn','run50-us-card':'map/us'}
   const k=routeKey(Object.hasOwn(aliases,old)?aliases[old]:old,key.startsWith('zh/'))
   if(k){path=ZZPaths[k];key=journalRoutes.get(path);history.replaceState(null,'',path+location.search)}
  }else if(path!==location.pathname)history.replaceState(null,'',path+location.search)

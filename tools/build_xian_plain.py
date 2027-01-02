@@ -9,18 +9,18 @@ from PIL import Image
 import build_delaware_plain as b
 
 NAME='run50/wechat/xian-city-wall-marathon-'
-b.SERIES='RunCN'
+b.SERIES='Travel'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'modern-rail.html',NAME+'modern-rail-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/xian/full-20270214/' # /assets photos are recompressed on publish
-b.VERSION='20270214-plain'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/xian-plain-20270214/' # runner goes from the black T-shirt of the trip to the blue race shirt in the rain, then the denim jacket at Hukou
 b.TEXT='tools/data/xian-plain.txt'
 b.SIZES='tools/data/xian-plain-sizes.json'
 b.PREFIX='XA-';b.EDITION='xian-plain';b.DOC='zh51'
 b.H1=20
-b.TITLE='RunCN #第13站｜陕西：西安城墙马拉松｜一公里换一个朝代'
+b.TITLE='Travel｜陕西：西安城墙马拉松｜一公里换一个朝代'
 b.DESCRIPTION='先看兵马俑和大雁塔，再冒着雨在西安老城墙上跑半马，晚上去爬华山，最后看壶口的黄河。'
-b.COVER='https://zhennanzhang.com/assets/cover-medal-xian-city-wall-marathon.jpg?v=20260628-xian-dalian-clean-a'
+b.COVER='https://zhennanzhang.com/assets/cover-medal-xian-city-wall-marathon.jpg?v=20270220-province'
 b.OFFICIAL=set()
 b.SIQI=set()
 b.STRANGER=set()

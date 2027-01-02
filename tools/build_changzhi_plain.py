@@ -11,15 +11,15 @@ import build_delaware_plain as b
 b.SERIES='RunCN'
 b.PAGE='run50/wechat/changzhi-marathon-2017-editorial.html'
 b.PHOTOS='run50/wechat-new/media/changzhi/full-20270106/' # /assets photos are recompressed on publish
-b.VERSION='20270106-plain1'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/changzhi-plain-20270202/'
 b.TEXT='tools/data/changzhi-plain.txt'
 b.SIZES='tools/data/changzhi-plain-sizes.json'
 b.PREFIX='CZH-';b.EDITION='changzhi-plain';b.DOC='zh237';b.SPLIT_PHOTO='335'
 b.H1=20
-b.TITLE='RunCN #第4站｜山西：长治马拉松｜首个全马，越跑越黑'
+b.TITLE='RunCN #第1省｜山西：长治马拉松｜首个全马，越跑越黑'
 b.DESCRIPTION='2017年7月，我以为山西凉快，就把第一个全马放在了长治。逛了上党门和城隍庙，二十一公里以后大太阳、大上坡，撞了墙，走走跑跑到了终点。'
-b.COVER='https://zhennanzhang.com/assets/changzhi-plain-20270202/cover.jpg'
+b.COVER='https://zhennanzhang.com/assets/changzhi-plain-20270202/cover.jpg?v=20270220-province'
 b.OFFICIAL=set()
 b.SIQI=set()
 b.STRANGER={'351'}

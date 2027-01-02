@@ -353,6 +353,23 @@ def wuhan18(): # 2018: old silver ring with a truss arch between two bridgehead 
         q=''.join(C(x+r*.62*math.sin(j*2*math.pi/5),y-r*.62*math.cos(j*2*math.pi/5),r*.5,hi,10) for j in range(5))+C(x,y,r*.62,hi,0)
         return q+''.join(L(f'M{x} {y} L{x+r*.66*math.sin(j*2*math.pi/5+.63):.1f} {y-r*.66*math.cos(j*2*math.pi/5+.63):.1f}',6,dk)+C(x+r*.68*math.sin(j*2*math.pi/5+.63),y-r*.68*math.cos(j*2*math.pi/5+.63),6,dk,0) for j in range(5))+C(x,y,9,dk,0)
     return b+plum(430,912,62)+plum(560,866,52)+plum(656,788,42)
+@O('harbin18',900,1060)
+def harbin18(): # 2018: a gold crown with two open handles, a silver snowflake on top, a silver and gold swan among stars on red, a music staff round the foot; the ribbon is a red stage curtain
+    X=450;gd,hi,dk,rd,sv='#e9b53a','#ffdc74','#b07c14','#c81e26','#d3d8de'
+    b=P('M352 14 H548 V236 H352Z',rd,14)+''.join(L(f'M{x} 30 C{x-10} 90 {x+12} 150 {x-4} 220',7,'#8e1219') for x in(384,418,452,486,520))+P('M352 14 H548 V58 H352Z','#fff',12)+L('M372 48 V34 H398 V26 H420 V48 M440 48 C452 22 500 22 512 48',6,'#1f2f6b')
+    for q in(-1,1):
+        x=lambda v:X+q*v
+        b+=P(f'M{x(150)} 372 C{x(262)} 380 {x(384)} 470 {x(384)} 600 C{x(380)} 700 {x(330)} 770 {x(286)} 836 L{x(232)} 800 C{x(284)} 730 {x(318)} 670 {x(318)} 604 C{x(316)} 520 {x(252)} 462 {x(196)} 452Z',gd,15)
+    b+=P('M258 400 C330 346 570 346 642 400 C682 540 668 700 628 838 H272 C232 700 218 540 258 400Z',gd,17)+P('M298 436 C360 398 540 398 602 436 C630 560 620 700 586 800 H314 C280 700 270 560 298 436Z',rd,11)
+    b+=P('M182 820 C270 900 630 900 718 820 L690 966 C600 1040 300 1040 210 966Z',gd,16)
+    b+=''.join(f'<path d="M224 {y} C310 {y+60} 590 {y+60} 676 {y}" fill="none" stroke="{dk}" stroke-width="6"/>' for y in(884,904,924,944))
+    for x,y in((280,930),(352,950),(430,944),(508,958),(584,934),(640,908)):b+=f'<ellipse cx="{x}" cy="{y}" rx="13" ry="10" fill="{K}"/><path d="M{x+11} {y} V{y-52} L{x+28} {y-40}" fill="none" stroke="{K}" stroke-width="6"/>'
+    # the swan, wing up, neck stretched to the right
+    b+=P('M320 742 C316 690 330 640 372 606 C410 578 448 574 478 560 C494 548 498 526 516 516 C540 504 556 524 590 540 C564 548 542 546 532 562 C520 596 526 640 498 680 C470 724 400 752 320 742Z',sv,11)
+    b+=P('M334 690 C330 634 360 590 420 574 C440 594 436 634 416 660 C396 686 366 694 334 690Z',hi,8)+''.join(L(f'M{x} {y} C{x+10} {y-40} {x+30} {y-62} {x+56} {y-76}',5,dk) for x,y in((356,682),(380,680)))+L('M402 720 C444 700 470 660 474 616',8,gd)
+    b+=''.join(star(x,y,r,sv) if 0 else G(f'translate({x} {y})',P(f'M0 {-r} L{r*.24} {-r*.24} L{r} 0 L{r*.24} {r*.24} L0 {r} L{-r*.24} {r*.24} L{-r} 0 L{-r*.24} {-r*.24}Z','#f2f5f8',5)) for x,y,r in((380,478,26),(470,458,22),(560,478,20),(340,548,18),(560,640,22),(548,736,18)))
+    f=''.join(f'<g transform="rotate({i*60} {X} 268)"><path d="M{X} 268 V134 M{X} 196 L{X-36} 160 M{X} 196 L{X+36} 160" fill="none" stroke="{K}" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></g>' for i in range(6))
+    return b+f+f.replace(K,hi).replace('width="42"','width="27"')+f.replace(K,'#dfe6ee').replace('width="42"','width="13"')+C(X,268,20,'#fff',7)
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':

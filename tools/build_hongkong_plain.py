@@ -12,15 +12,15 @@ NAME='run50/wechat/hong-kong-marathon-'
 b.SERIES='RunCN'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'modern-rail.html',NAME+'modern-rail-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/hongkong/full-20270127/' # /assets photos are recompressed on publish
-b.VERSION='20270127-plain'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/hongkong-plain-20270127/' # runner runs from moonlight into the sun in the black and gold shirt
 b.TEXT='tools/data/hongkong-plain.txt'
 b.SIZES='tools/data/hongkong-plain-sizes.json'
 b.PREFIX='HK-';b.EDITION='hongkong-plain';b.DOC='zh64'
 b.H1=20
-b.TITLE='RunCN #第26站｜香港：嘉里街道马拉松｜一个早上钻六次隧道'
+b.TITLE='RunCN #第14站｜香港：嘉里街道马拉松｜一个早上钻六次隧道'
 b.DESCRIPTION='香港本地的跑马大神都没听过这场比赛。早上五点起跑，在高架和隧道里钻进钻出六次，中间有个像美食市集一样的补给站，跑完回胶囊旅馆眯一会，直接去机场飞回美国。'
-b.COVER='https://zhennanzhang.com/assets/cover-medal-hk.jpg'
+b.COVER='https://zhennanzhang.com/assets/cover-medal-hk.jpg?v=20270220-province'
 b.OFFICIAL={'060','061','064','067','069','076','084','090','091','096','097','098'}
 b.SIQI=set()
 b.STRANGER=set()

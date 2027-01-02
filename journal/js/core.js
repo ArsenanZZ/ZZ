@@ -58,7 +58,7 @@ function biliCard(v){
 }
 function zoneFor(to){
  const [k,id]=to.split('/')
- if(k==='story')return A[id]?.series.toLowerCase()||'stories'
+ if(k==='story')return A[id]?homeOf(id,to.split('/')[2]):'stories'
  if(k==='map')return ({us:'run50',cn:'runcn',world:'runworld'})[id]||'map'
  return ['run50','runcn','runworld','life','watch','voice','script','vertical','others','home','stories'].includes(k)?k:'home'
 }
@@ -66,7 +66,7 @@ const link=(to,txt,cl='')=>`<a data-zone="${zoneFor(to)}" href="${pathFor(to)}" 
 const iconBtn=(act,icon,label)=>`<button type="button" class="sq" data-action="${act}" aria-label="${label}" title="${label}">${ico(icon,22)}</button>`
 function dirs(){return {home:tr('Home','首页'),stories:tr('Stories','跑记'),run50:'Run50',runcn:'RunCN',runworld:'RunWorld',life:tr('Life & Travel','生活与旅行'),watch:tr('Videos','视频'),vertical:tr('Vertical videos','竖屏视频'),voice:tr('Voiceovers','口播'),map:tr('Race maps','跑步地图'),others:tr('Others','其他'),reading:tr('Readership','阅读统计')}}
 function shell(){
- const D=dirs(),on=route==='story'?A[param.split('/')[0]]?.series.toLowerCase():route==='vertical'?'watch':route==='script'?'voice':route
+ const D=dirs(),on=route==='story'?A[param.split('/')[0]]&&homeOf(...param.split('/')):route==='vertical'?'watch':route==='script'?'voice':route
  const list=keys=>keys.map(k=>link(k,D[k],k===on?'on':'')).join('')
  $('header').innerHTML=`<div class="wrap top">${iconBtn('menu','menu',tr('Menu','菜单'))}${brand()}<nav>${list(['run50','runcn','runworld','life','watch','voice','map','others'])}</nav><nav class="mobile" aria-label="${tr('Sections','栏目')}">${list(['stories','watch','voice'])}${link('map',tr('Maps','地图'))}<button data-action="menu">${tr('More','更多')} ${ico('down',13)}</button></nav><div class="tools">${iconBtn('search','search',tr('Search','搜索'))}<button class="lang" data-action="language">${ico('globe',17)} ${tr('中文','EN')}</button>${cn?biliChannel(biliIcon+'<span>哔哩哔哩</span>','channel bili-channel'):ext(YT,yt+'<span>YouTube</span>','channel')}</div></div>`
  $('footer').innerHTML=`<div class="wrap"><div class="ftop">${brand()}${link('home',tr('Back to top','返回首页')+ico('up'),'ftback')}</div><div class="footlinks">${list(Object.keys(D))}</div><div class="copyright"><span>© Zhennan Zhang · Arsenan ZZ</span>${cn?biliChannel(biliIcon+' 哔哩哔哩 · '+biliName,'bili-channel'):ext(YT,yt+' ArsenanRunRun')}${ext(ROOT+'/this-is-me/',tr('About me','关于我'))}</div></div>`

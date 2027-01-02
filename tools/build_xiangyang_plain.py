@@ -12,15 +12,15 @@ NAME='run50/wechat/xiangyang-marathon-'
 b.SERIES='RunCN'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'modern-rail.html',NAME+'modern-rail-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/xiangyang/full-20270125/' # /assets photos are recompressed on publish
-b.VERSION='20270125-plain'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/xiangyang-plain-20270125/' # runner drops the black jacket and runs in the yellow shirt
 b.TEXT='tools/data/xiangyang-plain.txt'
 b.SIZES='tools/data/xiangyang-plain-sizes.json'
 b.PREFIX='XY-';b.EDITION='xiangyang-plain';b.DOC='zh62'
 b.H1=20
-b.TITLE='RunCN #第24站｜湖北：襄阳马拉松｜每公里都站着大侠'
+b.TITLE='RunCN #第8省｜湖北#3：襄阳马拉松｜每公里都站着大侠'
 b.DESCRIPTION='隔了五年零九个月回国，老毛病又犯了，周末跑了个马。冒雨骑东湖，逛襄阳古城，第二天穿着黄球衣，两次跑过汉江，追上四小时的兔子。'
-b.COVER='https://zhennanzhang.com/assets/cover-medal-xiangyang.jpg?v=20260628-hubei-abstract'
+b.COVER='https://zhennanzhang.com/assets/cover-medal-xiangyang.jpg?v=20270220-province'
 b.OFFICIAL={'076','078','083','087','107','112','116','119'}
 b.SIQI=set()
 b.STRANGER=set()

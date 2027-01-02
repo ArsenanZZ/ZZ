@@ -12,15 +12,15 @@ NAME='run50/wechat/xiamen-marathon-'
 b.SERIES='RunCN'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'modern-rail.html',NAME+'modern-rail-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/xiamen/full-20270206/' # /assets photos are recompressed on publish
-b.VERSION='20270206-plain1'
+b.VERSION='20270220-province'
 b.ART=b.SHARED='/assets/xiamen-plain-20270206/' # runner goes from his jacket to a lilac raincoat to the black Arsenal shirt, in rain all the way
 b.TEXT='tools/data/xiamen-plain.txt'
 b.SIZES='tools/data/xiamen-plain-sizes.json'
 b.PREFIX='XM-';b.EDITION='xiamen-plain';b.DOC='zh48'
 b.H1=20
-b.TITLE='RunCN #第10站｜福建：厦门马拉松｜环岛路大雨跑进340'
+b.TITLE='RunCN #第6省｜福建：厦门马拉松｜环岛路大雨跑进340'
 b.DESCRIPTION='2018年的第一个马拉松。半夜骑车到曾厝垵，雨里逛厦大，右胳膊写武大，左胳膊写珞珈。大雨下了一路，手机也泡坏了，净成绩3小时39分33秒，PB快了一刻钟还多。'
-b.COVER='https://zhennanzhang.com/assets/cover-medal-xiamen-marathon.jpg?v=20260628-xiamen-fujian-v5'
+b.COVER='https://zhennanzhang.com/assets/cover-medal-xiamen-marathon.jpg?v=20270220-province'
 b.OFFICIAL=set()
 b.SIQI=set()
 b.STRANGER={'0550'}
