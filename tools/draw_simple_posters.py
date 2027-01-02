@@ -44,6 +44,7 @@ The layout never changes; each state gets its own colours and surface.
   guilin         tomato red, split-bamboo strips: Elephant Trunk Hill drinking from the river, a pagoda on its back, an egg-yolk sun and a raft; no runners
   xiangyang      jade green, old city-wall brick: a swordsman in a wide hat and red cape on his box, the gate tower; no runners
   wuhan18        race-shirt yellow and royal blue, knitted sports cloth: the Chu City gate over East Lake before a red sun, three kayaks on the water; flat silhouettes, no outlines, no runners
+  lanzhou        loess sand, wind-laid dust: one big Yellow River water wheel before a pale sun, the old iron bridge and the white pagoda; flat silhouettes, no outlines, no runners
   wuxi           pale jade, loose silk weave: an old three-sailed Taihu boat and the arched bridge of Turtle Head Isle under pink cherry boughs; flat silhouettes, no outlines, no runners
   xiamen         storm blue, rippled sea silk: the twin sail towers in rain over the strait, the swallow-tail roofs of the university in coral in front; flat silhouettes, no outlines, no runners
   harbin17       dusk pink, wet paving: Saint Sophia Cathedral in one dark green shape on a pale sun, given back by the wet square; flat silhouettes, no outlines, no runners
@@ -250,6 +251,24 @@ elif state=='wuhan18':
             o+=path(f'M{x-20*z} {y} C{x-22*z} {y-34*z} {x-12*z} {y-44*z} {x+2*z} {y-44*z} C{x+16*z} {y-44*z} {x+22*z} {y-30*z} {x+20*z} {y}Z',k)+f'<circle cx="{x+4*z:.0f}" cy="{y-60*z:.0f}" r="{13*z:.1f}" fill="{k}"/>'
             o+=rbn([(x-62*z,y+14*z),(x+4*z,y-26*z),(x+70*z,y-64*z)],5*z,5*z,k)+''.join(f'<ellipse cx="{x+v*z:.0f}" cy="{y+w*z:.0f}" rx="{19*z:.0f}" ry="{7*z:.0f}" transform="rotate(-30 {x+v*z:.0f} {y+w*z:.0f})" fill="{k}"/>' for v,w in((-68,18),(76,-67)))+dash(x-10*z,y+38*z,200*z,p,5)
         return o
+elif state=='lanzhou': # flat silhouettes like the Hefei and Minnesota posters: one big Yellow River water wheel, the old iron bridge, the white pagoda on its hill
+    BG,INK,PALE=(228,196,138),(44,30,26),(255,248,230);RIV,TEA,FAR,SUN=(178,98,44),(16,104,112),(196,150,92),(250,236,198);b,k,p,r_,t_,f_,s_=map(h,(BG,INK,PALE,RIV,TEA,FAR,SUN))
+    TITLE=('甘肃',(54,54,470,290),INK,26);CITY,YEAR,NO=('兰州',(520,814,1014,964),110),'2018','RUNCN 14'
+    PANELS=[(TEA,PALE),(INK,PALE),(RIV,PALE)];BAND,LINE=INK,PALE
+    def art():
+        X,Y,R_=1120,392,286
+        o=f'<circle cx="{X}" cy="{Y-20}" r="350" fill="{s_}"/>'
+        o+=path('M0 800 V520 C180 516 300 500 420 462 C500 434 560 412 622 412 C700 412 760 470 860 490 C960 508 1040 514 1120 512 C1300 504 1440 440 1600 452 V800Z',f_)
+        o+='<g transform="translate(360 0)">'+path(P((236,424),(246,350),(278,350),(288,424)),p)+''.join(path(P((236+i*3,352-i*22),(288-i*3,352-i*22),(280-i*3,338-i*22),(244+i*3,338-i*22)),p) for i in range(5))+path(P((256,246),(268,246),(262,214)),p)+'</g>'
+        L=592;o+=path(rect(0,L,1600,800),r_)
+        q=''.join(path(f'M{x} 560 Q{x+150} 430 {x+300} 560 L{x+288} 560 Q{x+150} 448 {x+12} 560Z',t_)+''.join(path(rect(x+u-4,560-130*(1-((u-150)/150)**2)*.5-2,x+u+4,562),t_) for u in range(50,300,50)) for x in(-20,280,580))
+        o+=q+path(rect(-20,556,900,574),t_)+''.join(path(rect(x-13,572,x+13,628),t_) for x in(280,580))
+        o+=''.join(dash(x,y,w,p,7) for x,y,w in((230,668,230),(520,700,170),(90,722,120)))
+        w=f'<circle cx="{X}" cy="{Y}" r="{R_}" fill="none" stroke="{k}" stroke-width="20"/><circle cx="{X}" cy="{Y}" r="{R_-62}" fill="none" stroke="{k}" stroke-width="12"/><circle cx="{X}" cy="{Y}" r="92" fill="none" stroke="{k}" stroke-width="10"/>'
+        for i in range(16):
+            a=i*22.5;w+=f'<g transform="translate({X} {Y}) rotate({a})"><rect x="-5" y="{-R_-4}" width="10" height="{R_}" fill="{k}"/>'+path(P((-44,-R_-4),(26,-R_-40),(40,-R_-16),(-30,-R_+22)),k)+'</g>'
+        w+=f'<circle cx="{X}" cy="{Y}" r="38" fill="{k}"/>'+path(P((X-20,Y),(X+20,Y),(X+150,800),(X+104,800),(X,Y+70),(X-104,800),(X-150,800)),k)
+        return o+w+path('M700 800 V752 C880 730 1040 736 1180 726 C1340 714 1480 690 1600 696 V800Z',k)
 elif state=='wuxi':
     BG,INK,PALE=(184,202,184),(34,62,58),(250,240,232);PINK,LAKE,FAR=(232,128,154),(120,158,150),(152,180,166);b,k,p,pk,la,fr_=map(h,(BG,INK,PALE,PINK,LAKE,FAR))
     TITLE=('江苏',(48,52,470,308),INK,20);CITY,YEAR,NO=('无锡',(552,814,982,964),90),'2018','RUNCN 11'
@@ -1826,6 +1845,8 @@ elif state=='changzhi17': # clay baked dry by the sun: cells with fine cracks be
 elif state=='wuhan18': # running-shirt mesh: small staggered holes and a soft fold here and there
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]/Q;rw=np.floor(yy/7);u=(xx+(rw%2)*4.5)%9-4.5;v=yy%7-3.5;hole=np.clip(1.5-np.sqrt(u*u+v*v*1.3),0,1)
     a+=(-hole*9+noise(1)*2+np.sin((xx*.5+yy*.14)/58+noise(90)*.9)*2.4+noise(60)*2)[...,None]
+elif state=='lanzhou': # loess: fine wind-laid dust in soft level beds
+    a+=(noise(70,5)*3.4+noise(1)*3+noise(50)*2.2)[...,None]
 elif state=='wuxi': # loose Jiangnan silk: fine threads both ways, soft uneven dye
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]/Q
     a+=(1.8*np.sin(xx*1.55+noise(18)*.8)+1.8*np.sin(yy*1.55+noise(18)*.8)+noise(1.1)*2.2+noise(60)*3.2)[...,None]

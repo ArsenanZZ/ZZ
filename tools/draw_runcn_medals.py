@@ -292,6 +292,19 @@ def xiamen(): # 2018: all gold, rings like a running track, the swallow-tail roo
     b+=C(X,Y,184,'#f4c84a',15)+f'<circle cx="{X}" cy="{Y}" r="164" fill="none" stroke="{dk}" stroke-width="5"/>'
     b+=C(462,540,25,dk,0)+L('M402 572 C440 604 490 602 536 566',30,dk)+L('M466 604 C452 650 416 690 372 712 M464 640 C512 634 520 668 476 690',28,dk)
     return b+f'<text x="{X}" y="786" text-anchor="middle" font-size="62" font-weight="900" font-family="Impact" fill="#fff" stroke="{K}" stroke-width="12" paint-order="stroke">2018</text>'
+@O('lanzhou',1000,1060)
+def lanzhou(): # 2018: a round gold case that opens: wave lines and the year on the lid, a Yellow River water wheel inside; blue ribbon with a yellow line
+    hi,g,dk,pit='#ffe08a','#e9b32e','#9c6a12','#c98f1e'
+    b=P('M206 10 H414 V236 H206Z','#2a7fd0',14)+L('M226 60 H394 M226 92 H394',9,'#f4c23a')+L('M222 176 H398',6,'#d6ecfb')+C(310,262,34,g,13)+C(310,262,13,'#2a7fd0',9)
+    X,Y=310,540;b+='<defs><clipPath id="lzl"><circle cx="310" cy="540" r="226"/></clipPath></defs>'+C(X,Y,258,g,18)+C(X,Y,228,'#f2c445',9)
+    b+='<g clip-path="url(#lzl)">'+''.join(f'<path d="M{X-240} {Y-170+i*26} C{X-150} {Y-226+i*26} {X-70} {Y-120+i*26} {X+20} {Y-172+i*26} S{X+170} {Y-130+i*26} {X+240} {Y-190+i*26}" fill="none" stroke="{dk}" stroke-width="6" opacity=".55"/>' for i in range(14))+'</g>'
+    b+=f'<text x="{X}" y="{Y+10}" text-anchor="middle" font-size="128" font-weight="900" font-family="Impact" fill="{hi}" stroke="{K}" stroke-width="16" paint-order="stroke">2018</text>'+tx('LANZHOU',X,Y+74,60,250,13,hi)
+    b+=G('translate(532 668) rotate(-52)',B(-30,-62,60,124,g,10,13)+L('M-28 -20 H28 M-28 22 H28',8,dk))
+    U,V=690,770;b+=C(U,V,258,g,18)+C(U,V,226,pit,10)
+    b+=''.join(G(f'translate({U} {V}) rotate({a})',B(-7,-152,14,100,hi,3,8)+P('M-30 -150 L16 -186 L30 -172 L-10 -140Z',hi,9)) for a in range(0,360,30))
+    b+=f'<circle cx="{U}" cy="{V}" r="140" fill="none" stroke="{K}" stroke-width="34"/><circle cx="{U}" cy="{V}" r="140" fill="none" stroke="{hi}" stroke-width="18"/>'
+    b+=P(f'M{U-16} {V-20} L{U-112} {V+198} H{U-70} L{U} {V+50} L{U+70} {V+198} H{U+112} L{U+16} {V-20}Z',g,13)+C(U,V,66,hi,13)+C(U,V,48,g,0)
+    return b+f'<text x="{U}" y="{V+15}" text-anchor="middle" font-size="42" font-weight="900" font-family="SimHei" fill="#4a3208">兰州</text>'
 @O('wuxi',900,1060)
 def wuxi(): # 2018: brushed silver ring with YOU ARE THE BEST, a clear yellow window with score lines and two runners, silver finisher bar, blue ribbon with pale triangles
     X,Y=450,690;sv,hi,dk='#c3c9ce','#e9edf0','#7d868e'
