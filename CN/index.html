@@ -1883,7 +1883,7 @@
             <div class="eyebrow">RunCN · 中国站点</div>
             <h2>中国马拉松系列</h2>
           </div>
-          <p>30 篇 · 按站点与年份整理</p>
+          <p>31 篇 · 按站点与年份整理</p>
         </div>
 
         <div class="stories" aria-label="RunCN 中国马拉松微信公众号故事">
@@ -1906,6 +1906,17 @@
               <h3>RunCN #第2站｜湖北：武汉半马｜大雨里跑过长江大桥</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">2017年的汉马，满城都是黄衣服。从江汉路起跑，到长江大桥上下起了大雨，江城的人打着伞，一路喊着加油。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/hefei-marathon-2017-editorial.html?v=20270204-plain1">
+            <img src="/assets/hefei-plain-20270204/cover.jpg?v=20270204-plain1" data-photo="/run50/wechat-new/media/hefei/full-20270204/HEF-0174.webp" alt="RunCN #第3站｜安徽：合肥半程马拉松｜母亲节，也是我生日封面">
+            <div class="story-body">
+              <span class="story-number">RunCN · 第3站</span>
+              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
+              <h3>RunCN #第3站｜安徽：合肥半程马拉松｜母亲节，也是我生日</h3>
+              <div class="meta">RunCN · 中国跑马故事</div>
+              <p class="desc">2017年5月14日，母亲节，也是我的生日。我从武汉坐动车去合肥跑大圩半马，赛前逛了中科大，还吃了一大盆小龙虾。净成绩1小时31分43秒，到今天还是我的半马PB。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
@@ -2423,6 +2434,7 @@
         cn_yunnan: ['云南', '#ed7553'],
         cn_heilongjiang: ['黑龙江', '#f06a4f'], cn_hubei: ['湖北', '#5fc36f'],
         cn_sichuan: ['四川', '#f4a83a'], cn_innermongolia: ['内蒙古', '#39abc0'],
+        cn_anhui: ['安徽', '#f4a83a'],
         cn_shanxi: ['山西', '#add64f'], cn_hunan: ['湖南', '#a678dc'],
         cn_fujian: ['福建', '#39abc0'], cn_gansu: ['甘肃', '#f06a4f'],
         cn_jiangsu: ['江苏', '#add64f'], cn_guizhou: ['贵州', '#5fc36f'],
@@ -2437,6 +2449,7 @@
         cn_tibet: 'Tibet',
         cn_yunnan: 'Yunnan',
         cn_heilongjiang: 'Heilongjiang', cn_hubei: 'Hubei', cn_sichuan: 'Sichuan',
+        cn_anhui: 'Anhui',
         cn_innermongolia: 'Inner Mongolia', cn_shanxi: 'Shanxi', cn_hunan: 'Hunan',
         cn_fujian: 'Fujian', cn_gansu: 'Gansu', cn_jiangsu: 'Jiangsu', cn_guizhou: 'Guizhou',
         cn_shaanxi: 'Shaanxi', cn_zhejiang: 'Zhejiang', cn_hainan: 'Hainan',
@@ -2481,6 +2494,7 @@
         return mapLanguage() === 'en';
       }
       function storyHref(slug) {
+        if (slug === 'hefei-half-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/hefei-marathon-2017-editorial.html?v=20270204-plain1', location.href).href;
         if (slug === 'ordos-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/ordos-marathon-2017-editorial.html?v=20270203-plain1', location.href).href;
         if (slug === 'changzhi-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/changzhi-marathon-2017-editorial.html?v=20270202-plain1', location.href).href;
         if (slug === 'wuhan-half-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/wuhan-half-marathon-2017-editorial.html?v=20270201-plain1', location.href).href;
@@ -2571,6 +2585,7 @@
         cn_hubei: storyHref('wuhan-marathon-2018'),
         cn_sichuan: storyHref('guangan-marathon'),
         cn_innermongolia: storyHref('ordos-marathon-2017'),
+        cn_anhui: storyHref('hefei-half-marathon-2017'),
         cn_shanxi: storyHref('changzhi-marathon-2017'),
         cn_hunan: storyHref('changsha-marathon'),
         cn_fujian: storyHref('xiamen-marathon'),
@@ -2608,6 +2623,7 @@
         ['楚雄', 'cn_yunnan', 25.0329, 101.5458, storyHref('chuxiong-marathon')],
         ['哈尔滨', 'cn_heilongjiang', 45.8038, 126.5350, storyHref('harbin-marathon-2026')],
         ['鄂尔多斯', 'cn_innermongolia', 39.6086, 109.7813, storyHref('ordos-marathon-2017')],
+        ['合肥', 'cn_anhui', 31.8206, 117.2272, storyHref('hefei-half-marathon-2017')],
         ['长治', 'cn_shanxi', 36.1954, 113.1163, storyHref('changzhi-marathon-2017')],
         ['武汉', 'cn_hubei', 30.5928, 114.3055, storyHref('wuhan-marathon-2018')],
         ['远安', 'cn_hubei', 31.0600, 111.6400, storyHref('yuanan-marathon')],

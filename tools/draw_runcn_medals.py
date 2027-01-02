@@ -245,6 +245,24 @@ def ordos17(): # 2017: a pewter plate on a gold-cornered diamond, upright groove
     man=P('M14 -62 C4 -112 18 -140 44 -142 C72 -140 82 -108 72 -52Z',sv,13)+P('M26 -112 L-28 -94','none',28)+L('M26 -112 L-28 -94',12,sv)+C(42,-166,27,'#ffe0bd',12)+P('M12 -176 C18 -206 66 -206 72 -176Z',gd,11)+P('M42 -200 V-216','none',11)+P('M34 -58 L22 0 L-4 10','none',34)+L('M34 -58 L22 0 L-4 10',17,lo)
     b+=G(f'translate({X-2} {Y+58}) scale(1.04)',h+far+body+P('M-6 -52 H92 L84 -8 H6Z',gd,11)+near+man)
     return b+f'<text x="{X}" y="{Y+264}" text-anchor="middle" font-size="54" font-weight="900" font-family="Impact" letter-spacing="3" fill="#ffc83a" stroke="{K_}" stroke-width="12" paint-order="stroke">42.195 KM</text>'
+@O('hefei17',900,1060)
+def hefei17(): # 2017: a pewter bunch of grapes from Dawei, three cloud arches open over an old gate, two towers and two windmills, a curved name plate, the green, blue and yellow 60; bright green ribbon with blue edges
+    K_='#17202C';sv,hi,lo,dk='#a9b1b8','#e4e9ee','#626b75','#39424d';gr,bl,yl='#62c41e','#1f4fb4','#ffcf2e';X=450
+    top=[(306,330,118),(450,266,128),(594,330,118),(196,470,104),(704,470,104)];low=[(292,752,128),(608,752,128),(450,770,150),(366,884,112),(534,884,112),(450,982,66)]
+    b=P('M338 14 H562 V120 H338Z',gr,14)+L('M360 20 V116 M540 20 V116',16,bl)+P('M286 104 H614 L640 250 H260Z',sv,16)+P('M330 124 H570 V150 H330Z',dk,8)
+    b+=''.join(C(x,y,r,sv,34) for x,y,r in top+low)+''.join(C(x,y,r,sv,0) for x,y,r in top+low)
+    b+=''.join(C(x,y,r-34,'#d6ecf6',22) for x,y,r in top)+''.join(C(x,y,r-34,'#d6ecf6',0) for x,y,r in top)+P('M240 560 H660 V420 H240Z','#d6ecf6',0)
+    b+=''.join(C(x,y,r-24,lo,0) for x,y,r in low)+''.join(f'<path d="M{x-r*.62} {y-r*.3} A{r*.72} {r*.72} 0 0 1 {x-r*.1} {y-r*.7}" fill="none" stroke="{sv}" stroke-width="9" stroke-linecap="round"/>' for x,y,r in low[:1]+low[3:])
+    for x,y,w,h_ in((318,338,84,240),(520,296,92,280)):b+=B(x,y,w,h_,hi,12,4)+''.join(B(x+14+i*(w-28)/3,y+20+j*34,(w-28)/3-6,22,dk,0,0) for i in range(3) for j in range(4))
+    for x,s in((176,1),(724,1)):b+=P(f'M{x-22} 580 L{x-14} 470 H{x+14} L{x+22} 580Z',hi,11)+G(f'translate({x} 462) rotate(20)',''.join(G(f'rotate({a})',P('M-11 -6 L-13 -78 H13 L11 -6Z',sv,10)) for a in(0,90,180,270))+C(0,0,10,yl,8))
+    roof=lambda x,y,w:P(f'M{x-w} {y} C{x-w*.7} {y-6} {x-w*.5} {y-26} {x-w*.42} {y-44} H{x+w*.42} C{x+w*.5} {y-26} {x+w*.7} {y-6} {x+w} {y}Z',dk,10)
+    for x,w,h_ in((268,46,84),(632,46,84),(378,40,98),(522,40,98)):b+=B(x-w,580-h_,w*2,h_,hi,11)+B(x-16,580-h_+34,32,h_-34,sv,9)+roof(x,580-h_+6,w+22)
+    b+=B(394,446,112,134,hi,12)+B(424,496,52,90,'#c8322e',10)+roof(450,458,98)
+    b+=P('M40 566 C300 622 600 622 860 566 C880 562 886 570 886 586 V690 C886 706 880 712 862 716 C600 772 300 772 38 716 C20 712 14 706 14 690 V586 C14 570 20 562 40 566Z',hi,18)
+    b+=f'<text x="{X}" y="708" text-anchor="middle" font-size="120" font-weight="900" font-family="Microsoft YaHei,SimHei,sans-serif" fill="#fff" stroke="{K_}" stroke-width="15" paint-order="stroke" textLength="620" lengthAdjust="spacingAndGlyphs">合肥半马</text>'
+    arc=lambda d,c,w:L(d,w+15,K_)+L(d,w,c)
+    b+=arc('M430 786 C330 800 300 900 366 940 C420 964 450 900 410 866 C388 852 360 866 352 890',gr,24)+arc('M500 800 C462 840 466 928 520 938 C574 940 594 850 556 806 C540 790 516 790 500 800',bl,24)+arc('M404 866 C440 876 438 920 408 946',yl,15)
+    return b+f'<text x="{X}" y="1004" text-anchor="middle" font-size="58" font-weight="900" font-family="Impact" fill="#fff" stroke="{K_}" stroke-width="12" paint-order="stroke">21K</text>'
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':

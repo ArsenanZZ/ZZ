@@ -4,7 +4,7 @@ import sys
 import numpy as np, cv2
 from PIL import Image
 W,H=1600,1000;M=34;Rr=58
-SRC=dict(ordos17=('assets/ordos-plain-20270203/poster-map.jpg',(214,166,70)),mississippi=('assets/mississippi-plain-20261226/poster-map.jpg',(214,166,70)),tulsa=('assets/tulsa-plain-20261231/poster-map.jpg',(206,210,216)),guangan=('assets/guangan-plain-20270128/poster-map.jpg',(214,166,70)),yichang=('assets/yichang-plain-20270129/poster-map.jpg',(206,210,216)),changzhi17=('assets/changzhi-plain-20270202/poster-map.jpg',(206,210,216)),wuhan17=('assets/wuhan2017-plain-20270201/poster-map.jpg',(206,210,216)),yuanan=('assets/yuanan-plain-20270131/poster-map.jpg',(214,166,70)),changsha=('assets/changsha-plain-20270130/poster-map.jpg',(206,210,216)))
+SRC=dict(hefei17=('assets/hefei-plain-20270204/poster-map.jpg',(214,166,70)),ordos17=('assets/ordos-plain-20270203/poster-map.jpg',(214,166,70)),mississippi=('assets/mississippi-plain-20261226/poster-map.jpg',(214,166,70)),tulsa=('assets/tulsa-plain-20261231/poster-map.jpg',(206,210,216)),guangan=('assets/guangan-plain-20270128/poster-map.jpg',(214,166,70)),yichang=('assets/yichang-plain-20270129/poster-map.jpg',(206,210,216)),changzhi17=('assets/changzhi-plain-20270202/poster-map.jpg',(206,210,216)),wuhan17=('assets/wuhan2017-plain-20270201/poster-map.jpg',(206,210,216)),yuanan=('assets/yuanan-plain-20270131/poster-map.jpg',(214,166,70)),changsha=('assets/changsha-plain-20270130/poster-map.jpg',(206,210,216)))
 def rr(m,r):
     a=np.zeros((H,W),np.uint8);cv2.rectangle(a,(m+r,m),(W-1-m-r,H-1-m),255,-1);cv2.rectangle(a,(m,m+r),(W-1-m,H-1-m-r),255,-1)
     for x in(m+r,W-1-m-r):
@@ -20,7 +20,7 @@ def build(key):
     cream=(R>205)&(G>195)&(B>160);gold=(R>190)&(G>130)&(G<205)&(B<110);rail=int(H*.775)
     up=np.zeros((H,W),bool)
     if key=='tulsa':up=cream|gold
-    elif key in('guangan','yichang','changsha','yuanan','wuhan17','changzhi17','ordos17'):
+    elif key in('guangan','yichang','changsha','yuanan','wuhan17','changzhi17','ordos17','hefei17'):
         up=cream|gold;k=(R<60)&(G<70)&(B<80)
         if key=='yichang':up[:rail,:int(W*.34)]|=k[:rail,:int(W*.34)];up[rail:,:int(W*.25)]|=k[rail:,:int(W*.25)]
         if key=='yuanan':up=cream|((R>215)&(G<120));up[rail:]|=((R>190)&(G>130)&(B<120))[rail:]&(np.arange(W)>W*.26)[None];up[rail:,int(W*.7):]&=cream[rail:,int(W*.7):];up[:rail,:int(W*.31)]|=k[:rail,:int(W*.31)];up[rail:,:int(W*.25)]|=k[rail:,:int(W*.25)]
@@ -30,6 +30,8 @@ def build(key):
             w0=np.arange(W)[None];up=cream|((R<80)&(G>80)&(G<150)&(B>70)&(B<140));up[:rail,:int(W*.31)]|=((R<85)&(G<75))[:rail,:int(W*.31)];up[int(H*.33):rail,:int(W*.455)]=False;up[:int(H*.06)]&=(w0>W*.4);up[rail:]=cream[rail:]&(w0>W*.7);up[rail:,:int(W*.25)]|=((R<110)&(G<90))[rail:,:int(W*.25)];up[rail:]|=((R>150)&(G>170)&(B<130))[rail:]&(w0>W*.25)&(w0<W*.71)
         if key=='ordos17': # title and stars, the yurt and the pale camels, the melon; the sand stays flat
             up=cream|((R>215)&(G>180)&(G<235)&(B<130));up[:int(H*.46),int(W*.55):int(W*.93)]|=((R>200)&(G<110)&(B<120))[:int(H*.46),int(W*.55):int(W*.93)];up[rail:,:int(W*.25)]|=k[rail:,:int(W*.25)]
+        if key=='hefei17': # title, white walls, the red sun with its crayfish sunk in, the words of the panels
+            w0=np.arange(W)[None];up=cream|((R>165)&(G<90)&(B<80)&(np.arange(H)[:,None]<H*.6));up[:int(H*.37),:int(W*.34)]|=k[:int(H*.37),:int(W*.34)]
         if key=='guangan':up[:rail]|=k[:rail]
         if key=='changsha':up|=(R>225)&(G>110)&(G<175)&(B<90)
     else:

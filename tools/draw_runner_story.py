@@ -24,6 +24,7 @@ RACES={
  'yua':('yuanan-plain-20270131',(214,150,0),(40,140,84),dict(days=((0,'race'),),word='RunCN'),[('clouds',0,84),('petals',0,84)]),
  'wuh':('wuhan2017-plain-20270201',(206,44,54),(28,92,208),dict(days=((0,'trip'),(20,'race')),word='RunCN'),[('clouds',0,84),('rain',34,84)]),
  'cz':('changzhi-plain-20270202',(206,44,54),(240,120,20),dict(days=((0,'trip'),(20,'race'),(38,'warm'),(52,'tan'),(66,'dark')),word='RunCN'),[('clouds',0,42),('sunarc2',34,84)]),
+ 'hy':('hefei-plain-20270204',(70,160,50),(214,44,48),dict(days=((0,'day'),(22,'race'),(76,'whu')),word='RunCN'),[('sunarc2',0,58),('clouds',54,98)]),
  'ee':('ordos-plain-20270203',(240,120,30),(64,84,190),dict(days=((0,'race'),(44,'night')),word='RunCN'),[('sundown',0,50),('moon',48,98)]),
  'gan':('guangan-plain-20270128',(206,40,50),(44,120,86),dict(days=((0,'race'),),word='RunCN'),[('clouds',0,84)]),
  'yic':('yichang-plain-20270129',(40,70,150),(18,140,126),dict(days=((0,'race'),),word='RunCN'),[('moon',0,22),('sunarc2',16,84)]),
