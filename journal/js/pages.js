@@ -45,9 +45,11 @@ function titlebar(name,sub=''){return `<div class="titlebar"><h1>${name}</h1>${s
 function tabs(list,sel){return `<div class="tabs">${list.map(([k,t])=>link(k,t,sel===k?'selected':'')).join('')}</div>`}
 // Long lists carry on by themselves: this empty mark sits under the cards and growList() in nav.js adds the next ones as it comes near.
 const listEnd=max=>page<max?'<div class="listend"></div>':''
+// The small number over a RunCN card follows the station in its title.
+const zhNumber=a=>{const n=a.series==='RunCN'&&a.zhTitle.match(/#第(\d+)站/);return n?'RunCN · 第'+n[1]+'站':esc(a.zhNumber)}
 function archiveCard(i){
  const a=A[i]
- return link('story/'+i,heroimg(picMode==='medals'?(cn?a.zhCover:ROOT+a.medal):i,place(i),picMode==='medals'?'medal':'')+`<div class="meta"><span>${cn?esc(a.zhNumber):a.series+' / '+place(i)}</span>${viewLabel(i)}</div><h3>${cn?cardTitle(i):headline(i)}</h3>${cn?'<p class="zh-deck">'+esc(a.desc)+'</p>':''}`,'tile')
+ return link('story/'+i,heroimg(picMode==='medals'?(cn?a.zhCover:ROOT+a.medal):posterOf(a.cn)||i,place(i),picMode==='medals'?'medal':posterOf(a.cn)?'poster':'')+`<div class="meta"><span>${cn?zhNumber(a):a.series+' / '+place(i)}</span>${viewLabel(i)}</div><h3>${cn?cardTitle(i):headline(i)}</h3>${cn?'<p class="zh-deck">'+esc(a.desc)+'</p>':''}`,'tile')
 }
 // Combined stories that now have one Chinese article per race: the lists show those articles, the combined page stays at its address.
 const splitsOf=i=>(data.splits||[]).filter(s=>s.parent===i)
@@ -56,14 +58,15 @@ const keepsCard=i=>splitsOf(i).some(s=>s.more)
 function splitCard(s,small=false){
  const title=esc(s.title).replace(/^(.+?｜)/,'<span class="seriesStart">$1</span>'),to='story/'+s.parent+'/'+s.doc
  if(small)return link(to,title,'textlink')
- return link(to,heroimg(picMode==='medals'?s.cover:s.photo,s.city,picMode==='medals'?'medal':'')+`<div class="meta"><span>${esc(s.number)}</span></div><h3>${title}</h3><p class="zh-deck">${esc(s.desc)}</p>`,'tile')
+ return link(to,heroimg(picMode==='medals'?s.cover:posterOf(ROOT+s.path)||s.photo,s.city,picMode==='medals'?'medal':posterOf(ROOT+s.path)?'poster':'')+`<div class="meta"><span>${esc(s.number)}</span></div><h3>${title}</h3><p class="zh-deck">${esc(s.desc)}</p>`,'tile')
 }
 const storyCardsFor=i=>cn&&splitsOf(i).length?[...(keepsCard(i)?[archiveCard(i)]:[]),...splitsOf(i).slice().reverse().map(s=>splitCard(s))]:[archiveCard(i)]
+const coverTabs=()=>`<div class="covertabs" role="group" aria-label="${tr('Cover pictures','封面样式')}">${[['photos',tr('Photos','实拍照片')],['medals',tr('Medal covers','勋章封面')],...(cn?[['posters','海报封面']]:[])].map(([k,t])=>`<button data-action="artwork" data-covers="${k}" aria-pressed="${k===(cn||picMode!=='posters'?picMode:'photos')}">${t}</button>`).join('')}</div>`
 function archive(){
  const additions=freshStories.filter(s=>route==='stories'||s.series.toLowerCase()===route)
  const cards=order.filter(i=>route==='stories'||A[i].series.toLowerCase()===route).flatMap(storyCardsFor)
  const extra=k=>cn?[...new Set((data.splits||[]).map(s=>s.parent))].filter(i=>k==='stories'||A[i].series.toLowerCase()===k).reduce((n,i)=>n+splitsOf(i).length-(keepsCard(i)?0:1),0):0
- return `<div class="wrap inside">${titlebar(dirs()[route],`<button data-action="artwork" class="switch">${picMode==='medals'?tr('Show photos','实拍照片'):tr('Medal covers','勋章封面')} ${ico('right',14)}</button>`)}
+ return `<div class="wrap inside">${titlebar(dirs()[route],coverTabs())}
  ${tabs(['stories','run50','runcn','runworld'].map((k,i)=>[k,dirs()[k]+' '+([74,46,24,4][i]+extra(k)+freshStories.filter(s=>i===0||s.series.toLowerCase()===k).length)]),route)}
  ${sectionMeter()}<div class="row3 archive">${additions.map(s=>newsCard(s)).join('')}${cards.slice(0,page).join('')}</div>${listEnd(cards.length)}</div>`
 }

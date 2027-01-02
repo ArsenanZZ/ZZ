@@ -71,6 +71,8 @@ function shell(){
  $('header').innerHTML=`<div class="wrap top">${iconBtn('menu','menu',tr('Menu','菜单'))}${brand()}<nav>${list(['run50','runcn','runworld','life','watch','voice','map','others'])}</nav><nav class="mobile" aria-label="${tr('Sections','栏目')}">${list(['stories','watch','voice'])}${link('map',tr('Maps','地图'))}<button data-action="menu">${tr('More','更多')} ${ico('down',13)}</button></nav><div class="tools">${iconBtn('search','search',tr('Search','搜索'))}<button class="lang" data-action="language">${ico('globe',17)} ${tr('中文','EN')}</button>${cn?biliChannel(biliIcon+'<span>哔哩哔哩</span>','channel bili-channel'):ext(YT,yt+'<span>YouTube</span>','channel')}</div></div>`
  $('footer').innerHTML=`<div class="wrap"><div class="ftop">${brand()}${link('home',tr('Back to top','返回首页')+ico('up'),'ftback')}</div><div class="footlinks">${list(Object.keys(D))}</div><div class="copyright"><span>© Zhennan Zhang · Arsenan ZZ</span>${cn?biliChannel(biliIcon+' 哔哩哔哩 · '+biliName,'bili-channel'):ext(YT,yt+' ArsenanRunRun')}${ext(ROOT+'/this-is-me/',tr('About me','关于我'))}</div></div>`
 }
+// List covers come in three sets: photos, medal covers and (Chinese lists) the flat posters; a story without a poster keeps its photo.
+const posterOf=url=>cn&&picMode==='posters'?data.posters?.[normalizePath(url)]:null
 function heroimg(key,alt='',cl='',overlay='',eager=false){
  if(typeof key==='number')cl+=' cover-'+key
  return `<span class="photo ${cl}"><img ${eager?'fetchpriority="high"':'loading="lazy"'} src="${esc(images[key]||key)}" alt="${esc(alt)}">${overlay}</span>`

@@ -123,7 +123,7 @@ document.addEventListener('click',e=>{
  case 'journal-privacy':journalAnalytics.settings();break
  case 'language':changeLanguage();break
  case 'zminus':case 'zplus':case 'zreset':mapMagnify(el.dataset.action);break
- case 'artwork':picMode=picMode==='photos'?'medals':'photos';render(true);break
+ case 'artwork':picMode=el.dataset.covers;render(true);$(`[data-covers="${picMode}"]`)?.focus({preventScroll:true});break
  case 'search':openPanel(true);break
  case 'menu':openPanel(false);break
  case 'closepanel':closePanel();break

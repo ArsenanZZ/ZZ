@@ -120,6 +120,11 @@ footer{margin-top:64px}
 .archive .meta{color:var(--red);margin-top:14px}
 .archive h3{margin-top:7px}
 .medal{background:white}.medal img{object-fit:contain}
+.photo.poster{aspect-ratio:1.6}
+.photo.poster img{object-position:center}
+.covertabs{display:flex;gap:18px;white-space:nowrap}
+.covertabs button{min-height:36px;padding:0 0 3px;font-weight:bold;font-size:15px;color:inherit;border-bottom:2px solid transparent}
+.covertabs button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
 .listend{height:1px}
 .vnote p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;line-height:1.7}
 .vnote{border-bottom:1px solid var(--line);padding-bottom:20px}

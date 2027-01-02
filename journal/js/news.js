@@ -30,8 +30,8 @@ let freshStories=[]
 const normalizePath=url=>new URL(url).pathname.replace(/-(?:modern-rail|editorial|d-rail)\.html$/,'.html').split('/').pop()
 function newsCard(s,small=false){
  const info=cn||!s.en?s:s.en
- const medal=!small&&picMode==='medals'
- return ext(info.url,heroimg(medal?s.src:s.photo||s.src,'',medal?'medal':'')+(small?`<strong>${label('New','新作')}${esc(info.title)}</strong>`:`<div class="meta"><span>${label('New','新作')} ${esc(cn&&s.number||s.series)}</span></div><h3>${esc(info.title).replace(/^(.+?｜)/,'<span class="seriesStart">$1</span>')}</h3>${cn&&s.desc?'<p class="zh-deck">'+esc(s.desc)+'</p>':''}`),small?'mini':'tile')
+ const medal=!small&&picMode==='medals',poster=small?null:posterOf(s.url)
+ return ext(info.url,heroimg(medal?s.src:poster||s.photo||s.src,'',medal?'medal':poster?'poster':'')+(small?`<strong>${label('New','新作')}${esc(info.title)}</strong>`:`<div class="meta"><span>${label('New','新作')} ${esc(cn&&s.number||s.series)}</span></div><h3>${esc(info.title).replace(/^(.+?｜)/,'<span class="seriesStart">$1</span>')}</h3>${cn&&s.desc?'<p class="zh-deck">'+esc(s.desc)+'</p>':''}`),small?'mini':'tile')
 }
 function storyCards(text,base){
  const t=document.createElement('template')
