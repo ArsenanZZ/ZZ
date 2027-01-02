@@ -306,6 +306,26 @@ def wuxi(): # 2018: brushed silver ring with YOU ARE THE BEST, a clear yellow wi
     for i,ch in enumerate('YOU ARE THE BEST'):
         a=-66+i*132/15;b+=G(f'translate({X} {Y}) rotate({a})',f'<text x="0" y="-272" text-anchor="middle" font-size="52" font-weight="900" font-family="Impact" fill="#39424b">{ch}</text>') if ch!=' ' else ''
     return b+f'<text x="{X}" y="1000" text-anchor="middle" font-size="44" font-weight="900" font-family="Impact" fill="#39424b">2018</text>'
+@O('wuhan18',900,1060)
+def wuhan18(): # 2018: old silver ring with a truss arch between two bridgehead towers, a yellow and a blue crescent, a gold coin in a blue ring, three plum blossoms; blue ribbon with a yellow line
+    X,Y=450,640;sv,hi,dk='#a9a79c','#d9d7cb','#5b5a54'
+    b=P('M330 12 H570 V262 H330Z','#1f54bd',14)+'<path d="M352 30 H548 V80 L352 96Z" fill="none" stroke="#ffd21f" stroke-width="8"/>'+L('M336 150 H564',6,'#cfe0f6')+P('M306 236 H594 V286 H306Z',hi,12)
+    b+=C(X,Y+20,352,sv,17)+C(X,Y+20,330,dk,0)
+    b+='<defs><clipPath id="w18"><circle cx="450" cy="660" r="330"/></clipPath></defs><g clip-path="url(#w18)">'
+    b+=C(X-34,Y-8,344,'#1f54bd',0)+C(X+6,Y-6,330,hi,10)+C(X+14,Y-14,318,dk,0)
+    b+=C(X+30,Y-26,300,'#ffd21f',10)+C(X+4,Y-42,286,sv,10)+C(X-2,Y-46,270,dk,0)
+    for i in range(13):
+        a=math.radians(-84+i*14.5);a2=math.radians(-84+(i+1)*14.5);am=(a+a2)/2;q=lambda r,z:f'{X-2+r*math.sin(z):.1f} {Y-46-r*math.cos(z):.1f}'
+        b+=L(f'M{q(266,a)} L{q(196,am)} L{q(266,a2)}',9,hi)+L(f'M{q(266,am)} L{q(196,am)}',6,hi)
+    for r,w in((300,10),):b+=f'<path d="M{X-r} {Y+40} A{r} {r} 0 0 0 {X+r*.55:.0f} {Y+40+r*.84:.0f}" fill="none" stroke="{hi}" stroke-width="{w}"/>'
+    b+='</g>'+C(X-4,Y-36,194,hi,13)+C(X-4,Y-36,176,'#1f54bd',0)+C(X-4,Y-36,140,K,0)+C(X-4,Y-36,130,'#f0bd4e',0)
+    b+=tx('2018',X-4,Y-64,66,150,0,'#3a2a12')+f'<text x="{X-4}" y="{Y-2}" text-anchor="middle" font-size="52" font-weight="900" font-family="SimHei" fill="#3a2a12">武汉</text><text x="{X-4}" y="{Y+46}" text-anchor="middle" font-size="42" font-weight="900" font-family="SimHei" fill="#3a2a12">马拉松</text>'
+    for x in(186,714):
+        b+=P(f'M{x-42} 330 H{x+42} V520 H{x-42}Z',hi,13)+''.join(B(x-16,y,32,40,dk,3,6) for y in(372,438))+P(f'M{x-58} 334 H{x+58} L{x+46} 302 H{x-46}Z',sv,11)+B(x-36,262,72,40,hi,3,11)+P(f'M{x-54} 264 H{x+54} L{x+10} 204 H{x-10}Z',sv,11)+C(x,194,13,hi,8)
+    def plum(x,y,r):
+        q=''.join(C(x+r*.62*math.sin(j*2*math.pi/5),y-r*.62*math.cos(j*2*math.pi/5),r*.5,hi,10) for j in range(5))+C(x,y,r*.62,hi,0)
+        return q+''.join(L(f'M{x} {y} L{x+r*.66*math.sin(j*2*math.pi/5+.63):.1f} {y-r*.66*math.cos(j*2*math.pi/5+.63):.1f}',6,dk)+C(x+r*.68*math.sin(j*2*math.pi/5+.63),y-r*.68*math.cos(j*2*math.pi/5+.63),6,dk,0) for j in range(5))+C(x,y,9,dk,0)
+    return b+plum(430,912,62)+plum(560,866,52)+plum(656,788,42)
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':
