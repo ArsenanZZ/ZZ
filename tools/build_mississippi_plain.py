@@ -17,9 +17,9 @@ b.PREFIX='MS-';b.EDITION='mississippi-plain';b.DOC=None
 b.TITLE='Run50 #第40州｜密西西比：墨西哥湾海岸马拉松｜顶着九级大风跑'
 b.DESCRIPTION='第40个州，密西西比。顶着八九级大风，沿着墨西哥湾跑，帽子飞了，厕所倒了，沙子拍在脸上，最后一路跑进棒球场，领回一只海豚奖牌。'
 b.COVER='https://zhennanzhang.com/assets/mississippi-plain-20261226/cover.jpg'
-b.OFFICIAL={'134'}
-b.SIQI={'102','840'}
-b.STRANGER={'130','639','798'}
+b.OFFICIAL={'m018','m105'}
+b.SIQI={'m013','m120'}
+b.STRANGER={'m016','m080','m117'}
 b.UNCREDITED=set()
 b.CREDITS={}
 

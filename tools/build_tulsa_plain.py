@@ -18,11 +18,11 @@ b.PREFIX='OK-';b.EDITION='tulsa-plain';b.DOC=None
 b.TITLE='Run50 #第39州｜俄克拉荷马：66号公路马拉松｜赶上一百岁生日'
 b.DESCRIPTION='第39个州，俄克拉荷马。66号公路一百岁，我和Siqi开车去塔尔萨，看二十三米高的金色钻井工，在彩纸里起跑，最后和一位光脚的小朋友一起冲过终点。'
 b.COVER='https://zhennanzhang.com/assets/tulsa-plain-20261231/cover.jpg'
-b.OFFICIAL={'f015','f016','f020','f033','f038'}
-b.SIQI={'s396','s432','l087','i131448'}
-b.STRANGER={'v174'}
+b.OFFICIAL={'r074','r089','r104','r108','r113'}
+b.SIQI={'s396','r027','l087','r094','r118','r024','r040'}
+b.STRANGER={'r079'}
 b.UNCREDITED=set()
-b.CREDITS={}
+b.CREDITS={'r024_r025':'Arsenan、Siqi','r039_r040':'Arsenan、Siqi'}
 
 if __name__=='__main__':
  sizes=b.ROOT/b.SIZES
