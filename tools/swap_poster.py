@@ -7,7 +7,7 @@ import sys
 import numpy as np
 from PIL import Image
 from match_map_frame import SEA,strip
-LINE={'omaha':(252,234,196),'maine':(240,236,218),'delaware':(252,232,204),'connecticut':(250,240,214),'massachusetts':(248,242,226),'minnesota':(236,240,214),'rhode-island':(250,246,232),'atlantic-city':(252,240,206),
+LINE={'roanoke':(255,246,224),'derby25':(255,244,220),'omaha':(252,234,196),'maine':(240,236,218),'delaware':(252,232,204),'connecticut':(250,240,214),'massachusetts':(248,242,226),'minnesota':(236,240,214),'rhode-island':(250,246,232),'atlantic-city':(252,240,206),
  'new-york':(250,238,206),'cleveland':(242,240,230),'chicago':(248,244,232),'derby23':(255,246,226),'derby24':(255,247,228),'pittsburgh':(255,242,206),'baton-rouge':(255,246,220),'baltimore':(255,244,220),'mississippi':(255,246,224)}
 state,poster,old,out=sys.argv[1:5];o,e=12,17
 im=Image.open(old).convert('RGB');a=np.asarray(im).astype(int);h,w=a.shape[:2];s=abs(a-SEA).max(2)<16
