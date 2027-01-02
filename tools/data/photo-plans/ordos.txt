@@ -1,0 +1,82 @@
+0148 ee:0148 0,.06,1,1 k=sun tex=1 shad=.08 nvib=.18 nmid=.38 cool=.4 rot=-1.8
+0215 ee:0215 0,.06,1,.86 k=face tex=.45 shad=.06 up=0.3485,0.0665,0.3485,0.8903/0.9588,0.1097,0.9897,0.9675 hz=0.3567,0.0665,0.9588,0.1144/0.4907,0.3122,0.8351,0.3215/0.4639,0.7465,0.6186,0.7434 yaw=12 dodge=.25,.55,.14,.12,.25
+0497 ee:0497 .10,.24,.92,.64 k=night tex=.5 rot=-4 sk=-1.5
+0498 ee:0498 0,.04,1,.88 k=night nmid=.28 tex=.5 tone=.8 shad=.1
+0500 ee:0500 0,0,1,1 k=night nmid=.34 tex=.5 tone=.6
+0503 ee:0503 0,0,1,1 k=night nmid=.40 tex=.3 cool=.6
+0509 ee:0509 0,.02,.92,.81 k=dawn tex=.5 nvib=.22 tone=.5 nmid=.27
+0516 ee:0516 0,0,1,.97 k=dawn tex=.5 nvib=.22 tone=.5 nmid=.28 rot=1
+0518 ee:0518 0,0,1,.94 k=dawn tex=.5 nvib=.22 tone=.5 nmid=.28
+0521 ee:0521 0,.02,1,.88 k=dawn tex=.5 nvib=.22 tone=.5 nmid=.27
+0523 ee:0523 0,.04,1,.88 k=dawn tex=.5 nvib=.22 tone=.5 nmid=.21
+0512 ee:0512 0,.04,1,1 k=night nmid=.30 tex=.5 up=0.1443,0.4698,0.0825,0.9835/0.7320,0.4835,0.8247,0.9835 hz=0.1237,0.2637,0.7835,0.3462/0.1031,0.3379,0.8144,0.4066/0.1443,0.5989,0.7423,0.6346 yaw=15
+0527 ee:0527 0,0,1,1 k=food tex=.7 rot=-3.5
+0544 ee:0544 0,0,1,.93 k=sun tex=1 shad=.08 nvib=.20
+0551 ee:0551 .10,.04,1,.98 k=sun tex=1 shad=.08 nvib=.20
+0552 ee:0552 0,0,1,1 k=night tex=.5 nmid=.34 rot=1
+0561 ee:0561 0,0,1,.97 k=indoor tex=.8 dodge=.53,.22,.10,.09,.3
+0564 ee:0564 0,0,1,1 k=sun tex=1 shad=.08 nvib=.20 up=0.7938,0.0027,0.7794,0.9093/0.9175,0.0027,0.9010,0.3874 hz=0.4948,1.0000,0.7794,0.8132 yaw=14
+0569 ee:0569 0,0,1,1 k=sun tex=1 shad=.08 nvib=.20
+0575 ee:0575 0,0,1,.90 k=dawn tex=.6 nmid=.36 tone=.7
+0582 ee:0582 0,0,1,1 k=food tex=.7
+0583 ee:0583 0,0,1,1 k=food tex=.7
+0593 ee:0593 0,.14,1,.86 k=sun nmid=.48 tex=.7 cool=.5 shad=.08 nvib=.24 rot=-2.6
+0597 ee:0597 0,.10,1,.96 k=sun nmid=.48 tex=.7 cool=.4 shad=.08 nvib=.24 rot=.8
+0604 ee:0604 0,.10,1,.80 k=sun nmid=.48 tex=.7 cool=.4 shad=.08 nvib=.24 rot=-1.5
+0611 ee:0611 0,.08,1,1 k=sun tex=1 shad=.08 nvib=.20 nmid=.48
+0626 ee:0626 0,.05,1,.93 k=night tex=.5 shad=.05 rot=-2
+0686 ee:0686 .02,.16,1,.90 k=night tex=.5 shad=.05 rot=-1
+0696 ee:0696 0,.24,1,1 k=night tex=.5 shad=.05 rot=-1
+0703 ee:0703 0,.14,1,1 k=night tex=.5 shad=.05 rot=-2.5
+0712 ee:0712 0,.06,1,.94 k=night tex=.5 shad=.05 rot=-1.5
+0746 ee:0746 0,.08,1,.98 k=night tex=.5 shad=.05 rot=-2
+0769 ee:0769 0,.12,1,.90 k=night tex=.5 shad=.05 rot=-1.5
+0775 ee:0775 .05,.30,.98,.95 k=night tex=.5 nmid=.10 nlift=0 rot=-.5
+0780 ee:0780 .05,.25,1,.95 k=night tex=.5 nmid=.10 nlift=0 rot=-.5
+0804 ee:0804 0,0,1,1 k=food tex=.7
+0810 ee:0810 0,0,1,1 k=sun tex=1 shad=.08 nvib=.20 up=0.2742,0.1429,0.2474,0.5522/0.6722,0.0714,0.6557,0.5385/0.1959,0.0852,0.2227,0.4835 hz=0.2742,0.1429,0.6722,0.0714/0.2536,0.5192,0.6598,0.5440 yaw=14
+0815 ee:0815 0,0,1,1 k=sun tex=1 shad=.08 nvib=.20
+0818 ee:0818 0,0,1,1 k=sun tex=1 shad=.08 nvib=.20
+0824 ee:0824 0,0,1,1 k=sun tex=.5 turn=-90
+0826 ee:0826 0,0,1,1 k=face flip=1 nwb=0 tex=.3 dodge=.62,.47,.20,.14,.35
+0832 ee:0832 0,0,1,1 k=face tex=.45 flip=1 dodge=.55,.50,.18,.11,.3
+0842 ee:0842 0,.10,.95,.94 k=sun tex=1 shad=.08 nvib=.20
+0853 ee:0853 0,.05,1,.95 k=sun tex=1 shad=.08 nvib=.20
+0857 ee:0857 0,.08,1,.90 k=dawn tex=.6 nmid=.38 tone=1 nvib=.24 rot=2
+0862 ee:0862 0,0,1,1 k=sun tex=1 shad=.08 nvib=.20 rot=4.7 dodge=.66,.42,.22,.22,.2
+0876 ee:0876 0,0,1,.82 k=face tex=.45 rot=-13.5
+0868 ee:0868 0,0,1,1 k=paper
+0881 ee:0881 .09,.10,1,1 k=night tex=.5 up=0.4082,0.3462,0.4227,0.5247/0.8041,0.2363,0.8144,0.4148/0.9629,0.1813,0.9691,0.4148 hz=0.4536,0.3462,0.8144,0.2445/0.4536,0.4286,0.7938,0.3874 yaw=14
+0886 ee:0886 0,0,1,1 k=indoor tex=.9 shad=.08 up=0.3299,0.2179,0.2000,0.7002/0.8454,0.1638,0.7938,0.7867 hz=0.3299,0.2179,0.8454,0.1638/0.2000,0.7002,0.7938,0.7867 yaw=25
+0895 ee:0895 0,0,1,1 k=indoor tex=.8 rot=1
+0900 ee:0900 0,.04,1,.96 k=night nmid=.32 tex=.5 cool=.4
+0909 ee:0909 0,.08,1,1 k=night tex=.5 tone=.6 rot=1.6
+0912 ee:0912 .1,.08,1,.97 k=night tex=.5 nmid=.28 dodge=.60,.50,.14,.10,.5
+0923 ee:0923 0,.04,1,.95 k=rain nmid=.56 tex=.5 nvib=.30 cool=.7 shad=.10
+0944 ee:0944 0,.04,.94,.92 k=rain nmid=.56 tex=.5 nvib=.30 cool=.7 shad=.10
+0962 ee:0962 0,0,1,.92 k=rain nmid=.56 tex=.5 nvib=.30 cool=.7 shad=.10 rot=-2
+0981 ee:0981 0,0,1,1 k=rain nmid=.56 tex=.5 nvib=.30 cool=.7 shad=.10 rot=1.5
+1034 ee:1034 0,.10,1,.93 k=rain nmid=.60 tex=.5 nvib=.30 cool=.7 shad=.10 rot=-3
+1038 ee:1038 0,0,1,.94 k=rain nmid=.60 tex=.5 nvib=.30 cool=.7 shad=.10
+1043 ee:1043 0,.26,1,.94 k=rain nmid=.60 tex=.5 nvib=.30 cool=.7 shad=.10
+1441 ee:1441 0,0,1,.92 k=sun nmid=.60 tex=.5 nvib=.30 cool=.7 shad=.10
+1443 ee:1443 0,.10,1,1 k=rain nmid=.60 tex=.5 nvib=.30 cool=.7 shad=.10 rot=3
+1056 ee:1056 0,0,1,1 k=food tex=.7
+1123 ee:1123 0,0,.94,.95 k=rain nmid=.56 tex=.5 nvib=.30 cool=.7 shad=.10
+1181 ee:1181 0,.05,1,.97 k=sun nmid=.56 tex=.5 nvib=.30 cool=.7 shad=.10
+1191 ee:1191 0,.05,1,.95 k=sun nmid=.60 tex=.5 nvib=.30 cool=.7 shad=.10
+1271 ee:1271 0,0,1,1 k=sun nmid=.56 tex=.5 nvib=.30 cool=.7 shad=.10 rot=2
+1312 ee:1312 0,0,1,1 k=sun nmid=.56 tex=.5 nvib=.30 cool=.7 shad=.10
+1326 ee:1326 0,.05,1,.76 k=sun nmid=.60 tex=.5 nvib=.30 cool=.7 shad=.10
+1413 ee:1413 0,.06,1,1 k=sun nmid=.56 tex=.5 nvib=.30 cool=.7 shad=.10
+1405 ee:1405 0,.05,1,.88 k=sun nmid=.56 tex=.5 nvib=.30 cool=.7 shad=.10
+1434 ee:1434 0,0,1,1 k=sun tex=1 shad=.08 nvib=.20 nmid=.52 rot=1
+1465 ee:1465 0,0,1,1 k=face tex=.45 rot=-.8 dodge=.68,.42,.13,.24,.15
+1470 ee:1470 0,.06,1,.84 k=sun nmid=.48 tex=.7 cool=.3 shad=.08 nvib=.24
+1491 ee:1491 0,.10,1,1 k=sun rot=7 tex=.6 nmid=.46 shad=.06
+1508 ee:1508 0,0,1,1 k=sun tex=1 shad=.08 nvib=.20 rot=-3
+1527 ee:1527 0,0,1,1 k=food tex=.7
+1531 ee:1531 0,0,1,1 k=sun tex=1 shad=.08 nvib=.20 up=0.2227,0.3736,0.2412,0.5797/0.9175,0.3599,0.9175,0.5385 hz=0.2165,0.3654,0.9278,0.3544/0.2371,0.5879,0.9278,0.5385/0.0000,0.6758,1.0000,0.5742 yaw=22
+0010 ee:0010 0,0,1,1 k=night nmid=.30 tex=.3
+1540 ee:1540 0,0,1,1 k=face
+1542 ee:1542 0,0,1,1 k=paper

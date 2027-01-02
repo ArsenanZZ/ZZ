@@ -34,6 +34,7 @@ The layout never changes; each state gets its own colours and surface.
   keene          slate blue, dry leaf veins: a man in a red cape with his fist up, maples, the white church, headstones
   yuanan         spring sky blue, silk threads: one long orange silk comes down from the hills and turns into the road through the rapeseed, a striped balloon; no runners
   wuhan17        cobalt, wet steel plate: one huge yellow umbrella over the Yellow Crane Tower, the TV tower and the truss bridge, rain all round; no runners
+  ordos17        dusk violet, wind ripples of sand: half a watermelon for a moon over orange dunes, a camel train, a lit yurt, the gold stars of the medal; no runners
   changzhi17     race-shirt lime, sun-baked clay cells: the Shangdang gate before a huge orange sun, a loaded horse cart on the long climb, an ice lolly melting; no runners
   guangan        lacquer red, rough woodblock: a black cat and a white cat on a wall before the misty hills
   yichang        mint green, river ripples: the painted Qingjiang boat between gorge walls, the Yangtze bridge behind
@@ -73,7 +74,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"cincinnati":1104,"xiangyang":2424,"guilin":2525,"hongkong":2626,"yuanan":101,"wuhan17":202,"changzhi17":404,"guangan":707,"yichang":808,"changsha":909,"louisville24":1103,"derby25":2505,"derby24":2404,"derby23":2303,"derby21":2101,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"cincinnati":1104,"xiangyang":2424,"guilin":2525,"hongkong":2626,"yuanan":101,"wuhan17":202,"changzhi17":404,"ordos17":505,"guangan":707,"yichang":808,"changsha":909,"louisville24":1103,"derby25":2505,"derby24":2404,"derby23":2303,"derby21":2101,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -295,6 +296,40 @@ elif state=='changzhi17':
         z+=path('M77 -330 C77 -380 50 -400 22 -404 C50 -380 48 -300 48 -116 C60 -116 66 -92 77 -96Z',a2)+rb([(-52,-320),(-50,-360),(-28,-382)],20,14,p)+f'<path d="M0 -24 C-16 -4 -13 12 0 12 C13 12 16 -4 0 -24Z" transform="translate(44 -6)" fill="{aq}" stroke="{k}" stroke-width="8"/>'
         o+=f'<g transform="translate({lx} {ly-16}) rotate(5)">{z}</g>'
         for x0,x1,y in((560,670,560),(1288,1360,300),(1496,1572,250)):pass
+        return o
+elif state=='ordos17':
+    BG,INK,PALE=(70,52,148),(26,24,60),(255,240,214);MEL,SAND,GRN=(238,62,74),(246,150,50),(42,142,92);b,k,p,ml,sd,gr=map(h,(BG,INK,PALE,MEL,SAND,GRN));yl,d2,d3,lg,far=h((255,206,64)),h((214,104,40)),h((150,60,58)),h((170,220,120)),h((104,72,170))
+    TITLE=('内蒙古',(54,54,652,268),(255,206,64),26);CITY,YEAR,NO=('鄂尔多斯',(452,826,1084,954),70),'2017','RUNCN 5'
+    PANELS=[(SAND,INK),(INK,PALE),(GRN,PALE)];BAND,LINE=INK,PALE
+    def art():
+        rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f)
+        st=lambda x,y,r:path(P(*[(x+(r if i%2==0 else r*.26)*math.sin(math.pi*i/4),y-(r if i%2==0 else r*.26)*math.cos(math.pi*i/4)) for i in range(8)]),yl)
+        o=''.join(st(*q) for q in((740,120,40),(866,262,22),(700,330,20),(1500,110,34),(1548,300,20),(470,372,26),(250,352,18),(930,80,16),(1420,420,18)))
+        # half a watermelon hangs where the moon should be
+        m=f'<path d="M-236 0 A236 236 0 0 0 236 0Z" fill="{gr}" stroke="{k}" stroke-width="18" stroke-linejoin="round"/>'+''.join(rb([(208*math.sin(a),208*math.cos(a)),(222*math.sin(a+.04),222*math.cos(a+.04))],26,26,h((24,92,64))) for a in np.linspace(-1.35,1.35,10))
+        m+=f'<path d="M-200 0 A200 200 0 0 0 200 0Z" fill="{lg}"/><path d="M-182 0 A182 182 0 0 0 182 0Z" fill="{p}"/><path d="M-168 0 A168 168 0 0 0 168 0Z" fill="{ml}"/>'+rb([(-226,0),(226,0)],18,18,k)
+        m+=''.join(f'<path d="M0 -17 C11 -4 11 13 0 15 C-11 13 -11 -4 0 -17Z" transform="translate({x} {y}) rotate({-x*.35})" fill="{k}"/>' for x,y in((-112,36),(-56,40),(0,36),(56,40),(112,36),(-78,86),(-26,90),(26,90),(78,86),(0,136),(-44,130),(44,130)))
+        o+=f'<g transform="translate(1196 172) rotate(-14)">{m}</g>'
+        # dunes, each with its shaded side
+        o+=path('M0 800 V560 C180 480 320 470 480 540 C640 610 760 560 900 500 C1060 430 1240 440 1400 520 C1480 560 1550 560 1600 540 V800Z',far)
+        o+=path('M0 800 V640 C160 600 300 560 440 520 C600 560 700 640 900 640 C1100 640 1240 600 1380 560 C1460 580 1540 620 1600 630 V800Z',d2)
+        o+=path('M440 520 C520 580 470 640 560 700 C640 750 700 780 760 800 H0 V640 C160 600 300 560 440 520Z',sd)+path('M1380 560 C1340 620 1420 680 1400 740 L1390 800 H820 C900 720 1100 640 1380 560Z',sd)
+        # the lit yurt
+        x,y=236,628
+        o+=f'<path d="M{x-150} {y} V{y-96} H{x+150} V{y}Z" fill="{p}" stroke="{k}" stroke-width="15" stroke-linejoin="round"/><path d="M{x-172} {y-92} C{x-120} {y-150} {x-60} {y-182} {x-34} {y-188} H{x+34} C{x+60} {y-182} {x+120} {y-150} {x+172} {y-92}Z" fill="{p}" stroke="{k}" stroke-width="15" stroke-linejoin="round"/>'
+        o+=path(rect(x-34,y-208,x+34,y-184),k)+path(rect(x-142,y-84,x+142,y-62),h((30,104,196)))+''.join(path(P((u-13,y-73),(u,y-82),(u+13,y-73),(u,y-64)),p) for u in range(x-120,x+130,40))
+        o+=f'<path d="M{x-36} {y} V{y-70} H{x+36} V{y}Z" fill="{yl}" stroke="{k}" stroke-width="13"/>'+rb([(x,y),(x,y-68)],9,9,k)+''.join(rb([(x+s*26,y-184),(x+s*84,y-98)],8,8,ml) for s in(-1,1))
+        # the camel train on the ridge
+        def camel(cx,cy,z,c,e):
+            L=[[(-52,-6),(-62,42),(-54,92)],[(-30,0),(-26,46),(-36,92)],[(48,-4),(58,42),(48,92)],[(30,0),(26,48),(34,92)]]
+            s=''.join(rb(q,30,23,k) for q in L)+rb([(-72,-30),(-92,-6),(-86,20)],20,14,k)
+            bd='M-76 4 C-88 -36 -72 -52 -54 -56 C-50 -98 -22 -104 -12 -62 C-4 -56 6 -56 12 -64 C18 -106 48 -100 54 -58 C70 -52 82 -46 92 -62 C104 -84 102 -110 108 -132 C114 -148 132 -150 146 -142 C160 -138 168 -126 162 -118 C150 -112 138 -116 132 -110 C130 -78 128 -36 104 -10 C84 12 60 22 0 22 C-40 22 -70 20 -76 4Z'
+            s+=f'<path d="{bd}" fill="{c}" stroke="{k}" stroke-width="15" stroke-linejoin="round"/>'+''.join(rb(q,15,9,c) for q in L)+rb([(-48,-58),(-34,-84),(-20,-58)],12,12,e)+rb([(18,-60),(33,-86),(48,-56)],12,12,e)
+            s+=path('M-12 -58 L12 -58 L22 2 H-22Z',ml,f'stroke="{k}" stroke-width="9" stroke-linejoin="round"')+rb([(-16,-16),(16,-16)],7,7,yl)+f'<circle cx="132" cy="-132" r="6" fill="{k}"/>'+rb([(106,-138),(100,-150)],13,8,k)
+            return f'<g transform="translate({cx} {cy}) scale({z})">{s}</g>'
+        o+=rb([(680,578),(736,600),(790,590)],8,8,k)+rb([(920,580),(980,602),(1030,584)],8,8,k)+rb([(1170,570),(1230,590),(1286,556)],8,8,k)
+        o+=camel(606,612,.9,h((232,176,104)),d3)+camel(842,616,.94,p,d2)+camel(1088,608,.98,h((232,176,104)),d3)+camel(1346,580,1.02,p,d2)
+        for q in([(60,716),(200,690),(330,716)],[(420,760),(520,736),(640,764)],[(960,760),(1080,724),(1230,736)],[(1120,784),(1220,764),(1340,776)]):o+=rb(q,5,5,d2)
         return o
 elif state=='guangan':
     BG,INK,PALE=(196,36,42),(30,26,34),(255,243,220);GOLD,GREEN=(250,190,70),(60,120,92);b,k,p,g_,gr=map(h,(BG,INK,PALE,GOLD,GREEN));far,mid,dk=h((226,92,70)),h((150,24,38)),h((34,78,64))
@@ -1823,6 +1858,8 @@ elif state=='changzhi17': # clay baked dry by the sun: cells with fine cracks be
         for u in(-1,0,1):
             r_,q_=(iy+v)%200,(ix+u)%300;d_=np.hypot((ix+u+jx[r_,q_])*3*s_-gx,(iy+v+jy[r_,q_])*3*s_-gy);n_=d_<c1;c2=np.where(n_,c1,np.minimum(c2,d_));ci=np.where(n_,jt[r_,q_],ci);c1=np.where(n_,d_,c1)
     a+=(cv2.resize((ci-.5)*7-11*(c2-c1<1.5*Q/2),(a.shape[1],a.shape[0]),interpolation=cv2.INTER_LINEAR)+noise(1)*2.4+noise(60)*2)[...,None]
+elif state=='ordos17': # sand combed by the wind: soft uneven ripples that bend
+    yy,xx=np.mgrid[:a.shape[0],:a.shape[1]];w_=noise(70)*16+noise(26)*4;r_=np.sin((yy*1.0+xx*.22+w_*Q)*2*np.pi/(13*Q));a+=(r_*3.4+np.clip(r_-.7,0,1)*9+noise(.9)*3+noise(60)*2)[...,None]
 elif state=='yuanan': # silk: fine slanting threads with a slow sheen
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]].astype('float32');s_=np.sin((xx*.5+yy)/(330*Q)*6.28+noise(120)*.5);a+=(np.sin((xx+yy*2.6)*2*np.pi/(5*Q))*2.6+np.sin((xx*2.6-yy)*2*np.pi/(6*Q))*1.5+s_*4.5+noise(.9)*1.8)[...,None]
 elif state=='guangan': # a woodblock print: long uneven grain and dry ink

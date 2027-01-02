@@ -24,6 +24,7 @@ RACES={
  'yua':('yuanan-plain-20270131',(214,150,0),(40,140,84),dict(days=((0,'race'),),word='RunCN'),[('clouds',0,84),('petals',0,84)]),
  'wuh':('wuhan2017-plain-20270201',(206,44,54),(28,92,208),dict(days=((0,'trip'),(20,'race')),word='RunCN'),[('clouds',0,84),('rain',34,84)]),
  'cz':('changzhi-plain-20270202',(206,44,54),(240,120,20),dict(days=((0,'trip'),(20,'race'),(38,'warm'),(52,'tan'),(66,'dark')),word='RunCN'),[('clouds',0,42),('sunarc2',34,84)]),
+ 'ee':('ordos-plain-20270203',(240,120,30),(64,84,190),dict(days=((0,'race'),(44,'night')),word='RunCN'),[('sundown',0,50),('moon',48,98)]),
  'gan':('guangan-plain-20270128',(206,40,50),(44,120,86),dict(days=((0,'race'),),word='RunCN'),[('clouds',0,84)]),
  'yic':('yichang-plain-20270129',(40,70,150),(18,140,126),dict(days=((0,'race'),),word='RunCN'),[('moon',0,22),('sunarc2',16,84)]),
  'csh':('changsha-plain-20270130',(84,80,160),(236,118,30),dict(days=((0,'visor'),(40,'race')),word='RunCN'),[('rain',0,84),('clouds',0,84)]),
@@ -186,6 +187,7 @@ def sky(name,t,a,b,back,front):
         u=ramp(t,a,min(a+52,N-12)) if name=='sun' else ramp(t,a,a+22);u=1-(1-u)**1.7;sun(34+20*u,222-168*u,(13+5*u)*k,mix((240,92,40),(250,178,34),u),t*3)
     if name=='sunarc':u=ramp(t,0,78);h=math.sin(u*math.pi);sun(34+18*h,222-166*h,14+4*h,mix((238,88,42),(250,178,34),h),t*3) # up in the morning, down again by the finish
     if name=='sunarc2':u=ramp(t,a,a+40);u=1-(1-u)**1.6;sun(36+10*u,222-164*u,(12+10*u)*k,mix((238,88,42),(252,176,24),u),t*3) # Miami: up fast and then it stays
+    if name=='sundown':u=ramp(t,a+4,b);sun(50-14*u,62+150*u*u,(20-5*u)*k,mix((252,186,30),(236,84,40),u),t*3) # a 5 pm start: high, then down behind the road
     if name=='spray': # a garden hose from the roadside
         for j in range(16):
             v=((t*1.0+j)%16)/16;x=292-150*v;y=150-96*v+150*v*v+(j*7%5)*5;z=3.6*k*(1-.3*v)

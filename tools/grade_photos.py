@@ -28,17 +28,37 @@ def fit(a):
     # out-of-range colour loses colour, never light: folds in a red shirt stay visible
     Y=np.clip(a@W,0,1)[...,None];d=a-Y;u=np.maximum(np.maximum(d[...,0],d[...,1]),d[...,2])[...,None];v=-np.minimum(np.minimum(d[...,0],d[...,1]),d[...,2])[...,None]
     k=np.minimum(1,np.minimum((1-Y)/np.maximum(u,1e-4),Y/np.maximum(v,1e-4)));return Y+d*k
+def squared(w,h,o):
+    """up=x0,y0,x1,y1/... edges that are upright in life, hz=... edges that are level (fractions of the frame). Finds the camera's roll, pitch and yaw by least squares
+    and turns the camera back, as a shift lens would: a board or an arch photographed from the side stands square without being stretched."""
+    Ls=[(k,[float(v) for v in q.split(',')]) for k in('up','hz') for q in o.get(k,'').split('/') if q];f=.78*max(w,h);Kc=np.array([[f,0,w/2],[0,f,h/2],[0,0,1.]])
+    my=np.radians(float(o.get('yaw',25)))                     # yaw=: the most the view may be turned sideways
+    def mat(a):
+        r,p,y=a;cr,sr,cp,sp,cy,sy=np.cos(r),np.sin(r),np.cos(p),np.sin(p),np.cos(y),np.sin(y)
+        return Kc@np.array([[1,0,0],[0,cp,-sp],[0,sp,cp]])@np.array([[cy,0,sy],[0,1,0],[-sy,0,cy]])@np.array([[cr,sr,0],[-sr,cr,0],[0,0,1.]])@np.linalg.inv(Kc)
+    def res(a):
+        H=mat(a);e=[]
+        for k,(x0,y0,x1,y1) in Ls:
+            q=H@np.array([[x0*w,x1*w],[y0*h,y1*h],[1,1]]);q=q[:2]/q[2];d=q[:,1]-q[:,0]
+            e.append(np.arctan2(d[0],d[1]) if k=='up' else np.arctan2(d[1],d[0]))
+        return np.array(e+[a[1]*.06,a[2]*.06])
+    a=np.zeros(3)
+    for _ in range(60):
+        e=res(a);J=np.stack([(res(a+np.eye(3)[i]*1e-4)-e)/1e-4 for i in range(3)],1);a=a-np.linalg.lstsq(J,e,rcond=None)[0]*.7;a[1]=np.clip(a[1],-.38,.38);a[2]=np.clip(a[2],-my,my)
+    H=mat(a);c=H@np.array([w/2,h/2,1]);c=c[:2]/c[2];return np.array([[1,0,w/2-c[0]],[0,1,h/2-c[1]],[0,0,1.]])@H
 def level(m,o):
     r,v,s0=float(o.get('rot',0)),float(o.get('vk',0)),float(o.get('sk',0))   # sk: level a facade seen from the side (deg, + when it falls to the right)
-    if not(r or v or s0):return m
+    if not(r or v or s0 or 'up' in o or 'hz' in o):return m
     a=np.asarray(m);h,w=a.shape[:2];c,s=np.cos(np.radians(r)),np.sin(np.radians(r));cx,cy=w/2,h/2
     R=np.array([[1,0,cx],[0,1,cy],[0,0,1.]])@np.array([[c,s,0],[-s,c,0],[0,0,1.]])@np.array([[1,0,-cx],[0,1,-cy],[0,0,1.]])
     p=np.radians(v)/w;P=np.array([[1,0,cx],[0,1,cy],[0,0,1.]])@np.array([[1,0,0],[0,1,0],[0,-p,1.]])@np.array([[1,0,-cx],[0,1,-cy],[0,0,1.]])
-    K0=np.array([[1,0,cx],[0,1,cy],[0,0,1.]])@np.array([[1,0,0],[-np.tan(np.radians(s0)),1,0],[0,0,1.]])@np.array([[1,0,-cx],[0,1,-cy],[0,0,1.]]);H=K0@P@R;out=cv2.warpPerspective(a,H,(w,h),flags=cv2.INTER_LANCZOS4);mask=cv2.erode(cv2.warpPerspective(np.full((h,w),255,np.uint8),H,(w,h),flags=cv2.INTER_NEAREST),np.ones((3,3)))
-    for k in np.linspace(0,.30,121):                      # largest centred window without empty corners
-        x0,y0=int(w*k)+2,int(h*k)+2
-        if min(mask[y0,x0:w-x0].min(),mask[h-y0-1,x0:w-x0].min(),mask[y0:h-y0,x0].min(),mask[y0:h-y0,w-x0-1].min())>0:break
-    return Image.fromarray(out[y0:h-y0,x0:w-x0])
+    K0=np.array([[1,0,cx],[0,1,cy],[0,0,1.]])@np.array([[1,0,0],[-np.tan(np.radians(s0)),1,0],[0,0,1.]])@np.array([[1,0,-cx],[0,1,-cy],[0,0,1.]]);H=K0@P@R;H=H@squared(w,h,o) if 'up' in o or 'hz' in o else H;out=cv2.warpPerspective(a,H,(w,h),flags=cv2.INTER_LANCZOS4);mask=cv2.erode(cv2.warpPerspective(np.full((h,w),255,np.uint8),H,(w,h),flags=cv2.INTER_NEAREST),np.ones((3,3)))
+    n=6;sm=(cv2.resize(mask,(w//n,h//n),interpolation=cv2.INTER_AREA)>254).astype(np.uint8);I_=cv2.integral(sm);hh,ww=sm.shape # largest window of the same shape without empty corners, wherever it sits
+    for z in np.linspace(1,.45,221):
+        a_,b_=int(ww*z),int(hh*z);full=(I_[b_:,a_:]-I_[:-b_,a_:]-I_[b_:,:-a_]+I_[:-b_,:-a_])==a_*b_
+        if full.any():
+            ys,xs=np.nonzero(full);g=np.argmin((xs+a_/2-ww/2)**2+(ys+b_/2-hh/2)**2);x0,y0=xs[g]*n,ys[g]*n;return Image.fromarray(out[y0:y0+b_*n,x0:x0+a_*n])
+    raise ValueError('no window')
 def look(m,o):
     p=K[o.get('k','sun')];f=lambda k:float(o.get('n'+k,p[k]))
     a=np.asarray(m).astype(np.float32)/255;h,w=a.shape[:2];R=max(h,w)
@@ -59,6 +79,13 @@ def look(m,o):
         N=np.clip(N,0,1)**float(np.clip(np.log(f('mid')-.015)/np.log(np.clip(float(np.median(N)),.05,.9)),.80,1.10))
         b1=gf(N.astype(np.float32),N.astype(np.float32),max(2,R//36),.012);b2=gf(N.astype(np.float32),N.astype(np.float32),max(2,R//160),.004)
         w_=S(N,.02,.16)*(1-S(N,.84,.98));N=N+tx*w_*(np.clip(N-b1,-.14,.14)*.34+np.clip(N-b2,-.08,.08)*.30)
+    sh=float(o.get('shad',0))
+    if sh:N=N-sh*S(N,.05,.22)*(1-S(N,.30,.62))*.5                                # press the middle shadows, black and light stay
+    yy,xx=np.mgrid[:h,:w].astype(np.float32)
+    for q in o.get('dodge','').split('/'):                                        # dodge=cx,cy,rx,ry,ev/...  soft local light, a face or a medal
+        if q:cx,cy,rx,ry,ev=map(float,q.split(','));g_=np.exp(-1.2*((xx/w-cx)**2/rx**2+(yy/h-cy)**2/ry**2)**1.5);N=N*2**(ev*g_*(1-S(N,.72,.95)) if ev>0 else ev*g_)
+    vg=float(o.get('vig',0))
+    if vg:N=N*(1-vg*S((xx/w-.5)**2+(yy/h-.5)**2,.14,.5))
     N=np.clip(N,0,1);r=(N/np.maximum(L,.012))[...,None];r=np.clip(r,0,3.2);x=a*r
     Y=(x@W)[...,None];C=x-Y;k=np.maximum(r,1)**(-.28 if o.get('k')!='field' else -.08);x=fit(Y+(N[...,None]-Y)+C*k)          # brighter must not mean louder
     mx,mn=x.max(2),x.min(2);sat=(mx-mn)/(mx+.03);red=S(x[...,0]-np.maximum(x[...,1],x[...,2]),.22,.5)
@@ -74,6 +101,9 @@ def look(m,o):
     if gd:                                       # flowers in bloom: more light in the yellow, grey-green kept fresh; the overcast sky and far hills lean to blue
         mx,mn=x.max(2),x.min(2);sa=(mx-mn)/(mx+.03);yl=S(sa,.35,.65)*S(x[...,1]/(x[...,0]+1e-3),.62,.78)*(1-S(x[...,1]/(x[...,0]+1e-3),1.02,1.15));yl=cv2.GaussianBlur(yl.astype(np.float32),(0,0),R/500)
         Y=(x@W)[...,None];x=fit(x*(1+gd*.30*yl*np.clip((.97-mx)/.40,0,1))[...,None]);x=np.where((yl>.02)[...,None],(x@W)[...,None]+(x-(x@W)[...,None])*(1+.10*gd*yl)[...,None],x);x=fit(x);gy=(1-S(sa,.10,.26))*S(x@W,.18,.45)*np.clip(1.25-np.linspace(0,1.5,h),0,1)[:,None];x=x*(1+gd*(gy*(1-S(x@W,.86,.98)))[...,None]*np.array([-.01,.045,.105],np.float32))
+    co=float(o.get('cool',0))
+    if co:                                                                        # cooler sky, road and shade; skin, sand, gold and lamps keep their warmth
+        mx,mn=x.max(2),x.min(2);sa=(mx-mn)/(mx+.03);wm=S(x[...,0]-x[...,2],.05,.20);m=((1-wm)*(1-S(sa,.35,.7))*S(mx,.03,.15)*(1-S(mn,.90,1))).astype(np.float32);m=cv2.GaussianBlur(m,(0,0),R/400)[...,None];x=fit(x+co*m*np.array([-.045,.002,.042],np.float32))
     sp=float(o.get('tone',0))
     if sp:
         Y=(x@W)[...,None];lo=(1-S(Y,.05,.45))*S(Y,.0,.06);hi=S(Y,.45,.85)*(1-.75*skin[...,None])*(1-S(Y,.90,1));x=x+sp*(lo*np.array([-.018,.002,.034],np.float32)+hi*np.array([.030,.010,-.034],np.float32))

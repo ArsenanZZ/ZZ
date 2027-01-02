@@ -227,6 +227,24 @@ def changzhi17(): # 2017: antique bronze with a flat foot, the centre cut in zig
     horse=lambda x,y,z,c:G(f'translate({x} {y}) rotate(-9) scale({z})',P('M-82 -34 C-112 -30 -116 8 -106 34','none',18)+P('M-58 10 L-74 52 L-60 88 M-36 14 L-30 56 L-46 88 M44 12 L74 40 L62 76 M30 14 L26 54 L38 88','none',25)+P('M-58 10 L-74 52 L-60 88 M-36 14 L-30 56 L-46 88 M44 12 L74 40 L62 76 M30 14 L26 54 L38 88','none',11).replace(K,c)+P('M-84 -12 C-84 -44 -50 -48 -10 -40 C20 -36 36 -46 52 -74 C62 -94 76 -104 88 -116 L94 -98 C116 -88 132 -70 138 -56 C132 -42 116 -44 100 -52 C94 -40 90 -14 74 12 C60 30 -56 34 -74 16 C-82 8 -84 0 -84 -12Z',c,12)+P('M52 -74 C40 -66 34 -54 22 -42','none',15)+C(102,-78,6,K_,0))
     b+=P(f'M{X-28} {Y+150} L{X+210} {Y+108}','none',10)+horse(X+214,Y+92,1,lo)+horse(X+118,Y+112,1.06,'#e2bd80')
     return b+f'<text x="{X}" y="{Y+318}" text-anchor="middle" font-size="58" font-weight="900" font-family="Impact" letter-spacing="3" fill="#fff0cf" stroke="{K_}" stroke-width="9" paint-order="stroke">42.195 KM</text>'
+@O('ordos17',900,1060)
+def ordos17(): # 2017: a pewter plate on a gold-cornered diamond, upright grooves, a Mongol rider on a high-stepping horse, four-pointed gold stars and the trident of the Khan; dark ribbon with gold lines
+    X,Y=450,640;K_='#17202C';sv,hi,lo,gd,dk='#aab2bc','#e6ebf0','#5b636f','#ffc83a','#3a424e'
+    b=P('M352 14 H548 V176 H352Z',dk,14)+L('M384 20 V170 M516 20 V170',7,gd)+P(pts([(X+(30 if i%2==0 else 9)*math.sin(math.pi*i/4),92-(30 if i%2==0 else 9)*math.cos(math.pi*i/4)) for i in range(8)]),gd,7)
+    b+=B(330,170,240,38,sv,13,6)+C(X,234,24,'none',13)
+    b+=P(f'M{X} {Y-396} L{X+400} {Y} L{X} {Y+396} L{X-400} {Y}Z',sv,18)+P(f'M{X} {Y-350} L{X+354} {Y} L{X} {Y+350} L{X-354} {Y}Z',lo,9)
+    for f in(1,-1):b+=G(f'translate({X+f*316} {Y}) scale({f} 1)',P('M22 0 C0 -44 -40 -60 -70 -58 C-40 -36 -56 -14 -30 0 C-56 14 -40 36 -70 58 C-40 60 0 44 22 0Z',gd,9))
+    b+=B(X-252,Y-306,504,612,hi,18,8)+B(X-222,Y-276,444,552,lo,10,2)+''.join(L(f'M{x} {Y-262} V{Y+262}',7,'#454d59') for x in range(X-200,X+210,25))
+    st=lambda x,y,r:P(pts([(x+(r if i%2==0 else r*.3)*math.sin(math.pi*i/4),y-(r if i%2==0 else r*.3)*math.cos(math.pi*i/4)) for i in range(8)]),gd,7)
+    b+=st(X-164,Y-166,36)+st(X-106,Y-216,26)+st(X-176,Y-236,16)
+    b+=f'<text x="{X+52}" y="{Y-148}" text-anchor="middle" font-size="104" font-weight="900" font-family="Microsoft YaHei,SimHei,sans-serif" fill="#fff" stroke="{K_}" stroke-width="13" paint-order="stroke" textLength="290" lengthAdjust="spacingAndGlyphs">鄂尔多斯</text>'
+    h=P('M116 -30 C176 -56 206 -6 188 66 C178 30 150 20 118 22Z',lo,12)
+    far=P('M-84 24 L-132 60 L-112 108 M92 24 L142 62 L128 122','none',38)+L('M-84 24 L-132 60 L-112 108 M92 24 L142 62 L128 122',20,lo)
+    near=P('M-62 30 L-58 88 L-74 142 M70 30 L62 84 L90 140','none',40)+L('M-62 30 L-58 88 L-74 142 M70 30 L62 84 L90 140',22,hi)
+    body=P('M-118 6 C-132 -44 -128 -110 -98 -146 C-92 -160 -98 -172 -94 -186 C-82 -184 -74 -174 -70 -164 C-30 -140 -28 -84 -14 -56 C30 -48 78 -62 116 -38 C142 -14 128 36 96 46 C40 58 -40 58 -84 44 C-104 38 -114 24 -118 6Z',hi,14)+P('M-94 -150 C-116 -146 -140 -118 -152 -96 C-158 -82 -142 -72 -130 -80 L-104 -98',hi,13)+C(-112,-122,5,K_,0)+P('M-72 -162 C-36 -132 -36 -84 -20 -58','none',17)
+    man=P('M14 -62 C4 -112 18 -140 44 -142 C72 -140 82 -108 72 -52Z',sv,13)+P('M26 -112 L-28 -94','none',28)+L('M26 -112 L-28 -94',12,sv)+C(42,-166,27,'#ffe0bd',12)+P('M12 -176 C18 -206 66 -206 72 -176Z',gd,11)+P('M42 -200 V-216','none',11)+P('M34 -58 L22 0 L-4 10','none',34)+L('M34 -58 L22 0 L-4 10',17,lo)
+    b+=G(f'translate({X-2} {Y+58}) scale(1.04)',h+far+body+P('M-6 -52 H92 L84 -8 H6Z',gd,11)+near+man)
+    return b+f'<text x="{X}" y="{Y+264}" text-anchor="middle" font-size="54" font-weight="900" font-family="Impact" letter-spacing="3" fill="#ffc83a" stroke="{K_}" stroke-width="12" paint-order="stroke">42.195 KM</text>'
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':
