@@ -1,86 +1,70 @@
-057 ga17:094 .1,.12,.96,.70 rot=2 k=paper ev=.66
-058 ga17:095 0,.1,1,.92 k=night ev=.28
-002 ga17:006 .2,.08,1,.68 rot=1.2 k=rain ev=.76 haze=.1 sky=.6 nmid=.60 nlift=.8 ncon=.2
-077 ga17:002 .36,.14,1,.60 rot=1 k=rain ev=.76 haze=.1 sky=.6 nmid=.60 nlift=.8 ncon=.2
-062 ga17:005 .05,.12,1,1 rot=1.5 k=rain
-001 ga17:004 .15,.14,1,.9 k=rain sky=.1
-063 ga17:003 0,.14,1,.95 rot=.8 k=rain
-003 ga17:007 .04,.06,.96,.97 rot=-.5 k=rain
-064 ga17:008 .1,.24,.95,.78 rot=.4 k=rain ev=.52 sky=.3
-004 ga17:009 .05,.08,.95,1 rot=-.8 k=rain ev=.52 sky=.3
-078 gan:006 0,.16,1,.95 rot=.8 k=rain sky=.25
-005 ga17:011 0,.1,1,.92 k=rain sky=.25
-006 ga17:010 .46,.24,1,.82 k=rain ev=.50 sky=.2
-059 gan:008 0,.08,1,.94 rot=1.4 k=rain sky=.15
-007 ga17:012 0,.02,1,.96 rot=-1 k=rain ev=.42
-008 ga17:016 .1,.02,.92,.74 rot=2.5 k=rain ev=.50 sky=.25
-009 ga17:017 .03,.12,.97,.94 rot=-.6 k=rain sky=.2
-065 ga17:018 0,.1,1,.9 rot=1.6 k=rain ev=.50 sky=.2
-010 ga17:021 .12,.06,.9,.72 rot=-.7 k=rain sky=.2
-011 ga17:020 .08,.02,.94,.70 rot=-1 k=rain sky=.2
-012 ga17:022 .02,.02,.98,.80 rot=-.5 k=rain ev=.48
-013 ga17:032 .14,.18,.80,.97 rot=1 k=indoor ev=.45
-081 gan:018 0,.05,1,1 rot=1.4 k=indoor ev=.44
-015 ga17:026 .02,.33,1,.95 k=indoor ev=.48 warm=.01
+058 ga17:095 0,.1,1,.92 k=night tex=0.5
+002 ga17:006 .2,.04,.95,.68 rot=1.2 k=rain tex=0.3 cool=0.3 nvib=0.2 nmid=0.6
+077 ga17:002 .36,.08,1,.64 rot=1 k=rain tex=0.3 cool=0.3 nvib=0.2 nmid=0.6
+062 ga17:005 .05,.12,1,1 rot=1.5 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+001 ga17:004 .15,.14,1,.9 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+063 ga17:003 0,.14,1,.95 rot=.8 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+003 ga17:007 .04,.06,.96,.97 rot=-.5 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+064 ga17:008 .14,.14,.90,.84 rot=.4 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+004 ga17:009 .05,.08,.95,1 rot=-.8 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+078 gan:006 0,.16,1,.95 rot=.8 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+005 ga17:011 0,.1,1,.92 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+006 ga17:010 .46,.24,1,.82 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+059 gan:008 0,.08,1,.94 rot=1.4 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+007 ga17:012 0,.02,1,.96 rot=-1 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+008 ga17:016 .1,.02,.92,.74 rot=2.5 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+009 ga17:017 .03,.12,.97,.94 rot=-.6 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+065 ga17:018 0,.1,1,.9 rot=1.6 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+010 ga17:021 .12,.06,.9,.72 rot=-.7 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+011 ga17:020 .08,.02,.94,.70 rot=-1 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+012 ga17:022 .02,.02,.98,.80 rot=-.5 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5 hz=.105,.27,.875,.27/.03,.45,.94,.60
+013 ga17:032 .14,.18,.80,.97 rot=1 k=indoor tex=0.6 cool=0.4
+081 gan:018 0,.05,1,1 rot=1.4 k=indoor tex=0.6 cool=0.4
 014 ga17:024 0,0,1,.97 rot=1 k=paper ev=.54
-016 ga17:030 0,.14,1,.92 rot=-.6 k=paper ev=.55
+016 ga17:030 .05,.08,.95,.97 rot=-.6 k=paper ev=.55
 017 ga17:031 .09,.03,.91,.93 rot=4.5 k=paper ev=.44
-079 gan:017 .18,.3,.92,.86 rot=1 k=indoor ev=.38 wb=.8
 018 ga17:027 .2,.1,.84,.62 k=paper ev=.16 sharp=.5
-019 ga17:033 .22,.16,1,1 k=food
-020 ga17:037 0,0,1,1 k=food
-021 ga17:039 .04,.20,.98,.86 rot=3 k=night ev=.42
-066 ga17:040 .12,0,.9,1 turn=90 k=paper ev=.55
-022 ga17:041 0,.02,1,.95 rot=1.6 k=night ev=.30
-083 gan:022 0,.28,.86,1 rot=-.7 k=indoor ev=.50
-023 ga17:044 0,.38,1,1 k=indoor ev=.46
-067 ga17:045 0,.26,1,.98 rot=1.2 k=rain ev=.50 sky=.2
-084 gan:023 0,.16,1,1 rot=1.6 k=rain sky=.2
-028 ga17:053 0,.05,1,.98 rot=-.4 k=rain ev=.50
-026 ga17:048 .1,.10,1,.95 k=face sky=.1
-085 ga17:050 0,.05,1,1 rot=1 k=face
-030 ga17:056 0,.05,1,1 rot=.5 k=face ev=.52
-033 ga17:059 0,.1,1,1 rot=3 k=rain sky=.2
-087 gan:031 0,.18,1,1 rot=1.6 k=rain sky=.2
-060 gan:032 0,.06,1,.92 rot=-.4 k=rain sky=.2
-034 ga17:060 .05,.1,1,.96 k=rain ev=.50 sky=.15
-035 ga17:062 .1,.25,1,1 rot=1.5 k=rain sky=.2
-036 ga17:063 .22,.1,.95,1 rot=3 k=rain ev=.48
-037 ga17:064 0,.2,.8,1 rot=4 k=rain ev=.50
-070 ga17:066 .36,.08,1,1 rot=1.5 k=rain ev=.50 sky=.15
-040 ga17:067 .28,.1,1,1 rot=2.5 k=rain ev=.50 sky=.15
-038 ga17:065 .1,.18,.95,.96 rot=.8 k=rain ev=.48 sky=.2
-071 ga17:068 0,.2,1,.9 k=rain sky=.2
-042 ga3:003 .05,.02,.98,.98 k=rain ev=.55 haze=.1
+019 ga17:033 .22,.16,1,1 k=food tex=0.6
+020 ga17:037 0,0,1,1 k=food tex=0.6
+021 ga17:039 .14,.16,.88,.92 rot=3 k=night tex=0.5
+067 ga17:045 0,.26,1,.98 rot=1.2 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+084 gan:023 0,.16,1,1 rot=1.6 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+028 ga17:053 0,.05,1,.98 rot=-.4 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+026 ga17:048 .1,.10,1,.95 k=face tex=0.3
+085 ga17:050 0,.05,1,1 rot=1 k=face tex=0.3
+030 ga17:056 0,.05,1,1 rot=.5 k=face tex=0.3
+033 ga17:059 0,.1,1,1 rot=3 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+087 gan:031 0,.18,1,1 rot=1.6 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+060 gan:032 0,.06,1,.92 rot=-.4 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5 sk=4
+034 ga17:060 .05,.1,1,.96 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+035 ga17:062 .1,.25,1,1 rot=1.5 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+036 ga17:063 .22,.1,.95,1 rot=3 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+037 ga17:064 0,.2,.8,1 rot=4 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+040 ga17:067 .28,.1,1,1 rot=2.5 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+038 ga17:065 .1,.18,.95,.96 rot=.8 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+071 ga17:068 .10,.10,.90,.92 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+042 ga3:003 .05,.02,.98,.98 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
 089 ga3:052 .1,.28,.93,.82 k=paper ev=.80 haze=0 sharp=.3
 090 ga3:030 0,.08,1,.84 k=paper ev=.22 haze=0 wb=0 sharp=.3
-043 ga17:070 .25,.22,1,1 rot=1.5 k=rain ev=.48 sky=.15
-045 ga17:072 .3,.2,1,1 rot=2.5 k=rain sky=.2
-092 gan:034 0,.06,1,.9 rot=2 k=rain sky=.2
+043 ga17:070 .25,.22,1,1 rot=1.5 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+045 ga17:072 .3,.2,1,1 rot=2.5 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+092 gan:034 0,.06,1,.9 rot=2 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
 050 ga17:081 0,0,1,.97 rot=-2 k=paper ev=.44
-073 ga17:074 0,0,1,.92 rot=1.5 k=rain ev=.46 sky=.1
-046 ga17:076 0,.04,1,.9 rot=3 k=rain ev=.46 sky=.1 nmid=.52 nlift=.5
-074 ga17:078 0,.08,.85,1 rot=3.5 k=indoor ev=.44
-049 ga17:079 .14,.14,1,1 rot=.6 k=indoor ev=.44
-051 ga17:097 0,.06,1,1 k=face nwb=1
-061 gan:049 0,.04,1,1 k=face
-075 ga17:082 0,.08,1,.96 rot=.5 k=rain ev=.44 sky=.1
-052 ga17:084 0,.12,1,.95 rot=2 k=rain ev=.44 sky=.1
-095 gan:039 0,0,1,1 rot=-.7 k=indoor ev=.42
-054 ga17:087 .18,0,1,1 k=food
-055 ga17:089 .1,.04,.95,.9 k=night ev=.30
+073 ga17:074 0,0,1,.92 rot=1.5 k=rain tex=0.3 cool=0.3 nvib=0.2 nmid=0.56
+046 ga17:076 0,.04,1,.9 rot=3 k=rain tex=0.3 cool=0.3 nvib=0.2 nmid=0.56
+074 ga17:078 0,.08,.85,1 rot=3.5 k=indoor tex=0.6 cool=0.4
+051 ga17:097 0,.06,1,1 k=face tex=0.3
+061 gan:049 0,.04,1,1 k=face tex=0.3
+052 ga17:084 0,.12,1,.95 rot=2 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+054 ga17:087 .18,0,1,1 k=food tex=0.6
 056 ga17:091 0,.06,1,.95 rot=2 k=paper ev=.46
-091 ga3:046 .06,.10,.95,.86 k=rain ev=.48 sky=.1
-
-101 ga3:012 0,0,1,1 k=rain
-102 gan:051 0,.06,1,1 k=rain nveil=.05 ncon=.15 nlift=.5 nmid=.48
-103 ga17:054 .1,.06,1,1 k=rain
-104 ga17:085 .1,0,.92,.92 k=food
-105 ga17:014 0,.05,1,.88 rot=1 k=rain nlift=.5
-106 gan:033 0,.1,1,.95 rot=-.5 k=rain
-107 ga17:046 0,.12,1,1 k=face
-108 ga17:071 0,.1,.95,.9 k=rain
-110 ga3:005 .05,.05,1,.9 k=indoor nmid=.32
-111 ga3:006 0,0,1,.95 k=indoor nmid=.40
-112 gan:043 0,.02,1,1 k=indoor
-113 ga3:013 .18,.03,.92,.66 k=face
+091 ga3:046 .06,.10,.95,.86 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+101 ga3:012 0,0,.80,.80 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+102 gan:051 0,.06,1,1 k=rain tex=0.3 cool=0.3 nvib=0.2 nmid=0.56
+105 ga17:014 0,.05,1,.88 rot=1 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+106 gan:033 0,.1,1,.95 rot=-.5 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+107 ga17:046 0,.12,1,1 k=face tex=0.3 flip=1
+108 ga17:071 0,.1,.95,.9 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+110 ga3:005 .05,.05,1,.9 k=indoor tex=0.6 cool=0.4 nmid=0.44
+112 gan:043 0,.02,1,1 k=indoor tex=0.3 cool=0.4 nmid=0.56
+113 ga3:013 .18,.03,.92,.66 k=face tex=0.3

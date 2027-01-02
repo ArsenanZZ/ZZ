@@ -10,8 +10,8 @@ import build_delaware_plain as b
 
 b.SERIES='RunCN'
 b.PAGE='run50/wechat/wuhan-half-marathon-2017-editorial.html'
-b.PHOTOS='run50/wechat-new/media/wuhan2017/full-20270201/' # /assets photos are recompressed on publish
-b.VERSION='20270201-plain2'
+b.PHOTOS='run50/wechat-new/media/wuhan2017/full-20270106/' # /assets photos are recompressed on publish
+b.VERSION='20270106-plain1'
 b.ART=b.SHARED='/assets/wuhan2017-plain-20270201/'
 b.TEXT='tools/data/wuhan2017-plain.txt'
 b.SIZES='tools/data/wuhan2017-plain-sizes.json'

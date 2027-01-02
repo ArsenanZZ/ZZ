@@ -1,82 +1,76 @@
 904 ya:904 k=indoor
-905 ya:905 0,.02,1,.92 k=indoor ev=0 nmid=.46
-906 ya:906 0,.0,1,1 k=rain nmid=.44
-908 ya:908 0,0,1,.97 k=indoor
-002 ya:0002 0,.12,1,.95 k=face
-033 ya:0033 .0,.06,1,.97 k=sun nmid=.38 tone=.7
-017 ya:0017 .0,.16,1,.84 k=field tone=.6
-010 ya:0010 0,.20,1,.88 k=field tone=.6 rot=.8
-018 ya:0018 0,.12,1,.90 k=field tone=.6
-037 ya:0037 0,.14,1,.97 k=field tone=.6 rot=.5
-038 ya:0038 .0,.08,1,.95 k=sun
-045 ya:0045 0,0,.97,.86 k=indoor
-046 ya:0046 0,0,1,.90 k=indoor
-047 ya:0047 0,.16,1,.84 k=indoor nmid=.40
-058 ya:0058 0,.10,1,.96 k=rain tone=.5
-060 ya:0060 .05,.02,.95,.92 k=field tone=.4 nmid=.40
+905 ya:905 0,.02,1,.92 k=indoor ev=0 nmid=.46 tex=0.6 cool=0.4 rot=3
+906 ya:906 0,.0,1,1 k=rain nmid=.44 tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+908 ya:908 0,0,1,.97 k=indoor tex=0.6 cool=0.4
+002 ya:0002 0,.12,1,.95 k=face tex=0.3
+033 ya:0033 .0,.06,1,.97 k=sun nmid=.38 tex=0.9 shad=0.07 nvib=0.2
+017 ya:0017 .0,.16,1,.84 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+010 ya:0010 0,.20,1,.88 k=field rot=.8 gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+037 ya:0037 0,.14,1,.97 k=field rot=.5 gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+038 ya:0038 .0,.08,1,.95 k=sun tex=0.9 shad=0.07 nvib=0.2 hz=.03,.076,.995,0/.04,.82,.995,.84
+045 ya:0045 0,0,.97,.86 k=indoor tex=0.6 cool=0.4
+046 ya:0046 0,0,1,.90 k=indoor tex=0.6 cool=0.4 hz=0,.19,1,.21/0,.79,1,.74
+047 ya:0047 0,.16,1,.84 k=indoor nmid=.40 tex=0.6 cool=0.4
+058 ya:0058 0,.10,1,.96 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+060 ya:0060 .05,.02,.95,.92 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
 065 ya:0065 k=paper
-073 ya:0073 0,.24,1,1 k=field tone=.5
-081 ya:0081 0,.14,1,1 k=field tone=.5
-084 ya:0084 .12,.08,1,.98 k=field tone=.5
-086 ya:0086 0,.0,1,1 k=sun nmid=.50
-089 ya:0089 0,.06,1,.98 k=field tone=.5
-098 ya:0098 0,.06,1,.90 k=field tone=.5
-103 ya:0103 0,.08,1,1 k=field tone=.5
-106 ya:0106 0,.06,1,.98 k=field tone=.5
-110 ya:0110 0,.10,1,.96 k=field tone=.5
-112 ya:0112 .10,.06,1,.98 k=field tone=.5
-114 ya:0114 0,.06,1,.98 k=field tone=.5
-126 ya:0126 0,.04,1,.98 k=field tone=.5
-144 ya:0144 0,.20,1,1 k=field tone=.5
-149 ya:0149 0,.08,1,.98 k=field tone=.5
-130 ya:0130 0,.10,1,.86 k=field tone=.6 rot=-1
-189 ya:0189 0,.16,1,1 k=face
-191 ya:0191 0,.10,1,1 k=field tone=.5
-183 ya:0183 0,.14,1,.90 k=field tone=.4 rot=-1
-166 ya:0166 .04,.0,1,.98 k=field tone=.6
-163 ya:0163 0,.10,1,1 k=field tone=.5
-195 ya:0195 0,.16,1,1 k=field tone=.5
-185 ya:0185 0,.14,1,1 k=field tone=.5
-214 ya:0214 0,0,1,1 k=field tone=.5 nmid=.42 nlift=.9
-229 ya:0229 0,.14,1,.92 k=field tone=.5
-232 ya:0232 0,.08,1,1 k=field tone=.6 nmid=.44
+073 ya:0073 0,.24,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.6 nlift=0.5 cool=0.15
+081 ya:0081 0,.14,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+086 ya:0086 0,.0,1,1 k=sun nmid=.50 shad=0.07 nvib=0.2 tex=0.4 rot=7 sk=9
+089 ya:0089 0,.06,1,.98 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+098 ya:0098 0,.06,1,.90 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+103 ya:0103 0,.08,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+106 ya:0106 0,.06,1,.98 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+110 ya:0110 0,.10,1,.96 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.6 nlift=0.5 cool=0.15
+112 ya:0112 .10,.06,1,.98 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.6 nlift=0.5 cool=0.15
+114 ya:0114 0,.06,1,.98 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+126 ya:0126 0,.04,1,.98 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+144 ya:0144 0,.20,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.6 nlift=0.5 cool=0.15
+149 ya:0149 0,.08,1,.98 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.6 nlift=0.5 cool=0.15
+130 ya:0130 0,.10,1,.86 k=field rot=-1 gold=0.2 nvib=0.05 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+189 ya:0189 0,.16,1,1 k=face tex=0.3
+191 ya:0191 0,.10,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.6 nlift=0.5 cool=0.15
+183 ya:0183 0,.14,1,.90 k=field rot=-1 gold=0 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15 hz=.04,.10,.968,.103/.04,.895,.955,.955
+166 ya:0166 .04,.0,1,.98 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15 hz=.153,.152,.916,.03/.15,.60,.925,.625
+163 ya:0163 0,.10,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+195 ya:0195 0,.16,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+185 ya:0185 0,.14,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+214 ya:0214 0,0,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nlift=0.5 cool=0.15 nmid=0.44
+229 ya:0229 0,.14,1,.92 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+232 ya:0232 0,.08,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
 239 ya:0239 0,.18,1,.94 k=paper
-240 ya:0240 0,.08,1,1 k=food
-253 ya:0253 .0,.02,1,.80 k=food
-244 ya:0244 0,.14,1,.90 k=indoor
-250 ya:0250 0,0,1,1 k=indoor turn=90
-278 ya:0278 0,.06,1,.98 k=dawn tone=.8
-280 ya:0280 0,.06,1,1 k=dawn tone=.8
-285 ya:0285 .0,.06,1,1 k=dawn tone=.8
-292 ya:0292 0,0,.86,.96 k=rain nwb=0 nveil=.15 ncon=.3
-302 ya:0302 .04,.16,1,.94 k=rain tone=.5
-309 ya:0309 0,.26,1,1 k=rain nmid=.40 tone=.5
-317 ya:0317 .06,.04,.92,.94 k=rain tone=.5
-321 ya:0321 .0,.22,1,1 k=rain
-326 ya:0326 0,.06,1,1 k=rain
-328 ya:0328 0,.02,1,1 k=rain
-332 ya:0332 .08,.14,1,1 k=rain
-334 ya:0334 .10,.14,.98,1 k=rain
-342 ya:0342 .20,0,1,1 k=face
-350 ya:0350 0,.06,1,1 k=rain nmid=.55
-355 ya:0355 0,0,1,1 k=rain
-356 ya:0356 0,0,1,1 k=rain
-345 ya:0345 0,.06,1,1 k=rain
-146 ya:0146 0,.10,1,1 k=field tone=.5
-150 ya:0150 0,.16,1,1 k=field tone=.5
-371 ya:0371 .05,.0,1,1 k=sun nmid=.42
-359 ya:0359 .06,.12,.84,1 k=face nmid=.47
-362 ya:0362 0,.04,1,.92 k=food nmid=.44
-363 ya:0363 0,0,1,1 k=food nmid=.44
-374 ya:0374 0,.14,1,1 k=rain
-376 ya:0376 0,.06,1,1 k=rain
-398 ya:0398 0,.14,1,.98 k=rain
-399 ya:0399 0,.10,1,1 k=rain
-403 ya:0403 0,.04,1,.90 k=sun rot=-3
+240 ya:0240 0,.08,1,1 k=food tex=0.6
+253 ya:0253 .0,.02,1,.80 k=food tex=0.6
+244 ya:0244 0,.14,1,.90 k=indoor tex=0.6 cool=0.4
+250 ya:0250 0,0,1,1 k=indoor turn=90 tex=0.6 cool=0.4
+278 ya:0278 0,.06,1,.98 k=dawn tex=0.5 cool=0.4
+280 ya:0280 0,.06,1,1 k=dawn tex=0.5 cool=0.4
+292 ya:0292 0,0,.86,.96 k=rain nwb=0 nveil=.15 ncon=.3 tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+302 ya:0302 .04,.16,1,.94 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+309 ya:0309 0,.26,1,1 k=rain nmid=.40 tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+317 ya:0317 .06,.04,.92,.94 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+321 ya:0321 .0,.22,1,1 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+326 ya:0326 0,.06,1,1 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+328 ya:0328 0,.02,1,1 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+332 ya:0332 .08,.14,1,1 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+342 ya:0342 .20,0,1,1 k=face tex=0.3 flip=1
+350 ya:0350 0,.06,1,1 k=rain nmid=.55 tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+345 ya:0345 0,.06,1,1 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+146 ya:0146 0,.10,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+150 ya:0150 0,.16,1,1 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15
+371 ya:0371 .05,.0,1,1 k=sun nmid=.42 tex=0.9 shad=0.07 nvib=0.2
+359 ya:0359 .06,.12,.84,1 k=face nmid=.47 tex=0.3
+362 ya:0362 0,.04,1,.92 k=food nmid=.44 tex=0.6 rot=7
+363 ya:0363 0,0,1,1 k=food nmid=.44 tex=0.6
+374 ya:0374 0,.14,1,1 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+376 ya:0376 0,.06,1,1 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+398 ya:0398 0,.14,1,.98 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+399 ya:0399 0,.10,1,1 k=rain tex=0.6 cool=0.4 nvib=0.2 shad=0.06
+403 ya:0403 0,.04,1,.90 k=sun rot=-3 tex=0.9 shad=0.07 nvib=0.2 hz=.03,.05,.67,.005/0,.87,.9,.94 yaw=12
 409 ya:0409 0,.525,1,.95 k=paper nwb=0
 451 ya:0451 k=paper
-412 ya:0412 0,.10,1,1 k=dawn nmid=.38 tone=.5
-414 ya:0414 0,.02,1,.84 k=food
-440 ya:0440 0,.0,1,.90 k=night nmid=.26
+412 ya:0412 0,.10,1,1 k=dawn nmid=.38 tex=0.5 cool=0.4
+414 ya:0414 0,.02,1,.84 k=food tex=0.6
+440 ya:0440 0,.0,1,.90 k=night nmid=.26 tex=0.5
 913 ya:913 k=indoor
-118 ya:0118 0,.12,1,.98 k=field tone=.5
+118 ya:0118 0,.12,1,.98 k=field gold=0.2 nvib=0.08 tex=0.6 grey=0.3 nmid=0.52 nlift=0.5 cool=0.15

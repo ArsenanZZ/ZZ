@@ -10,8 +10,8 @@ import build_delaware_plain as b
 
 b.SERIES='RunCN'
 b.PAGE='run50/wechat/yuanan-marathon-editorial.html'
-b.PHOTOS='run50/wechat-new/media/yuanan/full-20270131/' # /assets photos are recompressed on publish
-b.VERSION='20270131-plain3'
+b.PHOTOS='run50/wechat-new/media/yuanan/full-20270106/' # /assets photos are recompressed on publish
+b.VERSION='20270106-plain1'
 b.ART=b.SHARED='/assets/yuanan-plain-20270131/'
 b.TEXT='tools/data/yuanan-plain.txt'
 b.SIZES='tools/data/yuanan-plain-sizes.json'

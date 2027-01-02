@@ -11,7 +11,7 @@ import build_delaware_plain as b
 b.SERIES='RunCN'
 b.PAGE='run50/wechat/ordos-marathon-2017-editorial.html'
 b.PHOTOS='run50/wechat-new/media/ordos/full-20270203/' # /assets photos are recompressed on publish
-b.VERSION='20270203-plain2'
+b.VERSION='20270203-plain3'
 b.ART=b.SHARED='/assets/ordos-plain-20270203/'
 b.TEXT='tools/data/ordos-plain.txt'
 b.SIZES='tools/data/ordos-plain-sizes.json'

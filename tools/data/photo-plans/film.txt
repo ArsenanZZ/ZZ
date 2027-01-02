@@ -1,0 +1,6 @@
+film versions, made from the finished natural version with tools/film_grade.py (photo mode strength)
+guangan 058 night 2
+changsha 009 night 2
+changsha 041 rain 2.4
+yichang 326 water 2
+yichang 328 water 2

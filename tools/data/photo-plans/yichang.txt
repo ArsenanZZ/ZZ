@@ -1,91 +1,85 @@
-001 ycn:001 0,.16,1,.92 rot=.7
-014 ycn:014 0,.03,1,1 rot=-2.3
+001 ycn:001 0,.16,1,.92 rot=.7 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+014 ycn:014 0,.03,1,1 rot=-2.3 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
 049 ycn:049 .42,.3,1,1 k=paper
-005 ycn:005 .06,.08,.94,.96 rot=.8
-038 ycn:038 0,.04,1,1 rot=4.5 k=indoor
-036 ycn:036 0,0,1,.95 rot=4.5 k=indoor
-031 ycn:031 .05,0,.95,.62 k=night ev=.10
-017 ycn:017 0,.12,1,.8 rot=1.6
-024 ycn:024 .08,0,1,1 k=food
-029 ycn:029 .08,0,.93,1 k=food
-041 ycn:041 0,.22,1,1 k=face
-045 ycn:045 0,0,1,.74 k=food ev=.50
-046 ycn:046 .22,0,1,1 rot=1 k=indoor ev=.30 dn=4
-047 ycn:047 .06,.08,1,1 rot=5 k=indoor ev=.30 dn=3
-054 ycn:054 0,.16,1,.98 k=face haze=.55 nveil=.7 ncon=.5
-064 ycn:064 .12,.05,.92,1 rot=.5
-067 ycn:067 0,.03,1,1 rot=-1 haze=.15 ev=.50 sky=.25
-070 ycn:070 .08,.18,1,1
-079 ycn:079 0,.06,1,.88
-081 ycn:081 0,0,1,1 rot=4
-089 ycn:089 0,0,1,1 rot=-3
-094 ycn:094 .03,.05,1,.82 rot=1.8
-105 ycn:105 .08,.06,1,1 rot=3 haze=.2
-113 ycn:113 0,0,.97,1 rot=1 haze=.2 ev=.52 sky=.30
-117 ycn:117 .15,0,1,1 rot=-1.5 haze=.15 ev=.52 sky=.35
-118 ycn:118 .05,.1,.95,1 rot=4
-119 ycn:119 0,.08,1,1 rot=4 sky=.15
-121 ycn:121 .25,.2,1,.78
-122 ycn:122 0,.15,1,1 rot=5.5
-128 ycn:128 .08,.04,1,1 sky=.1
-132 ycn:132 .08,0,1,1 k=face haze=.55 nveil=.75 ncon=.5
-139 ycn:139 .05,0,.9,1
-143 ycn:143 0,.02,1,.9
-600 ycn:600 0,.02,1,1 pre=0,0,1,.765 rot=2
-154 ycn:154 .08,0,1,.95 rot=2.3 haze=.2 ev=.54 sky=.35
-151 ycn:151 0,.1,.9,1 rot=4 k=water haze=.25 ev=.56 sky=.35 nmid=.56 ncon=.2 nlift=.5
-155 ycn:155 .04,.08,1,.95 haze=.2 ev=.52 sky=.40 nmid=.56 ncon=.2 nlift=.4
-166 ycn:166 0,0,1,1 rot=4 sky=.15
-162 ycn:162 0,.14,1,1 rot=4 haze=.15 ev=.54 sky=.35 nmid=.56 ncon=.25 nlift=.4
-177 ycn:177 0,0,1,1 haze=.3 ev=.50 nlift=.5
-185 ycn:185 .14,.02,.94,1 rot=.7 k=water sky=.2
-194 ycn:194 0,.05,1,1 k=water
+005 ycn:005 .06,.08,.94,.96 rot=.8 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+038 ycn:038 0,.04,1,1 rot=4.5 k=indoor tex=0.6 cool=0.4
+036 ycn:036 0,0,1,.95 rot=4.5 k=indoor tex=0.6 cool=0.4
+031 ycn:031 .05,0,.95,.62 k=night tex=0.5 nmid=0.22
+024 ycn:024 .08,0,1,1 k=food tex=0.6
+029 ycn:029 .08,0,.93,1 k=food tex=0.6
+041 ycn:041 0,.22,1,1 k=face tex=0.3
+045 ycn:045 0,0,1,.74 k=food tex=0.6
+046 ycn:046 .22,0,1,1 rot=1 k=indoor dn=4 tex=0.6 cool=0.4
+047 ycn:047 .06,.08,1,1 rot=5 k=indoor dn=3 tex=0.6 cool=0.4
+054 ycn:054 0,.16,1,.98 k=face tex=0.3
+064 ycn:064 .12,.05,.92,1 rot=.5 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+067 ycn:067 0,.03,1,1 rot=-1 k=sun tex=0.45 nvib=0.16 grey=0.35 nmid=0.58
+070 ycn:070 .08,.18,1,1 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+079 ycn:079 0,.06,1,.88 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+081 ycn:081 0,0,1,1 rot=4 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+089 ycn:089 0,0,1,1 rot=-3 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+094 ycn:094 .03,.05,1,.82 rot=1.8 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+105 ycn:105 .08,.06,1,1 rot=3 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48 sk=-4
+113 ycn:113 0,0,.97,1 rot=1 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+117 ycn:117 .15,0,1,1 rot=-1.5 k=sun tex=0.45 nvib=0.16 grey=0.35 nmid=0.58
+118 ycn:118 .05,.1,.95,1 rot=4 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+119 ycn:119 0,.08,1,1 rot=4 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+121 ycn:121 .25,.2,1,.78 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+122 ycn:122 0,.15,1,1 rot=5.5 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+128 ycn:128 .08,.04,1,1 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+132 ycn:132 .08,0,1,1 k=face tex=0.3
+139 ycn:139 .05,0,.9,1 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+143 ycn:143 0,.02,1,.9 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+600 ycn:600 0,.02,1,1 pre=0,0,1,.765 rot=2 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+154 ycn:154 .08,0,1,.95 rot=2.3 k=sun tex=0.45 nvib=0.16 grey=0.35 nmid=0.58
+151 ycn:151 0,.1,.9,1 rot=4 k=water tex=0.45 nvib=0.16 grey=0.35 nmid=0.58
+155 ycn:155 .04,.08,1,.95 k=sun tex=0.45 nvib=0.16 grey=0.35 nmid=0.58
+166 ycn:166 0,0,1,1 rot=4 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+162 ycn:162 0,.14,1,1 rot=4 k=sun tex=0.45 nvib=0.16 grey=0.35 nmid=0.58
+177 ycn:177 0,0,1,1 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+185 ycn:185 .14,.02,.94,1 rot=.7 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+194 ycn:194 0,.05,1,1 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
 203 ycn:203 0,.02,1,.97 rot=-2 k=paper
-198 ycn:198 .2,.02,.92,.88 rot=3.5 k=food
-199 ycn:199 0,0,.72,.88 k=food
-201 ycn:201 0,.22,1,.93 k=food dn=4
-205 ycn:205 0,.12,1,.92 k=water
-213 ycn:213 0,.08,1,1 rot=1.4 k=water ev=.54
-215 ycn:215 .28,.28,1,1 rot=-1
-216 ycn:216 .18,.1,1,.85 rot=1.5 k=water haze=.3 ev=.50 sky=.25 nmid=.56 nlift=.5
-220 ycn:220 .25,.12,1,.78 rot=4 k=water nmid=.54
-225 ycn:225 .08,.03,.95,1 k=water
-229 ycn:229 .12,.08,1,.88 k=water ev=.54
-237 ycn:237 0,.06,.93,.95 k=water
-238 ycn:238 0,0,1,1 k=water
-243 ycn:243 .15,.08,.94,1 rot=1 k=water
-247 ycn:247 0,.03,1,1 rot=3.5 k=water ev=.54
-249 ycn:249 0,0,1,.88 rot=1 k=water
-265 ycn:265 0,0,1,1 rot=1.7 k=water haze=.3 ev=.54 sky=.25
-254 ycn:254 0,.1,1,.93 k=face
-271 ycn:271 .08,0,1,1 k=food
-273 ycn:273 .08,.1,1,.97 rot=1
-275 ycn:275 0,0,1,1 rot=3
-276 ycn:276 .15,0,.92,1 rot=5
-278 ycn:278 0,0,1,.97 rot=2 k=water
-280 ycn:280 0,.02,1,1 rot=2
-289 ycn:289 .15,0,1,.86 rot=1
-291 ycn:291 0,.08,.97,.86 k=water
-294 ycn:294 .05,0,.84,1 ev=.52
-297 ycn:297 .04,.03,.96,.93 rot=2.5 k=water
-305 ycn:305 0,.1,1,.95 k=face
-311 ycn:311 .08,.03,1,.97 k=water
-314 ycn:314 0,0,.92,.97 rot=2
-318 ycn:318 0,.06,1,1 k=water
-326 ycn:326 .12,.06,1,.97 rot=1 k=water
-328 ycn:328 .12,.03,.97,.95 rot=1.7 k=water
-331 ycn:331 .25,0,1,1 rot=2.5
-335 ycn:335 .08,0,1,.93 haze=.3 sky=.2
-337 ycn:337 .04,.07,1,.93 rot=1.5
-345 ycn:345 0,0,1,.96
-353 ycn:353 .08,0,1,.92
-355 ycn:355 0,0,1,1
-372 ycn:372 .08,0,.92,.88 rot=2.2 k=water haze=.3 ev=.52
-377 ycn:377 0,.08,1,.97 k=water
-381 ycn:381 0,.04,.92,.98 rot=3.5 k=water haze=.3 ev=.54 sky=.2 nmid=.54 ncon=.25 nlift=.4
+198 ycn:198 .2,.02,.92,.88 rot=3.5 k=food tex=0.6
+199 ycn:199 0,0,.72,.88 k=food tex=0.6
+213 ycn:213 0,.08,1,1 rot=1.4 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+220 ycn:220 .25,.12,1,.78 rot=4 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+225 ycn:225 .08,.03,.95,1 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.7 nmid=0.48
+229 ycn:229 .12,.08,1,.88 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+237 ycn:237 0,.06,.93,.95 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.7 nmid=0.48
+238 ycn:238 0,0,1,1 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+243 ycn:243 .15,.08,.94,1 rot=1 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+247 ycn:247 0,.03,1,1 rot=3.5 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+249 ycn:249 0,0,1,.88 rot=1 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.7 nmid=0.48
+265 ycn:265 0,0,1,1 rot=1.7 k=water tex=0.45 nvib=0.16 grey=0.35 nmid=0.58
+254 ycn:254 0,.1,1,.93 k=face tex=0.3
+271 ycn:271 .08,0,1,1 k=food tex=0.6
+273 ycn:273 .08,.1,1,.97 rot=1 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+275 ycn:275 0,0,1,1 rot=3 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+276 ycn:276 .15,0,.92,1 rot=5 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+278 ycn:278 0,0,1,.97 rot=2 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+280 ycn:280 0,.02,1,1 rot=2 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+289 ycn:289 .15,0,1,.86 rot=1 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+291 ycn:291 0,.08,.97,.86 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+294 ycn:294 .05,0,.84,1 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+297 ycn:297 .04,.03,.96,.93 rot=2.5 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+305 ycn:305 0,.1,1,.95 k=face tex=0.3
+311 ycn:311 .08,.03,1,.97 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.7 nmid=0.48
+314 ycn:314 0,0,.92,.97 rot=2 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+318 ycn:318 0,.06,1,1 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.7 nmid=0.48
+326 ycn:326 .12,.06,1,.97 rot=1 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+328 ycn:328 .12,.03,.97,.95 rot=1.7 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+331 ycn:331 .25,0,1,1 rot=2.5 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+335 ycn:335 .08,0,1,.93 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+337 ycn:337 .04,.07,1,.93 rot=1.5 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+345 ycn:345 0,0,1,.96 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+353 ycn:353 .08,0,1,.92 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+355 ycn:355 0,0,1,1 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+372 ycn:372 .08,0,.92,.88 rot=2.2 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+377 ycn:377 0,.08,1,.97 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
+381 ycn:381 0,.04,.92,.98 rot=3.5 k=water tex=0.7 shad=0.04 nvib=0.16 grey=0.35 nmid=0.48
 404 ycn:404 .04,.1,.96,.84 rot=1.6 k=paper
-092 ga3:007 .12,0,.9,.93 rot=-.5 k=rain ev=.48 sky=.15
-093 ga3:010 0,.04,1,.97 k=rain ev=.48 sky=.15
-
-601 add:601 k=sun nveil=.2 nlift=.1 nvib=.05
-602 add:602 k=sun nveil=.2 nlift=.1 nvib=.05
+092 ga3:007 .12,0,.9,.93 rot=-.5 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+093 ga3:010 0,.04,1,.97 k=rain tex=0.6 cool=0.3 nvib=0.2 shad=0.04 nmid=0.5
+601 add:601 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48
+602 add:602 k=sun tex=0.8 shad=0.05 nvib=0.16 grey=0.35 nmid=0.48

@@ -11,7 +11,7 @@ import build_delaware_plain as b
 b.SERIES='RunCN'
 b.PAGE='run50/wechat/hefei-marathon-2017-editorial.html'
 b.PHOTOS='run50/wechat-new/media/hefei/full-20270204/' # /assets photos are recompressed on publish
-b.VERSION='20270204-plain1'
+b.VERSION='20270204-plain2'
 b.ART=b.SHARED='/assets/hefei-plain-20270204/'
 b.TEXT='tools/data/hefei-plain.txt'
 b.SIZES='tools/data/hefei-plain-sizes.json'
