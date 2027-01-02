@@ -44,6 +44,7 @@ The layout never changes; each state gets its own colours and surface.
   guilin         tomato red, split-bamboo strips: Elephant Trunk Hill drinking from the river, a pagoda on its back, an egg-yolk sun and a raft; no runners
   xiangyang      jade green, old city-wall brick: a swordsman in a wide hat and red cape on his box, the gate tower; no runners
   wuhan18        race-shirt yellow and royal blue, knitted sports cloth: the Chu City gate over East Lake before a red sun, three kayaks on the water; flat silhouettes, no outlines, no runners
+  xian           plum night, laid wall bricks: the Big Wild Goose Pagoda in gold before a big moon, the city wall and a row of red lanterns; flat silhouettes, no outlines, no runners
   lanzhou        loess sand, wind-laid dust: one big Yellow River water wheel before a pale sun, the old iron bridge and the white pagoda; flat silhouettes, no outlines, no runners
   wuxi           pale jade, loose silk weave: an old three-sailed Taihu boat and the arched bridge of Turtle Head Isle under pink cherry boughs; flat silhouettes, no outlines, no runners
   xiamen         storm blue, rippled sea silk: the twin sail towers in rain over the strait, the swallow-tail roofs of the university in coral in front; flat silhouettes, no outlines, no runners
@@ -70,6 +71,7 @@ The layout never changes; each state gets its own colours and surface.
   miami          mint terrazzo with chips: a flamingo before the sun of the medal, an Art Deco hotel
 Usage: draw_simple_posters.py <state> out.png     Homepage covers stay separate files.
 """
+import re
 import io,math,sys
 import cv2,numpy as np,resvg_py
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
@@ -97,13 +99,14 @@ def spline(pts,n=40):
 # flat cut-paper pieces shared by the 2017 RunCN posters: silhouettes only, no outlines, no faces, no highlights (user 2027-01-01: the earlier ones were too cartoonish, the Minnesota poster is the model)
 rbn=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f)
 def dash(x,y,w,f,t_=8):return path(ribbon(np.array([[x-w/2,y],[x,y+2],[x+w/2,y]]),np.array([3,t_,3])),f)
+def sil(s,c):return re.sub(r'(fill|stroke)="(?!none)[^"]*"',lambda m:m[1]+'="'+c+'"',s)   # any drawing pressed into one flat shape: no eyes, no clothes, no props (user 2027-01-02)
 def eave(x,y,w,u,f):return path(f'M{x-w} {y-u*.42} C{x-w*.8} {y-u*.1} {x-w*.55} {y-u*.35} {x-w*.42} {y-u} H{x+w*.42} C{x+w*.55} {y-u*.35} {x+w*.8} {y-u*.1} {x+w} {y-u*.42} L{x+w*.9} {y} H{x-w*.9}Z',f)
 if state=='san-antonio':
     BG,INK,PALE=(203,86,50),(50,24,30),(250,232,198);b,k,p=map(h,(BG,INK,PALE))
     TITLE=('德克萨斯',(48,52,868,308),PALE,34);CITY,YEAR,NO=('圣安东尼奥',(446,814,1088,964),50),'2023','RUN50 14'
     PANELS=[(INK,PALE),(PALE,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
-        o=f'<circle cx="1352" cy="232" r="182" fill="{p}"/>'
+        o=path(P(*[(1420+(118 if i%2==0 else 46)*math.sin(i*math.pi/5),170-(118 if i%2==0 else 46)*math.cos(i*math.pi/5)) for i in range(10)]),p)  # the lone star
         o+=path(rect(-20,738,1620,800),k)
         f=path('M772 640 L772 372 L934 372 L934 322 L990 322 C1030 318 1040 280 1046 250 C1050 172 1100 146 1150 146 C1200 146 1250 172 1254 250 C1260 280 1270 318 1310 322 L1366 322 L1366 372 L1528 372 L1528 642 L772 642Z',k)
         f+=path(arch(1150,54,516,642),p)+path(arch(1150,40,518,642),b)+path(rect(1147,478,1153,642),k)
@@ -130,9 +133,6 @@ elif state=='pittsburgh':
         for i in range(1,13):o+=path(ribbon(np.array([[X[i],top[i]],[X[i+1],bot[i+1]]]) if i<7 else np.array([[X[i],bot[i]],[X[i+1],top[i+1]]]),np.full(2,8)),g)
         o+=path(rect(0,576,1300,610),g)+path(rect(0,610,1300,620),k)
         for x in(200,1160):o+=path(P((x-54,760),(x+54,760),(x+44,380),(x-44,380)),p)+path(rect(x-62,362,x+62,390)+' '+rect(x-64,560,x+64,584),p)+path(arch(x,18,452,540),b)+f'<circle cx="{x}" cy="338" r="24" fill="{g}"/>'
-        # a pickle running across
-        o+=rb([(640,520),(612,556),(580,552)],20,16,pk)+rb([(672,520),(704,548),(700,574)],20,16,pk)+rb([(626,440),(588,462),(578,432)],15,12,pk)+rb([(690,440),(726,458),(748,432)],15,12,pk)
-        o+=f'<g transform="rotate(8 658 420)"><rect x="606" y="300" width="104" height="236" rx="52" fill="{pk}"/>'+''.join(f'<circle cx="{x}" cy="{y}" r="8" fill="{lg}"/>' for x,y in((630,350),(688,352),(634,430),(686,442),(654,474),(630,500),(678,502)))+path(rect(604,334,712,352),p)+f'<circle cx="648" cy="384" r="9" fill="{k}"/><circle cx="684" cy="384" r="9" fill="{k}"/>'+rb([(648,408),(666,420),(686,408)],8,8,k)+'</g>'
         return o
 elif state=='green-bay':
     BG,INK,PALE=(150,196,110),(18,56,44),(255,246,222);CHE,GRN,RED=(252,196,44),(28,92,66),(226,84,52);b,k,p,c,g,rd=map(h,(BG,INK,PALE,CHE,GRN,RED));dc,br,sk=h((226,154,24)),h((150,76,38)),h((255,214,172))
@@ -140,22 +140,16 @@ elif state=='green-bay':
     PANELS=[(CHE,INK),(INK,PALE),(GRN,PALE)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f)
-        o=f'<circle cx="1470" cy="150" r="80" fill="{rd}"/>'
+        o=f''
         # the stadium bowl and the field
         o+=path(P((0,470),(330,400),(1270,400),(1600,470),(1600,640),(0,640)),g)
         for j in range(3):
             y=430+j*46;o+=''.join(f'<circle cx="{x}" cy="{y+(x//41%2)*6}" r="11" fill="{[c,p,c,dc][(x//46+j)%4]}"/>' for x in range(20+j*18,1600,46) if not(y<440 and (x<230 or x>1370)))
         o+=f'<path d="M0 590 H1600 V800 H0Z" fill="{h((74,150,78))}"/>'+''.join(path(P((x,590),(x+10,590),(x+s_+12,800),(x+s_-4,800)),p) for x,s_ in((120,-120),(400,-70),(1190,70),(1470,120)))
         o+=rb([(96,640),(96,330)],14,14,c)+rb([(20,470),(172,470)],14,14,c)+rb([(24,474),(24,300)],12,12,c)+rb([(168,474),(168,300)],12,12,c)
-        # a cow with the cheese hat, holding the ball
-        cx=1080
-        o+=path(f'M{cx-210} 800 C{cx-220} 640 {cx-130} 590 {cx} 590 C{cx+130} 590 {cx+220} 640 {cx+210} 800Z',g)+path(P((cx-60,596),(cx+60,596),(cx+34,640),(cx-34,640)),c)
-        o+=path(f'M{cx-150} 420 C{cx-250} 380 {cx-290} 420 {cx-280} 470 C{cx-230} 500 {cx-180} 490 {cx-140} 470Z',k)+path(f'M{cx+150} 420 C{cx+250} 380 {cx+290} 420 {cx+280} 470 C{cx+230} 500 {cx+180} 490 {cx+140} 470Z',k)
-        o+=path(f'M{cx-150} 380 C{cx-150} 300 {cx+150} 300 {cx+150} 380 C{cx+150} 470 {cx+120} 620 {cx} 620 C{cx-120} 620 {cx-150} 470 {cx-150} 380Z',p)+path(f'M{cx+30} 322 C{cx+120} 320 {cx+150} 350 {cx+150} 390 C{cx+146} 450 {cx+110} 486 {cx+70} 470 C{cx+30} 450 {cx+20} 380 {cx+30} 322Z',k)
-        o+=f'<ellipse cx="{cx}" cy="562" rx="104" ry="64" fill="{h((246,160,150))}"/><circle cx="{cx-38}" cy="552" r="12" fill="{k}"/><circle cx="{cx+38}" cy="552" r="12" fill="{k}"/>'+rb([(cx-40,590),(cx,604),(cx+40,590)],8,8,k)
-        o+=f'<circle cx="{cx-62}" cy="430" r="20" fill="{k}"/><circle cx="{cx-56}" cy="424" r="6" fill="{p}"/><circle cx="{cx+72}" cy="430" r="26" fill="{p}"/><circle cx="{cx+70}" cy="431" r="17" fill="{k}"/>'
-        o+=path(P((cx-226,330),(cx+236,330),(cx+214,246),(cx-150,150)),c)+path(P((cx-226,330),(cx+236,330),(cx+230,356),(cx-222,356)),dc)+''.join(f'<ellipse cx="{cx+x}" cy="{y}" rx="{w}" ry="{w*.72}" fill="{dc}"/>' for x,y,w in((-96,280,26),(-14,236,18),(44,294,30),(128,270,18),(176,306,16)))
-        o+=rb([(cx-176,700),(cx-120,760),(cx-40,744)],58,48,g)+f'<g transform="rotate(-18 {cx+30} 716)"><path d="M{cx-86} 716 C{cx-40} 646 {cx+100} 646 {cx+146} 716 C{cx+100} 786 {cx-40} 786 {cx-86} 716Z" fill="{br}"/>'+path(rect(cx-10,711,cx+70,719)+' '+' '.join(rect(cx+x,700,cx+x+7,730) for x in(0,18,36,54)),p)+'</g>'+rb([(cx+176,700),(cx+150,770),(cx+96,770)],58,48,g)
+        # a wedge of cheese as big as a stand
+        o+=path(P((690,640),(1010,250),(1530,420),(1530,640)),c)+path(P((690,640),(1530,500),(1530,700),(690,700)),dc)
+        o+=''.join(f'<ellipse cx="{x}" cy="{y}" rx="{w}" ry="{u}" fill="{dc}"/>' for x,y,w,u in((1040,350,52,30),(1230,420,64,34),(960,470,58,32),(1150,520,36,20),(1410,440,36,22)))+''.join(f'<ellipse cx="{x}" cy="{y}" rx="{w}" ry="{u}" fill="{k}"/>' for x,y,w,u in((860,664,40,17),(1180,625,62,26),(1420,600,40,24)))
         return o
 elif state=='grand-rapids':
     BG,INK,PALE=(122,38,62),(48,14,34),(255,236,204);FIR,BLU,GLD=(250,120,40),(62,130,214),(252,200,64);b,k,p,f,u,g=map(h,(BG,INK,PALE,FIR,BLU,GLD));br,bd,gr=h((196,132,58)),h((140,84,38)),h((66,112,72))
@@ -172,19 +166,9 @@ elif state=='grand-rapids':
         o+=f'<path d="M0 700 C300 650 1300 650 1600 700 V800 H0Z" fill="{gr}"/>'
         for x,y,z in((50,744,1),(128,716,.8),(210,752,1.1),(310,724,.85),(400,758,1),(486,736,.8),(1290,736,.9),(1370,760,1.1),(1450,722,.85),(1530,752,1)):
             o+=path(rect(x-3,y,x+3,y+44),h((120,160,80)))+''.join(f'<ellipse cx="{x+13*z*np.cos(t):.1f}" cy="{y+13*z*np.sin(t):.1f}" rx="{8*z}" ry="{8*z}" fill="{g}"/>' for t in np.arange(6)*np.pi/3)+f'<circle cx="{x}" cy="{y}" r="{7*z}" fill="{bd}"/>'
-        # fire under and above the furnace
-        fl=lambda x,y,z,c:path(f'M{x-50*z} {y} C{x-76*z} {y-70*z} {x-30*z} {y-96*z} {x-26*z} {y-150*z} C{x+4*z} {y-126*z} {x+12*z} {y-100*z} {x+14*z} {y-84*z} C{x+30*z} {y-96*z} {x+34*z} {y-112*z} {x+34*z} {y-122*z} C{x+74*z} {y-76*z} {x+62*z} {y-26*z} {x+48*z} {y}Z',c)
-        X=930
-        o+=fl(X-120,776,1.0,f)+fl(X+120,776,1.0,f)+fl(X,784,1.35,f)+fl(X,784,.78,g)+fl(X-120,776,.5,g)+fl(X+120,776,.5,g)
-        o+=rb([(X-170,600),(X-206,690),(X-190,778)],56,34,bd)+rb([(X+170,600),(X+206,690),(X+190,778)],56,34,bd)
-        # runner rising from the furnace, arms up
-        o+=rb([(X-46,300),(X-104,220),(X-96,130)],34,26,p)+rb([(X+46,300),(X+104,220),(X+96,130)],34,26,p)+path(rect(X-64,262,X+64,420),h((248,228,186)))+''.join(rb([(X+a_,y),(X+a_+22,y-6),(X+a_+46,y+2)],8,6,c) for a_,y,c in((-56,292,h(BG)),(6,300,h((34,44,92))),(-52,326,h((34,44,92))),(10,334,h(BG))))
-        o+=path(P((X-62,150),(X-70,84),(X-40,112),(X-30,60),(X-4,104),(X+14,52),(X+32,104),(X+60,70),(X+62,150)),k)+f'<rect x="{X-62}" y="118" width="124" height="130" rx="26" fill="{p}"/>'+path(rect(X-68,126,X+68,158),h((34,44,92)))+''.join(f'<circle cx="{X+v}" cy="142" r="5" fill="{p}"/>' for v in(-48,-24,0,24,48))
-        o+=f'<rect x="{X-50}" y="168" width="46" height="30" rx="8" fill="{g}"/><rect x="{X+6}" y="168" width="46" height="30" rx="8" fill="{g}"/>'+path(rect(X-8,178,X+10,185),k)+rb([(X-18,218),(X,228),(X+22,216)],8,8,k)
-        o+=path(f'M{X-236} 400 C{X-260} 560 {X-180} 660 {X} 660 C{X+180} 660 {X+260} 560 {X+236} 400Z',br)+path(rect(X-262,372,X+262,418),bd)+path(rect(X-232,470,X+232,486),bd)
-        for q in(-1,1):o+=rb([(X+q*236,452),(X+q*310,430),(X+q*310,350),(X+q*256,340)],26,26,bd)
-        o+=f'<circle cx="{X}" cy="560" r="52" fill="{k}"/>'+fl(X,598,.44,f)+fl(X,598,.24,g)
-        o+=fl(X-196,376,.5,f)+fl(X+196,376,.5,f)+fl(X-196,376,.26,g)+fl(X+196,376,.26,g)
+        # a salmon leaping up the rapids
+        o+='<g transform="translate(1060 360) rotate(-34) scale(1.5)">'+path('M-190 4 C-140 -52 -40 -74 60 -58 C120 -48 164 -22 186 2 C160 28 110 48 56 54 C-40 64 -130 44 -190 4Z M-176 4 L-256 -58 L-236 4 L-256 62Z M-30 -62 L16 -108 L56 -60Z M-40 54 L-16 92 L20 58Z M-120 40 L-112 74 L-80 52Z',f)+path('M130 -40 C116 -20 116 20 132 40 L124 42 C104 20 104 -20 120 -42Z',k)+'</g>'
+        o+=''.join(dash(x,y,w,p,11) for x,y,w in((760,640,260),(900,690,340),(640,720,200),(1180,660,260),(1330,720,260),(300,700,240),(430,750,170)))
         return o
 elif state=='yuanan':
     BG,INK,PALE=(156,190,188),(24,58,52),(250,240,214);GOLD,MID=(238,184,44),(70,118,104);b,k,p,g,m=map(h,(BG,INK,PALE,GOLD,MID));g2=h((214,154,30))
@@ -219,7 +203,8 @@ elif state=='changzhi17':
     TITLE=('山西',(54,54,470,290),PALE,26);CITY,YEAR,NO=('长治',(552,814,982,964),90),'2017','RUNCN 4'
     PANELS=[(INK,PALE),(SUN,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
-        X=1090;o=f'<circle cx="{X}" cy="330" r="284" fill="{s_}"/>'
+        X=1090;o=path('M640 800 V470 L700 452 L716 330 L792 318 L806 210 L900 196 L912 128 L1040 118 L1052 84 L1240 92 L1252 150 L1350 158 L1366 262 L1450 268 L1462 352 L1600 366 V800Z',s_)  # the Taihang cliffs, step upon step
+        o+=''.join(path(ribbon(np.array([[x0,y],[x1,y+6]],float),np.full(2,7)),m) for x0,x1,y in((820,930,262),(1262,1346,226),(730,900,372),(1290,1440,330),(716,880,452),(1310,1580,424),(930,1020,176),(1150,1236,140)))
         o+=path('M0 800 V610 C200 560 380 600 560 560 C740 520 860 560 1010 540 C1240 510 1420 560 1600 500 V800Z',m)
         # the Shangdang gate: wall, two roofs, the arch left open to the sun
         o+=path(f'M{X-190} 640 L{X-164} 428 H{X+164} L{X+190} 640 H{X+48} V548 A48 48 0 0 0 {X-48} 548 V640Z',k)+path(rect(X-178,418,X+178,434),k)+''.join(path(rect(x-9,404,x+9,420),k) for x in range(X-168,X+170,42))
@@ -233,7 +218,7 @@ elif state=='wuhan18':
     PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         # the Chu City gate above East Lake at sunset, and the students' kayaks lined up in a fan on the water
-        o=f'<circle cx="900" cy="372" r="206" fill="{r_}"/>'+path('M0 800 V520 C160 470 330 486 520 524 C700 556 900 560 1060 540 C1260 500 1440 430 1600 420 V800Z',hl)+path(rect(0,574,1600,800),la)
+        o=''.join(f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="17" fill="{p}"/>' for x,y,w in((620,150,330),(700,184,360),(560,300,200),(620,334,230),(1000,84,230),(1290,210,0)) if w)+path('M0 800 V520 C160 470 330 486 520 524 C700 556 900 560 1060 540 C1260 500 1440 430 1600 420 V800Z',hl)+path(rect(0,574,1600,800),la)
         def tower(x,y,z):
             q=path(rect(x-46*z,y-96*z,x+46*z,y),k)+eave(x,y-92*z,92*z,40*z,k)+path(rect(x-34*z,y-176*z,x+34*z,y-120*z),k)+eave(x,y-168*z,78*z,38*z,k)
             return q+path(f'M{x-34*z} {y-200*z} L{x} {y-262*z} L{x+34*z} {y-200*z}Z',k)+path(rect(x-3*z,y-290*z,x+3*z,y-250*z),k)+''.join(path(rect(x+v*z-7*z,y-166*z,x+v*z+7*z,y-132*z),b) for v in(-18,0,18))
@@ -251,13 +236,31 @@ elif state=='wuhan18':
             o+=path(f'M{x-20*z} {y} C{x-22*z} {y-34*z} {x-12*z} {y-44*z} {x+2*z} {y-44*z} C{x+16*z} {y-44*z} {x+22*z} {y-30*z} {x+20*z} {y}Z',k)+f'<circle cx="{x+4*z:.0f}" cy="{y-60*z:.0f}" r="{13*z:.1f}" fill="{k}"/>'
             o+=rbn([(x-62*z,y+14*z),(x+4*z,y-26*z),(x+70*z,y-64*z)],5*z,5*z,k)+''.join(f'<ellipse cx="{x+v*z:.0f}" cy="{y+w*z:.0f}" rx="{19*z:.0f}" ry="{7*z:.0f}" transform="rotate(-30 {x+v*z:.0f} {y+w*z:.0f})" fill="{k}"/>' for v,w in((-68,18),(76,-67)))+dash(x-10*z,y+38*z,200*z,p,5)
         return o
+elif state=='xian': # flat silhouettes: the Big Wild Goose Pagoda before a big moon, the city wall with its battlements, a row of red lanterns
+    BG,INK,PALE=(66,40,78),(26,18,36),(255,244,220);GOLD,RED,FAR,MOON=(226,162,58),(206,58,44),(92,58,98),(246,226,184);b,k,p,g_,r_,f_,m_=map(h,(BG,INK,PALE,GOLD,RED,FAR,MOON))
+    TITLE=('陕西',(54,54,470,290),PALE,26);CITY,YEAR,NO=('西安',(520,814,1014,964),110),'2019','RUNCN 13'
+    PANELS=[(RED,PALE),(INK,PALE),(GOLD,INK)];BAND,LINE=INK,GOLD
+    def art():
+        X=930;o=''.join(path(P((X-10,600),(X+10,600),(a+c,0),(a-c,0)),m_,'opacity="%.2f"'%q) for a,c,q in((480,70,.16),(700,54,.26),(1180,58,.26),(1420,76,.16)))  # the light beams of the night show
+        o+=path('M0 800 V560 C120 540 220 470 330 486 C430 500 520 566 640 560 C800 552 900 590 1060 566 C1220 542 1330 468 1440 480 C1510 488 1560 510 1600 512 V800Z',f_)
+        y=640
+        for i in range(7):                                                       # seven square storeys, each a little smaller, with a thin eave
+            w=150-i*15.5;hh=74-i*4.6;n=w-8
+            o+=path(P((X-w,y),(X+w,y),(X+n-4,y-hh),(X-n+4,y-hh)),g_)+path(P((X-w-15,y-hh+4),(X+w+15,y-hh+4),(X+w-3,y-hh-9),(X-w+3,y-hh-9)),k)
+            o+=path(f'M{X-13} {y-6} V{y-hh*.52:.0f} A13 13 0 0 1 {X+13} {y-hh*.52:.0f} V{y-6}Z',k)
+            y-=hh+5
+        o+=path(P((X-42,y-4),(X+42,y-4),(X+8,y-44),(X-8,y-44)),g_)+path(P((X-7,y-40),(X+7,y-40),(X+2,y-96),(X-2,y-96)),g_)+f'<circle cx="{X}" cy="{y-60:.0f}" r="11" fill="{g_}"/>'
+        o+=path(rect(0,664,1600,800),k)+''.join(path(rect(x,628,x+62,668),k) for x in range(-20,1600,96))+path(rect(0,690,1600,695),b)
+        for x in(150,440,1330,1510):                                            # lantern poles as along the real course
+            o+=path(rect(x-5,392,x+5,800),k)+''.join(f'<ellipse cx="{x}" cy="{v}" rx="33" ry="26" fill="{r_}"/>'+path(rect(x-13,v-31,x+13,v-25),g_)+path(rect(x-13,v+25,x+13,v+31),g_) for v in(442,508,574))+path(P((x-3,604),(x+3,604),(x+5,628),(x-5,628)),g_)
+        return o
 elif state=='lanzhou': # flat silhouettes like the Hefei and Minnesota posters: one big Yellow River water wheel, the old iron bridge, the white pagoda on its hill
     BG,INK,PALE=(228,196,138),(44,30,26),(255,248,230);RIV,TEA,FAR,SUN=(178,98,44),(16,104,112),(196,150,92),(250,236,198);b,k,p,r_,t_,f_,s_=map(h,(BG,INK,PALE,RIV,TEA,FAR,SUN))
     TITLE=('甘肃',(54,54,470,290),INK,26);CITY,YEAR,NO=('兰州',(520,814,1014,964),110),'2018','RUNCN 14'
     PANELS=[(TEA,PALE),(INK,PALE),(RIV,PALE)];BAND,LINE=INK,PALE
     def art():
-        X,Y,R_=1120,392,286
-        o=f'<circle cx="{X}" cy="{Y-20}" r="350" fill="{s_}"/>'
+        X,Y,R_=1170,420,404  # the wheel fills the sheet and runs off its top
+        o=''
         o+=path('M0 800 V520 C180 516 300 500 420 462 C500 434 560 412 622 412 C700 412 760 470 860 490 C960 508 1040 514 1120 512 C1300 504 1440 440 1600 452 V800Z',f_)
         o+='<g transform="translate(360 0)">'+path(P((236,424),(246,350),(278,350),(288,424)),p)+''.join(path(P((236+i*3,352-i*22),(288-i*3,352-i*22),(280-i*3,338-i*22),(244+i*3,338-i*22)),p) for i in range(5))+path(P((256,246),(268,246),(262,214)),p)+'</g>'
         L=592;o+=path(rect(0,L,1600,800),r_)
@@ -267,14 +270,14 @@ elif state=='lanzhou': # flat silhouettes like the Hefei and Minnesota posters: 
         w=f'<circle cx="{X}" cy="{Y}" r="{R_}" fill="none" stroke="{k}" stroke-width="20"/><circle cx="{X}" cy="{Y}" r="{R_-62}" fill="none" stroke="{k}" stroke-width="12"/><circle cx="{X}" cy="{Y}" r="92" fill="none" stroke="{k}" stroke-width="10"/>'
         for i in range(16):
             a=i*22.5;w+=f'<g transform="translate({X} {Y}) rotate({a})"><rect x="-5" y="{-R_-4}" width="10" height="{R_}" fill="{k}"/>'+path(P((-44,-R_-4),(26,-R_-40),(40,-R_-16),(-30,-R_+22)),k)+'</g>'
-        w+=f'<circle cx="{X}" cy="{Y}" r="38" fill="{k}"/>'+path(P((X-20,Y),(X+20,Y),(X+150,800),(X+104,800),(X,Y+70),(X-104,800),(X-150,800)),k)
+        w+=f'<circle cx="{X}" cy="{Y}" r="38" fill="{k}"/>'+path(P((X-20,Y),(X+20,Y),(X+190,800),(X+136,800),(X,Y+84),(X-136,800),(X-190,800)),k)
         return o+w+path('M700 800 V752 C880 730 1040 736 1180 726 C1340 714 1480 690 1600 696 V800Z',k)
 elif state=='wuxi':
     BG,INK,PALE=(184,202,184),(34,62,58),(250,240,232);PINK,LAKE,FAR=(232,128,154),(120,158,150),(152,180,166);b,k,p,pk,la,fr_=map(h,(BG,INK,PALE,PINK,LAKE,FAR))
     TITLE=('江苏',(48,52,470,308),INK,20);CITY,YEAR,NO=('无锡',(552,814,982,964),90),'2018','RUNCN 11'
     PANELS=[(INK,PALE),(PINK,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
-        o=f'<circle cx="720" cy="300" r="120" fill="{p}"/>'
+        o=''
         o+=path('M0 520 C140 470 260 476 380 500 C520 440 660 430 800 486 C960 436 1120 452 1260 496 C1400 462 1520 470 1600 490 V580 H0Z',fr_)+path(rect(0,556,1600,800),la)
         # the long stone bridge of Turtle Head Isle: one pale arch and its ring in the water
         o+=path('M0 566 H110 C190 556 236 470 330 470 C424 470 470 556 550 566 H800 V598 H0Z',p)+path('M262 598 C262 520 292 500 330 500 C368 500 398 520 398 598 C398 676 368 690 330 690 C292 690 262 676 262 598Z',la)
@@ -326,7 +329,10 @@ elif state=='harbin17':
     TITLE=('黑龙江',(54,54,652,268),INK,26);CITY,YEAR,NO=('哈尔滨',(508,820,1026,958),80),'2017','RUNCN 6'
     PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
-        X=1080;o=f'<circle cx="{X}" cy="330" r="282" fill="{p}"/>'
+        X=1080;o=''
+        for x,y,z,q in((720,150,1.0,1),(820,250,.8,1),(660,300,.7,1),(880,120,.62,1),(560,210,.6,1),(1330,130,1.1,-1),(1440,230,.85,-1),(1290,250,.6,-1),(1500,120,.6,-1),(1540,330,.7,-1),(770,390,.6,1),(1400,370,.55,-1)):   # the pigeons of the cathedral square
+            f=lambda *u:' '.join('%.0f %.0f'%(x+q*v*z,y+w*z) for v,w in u)
+            o+=path('M'+f((52,-4))+' C'+f((40,-16),(26,-12),(18,-6))+' C'+f((10,-34),(-8,-52),(-30,-58))+' C'+f((-26,-36),(-22,-18),(-16,-2))+' L'+f((-50,14))+' L'+f((-22,16))+' C'+f((6,20),(30,14),(52,-4))+'Z',p)
         # low roofs of the old town
         o+=path('M0 640 V520 H70 V486 H150 L176 456 L202 486 H300 V532 H380 V500 L420 462 L460 500 V540 H560 V508 H640 V548 H1600 V640Z',fr_)+path('M1380 640 V508 H1440 L1470 472 L1500 508 H1600 V640Z',fr_)
         # Saint Sophia Cathedral: onion dome, drum, four tent roofs, all one shape
@@ -352,8 +358,8 @@ elif state=='hefei17': # flat cut-paper shapes as in the Minnesota poster: no ou
     PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f)
-        SX,SY=1160,322;o=f'<circle cx="{SX}" cy="{SY}" r="258" fill="{rd}"/>'
-        # the crayfish is left open in the red sun, in the colour of the sky
+        SX,SY=1160,322;o=''
+        # the crayfish itself, all red, no disc behind it
         q=''
         for f in(-1,1):
             q+=rb([(f*14,-120),(f*40,-176),(f*34,-236),(f*6,-282)],6,2,b)
@@ -364,7 +370,7 @@ elif state=='hefei17': # flat cut-paper shapes as in the Minnesota poster: no ou
         for n in range(5):
             w=46-n*5;y=57+n*23;q+=f'<path d="M{-w} {y} C{-w*.5} {y+5} {w*.5} {y+5} {w} {y} L{w-4} {y+17} C{w*.5} {y+22} {-w*.5} {y+22} {-w+4} {y+17}Z" fill="{b}"/>'
         for a_ in(-62,-31,0,31,62):q+=f'<path transform="translate(0 172) rotate({a_})" d="M-8 4 C-22 24 -20 50 0 58 C20 50 22 24 8 4Z" fill="{b}"/>'
-        o+=f'<g transform="translate({SX} {SY+10}) rotate(14) scale(.84)">{q}</g>'
+        o+=f'<g transform="translate({SX} {SY+10}) rotate(14) scale(1.06)">{sil(q,rd)}</g>'
         o+=path('M0 800 V566 C180 500 340 486 520 540 C700 590 880 606 1040 570 C1220 528 1420 510 1600 560 V800Z',fr)
         # a low row of Huizhou houses on the lake, white walls and black stepped gables, and the same walls faintly in the water
         L=662
@@ -439,7 +445,7 @@ elif state=='hongkong':
     PANELS=[(GOLD,INK),(INK,GOLD),(TEAL,PALE)];BAND,LINE=INK,PALE
     def art():
         ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
-        o=f'<circle cx="1140" cy="340" r="262" fill="{g_}"/>'
+        o=path('M740 640 C800 560 830 470 900 430 C940 400 960 300 1010 262 C1030 220 1070 150 1130 138 C1180 130 1200 166 1228 176 C1262 150 1310 156 1330 200 C1356 250 1420 262 1450 330 C1490 410 1560 440 1600 520 V640Z',g_)  # the Lion Rock behind the junk
         # the Peak behind, then the skyline
         o+=path('M0 640 V520 C120 470 200 420 330 430 C460 446 520 500 640 480 C780 440 860 430 980 470 C1120 520 1280 440 1420 450 C1500 456 1560 500 1600 520 V640Z',far)
         for x0,x1,y in((0,66,500),(74,140,452),(420,478,470),(486,560,420),(640,706,452),(712,760,506),(770,836,440),(1390,1446,470),(1454,1520,404),(1528,1600,486)):o+=path(rect(x0,y,x1,640),k)
@@ -475,7 +481,7 @@ elif state=='guilin':
     PANELS=[(GOLD,INK),(INK,GOLD),(TEAL,PALE)];BAND,LINE=INK,PALE
     def art():
         ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
-        o=f'<circle cx="690" cy="330" r="176" fill="{p}"/><circle cx="690" cy="330" r="150" fill="{g_}"/>'
+        o=path('M420 660 C500 620 520 470 548 330 C560 250 590 196 630 190 C676 196 690 270 704 340 C726 300 744 262 776 262 C822 270 836 400 860 660Z',g_)+''.join(path(ribbon(np.array([[a,y],[c,y]],float),np.full(2,12)),b) for a,c,y in((440,640,420),(620,900,486)))  # a tall pair of karst peaks with mist across them
         # karst peaks, two layers, each one standing up out of the ground
         o+=path('M0 660 V560 C40 520 50 430 96 420 C150 426 150 530 196 560 C226 500 236 400 290 392 C352 400 350 520 400 556 C436 520 452 470 500 466 C556 474 556 560 600 590 C650 560 664 500 712 496 C764 504 770 590 830 610 V660Z',far)
         o+=path('M0 660 V610 C30 590 60 520 110 516 C166 524 166 600 220 618 C262 590 284 530 334 528 C390 536 392 604 440 624 C500 600 530 560 580 560 C636 568 650 620 720 640 V660Z',mid)
@@ -486,10 +492,9 @@ elif state=='guilin':
         # tree cover on top
         o+=path('M822 440 C820 392 846 380 872 372 C900 312 960 268 1040 262 C1110 196 1230 176 1330 208 C1440 222 1530 290 1560 400 C1540 440 1500 400 1470 430 C1430 460 1400 400 1360 424 C1310 452 1290 380 1240 404 C1190 430 1170 372 1120 400 C1080 426 1050 372 1010 396 C970 420 950 392 920 420 C890 448 850 430 822 440Z',lf)
         for x,y,c in((900,362,tl),(1000,300,tl),(1150,240,tl),(1290,226,tl),(1420,262,tl),(1510,344,tl),(1080,330,tl),(1230,312,tl),(1370,336,tl)):o+=path(f'M{x-44} {y+20} C{x-40} {y-16} {x-10} {y-22} {x} {y-18} C{x+24} {y-24} {x+46} {y} {x+46} {y+20} C{x+20} {y+8} {x-16} {y+8} {x-44} {y+20}Z',c)
-        # rock cracks and the eye
+        # rock cracks 
         for q in(((1100,470),(1086,540),(1104,610)),((1190,450),(1206,530),(1186,640)),((1300,470),(1288,560),(1310,650)),((1420,460),(1436,560),(1420,640)),((1520,470),(1530,560),(1524,640))):
             o+=path(ribbon(spline(list(q)),np.linspace(9,3,len(spline(list(q))))),tl)
-        o+=f'<circle cx="962" cy="462" r="15" fill="{p}"/><circle cx="960" cy="463" r="7" fill="{k}"/>'
         # the small pagoda on its back
         o+=path(rect(1254,118,1290,196),p)+path(P((1236,196),(1308,196),(1298,180),(1246,180)),k)+path(P((1240,156),(1304,156),(1294,142),(1250,142)),k)+path(P((1244,120),(1300,120),(1272,82)),k)
         # reflection, ripples
@@ -504,12 +509,12 @@ elif state=='guilin':
         o+=path(rect(552,640,600,700),b)+path(rect(546,634,606,648),k)
         return o
 elif state=='xiangyang':
-    BG,INK,PALE=(54,160,112),(18,38,40),(255,246,226);RED,GOLD,DK=(212,40,46),(252,202,48),(26,100,76);b,k,p,r_,g_,dk=map(h,(BG,INK,PALE,RED,GOLD,DK));mt,wl,w2,sk=h((38,130,94)),h((70,92,96)),h((104,130,130)),h((250,214,178))
+    BG,INK,PALE=(54,160,112),(18,38,40),(255,246,226);RED,GOLD,DK=(212,40,46),(252,202,48),(26,100,76);b,k,p,r_,g_,dk=map(h,(BG,INK,PALE,RED,GOLD,DK));mt,wl,w2,sk=h((38,130,94)),h((70,92,96)),h((104,130,130)),h((18,38,40))
     TITLE=('湖北',(48,52,470,308),PALE,20);CITY,YEAR,NO=('襄阳',(552,814,982,964),90),'2025','RUNCN 24'
     PANELS=[(RED,PALE),(INK,GOLD),(GOLD,INK)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,c:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),c);ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
-        o=f'<circle cx="1130" cy="330" r="270" fill="{g_}"/>'
+        o=path('M700 610 C640 420 760 170 1010 92 C1180 40 1380 46 1500 96 C1370 84 1210 100 1080 156 C880 240 790 420 830 610Z',g_)+path('M900 600 C880 470 930 330 1040 250 C960 350 930 470 950 600Z',p)  # the sweep of the sword
         o+=path('M0 560 C120 470 220 500 320 540 C460 440 560 470 700 560 C860 480 980 520 1120 560 C1300 470 1420 480 1600 540 V800 H0Z',mt)+path('M0 620 C200 570 380 600 560 620 C800 570 1100 600 1600 600 V800 H0Z',dk)
         # the gate tower far left on the wall
         o+=path(rect(150,520,470,610),r_)+''.join(path(rect(x,530,x+34,610),k) for x in(176,232,294,352,410))+path('M96 520 C150 506 180 470 200 440 H420 C440 470 470 506 524 520Z',k)+path(rect(210,392,410,442),r_)+path('M150 396 C200 384 226 350 240 326 H380 C394 350 420 384 470 396Z',k)+path(rect(232,318,388,330),g_)
@@ -556,19 +561,6 @@ elif state=='harbin26':
         T=560;B=640;o+=path(rect(900,T,1600,T+14),k)+path(rect(900,B-10,1600,B+10),k)
         for x in range(900,1600,100):o+=ln((x,B),(x+50,T+6),12,k)+ln((x+50,T+6),(x+100,B),12,k)+f'<circle cx="{x+50}" cy="{B}" r="7" fill="{o_}"/>'
         for x in(1060,1300,1540):o+=path(P((x-34,B+10),(x+34,B+10),(x+46,800),(x-46,800)),o_)+path(rect(x-46,B+10,x+46,B+28),p)
-        # him: purple shirt, teal headband, a red sausage and a mug of kvass
-        X,Y=800,560;jr=h((176,130,250));tl=h((40,184,200))
-        o+=rb([(X-26,Y+140),(X-30,Y+200),(X-32,Y+250)],40,36,k)+rb([(X+26,Y+140),(X+30,Y+200),(X+32,Y+250)],40,36,k)
-        o+=f'<rect x="{X-66}" y="{Y-10}" width="132" height="176" rx="30" fill="{jr}"/>'
-        for a,c in(((X-50,Y+20),(X-30,Y+46)),((X+52,Y+14),(X+30,Y+36)),((X-52,Y+80),(X-26,Y+70)),((X+52,Y+84),(X+28,Y+74)),((X-40,Y+150),(X-20,Y+132)),((X+44,Y+150),(X+22,Y+134))):o+=ln(a,c,8,p)
-        o+=f'<rect x="{X-36}" y="{Y+88}" width="72" height="38" rx="5" fill="{r_}"/>'+path(rect(X-24,Y+100,X+24,Y+114),p)
-        o+=f'<rect x="{X-64}" y="{Y-142}" width="128" height="126" rx="28" fill="{p}"/>'+path(P((X-62,Y-130),(X-76,Y-170),(X-44,Y-160),(X-40,Y-196),(X-12,Y-166),(X+6,Y-204),(X+24,Y-166),(X+52,Y-192),(X+54,Y-158),(X+78,Y-162),(X+64,Y-126)),k)+f'<rect x="{X-70}" y="{Y-134}" width="140" height="26" rx="8" fill="{tl}"/>'
-        for x in(X-26,X+30):o+=f'<rect x="{x-22}" y="{Y-98}" width="44" height="31" rx="10" fill="{k}"/>'
-        o+=path(rect(X-8,Y-90,X+10,Y-82),k)
-        o+=rb([(X+56,Y+22),(X+132,Y+40),(X+112,Y-22)],34,28,jr)+f'<circle cx="{X+108}" cy="{Y-34}" r="20" fill="{p}"/>'
-        o+=rb([(X+14,Y-44),(X+70,Y-32),(X+130,Y-38),(X+176,Y-70)],38,38,r_)+ln((X+62,Y-26),(X+74,Y-44),6,h((240,120,100)))+ln((X+132,Y-30),(X+128,Y-52),6,h((240,120,100)))+f'<ellipse cx="{X+14}" cy="{Y-45}" rx="11" ry="19" fill="{h((246,168,150))}"/>'
-        o+=rb([(X-56,Y+22),(X-116,Y+70),(X-150,Y+20)],34,28,jr)
-        o+=f'<rect x="{X-232}" y="{Y-70}" width="86" height="116" rx="12" fill="{br}"/><rect x="{X-238}" y="{Y-92}" width="98" height="40" rx="20" fill="{p}"/><path d="M{X-232} {Y-34} h-22 a14 14 0 0 0 -14 14 v24 a14 14 0 0 0 14 14 h22" fill="none" stroke="{br}" stroke-width="14"/><circle cx="{X-148}" cy="{Y+12}" r="20" fill="{p}"/>'
         return o
 elif state=='xining': # flat silhouettes like the Hefei and Ordos posters (user 2027-01-02: the last one still looked like a comic)
     BG,INK,PALE=(168,198,190),(18,42,52),(255,249,234);RED,LAKE,FAR=(206,70,44),(34,104,116),(104,150,150);b,k,p,r_,l_,f_=map(h,(BG,INK,PALE,RED,LAKE,FAR))
@@ -577,8 +569,8 @@ elif state=='xining': # flat silhouettes like the Hefei and Ordos posters (user 
     def art():
         # a yak on the shore of Qinghai Lake, in front of a low sun
         SX,SY,L=1130,330,560
-        o=f'<circle cx="{SX}" cy="{SY}" r="262" fill="{r_}"/>'
-        o+=path('M0 800 V476 C120 452 210 420 330 436 C450 452 520 492 660 500 C820 510 960 520 1120 508 C1290 494 1400 440 1600 452 V800Z',f_)+path(rect(0,L,1600,800),l_)
+        o=path('M560 800 V470 L700 360 L770 396 L930 210 L1010 290 L1110 130 L1236 300 L1310 246 L1450 400 L1520 360 L1600 430 V800Z',h((126,166,166)))+''.join(path(P(*q),p) for q in(((1110,130),(1180,225),(1142,214),(1116,262),(1086,222),(1046,232)),((930,210),(976,256),(944,262),(920,290),(890,256)),((1310,246),(1358,300),(1322,296),(1296,322),(1274,272))))  # the snow peaks
+        o+=path('M0 800 V476 C120 452 210 420 330 436 C450 452 520 492 660 500 C820 510 960 520 1120 508 C1290 494 1400 440 1600 452 V800Z',f_)+path(rect(0,L-34,1600,L+4),h((244,192,50)))+path(rect(0,L,1600,800),l_)
         o+=''.join(dash(x,y,w,p,7) for x,y,w in((200,590,230),(470,616,150),(300,646,110)))
         o+=path('M0 800 V742 C260 744 480 716 700 690 C900 668 1100 660 1280 664 C1420 668 1520 650 1600 636 V800Z',k)
         y_=''.join(rbn(q,30,w,k) for q,w in(([(-112,-80),(-116,-34),(-112,4)],22),([(-62,-80),(-62,-34),(-70,4)],22),([(112,-80),(122,-36),(114,4)],22),([(160,-80),(168,-36),(172,4)],22)))
@@ -592,14 +584,14 @@ elif state=='lhasa': # flat silhouettes like the Hefei and Minnesota posters (us
     PANELS=[(INK,PALE),(MAR,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         # the Potala in front of a big sun: the city of sunlight
-        o=f'<circle cx="1040" cy="318" r="268" fill="{u}"/>'
+        o=path('M420 800 V440 L640 250 L720 320 L860 120 L960 236 L1050 176 L1210 90 L1330 262 L1420 206 L1600 400 V800Z',h((92,134,162)))+''.join(path(P(*q),h((206,224,232))) for q in(((860,120),(930,201),(890,206),(858,262),(826,212),(788,222)),((1210,90),(1282,193),(1236,188),(1206,246),(1168,186),(1112,140)),((640,250),(690,294),(650,300),(620,330),(592,291)),((1420,206),(1474,264),(1430,262),(1404,290),(1376,233))))  # snow mountains; the gold is on the roofs
         o+=path('M0 800 V470 L170 372 L300 450 L452 356 L640 500 L800 540 H1260 L1400 420 L1490 470 L1600 380 V800Z',f_)
         w=lambda x0,x1,y0,y1,s,c:path(P((x0+s,y0),(x1-s,y0),(x1,y1),(x0,y1)),c)
-        cap=lambda x0,x1,y:path(rect(x0-5,y-12,x1+5,y+3),k)
+        cap=lambda x0,x1,y:path(rect(x0-5,y-12,x1+5,y+3),u if y==238 else k)
         o+=w(560,780,452,690,18,p)+cap(578,762,452)+w(1300,1500,466,690,18,p)+cap(1318,1482,466)
         o+=w(740,930,392,690,18,p)+cap(758,912,392)+w(1150,1340,408,690,18,p)+cap(1168,1322,408)
         o+=w(880,1200,470,700,10,p)+w(896,1184,238,520,22,mr)+cap(918,1162,238)
-        for x,z in((962,.8),(1040,1.15),(1118,.8)):o+=path(P((x-34*z,230),(x-40*z,210),(x-20*z,204),(x-12*z,230-50*z),(x+12*z,230-50*z),(x+20*z,204),(x+40*z,210),(x+34*z,230)),k)+path(P((x-4,232-50*z),(x+4,232-50*z),(x,230-74*z)),k)
+        for x,z in((962,.8),(1040,1.15),(1118,.8)):o+=path(P((x-34*z,230),(x-40*z,210),(x-20*z,204),(x-12*z,230-50*z),(x+12*z,230-50*z),(x+20*z,204),(x+40*z,210),(x+34*z,230)),u)+path(P((x-4,232-50*z),(x+4,232-50*z),(x,230-74*z)),u)
         for xs,ys in(((622,672,722),(506,)),((796,846),(450,)),((1236,1286),(466,)),((1366,1414,1462),(520,))):o+=''.join(path(rect(x-7,y,x+7,y+34),k) for x in xs for y in ys)
         o+=''.join(path(rect(x-7,y,x+7,y+38),p) for x in(980,1040,1100) for y in(300,396))
         return o+path('M0 800 V724 C200 716 380 690 560 636 C700 596 840 570 1040 566 C1220 568 1380 600 1500 640 C1540 654 1570 668 1600 676 V800Z',k)
@@ -609,11 +601,7 @@ elif state=='chuxiong':
     PANELS=[(GLD,INK),(INK,PALE),(GRN,PALE)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,c:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),c)
-        X,Y=1060,330
-        # the ten-month sun behind the golden bird
-        o=''.join(path(P(*[(X+r*np.sin(a),Y-r*np.cos(a)) for r,a in((214,t-.13),(330,t),(214,t+.13))]),or_) for t in np.arange(10)*np.pi/5+.1)
-        o+=f'<circle cx="{X}" cy="{Y}" r="200" fill="{or_}"/><circle cx="{X}" cy="{Y}" r="168" fill="{d1}"/>'
-        o+=f'<path d="M0 560 C260 470 480 500 700 540 C980 470 1300 470 1600 550 V800 H0Z" fill="{d1}"/><path d="M0 640 C300 590 560 600 800 630 C1100 590 1400 590 1600 620 V800 H0Z" fill="{d2}"/>'
+        X,Y=1060,330;o=''
         # timber lattice roof
         o+=path(P((X-400,640),(X,410),(X+400,640)),k)
         for i in range(1,8): # two sets of beams, parallel to the roof edges
@@ -625,16 +613,8 @@ elif state=='chuxiong':
             for tx_,ty in((176,262),(214,222),(236,176),(242,124),(226,74)):o+=rb([(X+q*14,372),(X+q*tx_*.56,(372+ty)/2+34),(X+q*tx_,ty)],30,20,u)
             for tx_,ty in((196,244),(226,200),(240,150),(236,98)):o+=rb([(X+q*70,338),(X+q*tx_*.62,(372+ty)/2+22),(X+q*tx_*.94,ty+12)],5,5,b)
         o+=path(f'M{X-34} 300 C{X-40} 250 {X-24} 214 {X+6} 210 C{X+30} 208 {X+44} 226 {X+66} 236 L{X+38} 250 C{X+40} 320 {X+34} 380 {X} 408 C{X-30} 380 {X-34} 340 {X-34} 300Z',u)+f'<circle cx="{X+20}" cy="232" r="6" fill="{k}"/>'
-        # the green and white caterpillar in a visor, on its way through town
-        seg=[(104,662),(168,634),(240,622),(312,636),(380,658),(450,640)]
-        for x,y in seg:
-            for dx in(-16,16):o+=path(rect(x+dx-8,y+44,x+dx+8,y+84),k)+f'<ellipse cx="{x+dx+5}" cy="{y+86}" rx="17" ry="10" fill="{tl}"/>'
-        for i,(x,y) in enumerate(seg):o+=f'<ellipse cx="{x}" cy="{y}" rx="52" ry="62" fill="{(p,g)[i%2]}"/>'
-        hx,hy=524,580;o+=f'<circle cx="{hx}" cy="{hy}" r="74" fill="{p}"/>'+path(P((hx-62,hy-40),(hx-58,hy-104),(hx-30,hy-76),(hx-14,hy-122),(hx+8,hy-80),(hx+34,hy-114),(hx+40,hy-70),(hx+66,hy-82),(hx+62,hy-36)),k)+path(rect(hx-74,hy-48,hx+74,hy-20),tl)+f'<rect x="{hx+30}" y="{hy-46}" width="108" height="24" rx="12" fill="{tl}"/>'
-        for x in(hx-8,hx+46):o+=f'<rect x="{x-24}" y="{hy-10}" width="46" height="36" rx="10" fill="{k}"/><rect x="{x-16}" y="{hy-3}" width="30" height="22" rx="6" fill="{p}"/><circle cx="{x+4}" cy="{hy+8}" r="6" fill="{k}"/>'
-        o+=rb([(hx+2,hy+42),(hx+22,hy+52),(hx+44,hy+40)],8,8,k)
-        # paper lanterns of the old town
-        for x,y,z in((560,110,1),(690,190,.8),(1420,120,1),(1510,250,.8)):o+=path(rect(x-2,17,x+2,y-34*z),sl)+f'<ellipse cx="{x}" cy="{y}" rx="{44*z}" ry="{36*z}" fill="{u}"/>'+path(rect(x-20*z,y-42*z,x+20*z,y-32*z)+' '+rect(x-20*z,y+32*z,x+20*z,y+42*z),k)+''.join(path(rect(x+v*z-2,y+42*z,x+v*z+2,y+70*z),p) for v in(-9,0,9))
+        # hills of the torch festival, a line of small fires climbing them
+        o+=path('M0 800 V640 C160 560 320 560 480 620 C640 670 860 664 1060 650 C1260 636 1440 650 1600 610 V800Z',k)+''.join(path(f'M{x} {y} C{x-22} {y-16} {x-14} {y-42} {x} {y-62} C{x+14} {y-42} {x+22} {y-16} {x} {y}Z',u) for x,y in((60,612),(150,578),(240,566),(330,572),(420,596),(510,628),(600,654)))
         return o
 elif state=='liupanshui':
     BG,INK,PALE=(20,104,112),(12,40,52),(236,246,240);FIR,GLD,GRN=(240,92,36),(252,196,60),(120,176,72);b,k,p,f,u,g=map(h,(BG,INK,PALE,FIR,GLD,GRN));m1,m2,m3,br=h((74,150,152)),h((38,126,124)),h((24,84,84)),h((170,92,40))
@@ -655,11 +635,13 @@ elif state=='liupanshui':
         o+=cloud(700,236,.95,p)+cloud(880,196,.7,h((206,228,224)))+cloud(1420,300,.9,p)+cloud(1130,160,.62,h((206,228,224)))
         o+=peaks([(200,210,250),(470,190,190),(980,230,180),(1480,210,240)],760,m2)+peaks([(40,180,170),(720,260,120),(1240,220,150)],800,m3)
         o+=f'<path d="M0 716 C300 660 700 690 900 712 C1200 742 1400 690 1600 704 V800 H0Z" fill="{g}"/>'
+        keep_,o=o,''
         # one brown horse grazing on the grassland
         X,Y=470,640
         o+=rb([(X-88,Y-6),(X-124,Y+30),(X-116,Y+84)],26,10,u)+path(f'M{X-92} {Y-26} C{X-60} {Y-48} {X+40} {Y-42} {X+70} {Y-34} C{X+104} {Y-36} {X+134} {Y+10} {X+160} {Y+50} L{X+196} {Y+92} C{X+200} {Y+112} {X+176} {Y+118} {X+160} {Y+106} L{X+118} {Y+66} C{X+104} {Y+52} {X+92} {Y+40} {X+74} {Y+38} C{X+20} {Y+54} {X-50} {Y+52} {X-86} {Y+34} C{X-104} {Y+14} {X-104} {Y-10} {X-92} {Y-26}Z',br)
         o+=''.join(rb([(X+a_,Y+24),(X+b_,Y+72),(X+c_,Y+124)],24,13,br)+path(rect(X+c_-9,Y+116,X+c_+9,Y+128),k) for a_,b_,c_ in((-76,-88,-78),(-52,-46,-54),(48,42,46),(68,82,76)))
         o+=rb([(X+68,Y-36),(X+112,Y-16),(X+150,Y+40)],22,16,u)+path(P((X+146,Y+44),(X+150,Y+20),(X+164,Y+46)),br)+f'<circle cx="{X+166}" cy="{Y+70}" r="5" fill="{k}"/>'
+        o=keep_+sil(o,k)
         # the torch of the Yi festival, with embroidered bands
         X=1010;fl=lambda x,y,z,c:path(f'M{x-50*z} {y} C{x-76*z} {y-70*z} {x-30*z} {y-96*z} {x-26*z} {y-150*z} C{x+4*z} {y-126*z} {x+12*z} {y-100*z} {x+14*z} {y-84*z} C{x+30*z} {y-96*z} {x+34*z} {y-112*z} {x+34*z} {y-122*z} C{x+74*z} {y-76*z} {x+62*z} {y-26*z} {x+48*z} {y}Z',c)
         o+=fl(X,546,1.75,f)+fl(X+4,546,1.02,u)+path(P((X-96,530),(X+96,530),(X+58,792),(X-58,792)),k)+path(rect(X-104,518,X+104,550),u)
@@ -682,19 +664,8 @@ elif state=='keene':
         o+=f'<path d="M0 610 C400 580 1200 580 1600 610 V800 H0Z" fill="{gr}"/>'
         # white church, its steeple well below the title
         o+='<g transform="translate(330 664) scale(.84) translate(-360 -660)">'+path(rect(250,470,470,660),p)+path(P((232,474),(488,474),(360,392)),k)+path(rect(322,330,398,420),p)+path(P((314,334),(406,334),(360,206)),k)+path(rect(354,176,366,216),p)+path(arch(360,20,560,660),k)+path(arch(288,13,540,606),b)+path(arch(432,13,540,606),b)+f'<circle cx="360" cy="376" r="15" fill="{b}"/></g>'
-        # headstones
-        for x,y,z in((560,690,1),(640,672,.85),(716,696,1.05)):o+=path(f'M{x-28*z} {y+44*z} V{y-20*z} C{x-28*z} {y-56*z} {x+28*z} {y-56*z} {x+28*z} {y-20*z} V{y+44*z}Z',st)+path(rect(x-14*z,y-16*z,x+14*z,y-9*z)+' '+rect(x-14*z,y,x+14*z,y+7*z),h((110,122,132)))
         # road
         o+=path(P((820,800),(1560,800),(1250,600),(1130,600)),h((70,76,90)))+''.join(path(P((1190-w,y),(1190+w,y),(1190+w*1.3,y+hh),(1190-w*1.3,y+hh)),g) for y,w,hh in((620,3,22),(662,5,32),(720,8,50)))
-        # the man in the red cape, fist up
-        X=1190
-        o+=path(f'M{X-60} 372 C{X-150} 430 {X-250} 560 {X-330} 600 C{X-240} 620 {X-200} 660 {X-170} 706 C{X-90} 680 {X+20} 690 {X+84} 660 L{X+62} 372Z',rd)
-        o+=rb([(X-28,560),(X-44,650),(X-50,742)],56,44,bl)+rb([(X+28,560),(X+52,650),(X+60,742)],56,44,bl)+rb([(X-46,664),(X-52,748)],52,48,rd)+rb([(X+56,664),(X+62,748)],52,48,rd)+path(rect(X-82,736,X-26,764)+' '+rect(X+36,736,X+94,764),rd)
-        o+=rb([(X+56,392),(X+112,310),(X+104,190)],56,42,bl)+f'<circle cx="{X+104}" cy="160" r="38" fill="{p}"/>'+path(rect(X+74,152,X+128,159)+' '+rect(X+74,166,X+128,173),h((222,190,150)))
-        o+=path(f'M{X-78} 366 H{X+78} L{X+56} 580 H{X-56}Z',bl)+rb([(X-62,392),(X-120,460),(X-62,520)],54,40,bl)+f'<circle cx="{X-58}" cy="522" r="26" fill="{p}"/>'+path(rect(X-60,548,X+60,574),g)+path(P((X-58,572),(X+58,572),(X+34,612),(X-34,612)),rd)
-        o+=path(P((X-36,404),(X+36,404),(X+48,428),(X,486),(X-48,428)),g)+path(P((X-26,416),(X+26,416),(X+32,430),(X,468),(X-32,430)),rd)
-        o+=path(rect(X-22,338,X+22,376),p)+f'<rect x="{X-58}" y="216" width="116" height="136" rx="44" fill="{p}"/>'+path(f'M{X-62} 276 C{X-74} 190 {X-10} 176 {X+20} 190 C{X+66} 190 {X+70} 240 {X+60} 276 C{X+44} 250 {X+10} 240 {X-20} 250 C{X-40} 250 {X-56} 260 {X-62} 276Z',k)
-        o+=path(f'M{X-58} 300 C{X-40} 314 {X+40} 314 {X+58} 300 C{X+62} 372 {X+20} 384 {X} 384 C{X-20} 384 {X-62} 372 {X-58} 300Z',h((126,112,104)))+rb([(X-22,330),(X,342),(X+24,328)],11,11,p)+f'<circle cx="{X-22}" cy="284" r="8" fill="{k}"/><circle cx="{X+24}" cy="284" r="8" fill="{k}"/>'
         # falling leaves
         for x,y,z,c in((560,330,15,og),(950,150,16,g),(1420,120,18,og),(1500,240,14,rd),(980,300,13,rd),(1380,330,14,g),(90,330,15,rd),(180,290,12,g)):o+=path(P(*[(x+(z if e%2==0 else z*.5)*np.cos(e*np.pi/5+x),y+(z if e%2==0 else z*.5)*np.sin(e*np.pi/5+x)) for e in range(10)]),c)
         return o
@@ -704,7 +675,7 @@ elif state=='baton-rouge':
     PANELS=[(GLD,INK),(INK,PALE),(LIM,INK)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f)
-        o=f'<circle cx="690" cy="500" r="150" fill="{og}"/>'+path('M0 560 C160 520 300 540 460 520 C640 540 820 510 1000 530 C1200 510 1400 540 1600 520 V640 H0Z',dk)
+        o=f''+path('M0 560 C160 520 300 540 460 520 C640 540 820 510 1000 530 C1200 510 1400 540 1600 520 V640 H0Z',dk)
         o+=f'<path d="M0 600 H1600 V800 H0Z" fill="{wt}"/>'+''.join(path(wave(y,x0,x1,q,9),c) for y,x0,x1,q,c in((640,600,780,1,og),(672,630,750,2,og),(704,655,725,3,og),(770,40,240,4,p),(752,560,860,5,p),(660,20,120,2,p)))
         # the highway on its posts, with the white car
         o+=''.join(path(rect(x-9,560,x+9,700-(x-20)*.03),dk) for x in range(30,1600,118))+path(P((0,520),(1600,520),(1600,566),(0,566)),h((150,140,182)))+path(rect(0,512,1600,522),p)
@@ -717,22 +688,8 @@ elif state=='baton-rouge':
             for a,c,rx,ry in((-112,-280,74,28),(116,-330,78,28),(-92,-390,70,28),(78,-436,62,26),(0,-476,74,34)):
                 X,Y=T(a,c);o+=f'<ellipse cx="{X:.0f}" cy="{Y:.0f}" rx="{rx*z:.0f}" ry="{ry*z:.0f}" fill="{h((62,128,84))}"/>'
                 for i,l in((-2,50),(-1,82),(0,60),(1,92),(2,46)):o+=path(P((X+i*rx*.34*z-7*z,Y+8*z),(X+i*rx*.34*z+7*z,Y+8*z),(X+i*rx*.34*z,Y+(18+l)*z)),ms)
-        # the tiger with the can
-        X=1210
-        o+=rb([(X+70,690),(X+150,600),(X+214,480),(X+206,330)],96,62,og)+''.join(path(P((X+a,c),(X+a+44,c+10),(X+a+2,c+22)),k) for a,c in((180,430),(176,380)))
-        o+=path(f'M{X-178} 800 C{X-190} 640 {X-140} 540 {X} 540 C{X+140} 540 {X+190} 640 {X+178} 800Z',g)+f'<ellipse cx="{X-164}" cy="706" rx="42" ry="112" fill="{og}" transform="rotate(12 {X-164} 706)"/>'+''.join(path(P((X-196-i*8,660+i*38),(X-158-i*8,672+i*38),(X-198-i*8,684+i*38)),k) for i in(0,1,2))
-        o+=path(rect(X-64,622,X-40,742)+' '+rect(X-64,720,X+4,742)+' '+P((X+14,742),(X+40,622),(X+62,622),(X+88,742),(X+66,742),(X+60,714),(X+42,714),(X+36,742)),h(BG))
-        for q in(-1,1):o+=f'<circle cx="{X+q*116}" cy="252" r="52" fill="{og}"/><circle cx="{X+q*116}" cy="256" r="28" fill="{p}"/>'
-        o+=path(f'M{X-168} 390 C{X-176} 250 {X-90} 214 {X} 214 C{X+90} 214 {X+176} 250 {X+168} 390 C{X+168} 500 {X+96} 568 {X} 568 C{X-96} 568 {X-168} 500 {X-168} 390Z',og)
-        o+=f'<ellipse cx="{X-46}" cy="476" rx="72" ry="60" fill="{p}"/><ellipse cx="{X+46}" cy="476" rx="72" ry="60" fill="{p}"/>'+path(P((X-30,424),(X+30,424),(X,458)),k)+path(f'M{X-52} 496 C{X-30} 520 {X+30} 520 {X+52} 496 C{X+44} 560 {X-44} 560 {X-52} 496Z',h((196,52,60)))+rb([(X,456),(X,480)],7,7,k)
-        for q in(-1,1):
-            o+=f'<ellipse cx="{X+q*66}" cy="362" rx="34" ry="38" fill="{p}"/><circle cx="{X+q*58}" cy="368" r="17" fill="{k}"/><circle cx="{X+q*58+5}" cy="361" r="5" fill="{p}"/>'
-            o+=''.join(path(P((X+q*x0,y0),(X+q*x0,y0+24),(X+q*x1,y1)),k) for x0,y0,x1,y1 in((168,366,112,386),(166,416,118,424),(150,466,114,458)))
-        o+=path(P((X-12,214),(X+12,214),(X,290)),k)+path(P((X-62,222),(X-38,216),(X-36,276)),k)+path(P((X+62,222),(X+38,216),(X+36,276)),k)
-        C_=X+206
-        o+=f'<g transform="rotate(10 {C_} 210)">'+path(f'M{C_-50} 130 L{C_-38} 112 H{C_+38} L{C_+50} 130 V286 L{C_+38} 302 H{C_-38} L{C_-50} 286Z',bl)+path(rect(C_-40,108,C_+40,122),p)+path(rect(C_-50,168,C_+50,246),p)+path(P(*[(C_+(30 if e%2==0 else 13)*np.sin(e*np.pi/5),208-(30 if e%2==0 else 13)*np.cos(e*np.pi/5)) for e in range(10)]),og)+'</g>'
-        o+=f'<rect x="{C_-66}" y="262" width="118" height="70" rx="32" fill="{og}"/>'+''.join(path(rect(C_-38+i*28,262,C_-33+i*28,296),k) for i in range(3))
-        for x,y,z in((C_-74,96,12),(C_-10,70,16),(C_+60,88,11)):o+=f'<circle cx="{x}" cy="{y}" r="{z}" fill="{p}"/>'
+        # a brown pelican, the state bird, on a post in the swamp
+        o+=path(rect(1180,610,1240,800),k)+path('M1060 250 C1100 190 1180 190 1200 250 C1216 304 1180 350 1190 396 C1250 372 1340 392 1420 470 C1470 520 1510 570 1560 590 L1480 600 L1510 632 L1420 616 C1360 640 1280 640 1230 616 L1226 626 H1196 L1190 590 C1130 550 1110 470 1136 400 C1150 360 1150 330 1130 310 C1100 318 1080 330 1060 352 L850 470 C840 470 838 460 846 452 L1040 262Z',p)+path('M846 462 L1052 300 C1076 292 1100 300 1126 312 C1100 372 1030 440 960 450 C920 456 880 462 846 462Z',g)
         return o
 elif state=='roanoke':
     BG,INK,PALE=(250,178,92),(22,34,78),(255,248,228);B1,B2,B3,B4=(146,178,214),(92,138,196),(52,98,166),(32,66,124);RED,YLW=(228,72,58),(255,214,64);b,k,p,rd,y_=map(h,(BG,INK,PALE,RED,YLW));br,dbr=h((178,112,76)),h((132,78,56))
@@ -773,7 +730,7 @@ elif state=='roanoke':
         G+=path('M1346 250 C1310 250 1280 262 1268 284 C1300 300 1340 296 1362 280Z',dbr)
         G+=path('M1340 210 C1350 170 1430 160 1462 196 C1500 230 1540 250 1552 284 C1556 316 1530 330 1490 326 C1440 330 1390 330 1360 300 C1340 276 1334 240 1340 210Z',br)+path('M1516 262 C1546 262 1560 280 1554 302 C1540 300 1524 290 1516 262Z',k)+rb([(1498,304),(1478,317),(1454,308)],6,6,k)+path('M1440 326 L1482 328 C1480 360 1470 384 1452 400 C1440 380 1436 350 1440 326Z',p)
         G+=path('M1376 214 L1500 222 L1494 262 C1480 276 1456 272 1448 250 L1438 248 C1430 272 1396 272 1386 252Z',y_)+path('M1392 226 L1432 228 L1426 250 C1416 262 1402 258 1396 248Z',k)+path('M1452 230 L1490 233 L1484 254 C1476 264 1462 260 1458 248Z',k)+ln((1378,220),(1340,226),10,y_)
-        return o+G+'</g>'
+        return o+sil(G+'</g>',k)
 elif state=='fargo':
     BG,INK,PALE=(247,170,176),(46,30,66),(255,246,226);SIGN,CORN,CORN2,HUSK,HUSK2,RED=(20,138,166),(255,208,62),(238,172,34),(74,158,84),(40,116,72),(214,54,62);b,k,p,sg,c1,c2,g1,g2,rd=map(h,(BG,INK,PALE,SIGN,CORN,CORN2,HUSK,HUSK2,RED))
     TITLE=('北达科他',(54,54,750,250),INK,16);CITY,YEAR,NO=('法戈',(590,814,944,964),44),'2025','RUN50 25'
@@ -781,7 +738,7 @@ elif state=='fargo':
     def art():
         rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f);ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
         # small red sun of the hazy morning over very flat land
-        o=f'<circle cx="596" cy="440" r="62" fill="{rd}"/>'+path(rect(0,560,1600,600),h((226,128,150)))+path('M0 590 C400 578 1100 584 1600 590 V800 H0Z',h((122,150,84)))
+        o=f''+path(rect(0,560,1600,600),h((226,128,150)))+path('M0 590 C400 578 1100 584 1600 590 V800 H0Z',h((122,150,84)))
         for j,(x0,x1) in enumerate(((-900,-260),(-420,40),(60,300),(480,520),(760,960),(1180,1560),(1640,2300))):o+=path(P((560+(x0-560)*.16,596),(560+(x1-560)*.16,596),(x1,800),(x0,800)),h((88,122,70)))
         # wind turbines
         for x,y,z,t in((150,372,.9,36),(330,420,.72,48),(456,470,.5,85)):
@@ -789,27 +746,10 @@ elif state=='fargo':
             for v in(0,120,240):
                 a=math.radians(t+v);u=(math.sin(a),-math.cos(a));n=(-u[1],u[0]);o+=path(P((x+n[0]*4*z,y+n[1]*4*z),(x+u[0]*34*z+n[0]*13*z,y+u[1]*34*z+n[1]*13*z),(x+u[0]*132*z,y+u[1]*132*z),(x-n[0]*4*z,y-n[1]*4*z)),p)
             o+=f'<circle cx="{x}" cy="{y}" r="{11*z:.0f}" fill="{k}"/>'
-        # the old theatre sign
-        o+=path(rect(770,520,1010,690),h((150,70,62)))+''.join(path(rect(x,560,x+36,690),k) for x in(796,872,948))
-        o+=path(P((838,140),(890,76),(942,140),(942,520),(838,520)),k)+path(P((850,146),(890,98),(930,146),(930,510),(850,510)),sg)
-        for (i,q) in enumerate(([[(0,0),(0,52)],[(0,0),(32,0)],[(0,25),(26,25)]],[[(0,52),(16,0)],[(16,0),(32,52)],[(7,34),(25,34)]],[[(0,0),(0,52)],[(0,0),(28,4)],[(28,4),(28,24)],[(28,24),(0,28)],[(10,28),(32,52)]],[[(32,4),(0,4)],[(0,4),(0,50)],[(0,50),(32,50)],[(32,50),(32,28)],[(32,28),(18,28)]],[[(0,2),(32,2)],[(32,2),(32,50)],[(32,50),(0,50)],[(0,50),(0,2)]])):
-            for a,c in q:o+=ln((874+a[0],160+i*69+a[1]),(874+c[0],160+i*69+c[1]),11,p)
-        o+=path(P((742,500),(1038,500),(1060,580),(720,580)),k)+path(P((754,512),(1026,512),(1042,568),(738,568)),p)+''.join(path(rect(x,530,x+w,549),rd) for x,w in((776,64),(856,40),(912,76),(1004,10)))
-        o+=''.join(f'<circle cx="{x}" cy="590" r="7" fill="{c1}"/>' for x in range(744,1050,30))
-        # the college mascot: a huge cross-looking ear of corn
-        o+=rb([(1380,500),(1476,520),(1508,420),(1490,330)],58,40,c1)+''.join(rb([(1492,338),(1492+a,338-c)],26,20,c1) for a,c in((-44,52),(-10,76),(28,66),(56,28)))
-        o+=rb([(1120,520),(1062,600),(1080,690)],56,40,c1)
-        o+=path('M1092 330 C1092 160 1160 84 1256 84 C1352 84 1420 160 1420 330 V800 H1092Z',c2)
-        for i in range(10):
-            y=118+i*50;w=164*min(1,(max(0,1-max(0,(330-y)/252)**2))**.5)
-            for j in range(6):
-                m=w/3-4;x=1256-w+j*w/3
-                if m>14:o+=path(f'M{x+10:.0f} {y} H{x+m-10:.0f} Q{x+m:.0f} {y} {x+m:.0f} {y+10} V{y+34} Q{x+m:.0f} {y+44} {x+m-10:.0f} {y+44} H{x+10:.0f} Q{x:.0f} {y+44} {x:.0f} {y+34} V{y+10} Q{x:.0f} {y} {x+10:.0f} {y}Z',c1)
-        o+=''.join(rb([(1256+a*.3,96),(1256+a,60),(1256+a*1.7,44+abs(a)*.5)],15,5,h((206,128,52))) for a in(-44,-20,6,30,52))
-        o+=path('M1092 560 C1040 640 1060 740 1090 800 H1262 C1240 700 1180 600 1092 560Z',g1)+path('M1420 560 C1472 640 1452 740 1422 800 H1246 C1268 700 1330 600 1420 560Z',g2)+path('M1256 600 C1212 680 1206 750 1214 800 H1300 C1308 750 1300 680 1256 600Z',h((112,186,96)))
-        for x in(1188,1324):o+=f'<ellipse cx="{x}" cy="292" rx="50" ry="58" fill="{k}"/><ellipse cx="{x}" cy="292" rx="40" ry="48" fill="{p}"/><circle cx="{x+(8 if x<1256 else -8)}" cy="302" r="23" fill="{sg}"/><circle cx="{x+(8 if x<1256 else -8)}" cy="302" r="11" fill="{k}"/>'
-        o+=rb([(1124,206),(1180,222),(1236,256)],26,20,k)+rb([(1388,206),(1332,222),(1276,256)],26,20,k)
-        o+=path('M1160 470 C1170 400 1342 400 1352 470 C1342 486 1170 486 1160 470Z',k)+path('M1176 462 C1190 416 1322 416 1336 462 C1322 472 1190 472 1176 462Z',p)+ln((1172,444),(1340,444),6,k)+''.join(ln((x,420),(x,472),6,k) for x in(1216,1256,1296))
+        # one of them close by, as high as the sheet
+        o+=path(P((1204,800),(1246,800),(1234,300),(1216,300)),p)
+        for a in(12,132,252):o+=f'<g transform="translate(1225 300) rotate({a})">'+path('M-10 0 C-34 -60 -24 -190 2 -300 C16 -190 18 -60 10 0Z',p)+'</g>'
+        o+=f'<circle cx="1225" cy="300" r="24" fill="{k}"/>'
         return o
 elif state=='el-dorado':
     BG,INK,PALE=(146,212,188),(24,46,60),(255,245,216);GOLD,GOLD2,T1,T2,RED,GREEN=(246,190,52),(222,150,34),(82,88,128),(128,136,174),(218,54,46),(44,122,78);b,k,p,g1,g2,t1,t2,rd,gn=map(h,(BG,INK,PALE,GOLD,GOLD2,T1,T2,RED,GREEN))
@@ -831,12 +771,6 @@ elif state=='el-dorado':
             o+=f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="{w:.0f}" ry="{v:.0f}" fill="{t2 if i%2 else t1}" transform="rotate(-5 {x:.0f} {y:.0f})"/>'
             if i<8:o+=path(ribbon(spline([(x-w*.62,y-v*.1),(x-w*.1,y+v*.38),(x+w*.55,y+v*.02)]),np.full(len(spline([(x-w*.62,y-v*.1),(x-w*.1,y+v*.38),(x+w*.55,y+v*.02)])),5)),p)
         o+=''.join(f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{c}" fill="{f}"/>' for x,y,a,c,f in((960,584,62,20,t2),(1040,590,70,22,t2),(1000,596,84,20,t1)))
-        # the little farmhouse on its way to Oz
-        q=path(rect(-62,-34,62,56),p)+path(P((-82,-30),(0,-98),(82,-30)),rd)+path(rect(34,-96,54,-52),k)+path(rect(-12,2,16,56),k)+path(rect(-48,-14,-24,12),k)+path(rect(28,-14,52,12),k)+path(rect(-37,-14,-34,12),p)+path(rect(39,-14,42,12),p)
-        o+=f'<g transform="translate(742 424) rotate(-17)">{q}</g>'
-        o+=''.join(path(P((x,y),(x+a,y+c),(x+a+6,y+c+10),(x+4,y+11)),k) for x,y,a,c in((842,478,34,-10),(690,522,28,8),(800,336,26,-14)))
-        # red shoes that came off on the way
-        for x,y,t in((1146,404,-16),(1178,506,20)):o+=f'<g transform="translate({x} {y}) rotate({t})">'+path('M-40 -26 C-30 -30 -22 -24 -16 -12 C-8 0 4 -2 14 -6 C28 -8 42 2 44 14 L10 14 C-4 14 -12 6 -22 2 L-27 26 H-37 L-38 0 Z',rd)+path('M6 -6 L-6 -16 L-6 2 Z M6 -6 L18 -16 L18 2 Z',p)+'</g>'
         # state flower in front
         o+='<g transform="translate(-22 0)">'+rb([(1408,800),(1396,640),(1410,420)],26,20,gn)+path('M1400 700 C1330 610 1250 620 1214 668 C1270 730 1340 740 1400 700Z',gn)+path('M1408 660 C1460 570 1540 566 1586 606 C1550 680 1470 700 1408 660Z',h((66,152,92)))
         for n,R,f,tt in((18,188,g2,10),(18,172,g1,0)):
@@ -846,8 +780,6 @@ elif state=='el-dorado':
         for i in range(64):
             a=i*2.39996;R=10*i**.5;o+=f'<circle cx="{1410+R*math.cos(a):.0f}" cy="{346+R*math.sin(a):.0f}" r="4.2" fill="{g2}"/>'
         o+='</g>'
-        # the turtle heading for the ditch
-        o+=''.join(f'<ellipse cx="{x}" cy="{y}" rx="17" ry="11" fill="{gn}"/>' for x,y in((168,716),(252,716)))+path('M120 690 C92 664 72 672 70 690 C70 706 100 712 130 708Z',gn)+path('M116 708 C124 636 288 636 298 708Z',k)+path('M132 700 C142 652 272 652 282 700Z',h((66,152,92)))+ln((180,662),(168,702),6,k)+ln((236,662),(248,702),6,k)+f'<circle cx="86" cy="684" r="4" fill="{k}"/>'
         return o
 elif state=='mad-river':
     BG,INK,PALE=(204,218,96),(24,52,44),(255,248,224);RED,RED2,GOLD,PINE,MID,SKYC=(208,48,44),(150,30,38),(248,178,44),(28,104,66),(74,150,76),(62,160,190);b,k,p,rd,r2,gd,pn,md,sk=map(h,(BG,INK,PALE,RED,RED2,GOLD,PINE,MID,SKYC))
@@ -855,9 +787,7 @@ elif state=='mad-river':
     PANELS=[(RED,PALE),(INK,PALE),(PINE,PALE)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f);ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
-        # the mile-20 watermelon comes up behind the mountains instead of the sun
-        o=f'<circle cx="890" cy="392" r="186" fill="{pn}"/><circle cx="890" cy="392" r="168" fill="{p}"/><circle cx="890" cy="392" r="154" fill="{rd}"/>'
-        for x,y,t in((820,290,-20),(884,268,0),(950,290,20),(790,352,-28),(856,344,-8),(924,344,10),(988,352,28)):o+=f'<ellipse cx="{x}" cy="{y}" rx="7" ry="13" fill="{k}" transform="rotate({t} {x} {y})"/>'
+        o=''
         # green mountains, one behind the other
         o+=path('M0 430 C90 360 190 350 280 410 C380 340 500 330 620 430 C720 380 800 400 900 440 C1010 360 1140 350 1260 420 C1380 350 1500 370 1600 420 V800 H0Z',h((140,182,92)))
         o+=path('M0 520 C140 440 260 470 380 510 C520 440 680 460 820 530 C980 460 1180 470 1600 510 V800 H0Z',md)
@@ -871,6 +801,7 @@ elif state=='mad-river':
         o+=path(P((206,470),(296,388),(390,470),(390,656),(206,656)),rd)+path('M240 656 V560 C240 500 356 500 356 560 V656Z',k)+path('M262 656 V572 C262 530 334 530 334 572 V656Z',h((120,80,54)))+path(P((282,656),(286,596),(310,596),(314,656)),h((232,214,160)))
         o+=ln((192,480),(298,382),18,p)+ln((296,382),(404,480),18,p)+path(rect(274,436,320,466),p)+path(rect(281,442,294,460),k)+path(rect(300,442,313,460),k)
         for x,y,z in((90,640,1.2),(150,668,.8),(764,640,.9),(40,690,.9)):o+=''.join(path(P((x-a*z,y-c*z),(x,y-(c+62)*z),(x+a*z,y-c*z)),h((18,72,50)) ) for a,c in((40,0),(32,34),(24,68)))+path(rect(x-5*z,y-2,x+5*z,y+18*z),k)
+        keep_,o=o,''
         # the rooster of the medal, tall as a silo
         o+=''.join(rb(q,w,10,f) for q,w,f in(([(1370,520),(1480,420),(1560,300),(1530,190)],70,h((24,80,104))),([(1380,540),(1500,480),(1584,400),(1590,300)],62,sk),([(1380,560),(1490,540),(1570,500),(1596,430)],56,pn)))
         o+=ln((1236,690),(1228,796),15,gd)+ln((1304,690),(1310,796),15,gd)+ln((1228,790),(1186,798),12,gd)+ln((1310,790),(1268,798),12,gd)
@@ -879,6 +810,7 @@ elif state=='mad-river':
         o+=path('M1180 520 C1240 480 1350 500 1372 560 C1330 640 1220 640 1180 520Z',h((226,120,34)))+''.join(rb([(1206+i*14,536+i*24),(1270+i*10,556+i*22),(1346-i*14,556+i*20)],5,5,gd) for i in range(3))
         o+=''.join(f'<circle cx="{x}" cy="{y}" r="{z}" fill="{rd}"/>' for x,y,z in((1136,176,26),(1180,150,32),(1226,168,26)))+path('M1120 176 H1246 V204 H1120Z',rd)+path('M1126 270 C1096 284 1100 346 1126 350 C1150 346 1152 284 1146 270Z',rd)
         o+=path(P((1126,216),(1052,250),(1126,272)),h((240,132,30)))+f'<circle cx="1168" cy="232" r="21" fill="{p}"/><circle cx="1162" cy="233" r="10" fill="{k}"/>'
+        o=keep_+sil(o,k)
         return o
 elif state=='hatfield':
     BG,INK,PALE=(176,182,228),(32,28,58),(255,247,230);PIG,PIG2,GRN,MID,FAR,RIV,RED=(250,142,160),(222,92,122),(34,106,76),(86,150,104),(138,176,158),(70,164,150),(206,58,54);b,k,p,pg,p2,g1,g2,g3,rv,rd=map(h,(BG,INK,PALE,PIG,PIG2,GRN,MID,FAR,RIV,RED))
@@ -886,7 +818,7 @@ elif state=='hatfield':
     PANELS=[(RED,PALE),(INK,PALE),(GRN,PALE)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f);ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f);el=lambda x,y,a,c,f,t='':f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{c}" fill="{f}" {t}/>'
-        o=f'<circle cx="960" cy="210" r="92" fill="{h((252,196,84))}"/>'
+        o=f''
         # Appalachian ridges with the morning fog lying between them
         o+=path('M0 400 C120 330 260 330 380 380 C520 300 700 300 820 370 C960 290 1120 280 1260 350 C1400 300 1500 310 1600 350 V800 H0Z',g3)
         o+=''.join(path(P(*ribbon_pts([(x,y),(x+l/2,y-8),(x+l,y)],26)),p) for x,y,l in((420,420,330),(900,404,300)))
@@ -897,12 +829,14 @@ elif state=='hatfield':
         dk=spline([(390,610),(600,648),(800,660),(1000,648),(1210,610)]);tp=spline([(400,420),(600,548),(800,580),(1000,548),(1200,420)])
         for i in range(8,len(dk)-8,13):j=int(i*len(tp)/len(dk));o+=ln(dk[i],tp[j],5,k)
         for x in(400,1200):o+=ln((x-26,690),(x-20,404),18,h((116,70,42)))+ln((x+26,690),(x+20,404),18,h((116,70,42)))+ln((x-30,430),(x+30,430),16,h((116,70,42)))
+        keep_,o=o,''
         # the pig that started it all, right in the middle
         o+=''.join(path(rect(x,590,x+34,654),f)+path(rect(x,636,x+34,656),k) for x,f in((700,p2),(856,p2),(736,pg),(894,pg)))
         o+=rb([(936,500),(972,476),(990,500),(966,514),(958,484),(1000,462)],13,7,p2)
         o+=el(812,530,146,92,pg)+el(686,500,82,76,pg)+path(P((668,440),(640,372),(716,408)),p2)+path(P((720,436),(736,368),(780,424)),p2)
         o+=el(636,520,42,36,p2)+el(622,520,7,12,k)+el(648,520,7,12,k)+el(662,478,10,11,k)+el(715,482,10,11,k)+el(665,474,3.4,3.6,p)+el(718,478,3.4,3.6,p)+rb([(640,566),(668,576),(696,562)],7,7,k)+el(742,528,20,13,h((255,176,186)))
         o+=path(ribbon(tp,np.full(len(tp),9)),k)+path(ribbon(dk,np.full(len(dk),24)),h((160,104,62)))+''.join(ln((x,y-11),(x,y+11),4,k) for x,y in dk[4::7])
+        o=keep_+sil(o,h(PIG))
         # one family on each bank: black beard, cream shirt and braces; white beard, grey hat and black coat
         def man(x,y,coat,hat,beard,long,s):
             X=lambda v:x+s*v;sk=h((240,186,146));q=path(f'M{X(-150)} 800 C{X(-150)} {y+190} {X(-96)} {y+150} {X(0)} {y+146} C{X(96)} {y+150} {X(150)} {y+190} {X(150)} 800Z',coat)
@@ -912,7 +846,7 @@ elif state=='hatfield':
             q+=rb([(X(-44),y+78),(X(-20),y+64),(X(0),y+74),(X(20),y+64),(X(44),y+78)],10,10,h((44,28,30)) if y>450 else h((206,206,214)))+el(X(8),y+50,14,18,h((224,154,116)))
             q+=el(X(-20),y+22,8,9,k)+el(X(36),y+22,8,9,k)+ln((X(-40),y+2),(X(-6),y+10),9,k)+ln((X(22),y+10),(X(56),y+2),9,k)
             return q+path(f'M{X(-66)} {y-2} C{X(-70)} {y-90} {X(-40)} {y-112} {X(0)} {y-92} C{X(40)} {y-112} {X(70)} {y-90} {X(66)} {y-2}Z',hat)+path(f'M{X(-132)} {y-16} C{X(-60)} {y+22} {X(60)} {y+22} {X(132)} {y-16} C{X(60)} {y-6} {X(-60)} {y-6} {X(-132)} {y-16}Z',hat,f'stroke="{hat}" stroke-width="14" stroke-linejoin="round"')+rb([(X(-66),y-24),(x,y-12),(X(66),y-24)],18,18,rd)
-        return o+man(190,470,p,k,h((74,48,44)),150,1)+man(1410,440,k,h((118,114,136)),h((246,246,250)),262,-1)
+        return o+sil(man(190,470,p,k,h((74,48,44)),150,1)+man(1410,440,k,h((118,114,136)),h((246,246,250)),262,-1),k)
 elif state=='derby21':
     BG,INK,PALE=(250,218,48),(28,40,98),(255,249,232);RED,BAY,DBAY,RIV,CITY1,CITY2=(214,62,50),(150,84,50),(112,58,36),(62,128,196),(150,160,150),(112,126,140);b,k,p,rd,by,db,rv,c1,c2=map(h,(BG,INK,PALE,RED,BAY,DBAY,RIV,CITY1,CITY2))
     TITLE=('肯塔基',(54,54,690,300),INK,16);CITY,YEAR,NO=('路易斯维尔',(446,824,1088,954),40),'2021','RUN50 1'
@@ -930,6 +864,7 @@ elif state=='derby21':
         for i in range(4):
             x=10+i*250;a=[(x+125-118*math.cos(t),672-112*math.sin(t)) for t in np.linspace(0,math.pi,24)];o+=path(ribbon(np.array(a),np.full(24,17)),rd)+''.join(ln((x+u,672),(x+u,672-112*math.sin(math.acos((125-u)/118))),6,rd) for u in(50,88,125,162,200))+path(rect(x-9,664,x+18,742),h((120,112,104)))
         o+=path(rect(-20,662,1040,682),rd)
+        keep_,o=o,''
         # the horse that calls itself a legendary runner: club vest, visor, dark glasses
         o+=path('M1180 800 C1210 730 1236 660 1222 590 L1400 190 C1520 250 1600 420 1620 560 V820 H1180Z',by)
         o+=path('M1356 150 C1480 160 1580 290 1624 430 V560 C1590 430 1500 300 1396 244Z',db)
@@ -946,6 +881,7 @@ elif state=='derby21':
             x,y=rr.uniform(20,1600),rr.uniform(20,760)
             if x<730 and y<330:continue
             o+=ln((x,y),(x-13,y+44),5,p if i%3 else rv)
+        o=keep_+sil(o,k)
         return o
 elif state=='derby23':
     BG,INK,PALE=(54,158,104),(44,20,54),(255,246,226);PINK,DPINK,GOLD,ROOF=(246,120,166),(206,62,118),(255,204,76),(104,112,128);b,k,p,pk,dp,g,rf=map(h,(BG,INK,PALE,PINK,DPINK,GOLD,ROOF))
@@ -1104,11 +1040,11 @@ elif state=='cincinnati':
         o+=path('M-20 704 C60 684 120 724 200 704 S360 684 440 704 S600 724 680 704 S840 684 920 704 S1080 724 1160 704 S1320 684 1400 704 S1560 724 1640 704 V820 H-20Z',rv)
         for y,d0 in((736,0),(764,46)):
             for x in range(-40+d0,1620,128):o+=rb([(x,y),(x+20,y-9),(x+40,y),(x+60,y+8),(x+78,y)],5,5,sk)
+        keep_,o=o,''
         # the golden pig with wings, leaping
         q=''
         q+=rb([(826,330),(790,300),(806,262),(836,276),(822,306),(784,296),(764,262)],15,11,k)+rb([(826,330),(790,300),(806,262),(836,276),(822,306),(784,296),(764,262)],6,3,g)
         wing=lambda X,Y,S,f:path(f'M{X} {Y} C{X-70*S} {Y-60*S} {X-96*S} {Y-170*S} {X-50*S} {Y-236*S} C{X-34*S} {Y-196*S} {X-16*S} {Y-186*S} {X+4*S} {Y-232*S} C{X+20*S} {Y-186*S} {X+40*S} {Y-178*S} {X+66*S} {Y-206*S} C{X+74*S} {Y-150*S} {X+90*S} {Y-136*S} {X+118*S} {Y-146*S} C{X+112*S} {Y-76*S} {X+84*S} {Y-20*S} {X+50*S} {Y+10*S}Z',f)
-        q+=wing(1060,262,1.02,k)+wing(1062,246,.84,sk)
         for a,c in(((884,420),(812,500)),((956,446),(912,540)),((1150,440),(1226,512)),((1094,452),(1138,548))):q+=ln(a,c,62,k)+ln(a,c,40,g)+el(c[0],c[1],31,27,k)
         q+=el(1010,360,206,142,k)+el(1010,360,188,124,g)
         q+=path('M850 408 C920 470 1080 476 1160 420 C1110 490 920 500 850 408Z',h((222,140,34)))
@@ -1116,11 +1052,7 @@ elif state=='cincinnati':
         q+=el(1232,318,128,116,k)+el(1232,318,111,99,g)
         q+=el(1326,352,58,54,k)+el(1328,352,43,39,pk)+el(1316,350,8,14,k)+el(1342,350,8,14,k)
         q+=rb([(1220,404),(1254,420),(1290,408)],9,9,k)+el(1160,366,20,14,pk)
-        # swimming goggles and a snorkel: the day the pigs turned into fish
-        q+=ln((1112,284),(1200,282),20,k)+path(rect(1184,246,1338,322),k)+path(rect(1198,259,1256,309),sk)+path(rect(1268,259,1324,309),sk)+el(1230,286,11,13,k)+el(1300,286,11,13,k)+ln((1206,270),(1222,264),5,p)+ln((1276,270),(1292,264),5,p)
-        q+=rb([(1288,416),(1386,410),(1404,300),(1400,150)],30,30,k)+rb([(1288,416),(1386,410),(1404,300),(1400,156)],14,14,h((226,44,60)))
-        q+=wing(1000,300,1.12,k)+wing(1002,282,.92,p)+rb([(984,246),(966,190),(968,140)],7,5,k)+rb([(1024,250),(1016,190),(1014,150)],7,5,k)+rb([(1064,262),(1068,204),(1074,166)],7,5,k)
-        o+=f'<g transform="translate(38 44) rotate(-9 1080 360)">{q}</g>'
+        o=keep_+sil(wing(1060,262,1.02,k),p)+sil(o+q,g)
         # water thrown up under the feet
         for x,y,z in((800,610,13),(846,656,18),(900,604,10),(1210,690,15),(1180,640,11),(1300,668,13),(980,640,12),(1060,676,16)):o+=path(f'M{x} {y-z*2} C{x+z*1.5} {y-z*.2} {x+z} {y+z} {x} {y+z} C{x-z} {y+z} {x-z*1.5} {y-z*.2} {x} {y-z*2}Z',k)+path(f'M{x} {y-z*1.2} C{x+z*.9} {y} {x+z*.6} {y+z*.6} {x} {y+z*.6} C{x-z*.6} {y+z*.6} {x-z*.9} {y} {x} {y-z*1.2}Z',sk)
         return o
@@ -1130,15 +1062,12 @@ elif state=='greer':
     PANELS=[(BLU,PALE),(INK,PALE),(GRN,PALE)];BAND,LINE=INK,PALE
     def art():
         rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f)
-        o=f'<circle cx="800" cy="210" r="120" fill="{co}"/>'
+        o=f''
         o+=f'<path d="M0 620 C260 570 520 600 800 590 C1100 580 1360 560 1600 600 V800 H0Z" fill="{gr}"/>'
         for x,z,f in((120,.8,p),(700,.62,p),(1460,.86,p)): # little houses of the neighbourhood
             y=612;o+=path(rect(x-90*z,y-90*z,x+90*z,y),f)+path(P((x-112*z,y-86*z),(x,y-176*z),(x+112*z,y-86*z)),bl)+path(rect(x-18*z,y-52*z,x+18*z,y)+' '+rect(x-66*z,y-62*z,x-34*z,y-30*z)+' '+rect(x+34*z,y-62*z,x+66*z,y-30*z),k)
         o+=f'<path d="M0 690 C300 650 1200 640 1600 680 V800 H0Z" fill="{h((92,98,128))}"/>'+path(' '.join(P((x,722),(x+70,720),(x+74,731),(x+4,733)) for x in range(20,1600,160)),b)
-        # the man, heels in the ground, pulling
-        o+='<g transform="translate(450 738) scale(.8) translate(-450 -738)">'+rb([(350,560),(410,620),(470,690)],50,40,k)+rb([(330,560),(350,640),(384,724)],52,40,k)+path(P((452,676),(520,664),(528,690),(470,712)),co)+path(P((366,712),(446,712),(446,738),(366,738)),co)
-        o+=path('M262 430 L384 418 C396 470 390 540 380 580 L292 580 C270 530 258 480 262 430Z',co)+path('M262 340 C254 290 300 262 346 276 C392 290 402 340 392 384 C380 420 300 424 276 396Z',h((255,214,172)))+path('M276 372 C316 388 360 384 398 366 C410 440 360 492 316 462 C288 442 276 410 276 372Z',p)+path('M244 340 C232 262 292 226 352 244 C392 258 404 300 402 318 L424 330 L420 344 L258 350Z',bl)+f'<circle cx="368" cy="352" r="8" fill="{k}"/>'
-        o+=rb([(330,470),(430,496),(520,500)],40,30,co)+f'<circle cx="530" cy="500" r="22" fill="{h((255,214,172))}"/></g>'+rb([(514,548),(700,508),(886,452)],11,11,p)
+        keep_,o=o,''
         # the mule, sitting down
         o+=rb([(1380,690),(1440,700),(1490,650),(1480,600)],24,14,mu)+path('M1470 590 C1500 560 1500 520 1480 500 C1460 530 1456 560 1470 590Z',k)
         o+=path('M1040 420 C1120 380 1220 400 1290 460 C1400 540 1450 640 1400 740 H1120 C1060 680 1020 560 1040 420Z',mu)
@@ -1147,6 +1076,7 @@ elif state=='greer':
         o+=path('M960 230 C1010 180 1110 190 1146 260 C1176 330 1150 400 1100 440 C1050 480 960 500 900 490 C840 480 830 420 870 380 C910 340 930 270 960 230Z',mu)+path('M872 378 C920 380 960 420 956 484 C930 494 890 492 870 480 C832 460 836 410 872 378Z',mz)+rb([(880,458),(910,452),(940,462)],9,9,k)+f'<circle cx="882" cy="420" r="8" fill="{k}"/>'
         o+=path('M1130 220 C1190 250 1230 330 1240 420 L1190 410 C1180 340 1160 280 1116 240Z',k)
         o+=f'<circle cx="1010" cy="300" r="34" fill="{p}"/><circle cx="1000" cy="308" r="14" fill="{k}"/>'+path(P((966,262),(1056,282),(1052,304),(968,288)),dm)+rb([(930,360),(980,400),(1040,420)],12,12,co)
+        o=keep_+sil(o,k)
         return o
 elif state=='little-rock':
     BG,INK,PALE=(216,112,156),(50,22,48),(255,243,230);GRN,DGR,ORG=(92,158,62),(48,104,52),(250,138,46);b,k,p,r,dg,og=map(h,(BG,INK,PALE,GRN,DGR,ORG))
@@ -1161,6 +1091,7 @@ elif state=='little-rock':
         x=420;o+=path(rect(x-330,606,x+330,742),p)+path(rect(x-342,590,x+342,610),p)+path(rect(x-120,560,x+120,742),p)+path(P((x-140,562),(x,506),(x+140,562)),p)
         o+=path(' '.join(rect(u,628,u+22,706) for u in[*range(x-312,x-140,42),*range(x+138,x+310,42)]),k)+path(' '.join(rect(x-100+i*42,580,x-100+i*42+16,742) for i in range(6) if i<5),k)
         o+=path(rect(x-76,452,x+76,512),p)+path(' '.join(rect(x-62+i*28,464,x-62+i*28+12,506) for i in range(5)),k)+path(f'M{x-88} 454 C{x-88} 372 {x-40} 350 {x} 350 C{x+40} 350 {x+88} 372 {x+88} 454Z',p)+path(rect(x-14,318,x+14,354),p)+path(P((x-12,320),(x,286),(x+12,320)),og)+'</g>'
+        keep_,o=o,''
         # T. rex: far leg, tail and body, near leg, head with open mouth
         o+=path('M1130 560 C1080 620 1090 660 1110 690 L1104 742 H1010 C1016 716 1040 706 1062 704 C1040 640 1040 560 1090 500Z',dg)
         o+=path('M1000 300 C1080 240 1150 250 1190 320 C1230 380 1300 400 1380 420 C1480 440 1560 400 1640 320 V420 C1580 520 1500 580 1400 600 C1330 660 1180 660 1100 600 C1020 540 980 440 1000 300Z',r)
@@ -1172,6 +1103,7 @@ elif state=='little-rock':
         o+=path('M826 250 C880 266 930 268 972 256 C950 300 900 318 838 316Z',h((176,34,48)))+path(' '.join(P((u,v),(u+20,v+3),(u+9,v+27)) for u,v in((824,246),(852,254),(880,259),(908,261),(936,259))),p)+path(' '.join(P((u,v),(u+17,v-2),(u+8,v-22)) for u,v in((846,318),(872,317),(898,311),(922,302))),p)
         o+=f'<circle cx="990" cy="166" r="27" fill="{p}"/><circle cx="982" cy="172" r="12" fill="{k}"/><path d="M954 138 L1022 126 L1026 146Z" fill="{dg}"/><circle cx="832" cy="196" r="8" fill="{k}"/>'
         o+=path(ribbon(spline([(1050,470),(1000,500),(960,500),(936,476)]),np.linspace(40,18,len(spline([(1050,470),(1000,500),(960,500),(936,476)])))),r)+path(P((944,484),(916,478),(938,464))+' '+P((950,494),(924,502),(938,480)),p)
+        o=keep_+sil(o,k)
         # magnolia branch in the corner
         q=spline([(1620,60),(1500,96),(1390,86),(1290,130)]);o+=path(ribbon(q,np.linspace(20,7,len(q))),k)+flower(1300,140,1,-60)+flower(1392,92,1.1,160)+flower(1480,104,.95,10)+flower(1560,78,1.2,170)+flower(1560,250,.01,0)
         for u,v,t in((1250,250,30),(740,420,-20),(1500,330,60)):o+=f'<path d="M0 0 C-14 -12 -12 -32 0 -42 C12 -32 14 -12 0 0Z" fill="{p}" transform="translate({u} {v}) rotate({t})"/>'
@@ -1181,11 +1113,12 @@ elif state=='oak-island':
     TITLE=('北卡',(54,54,610,318),INK,34);CITY,YEAR,NO=('橡树岛',(498,814,1036,964),90),'2024','RUN50 16'
     PANELS=[(GRN,PALE),(INK,PALE),(YEL,INK)];BAND,LINE=INK,PALE
     def art():
-        X=np.arange(-20,1641,10);o=f'<circle cx="1180" cy="290" r="190" fill="{y_}"/>'
+        X=np.arange(-20,1641,10);o=f''
         for x0,x1,y0 in((800,1010,210),(1370,1560,150),(90,330,430)):o+=f'<path d="M{x0} {y0} Q{(x0+x1)/2} {y0-34} {x1} {y0} Q{(x0+x1)/2} {y0+12} {x0} {y0}Z" fill="{p}"/>'
         for x,yy,z in((660,330,1),(606,396,.6)):o+=path(ribbon(spline([(x-46*z,yy-16*z),(x-22*z,yy-22*z),(x,yy),(x+22*z,yy-22*z),(x+46*z,yy-16*z)]),[9*z]),k) # gulls
         # lighthouse: grey, white, black, straight like the real one
         o+=path(rect(1122,566,1238,800),h((150,156,160)))+path(rect(1122,330,1238,566),p)+path(rect(1122,150,1238,330),k)+path(rect(1104,140,1256,162),k)+path(rect(1136,92,1224,142),y_)+path(' '.join(rect(x,92,x+8,142) for x in(1136,1176,1216)),k)+path(P((1124,94),(1180,56),(1236,94)),k)
+        keep_,o=o,''
         # octopus in front: the head beside the tower, arms round it
         arms=[[(900,640),(980,560),(1080,530),(1200,500),(1276,452),(1258,396),(1210,404)],[(900,680),(1000,650),(1120,650),(1250,620),(1330,560),(1352,486),(1312,452),(1280,484)],[(860,720),(980,742),(1120,724),(1260,720),(1380,690),(1450,620),(1436,560),(1392,566)],[(780,700),(690,720),(610,690),(570,620),(590,560),(636,566),(632,606)],[(760,660),(660,640),(600,560),(520,540),(460,590),(484,636),(520,622)],[(800,740),(700,770),(560,760),(440,720),(380,660),(330,670),(340,712)]]
         L=[]
@@ -1197,6 +1130,7 @@ elif state=='oak-island':
         o+=''.join(f'<circle cx="{x}" cy="{yy}" r="{q}" fill="{lm}"/>' for x,yy,q in((800,372,15),(868,352,20),(930,392,13),(760,430,10)))
         o+=''.join(f'<circle cx="{x}" cy="570" r="30" fill="{p}"/><circle cx="{x+9}" cy="574" r="13" fill="{k}"/>' for x in(794,896))+path(ribbon(spline([(818,636),(848,652),(880,636)]),[9]),k)
         o+=path(P(*zip(X,742+9*np.sin(X/46)),(1640,820),(-20,820)),h((38,132,150)))+path(P(*zip(X,764+7*np.sin(X/38+2)),(1640,820),(-20,820)),k)+path(' '.join([wave(760,60,420,0,8),wave(752,620,880,1,8),wave(758,1290,1560,2,8)]),p)
+        o=keep_+sil(o,k)
         return o
 elif state=='miami':
     BG,INK,PALE=(140,214,190),(24,40,84),(255,246,228);PNK,SUN=(242,92,138),(252,186,48);b,k,p,r,y_=map(h,(BG,INK,PALE,PNK,SUN))
@@ -1260,7 +1194,7 @@ elif state=='huntsville':
     TITLE=('阿拉巴马',(48,52,868,308),PALE,34);CITY,YEAR,NO=('亨茨维尔',(456,814,1078,964),60),'2025','RUN50 28'
     PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
-        o=f'<circle cx="1230" cy="372" r="292" fill="{r}"/>'
+        o=path(rect(1060,0,1400,800),r)+path(rect(1030,0,1044,800),r)+path(rect(1416,0,1430,800),r)  # one red band straight up
         X=np.arange(-20,1641,10);o+=path(P(*zip(X,664+16*np.sin(X/260+.6)),(1640,820),(-20,820)),k)
         # the rocket garden far behind
         for x,z in((560,.62),(668,.46),(770,.54)):o+=path(P((x-15*z,690),(x-15*z,500+(1-z)*120),(x,420+(1-z)*190),(x+15*z,500+(1-z)*120),(x+15*z,690)),p)+path(P((x-34*z,692),(x-15*z,610),(x+15*z,610),(x+34*z,692)),p)+path(rect(x-15*z,590,x+15*z,602),k)
@@ -1372,7 +1306,7 @@ elif state=='st-joseph':
     PANELS=[(RED,PALE),(INK,PALE),(PALE,INK)];BAND,LINE=INK,PALE
     HORSE=open(__file__.replace('draw_simple_posters.py','data/st-joseph-horse.txt')).read() # outline of the city's statue, from the author's photo
     def art():
-        o=f'<circle cx="1176" cy="396" r="296" fill="{p}"/>';q=np.linspace(-20,1640,300)
+        o='<g transform="rotate(4 1176 400)">'+path(rect(870,140,1480,676),p)+''.join(f'<circle cx="{x}" cy="{y}" r="15" fill="{b}"/>' for x in range(870,1490,61) for y in(140,676))+''.join(f'<circle cx="{x}" cy="{y}" r="15" fill="{b}"/>' for y in range(194,660,61) for x in(870,1480))+'</g>';q=np.linspace(-20,1640,300)
         for i in range(5): # cancellation lines of a postmark
             y=430+i*46;z=np.linspace(-20,820,160);o+='<path d="M'+' L'.join(f'{u:.1f} {y+11*np.sin(u/38):.1f}' for u in z)+f'" fill="none" stroke="{m}" stroke-width="9" stroke-linecap="round"/>'
         g=728-26*np.sin((q-250)/330);o+=path(P(*zip(q,g),(1660,820),(-20,820)),k)
@@ -1385,7 +1319,7 @@ elif state=='anchorage':
     # black bear crossing the race trail, traced from the photo in the article
     BEAR=[(196,486),(226,462),(246,404),(268,342),(300,296),(350,262),(430,250),(510,254),(580,268),(640,286),(660,282),(676,262),(694,280),(700,306),(722,342),(738,376),(738,402),(722,412),(700,406),(672,390),(640,384),(606,390),(586,410),(572,450),(560,494),(566,520),(592,532),(586,546),(540,546),(492,536),(486,522),(506,510),(504,482),(484,444),(452,436),(424,446),(416,474),(428,500),(456,506),(458,520),(436,530),(404,524),(388,500),(380,468),(352,450),(318,446),(284,466),(244,486),(226,504),(260,518),(258,530),(206,530),(192,508)]
     def art():
-        o=f'<circle cx="1392" cy="214" r="92" fill="{r_}"/>'
+        o=''
         o+=path(P((560,760),(700,604),(790,536),(850,560),(960,408),(1020,346),(1066,276),(1120,196),(1168,128),(1196,112),(1236,166),(1290,252),(1336,300),(1384,392),(1440,430),(1510,520),(1660,640),(1660,800),(560,800)),p)
         o+=path(' '.join([P((1196,112),(1236,166),(1290,252),(1336,300),(1384,392),(1440,430),(1510,520),(1660,640),(1660,800),(1330,800),(1300,640),(1262,560),(1284,470),(1230,392),(1246,300),(1200,230),(1210,170)),P((1020,346),(1062,420),(1040,500),(1104,590),(1090,680),(950,760),(1000,640),(970,560),(1004,460)),P((790,536),(850,560),(838,620),(880,690),(800,760),(770,660),(800,600))]),m)
         q=np.linspace(-20,1640,300);g=690-22*np.sin((q-300)/360);t=[]
@@ -1400,7 +1334,7 @@ elif state=='denver':
     PANELS=[(RED,PALE),(INK,PALE),(PALE,INK)];BAND,LINE=INK,PALE
     # Red Rocks: two tilted slabs, rows of seats between them, the Rockies behind
     def art():
-        o=f'<circle cx="1210" cy="206" r="96" fill="{p}"/>'
+        o=''
         o+=path(P((330,620),(470,470),(560,520),(700,380),(790,440),(900,330),(1000,420),(1090,360),(1200,470),(1330,400),(1620,560),(1620,800),(330,800)),m)
         o+=path(' '.join([P((700,380),(790,440),(772,470),(736,446),(700,474),(656,424)),P((900,330),(1000,420),(972,450),(930,418),(896,452),(846,384)),P((1090,360),(1200,470),(1166,478),(1120,440),(1084,462),(1042,394))]),p)
         o+=path(P((-20,800),(-20,520),(60,440),(150,408),(250,384),(330,352),(392,362),(420,410),(452,520),(500,640),(560,800)),r_)
@@ -1464,7 +1398,7 @@ elif state=='delaware':
     PANELS=[(INK,PALE),(SUN,INK),(INK,PALE)];BAND,LINE=INK,PALE
     # the boardwalk that bends through the Christina marsh, low sun
     def art():
-        o=f'<circle cx="1180" cy="420" r="196" fill="{s_}"/>'
+        o=''.join(path(f'M{x-w} {y} C{x-w*.5} {y-u} {x+w*.5} {y-u} {x+w} {y} C{x+w*.4} {y+u*.5} {x-w*.4} {y+u*.5} {x-w} {y}Z',s_) for x,y,w,u in((1180,400,420,20),(1010,340,260,18),(1390,318,230,18),(1180,262,200,15),(1480,236,130,12),(960,220,120,10)))  # long evening clouds
         o+=path(P((-20,470),(300,452),(760,470),(1100,456),(1620,474),(1620,820),(-20,820)),k)+path(P((-20,500),(1620,500),(1620,820),(-20,820)),m)
         o+=path(' '.join(wave(y,x0,x1,q,7) for y,x0,x1,q in((540,900,1330,0),(570,1080,1560,2),(530,40,420,1),(600,1260,1590,4))),s_)
         c=np.array(spline([(1130,498),(1010,520),(900,556),(960,606),(1040,650),(900,720),(560,830)]));n=len(c);w=np.linspace(0,1,n)**1.7*330+16
@@ -1530,9 +1464,9 @@ elif state=='rhode-island':
     PANELS=[(INK,PALE),(PALE,INK),(INK,PALE)];BAND,LINE=INK,PALE
     # the Ocean State: one sailboat leaning into the wind
     def art():
-        o=f'<circle cx="860" cy="596" r="170" fill="{s_}"/>'
+        o=path(rect(792,360,848,612),p)+path(rect(792,430,848,490),s_)+path(rect(780,346,860,362),k)+path(rect(800,306,840,348),p)+path(P((792,308),(848,308),(820,268)),k)+path('M640 612 C700 570 800 566 900 580 C960 590 980 602 1000 612Z',k)  # a lighthouse on its rock
         o+=path(P((-20,610),(1620,610),(1620,820),(-20,820)),k)
-        o+=path(' '.join(rect(860-w,y,860+w,y+9) for y,w in((628,150),(652,118),(676,132),(700,84))),s_)
+        o+=path(' '.join(rect(820-w*.5,y,820+w*.5,y+8) for y,w in((628,150),(652,118),(676,132),(700,84))),s_)
         g=path('M1180 70 C1330 250 1420 440 1440 606 L1190 606Z',p)+path('M1160 130 C1080 310 1000 470 950 604 L1166 604Z',p)
         g+=path(P((1168,46),(1180,46),(1184,640),(1170,640)),k)+path('M1190 420 C1270 428 1340 428 1402 416 L1396 396 C1330 408 1270 408 1190 400Z',s_)
         g+=path('M930 632 L1480 632 C1452 690 1410 712 1350 712 L1050 712 C1000 706 950 672 930 632Z',s_)+path(P((930,632),(1480,632),(1472,650),(940,650)),p)
@@ -1597,6 +1531,7 @@ elif state=='tulsa':
         # derrick
         o+=S('M1040 790 L1092 352 M1216 790 L1164 352 M1074 500 H1182 M1056 646 H1200 M1040 790 L1200 646 M1216 790 L1056 646 L1182 500 L1092 352 M1200 646 L1074 500 L1164 352',11,p)
         o+=path(rect(1078,332,1178,356),p)
+        keep_,o=o,''
         # legs, boots
         o+=path('M1272 470 L1450 470 C1462 560 1470 650 1476 752 L1390 752 C1386 670 1376 600 1360 548 C1342 610 1328 680 1318 752 L1232 752 C1240 650 1254 560 1272 470Z',s_)
         o+=path('M1230 734 L1322 734 L1322 790 L1186 790 C1186 762 1212 756 1230 750Z M1386 734 L1480 734 C1496 756 1522 762 1522 790 L1386 790Z',s_)+S('M1230 740 H1322 M1386 740 H1480',7)
@@ -1611,6 +1546,7 @@ elif state=='tulsa':
         o+=path('M1318 150 H1406 V204 C1400 238 1378 250 1362 250 C1346 250 1324 238 1318 204Z',s_)+path('M1330 240 H1394 V262 H1330Z',s_)
         o+=path('M1290 156 C1294 100 1326 74 1362 74 C1398 74 1430 100 1434 156Z',s_)+path('M1268 152 H1456 V168 H1268Z',k)+S('M1362 78 V148 M1326 92 C1318 110 1316 130 1316 148 M1398 92 C1406 110 1408 130 1408 148',5)
         o+=S('M1338 186 H1352 M1374 186 H1388 M1344 222 C1356 228 1370 228 1382 222 M1364 190 L1358 208 H1368',5)
+        o=keep_+sil(o,s_)
         return o
 elif state=='buckeye':
     BG,INK,PALE=(216,78,100),(54,20,50),(255,236,204);SUN,CACT=(252,166,58),(18,88,84);b,k,p,s_,m=map(h,(BG,INK,PALE,SUN,CACT))
@@ -1618,7 +1554,7 @@ elif state=='buckeye':
     PANELS=[(INK,PALE),(SUN,INK),(INK,PALE)];BAND,LINE=INK,PALE
     # the race ran down to an airfield while skydivers came down on it
     def art():
-        o=f'<circle cx="1010" cy="606" r="196" fill="{s_}"/>'
+        o=path('M800 660 L846 470 L880 452 H1130 L1160 474 L1216 660Z',s_)+path(rect(868,500,1146,512),b)+path(rect(856,548,1170,560),b)  # a flat-topped mesa
         o+=path('M-20 640 L110 566 L190 588 L300 486 L372 530 L452 478 L590 588 L700 560 L812 622 L930 600 L1060 640 L1240 584 L1380 622 L1500 560 L1620 610 L1620 820 L-20 820Z',k)
         o+=path('M-20 716 C300 676 620 690 900 704 C1180 718 1420 690 1620 706 L1620 820 L-20 820Z',m)
         # skydiver
@@ -1658,7 +1594,7 @@ elif state=='new-york':
     TITLE=('纽约',(48,52,470,308),TAXI,34);CITY,YEAR,NO=('纽约市',(540,814,994,964),90),'2021','RUN50 3'
     PANELS=[(TAXI,INK),(JADE,INK),(TAXI,INK)];BAND,LINE=INK,PALE
     def art():
-        o=f'<circle cx="1180" cy="372" r="286" fill="{s_}"/>'
+        o=''.join(path(P((1010,150),(a,-20),(c,-20)),s_) for a,c in((420,560),(690,790),(900,970),(1060,1130),(1230,1340)))  # the torch lights the sky
         # midtown: Chrysler, Empire State, the needle towers, One World Trade
         B=[(-20,70,600),(76,150,540),(262,330,570),(470,540,520),(546,620,590),(700,770,560),(776,850,620),(1370,1440,600),(1446,1500,540),(1506,1620,580)]
         o+=path(' '.join(rect(x0,y,x1,800) for x0,x1,y in B),p)
@@ -1845,6 +1781,8 @@ elif state=='changzhi17': # clay baked dry by the sun: cells with fine cracks be
 elif state=='wuhan18': # running-shirt mesh: small staggered holes and a soft fold here and there
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]/Q;rw=np.floor(yy/7);u=(xx+(rw%2)*4.5)%9-4.5;v=yy%7-3.5;hole=np.clip(1.5-np.sqrt(u*u+v*v*1.3),0,1)
     a+=(-hole*9+noise(1)*2+np.sin((xx*.5+yy*.14)/58+noise(90)*.9)*2.4+noise(60)*2)[...,None]
+elif state=='xian': # grey city-wall brick: long flat courses, worn joints
+    yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]/Q;rw=np.floor(yy/24);j=np.minimum(yy%24,24-yy%24);v=(xx+(rw%2)*36)%72;v=np.minimum(v,72-v);a+=(-np.clip(1.6-np.minimum(j,v),0,1.6)*(3.6+noise(40)*2)+noise(1)*2.6+noise(40)*2.6)[...,None]
 elif state=='lanzhou': # loess: fine wind-laid dust in soft level beds
     a+=(noise(70,5)*3.4+noise(1)*3+noise(50)*2.2)[...,None]
 elif state=='wuxi': # loose Jiangnan silk: fine threads both ways, soft uneven dye

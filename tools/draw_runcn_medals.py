@@ -292,6 +292,20 @@ def xiamen(): # 2018: all gold, rings like a running track, the swallow-tail roo
     b+=C(X,Y,184,'#f4c84a',15)+f'<circle cx="{X}" cy="{Y}" r="164" fill="none" stroke="{dk}" stroke-width="5"/>'
     b+=C(462,540,25,dk,0)+L('M402 572 C440 604 490 602 536 566',30,dk)+L('M466 604 C452 650 416 690 372 712 M464 640 C512 634 520 668 476 690',28,dk)
     return b+f'<text x="{X}" y="786" text-anchor="middle" font-size="62" font-weight="900" font-family="Impact" fill="#fff" stroke="{K}" stroke-width="12" paint-order="stroke">2018</text>'
+@O('xian',900,1080)
+def xian(): # 2019: dark pewter disc like a Han roof tile, the four beasts round a seal with the character 新; blue ribbon ending in a green fret
+    X,Y=450,690;sv,hi,dk,pit='#9aa1a8','#cfd5da','#5b626b','#757c85'
+    b=P('M330 10 H570 V330 H330Z','#2450c8',15)+''.join(L(f'M336 {y} H564',5,'#4a78e6') for y in(50,90,130,170))+''.join(P(f'M{x} 330 V{262} L{x+30} 222 L{x+60} 262 V330Z','#8fc63a',8)+L(f'M{x+16} 316 V276 H{x+44} V302 H{x+30}',6,'#3c7a1e') for x in(330,390,450,510))
+    b+=P('M262 366 L300 326 H600 L638 366 L600 392 H300Z',sv,14)+C(X,Y,352,sv,18)+f'<circle cx="{X}" cy="{Y}" r="324" fill="none" stroke="{dk}" stroke-width="12" stroke-dasharray="16 11"/>'+C(X,Y,292,pit,13)
+    cl=lambda x,y:L(f'M{x-20} {y} C{x-24} {y-22} {x+2} {y-28} {x+4} {y-10} C{x+22} {y-22} {x+34} {y} {x+16} {y+4} Z',8,dk)
+    b+=cl(X-150,Y-170)+cl(X+150,Y-170)+cl(X-150,Y+180)+cl(X+150,Y+180)
+    tiger=P('M-84 26 C-88 -18 -52 -34 -14 -30 C8 -34 20 -52 34 -56 L40 -74 L54 -60 L70 -62 L72 -46 C92 -38 94 -14 76 -6 C62 2 52 -2 48 14 L54 52 H30 L24 26 H-32 L-40 52 H-64 L-62 24Z',hi,10)+L('M-82 14 C-110 4 -112 -30 -88 -44',18,K)+L('M-82 14 C-110 4 -112 -30 -88 -44',7,hi)+L('M-50 -26 V-4 M-24 -30 V-6 M2 -30 V-8',8,dk)+C(64,-34,6,K,0)+L('M74 -18 H88',6,K)
+    bird=P('M-20 10 C-70 -4 -98 -40 -94 -72 C-74 -58 -66 -60 -62 -84 C-44 -66 -34 -66 -24 -86 C-14 -56 2 -40 22 -36 C30 -62 58 -72 72 -54 L96 -44 L74 -34 C70 0 46 32 8 34Z',hi,10)+L('M-64 -56 C-54 -34 -38 -16 -16 -6 M-28 -58 C-20 -38 -8 -26 8 -18',7,dk)+C(56,-46,6,K,0)+L('M8 34 L2 62 M26 30 L30 60',8,K)+L('M54 -68 C52 -84 64 -90 72 -82',7,K)
+    turt=''.join(P(q,hi,9) for q in('M58 2 C74 -22 104 -16 104 6 C104 24 82 28 60 22Z','M-52 26 L-74 54 H-46 L-32 34Z','M52 26 L74 54 H46 L32 34Z'))+C(88,0,6,K,0)+P('M-72 30 C-76 -34 -38 -62 2 -62 C44 -62 78 -34 74 30Z',sv,11)+P('M0 -40 L30 -22 V6 L0 22 L-30 6 V-22Z',hi,7)+L('M0 -60 V-40 M30 -22 L56 -36 M30 6 L66 18 M-30 -22 L-54 -36 M-30 6 L-66 18',7,dk)
+    drag=L('M-70 44 C-102 2 -72 -52 -30 -36 C6 -22 -24 20 14 32 C46 42 66 12 46 -16',40,K)+L('M-70 44 C-102 2 -72 -52 -30 -36 C6 -22 -24 20 14 32 C46 42 66 12 46 -16',22,hi)+P('M26 -8 C14 -44 42 -66 72 -58 L104 -46 L84 -34 L100 -22 C82 -4 46 6 26 -8Z',hi,9)+L('M44 -58 L24 -86 M60 -62 L52 -92',8,K)+C(70,-40,6,K,0)+L('M-44 -24 L-34 4 M22 40 L30 64 M-66 30 L-46 24 M-78 -4 L-56 -2',8,dk)
+    for x,y,q in((0,-190,tiger),(-190,0,drag),(190,0,bird),(0,192,turt)):b+=G(f'translate({X+x} {Y+y}) scale(1.02)',q)
+    b+=C(X,Y,88,sv,15)+C(X,Y,68,hi,7)
+    return b+f'<text x="{X}" y="{Y+33}" text-anchor="middle" font-size="92" font-weight="900" font-family="STXingkai,KaiTi,SimHei" fill="#2c323a">新</text>'
 @O('lanzhou',1000,1060)
 def lanzhou(): # 2018: a round gold case that opens: wave lines and the year on the lid, a Yellow River water wheel inside; blue ribbon with a yellow line
     hi,g,dk,pit='#ffe08a','#e9b32e','#9c6a12','#c98f1e'
