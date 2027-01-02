@@ -292,6 +292,20 @@ def xiamen(): # 2018: all gold, rings like a running track, the swallow-tail roo
     b+=C(X,Y,184,'#f4c84a',15)+f'<circle cx="{X}" cy="{Y}" r="164" fill="none" stroke="{dk}" stroke-width="5"/>'
     b+=C(462,540,25,dk,0)+L('M402 572 C440 604 490 602 536 566',30,dk)+L('M466 604 C452 650 416 690 372 712 M464 640 C512 634 520 668 476 690',28,dk)
     return b+f'<text x="{X}" y="786" text-anchor="middle" font-size="62" font-weight="900" font-family="Impact" fill="#fff" stroke="{K}" stroke-width="12" paint-order="stroke">2018</text>'
+@O('wuxi',900,1060)
+def wuxi(): # 2018: brushed silver ring with YOU ARE THE BEST, a clear yellow window with score lines and two runners, silver finisher bar, blue ribbon with pale triangles
+    X,Y=450,690;sv,hi,dk='#c3c9ce','#e9edf0','#7d868e'
+    b=P('M318 12 H582 V176 H318Z','#1f4fb8',14)+''.join(P(f'M{x-26} 52 H{x+26} L{x} 98Z',c,0) for x,c in((362,'#f4d84a'),(420,'#cfe2f4'),(480,'#f4d84a'),(538,'#cfe2f4')))+L('M322 128 H578',7,'#cfe2f4')
+    b+=P('M268 176 H632 V226 C604 226 604 262 632 262 V306 H268 V262 C296 262 296 226 268 226Z',hi,15)+tx('42.195',X,262,74,230,0,'#39424b')+B(410,300,80,80,sv,16,14)
+    b+=C(X,Y,336,sv,17)+f'<circle cx="{X}" cy="{Y}" r="312" fill="none" stroke="{hi}" stroke-width="10"/>'+C(X,Y,252,'#f0dc3a',14)
+    b+='<defs><clipPath id="wxw"><circle cx="450" cy="690" r="244"/></clipPath></defs><g clip-path="url(#wxw)">'+f'<rect x="200" y="440" width="500" height="120" fill="#8fd0e4"/>'+''.join(f'<rect x="200" y="{548+i*22}" width="500" height="{15-i*1.6}" fill="#2d5a68"/>' for i in range(6))+'</g>'
+    b+=''.join(P(f'M{x-13} {y} H{x+13} L{x} {y+24}Z',c,5) for x,y,c in((350,474,'#fff'),(404,462,'#f2589a'),(458,474,'#fff'),(512,460,'#f2589a'),(560,476,'#fff')))
+    b+=run(392,640,.62,'#f2589a')+run(520,632,.66,'#26a8d8')
+    b+=tx('UR THE',X,800,84,290,12,'#fff')+tx('BEST',X,896,96,250,13,'#fff')
+    b+=''.join(C(x,Y,25,hi,9)+C(x,Y,9,dk,0) for x in(X-292,X+292))
+    for i,ch in enumerate('YOU ARE THE BEST'):
+        a=-66+i*132/15;b+=G(f'translate({X} {Y}) rotate({a})',f'<text x="0" y="-272" text-anchor="middle" font-size="52" font-weight="900" font-family="Impact" fill="#39424b">{ch}</text>') if ch!=' ' else ''
+    return b+f'<text x="{X}" y="1000" text-anchor="middle" font-size="44" font-weight="900" font-family="Impact" fill="#39424b">2018</text>'
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':

@@ -4,3 +4,6 @@ changsha 009 night 2
 changsha 041 rain 2.4
 yichang 326 water 2
 yichang 328 water 2
+wuxi 0047 night 2
+wuxi 0049 night 2
+wuxi 0018 night 2
