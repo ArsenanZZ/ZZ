@@ -164,6 +164,30 @@ def changsha(): # 2017: antique gold, sun rays, the great stone head of Orange I
     b+=P('M384 560 Q404 546 426 556 M476 556 Q498 546 518 560','none',9)+C(408,578,7,K,0)+C(496,578,7,K,0)+P('M452 566 V600 Q442 608 434 604 M428 626 Q452 636 476 626','none',8)+P('M388 692 L450 730 L512 692','none',9)
     for x,y,c in((626,470,'继'),(640,548,'往'),(636,626,'开'),(606,700,'来')):b+=f'<text x="{x}" y="{y+24}" text-anchor="middle" font-size="74" font-weight="900" font-family="KaiTi,STKaiti,serif" fill="#d8242f" stroke="#fff3cf" stroke-width="7" paint-order="stroke">{c}</text>'
     return b+star(176,640,26,'#d8242f') if False else b+''.join(G(f'translate({x} {Y})',P(pts([((24 if i%2==0 else 10)*math.sin(math.pi*i/5),-(24 if i%2==0 else 10)*math.cos(math.pi*i/5)) for i in range(10)]),'#d8242f',6)) for x in(136,764))
+@O('yuanan',900,1040)
+def yuanan(): # 2017, the author's first medal: antique gold, Leizu holds up a long silk, blossoms behind her, mulberry leaves and a rapeseed sprig below; orange ribbon with yellow edges
+    X,Y=450,640;b=P('M300 14 H600 V150 H300Z','#f0652b',14)+P('M300 14 H334 V150 H300Z M566 14 H600 V150 H566Z','#ffd84a',0)+P('M300 14 H600 V150 H300Z','none',14)
+    b+=P('M236 138 H664 V212 H640 C640 246 600 236 590 270 H310 C300 236 260 246 260 212 H236Z','#c79a3e',15)+B(286,158,328,34,'#f0652b',8,11)
+    b+=C(X,Y,386,'#b98a34',17)+C(X,Y,352,'#e6bd62',9)
+    for r in range(8): # blossoms, only over the upper half
+        for c in range(13):
+            x=X-336+c*56+(28 if r%2 else 0);y=Y-322+r*48
+            if math.hypot(x-X,y-Y)<324:b+=G(f'translate({x} {y})',''.join(C(13*math.sin(math.radians(a)),-13*math.cos(math.radians(a)),12,'#f4d58a',5) for a in range(0,360,72))+C(0,0,6,'#a8762a',0))
+    b+=P(f'M{X-338} {Y+46} C{X-200} {Y+20} {X+200} {Y+20} {X+338} {Y+46} C{X+316} {Y+230} {X+170} {Y+346} {X} {Y+346} C{X-170} {Y+346} {X-316} {Y+230} {X-338} {Y+46}Z','#d9ab4c',9)
+    # Leizu
+    b+=P(f'M{X-74} {Y-160} C{X-100} {Y-262} {X-50} {Y-312} {X} {Y-312} C{X+50} {Y-312} {X+100} {Y-262} {X+74} {Y-160} C{X+70} {Y-120} {X-70} {Y-120} {X-74} {Y-160}Z','#8a5a1e',12)+C(X,Y-318,34,'#8a5a1e',11)+P(f'M{X-52} {Y-302} H{X+52} L{X+40} {Y-282} H{X-40}Z','#ffd84a',8)
+    b+=P(f'M{X-120} {Y+30} C{X-130} {Y-90} {X-70} {Y-118} {X-26} {Y-128} H{X+26} C{X+70} {Y-118} {X+130} {Y-90} {X+120} {Y+30}Z','#f0652b',13)+P(f'M{X-30} {Y-128} L{X} {Y-76} L{X+30} {Y-128}Z','#ffe9bd',8)
+    b+=P(f'M{X-54} {Y-220} C{X-54} {Y-270} {X-20} {Y-282} {X} {Y-282} C{X+20} {Y-282} {X+54} {Y-270} {X+54} {Y-220} C{X+54} {Y-160} {X+26} {Y-134} {X} {Y-134} C{X-26} {Y-134} {X-54} {Y-160} {X-54} {Y-220}Z','#ffe9bd',12)
+    b+=P(f'M{X-32} {Y-214} Q{X-20} {Y-206} {X-10} {Y-214} M{X+10} {Y-214} Q{X+20} {Y-206} {X+32} {Y-214}','none',8)+P(f'M{X-16} {Y-170} Q{X} {Y-156} {X+16} {Y-170}','none',8)
+    # the silk, held high at both ends
+    b+=P(f'M{X-258} {Y-122} C{X-300} {Y-60} {X-286} {Y+20} {X-310} {Y+80} L{X-236} {Y+70} C{X-226} {Y+10} {X-226} {Y-50} {X-214} {Y-96}Z M{X+258} {Y-122} C{X+300} {Y-60} {X+286} {Y+20} {X+310} {Y+80} L{X+236} {Y+70} C{X+226} {Y+10} {X+226} {Y-50} {X+214} {Y-96}Z','#fff4d6',13)
+    b+=P(f'M{X-262} {Y-130} C{X-190} {Y-30} {X-90} {Y-6} {X} {Y-6} C{X+90} {Y-6} {X+190} {Y-30} {X+262} {Y-130} C{X+250} {Y+20} {X+120} {Y+98} {X} {Y+98} C{X-120} {Y+98} {X-250} {Y+20} {X-262} {Y-130}Z','#fff4d6',14)+P(f'M{X-214} {Y-56} C{X-130} {Y+34} {X-60} {Y+44} {X} {Y+44} C{X+60} {Y+44} {X+130} {Y+34} {X+214} {Y-56}','none',8)+C(X-250,Y-128,24,'#ffe9bd',11)+C(X+250,Y-128,24,'#ffe9bd',11)
+    leaf=lambda x,y,a,s,c='#4f9a4a':G(f'translate({x} {y}) rotate({a}) scale({s})',P('M0 0 C-60 24 -66 92 -36 128 L-22 124 L-16 150 L0 178 L16 150 L22 124 L36 128 C66 92 60 24 0 0Z',c,12)+P('M0 14 V150 M0 56 L-30 74 M0 56 L30 74 M0 96 L-26 112 M0 96 L26 112','none',7))
+    for q in((X-40,Y+104,14,.72),(X+56,Y+98,-8,.86),(X+262,Y+60,-22,.86,'#3f8a46'),(X+158,Y+92,-4,1.06)):b+=leaf(*q)
+    # rapeseed sprig
+    b+=P(f'M{X-250} {Y+236} C{X-226} {Y+180} {X-232} {Y+130} {X-236} {Y+84}','none',15).replace('#17202C','#3f7d3a')
+    for x,y in((X-276,Y+120),(X-204,Y+112),(X-262,Y+186),(X-186,Y+174),(X-234,Y+86)):b+=G(f'translate({x} {y})',''.join(C(20*math.sin(math.radians(a)),-20*math.cos(math.radians(a)),18,'#ffd21f',9) for a in(45,135,225,315))+C(0,0,8,'#a8762a',0))
+    return b+tx('2017',X-36,Y+306,74,190,16,'#5f9a3a') if False else b+f'<text x="{X-20}" y="{Y+312}" text-anchor="middle" font-size="70" font-weight="900" font-family="Microsoft YaHei,SimHei,sans-serif" fill="#8a4a12" stroke="#fff0c4" stroke-width="9" paint-order="stroke">2017 远安</text>'
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':

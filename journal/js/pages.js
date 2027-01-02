@@ -50,16 +50,18 @@ function archiveCard(i){
 }
 // Combined stories that now have one Chinese article per race: the lists show those articles, the combined page stays at its address.
 const splitsOf=i=>(data.splits||[]).filter(s=>s.parent===i)
+// "more": some races of that story are not separate yet, so its own card stays too.
+const keepsCard=i=>splitsOf(i).some(s=>s.more)
 function splitCard(s,small=false){
  const title=esc(s.title).replace(/^(.+?｜)/,'<span class="seriesStart">$1</span>'),to='story/'+s.parent+'/'+s.doc
  if(small)return link(to,title,'textlink')
  return link(to,heroimg(picMode==='medals'?s.cover:s.photo,s.city,picMode==='medals'?'medal':'')+`<div class="meta"><span>${esc(s.number)}</span></div><h3>${title}</h3><p class="zh-deck">${esc(s.desc)}</p>`,'tile')
 }
-const storyCardsFor=i=>cn&&splitsOf(i).length?splitsOf(i).slice().reverse().map(s=>splitCard(s)):[archiveCard(i)]
+const storyCardsFor=i=>cn&&splitsOf(i).length?[...(keepsCard(i)?[archiveCard(i)]:[]),...splitsOf(i).slice().reverse().map(s=>splitCard(s))]:[archiveCard(i)]
 function archive(){
  const additions=freshStories.filter(s=>route==='stories'||s.series.toLowerCase()===route)
  const cards=order.filter(i=>route==='stories'||A[i].series.toLowerCase()===route).flatMap(storyCardsFor)
- const extra=k=>cn?[...new Set((data.splits||[]).map(s=>s.parent))].filter(i=>k==='stories'||A[i].series.toLowerCase()===k).reduce((n,i)=>n+splitsOf(i).length-1,0):0
+ const extra=k=>cn?[...new Set((data.splits||[]).map(s=>s.parent))].filter(i=>k==='stories'||A[i].series.toLowerCase()===k).reduce((n,i)=>n+splitsOf(i).length-(keepsCard(i)?0:1),0):0
  return `<div class="wrap inside">${titlebar(dirs()[route],`<button data-action="artwork" class="switch">${picMode==='medals'?tr('Show photos','实拍照片'):tr('Medal covers','勋章封面')} ${ico('right',14)}</button>`)}
  ${tabs(['stories','run50','runcn','runworld'].map((k,i)=>[k,dirs()[k]+' '+([74,46,24,4][i]+extra(k)+freshStories.filter(s=>i===0||s.series.toLowerCase()===k).length)]),route)}
  ${sectionMeter()}<div class="row3 archive">${additions.map(s=>newsCard(s)).join('')}${cards.slice(0,page).join('')}</div>${morebtn(cards.length)}</div>`

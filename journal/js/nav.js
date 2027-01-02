@@ -39,7 +39,7 @@ function showSearch(q){
  for(const s of freshStories)if(match([s.title,s.en?.title,s.series],q))results.push(newsCard(s,true))
  for(const i of order){
    const a=A[i]
-   if(cn&&splitsOf(i).length){for(const s of splitsOf(i))if(match([s.title,s.city,s.desc,a.series],q))results.push(splitCard(s,true));continue}
+   if(cn&&splitsOf(i).length){for(const s of splitsOf(i))if(match([s.title,s.city,s.desc,a.series],q))results.push(splitCard(s,true));if(!keepsCard(i))continue}
    if(match([a.t,a.zhTitle,a.region,a.city,a.terms,a.series,a.desc],q))results.push(link('story/'+i,(cn?'':label(a.series,a.series))+esc(headline(i)),'textlink'))
  }
  if(cn){

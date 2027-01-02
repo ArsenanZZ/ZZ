@@ -35,7 +35,7 @@ function issue(day=editionDay()){
  const shorts=roll([117,118,121,124,130,...allIds(V).filter(i=>V[i].vertical&&![117,118,121,124,130].includes(i))],5)
  const world=[72,70,71]
  const worldStories=world.map((_,n)=>cycle(world,day+n)).filter(i=>!picked.has(i))
- const series=[roll(order.filter(i=>i<46&&!picked.has(i)),3),roll(order.filter(i=>i>45&&i<69&&!picked.has(i)&&!(cn&&splitsOf(i).length)),3),worldStories]
+ const series=[roll(order.filter(i=>i<46&&!picked.has(i)),3),roll(order.filter(i=>i>45&&i<69&&!picked.has(i)&&!(cn&&splitsOf(i).length&&!keepsCard(i))),3),worldStories]
  return {slides,c1,c2,u1,u2,travel,voices,vids,shorts,series}
 }
 // Captions describe the photograph, which may have been taken outside the host city.

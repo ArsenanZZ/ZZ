@@ -1,4 +1,4 @@
-"""grade_photos.py <article> [ids...]: level, crop and colour one article's photos from the untouched originals.
+"""grade2.py <article> [ids...]: level, crop and colour one article's photos from the untouched originals.
 Plan line: id dir:srcno [x0,y0,x1,y1] [pre=x0,y0,x1,y1 crop before levelling] [rot=deg, + when uprights lean right] [vk=deg, keystone]
   [k=sun|rain|water|night|indoor|food|face|paper] [ev=] [haze=0..1] [wb=] [vib=] [warm=] [dn=]
 Order follows the tutorials: level -> crop -> white balance -> haze -> light -> colour -> a touch of sharpening.
@@ -11,7 +11,9 @@ I={p.parent.name:dict(l.split('\t') for l in p.read_text('utf8').strip().split('
 O=Path(f'G6/{n}');O.mkdir(parents=True,exist_ok=True)
 # The look of the author's own edits: true blacks, clean whites, neutral grey, real colour. No colour cast, no lifted-shadow "film" look.
 # mid: brightness wanted in the middle; con: global contrast; veil: how much flat grey veil to clear; lift: shadow help for backlit people; wb: how far greys go to neutral
-K=dict(sun=dict(mid=.46,con=.50,veil=.55,lift=.25,vib=.16,wb=.55),
+K=dict(field=dict(mid=.56,con=.42,veil=.45,lift=.85,vib=.22,wb=.60),
+       dawn=dict(mid=.33,con=.48,veil=.20,lift=.15,vib=.16,wb=.20),
+       sun=dict(mid=.46,con=.50,veil=.55,lift=.25,vib=.16,wb=.55),
        water=dict(mid=.47,con=.45,veil=.50,lift=.15,vib=.20,wb=.45),
        rain=dict(mid=.46,con=.45,veil=.40,lift=.20,vib=.16,wb=.55),
        night=dict(mid=.22,con=.30,veil=.10,lift=.05,vib=.08,wb=.25),
@@ -52,10 +54,20 @@ def look(m,o):
     b=gf(N.astype(np.float32),N.astype(np.float32),R//20,.02);N=N*(1+f('lift')*S(1-b,.60,.95)*S(N,.02,.18)) # only large dark areas, and pure black stays
     c=f('con');N=N+c*.34*(N-.5)*4*N*(1-N)*.5                                  # one global S curve: no halos, texture as shot
     N=np.clip(N,0,1);r=(N/np.maximum(L,.012))[...,None];r=np.clip(r,0,3.2);x=a*r
-    Y=(x@W)[...,None];C=x-Y;k=np.maximum(r,1)**-.28;x=fit(Y+(N[...,None]-Y)+C*k)          # brighter must not mean louder
+    Y=(x@W)[...,None];C=x-Y;k=np.maximum(r,1)**(-.28 if o.get('k')!='field' else -.08);x=fit(Y+(N[...,None]-Y)+C*k)          # brighter must not mean louder
     mx,mn=x.max(2),x.min(2);sat=(mx-mn)/(mx+.03);red=S(x[...,0]-np.maximum(x[...,1],x[...,2]),.22,.5)
     skin=S(x[...,0]-x[...,2],.06,.16)*(x[...,0]>x[...,1])*(x[...,1]>x[...,2])*(1-S(sat,.55,.75))
     Y=(x@W)[...,None];k=1+f('vib')*S(sat,.05,.16)*(1-sat)*(1-.7*skin)-.10*red;x=fit(Y+(x-Y)*k[...,None]);x=x*np.array([1+float(o.get('warm',0)),1,1-float(o.get('warm',0))],np.float32)
+    sk=float(o.get('sky',0))
+    if sk:
+        Y=(x@W);bright=S(Y,.50,.80)*(1-S((x.max(2)-x.min(2))/(x.max(2)+.03),.16,.34));v=np.linspace(1,0,h)[:,None]**.9;m=cv2.GaussianBlur((bright*v).astype(np.float32),(0,0),R/50)*bright;x=x*(1-sk*m)[...,None]*(1+m[...,None]*sk*np.array([-.10,0,.14],np.float32))
+    gd=float(o.get('gold',.0 if o.get('k')!='field' else 1))
+    if gd:                                       # flowers in bloom: more light in the yellow, grey-green kept fresh; the overcast sky and far hills lean to blue
+        mx,mn=x.max(2),x.min(2);sa=(mx-mn)/(mx+.03);yl=S(sa,.35,.65)*S(x[...,1]/(x[...,0]+1e-3),.62,.78)*(1-S(x[...,1]/(x[...,0]+1e-3),1.02,1.15));yl=cv2.GaussianBlur(yl.astype(np.float32),(0,0),R/500)
+        Y=(x@W)[...,None];x=fit(x*(1+gd*.30*yl*np.clip((.97-mx)/.40,0,1))[...,None]);x=np.where((yl>.02)[...,None],(x@W)[...,None]+(x-(x@W)[...,None])*(1+.10*gd*yl)[...,None],x);x=fit(x);gy=(1-S(sa,.10,.26))*S(x@W,.18,.45)*np.clip(1.25-np.linspace(0,1.5,h),0,1)[:,None];x=x*(1+gd*(gy*(1-S(x@W,.86,.98)))[...,None]*np.array([-.01,.045,.105],np.float32))
+    sp=float(o.get('tone',0))
+    if sp:
+        Y=(x@W)[...,None];lo=(1-S(Y,.05,.45))*S(Y,.0,.06);hi=S(Y,.45,.85)*(1-.75*skin[...,None])*(1-S(Y,.90,1));x=x+sp*(lo*np.array([-.018,.002,.034],np.float32)+hi*np.array([.030,.010,-.034],np.float32))
     x=x.astype(np.float32);Y=np.clip(x@W,0,1).astype(np.float32);e=Y-cv2.GaussianBlur(Y,(0,0),.9);e=np.sign(e)*np.clip(np.abs(e)-.006,0,.035);x=x+(e*.28)[...,None]
     return Image.fromarray((np.clip(x,0,1)*255+.5).astype('uint8'))
 def cut(m,t):x0,y0,x1,y1=map(float,t.split(','));w,h=m.size;return m.crop((int(w*x0),int(h*y0),int(w*x1),int(h*y1)))

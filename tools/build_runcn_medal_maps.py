@@ -16,6 +16,7 @@ git=lambda p:subprocess.run(['git','show','HEAD:'+p],cwd=ROOT,capture_output=Tru
 MAPS={
  'liupanshui':(27,('贵州','六盘水'),'road','#1f5fae','#1f63c8','#ffffff','left','M239 965 C420 1024 605 926 ${x-28} ${y+2}'),
  'hongkong':(26,('中国','香港'),'diamond','#c22a55','#23242e','#ffffff','right','M1480 1000 C1420 1150 1215 1118 ${x+26} ${y+24}'),
+ 'yuanan':(1,('湖北','远安'),'rope','#d4461e','#f0652b','#ffd84a','right','M1525 614 C1440 730 1400 742 1330 752 S1150 872 ${x+30} ${y+12}'),
  'guangan':(7,('四川','广安'),'road','#b3262f','#f2b91e','#ffffff','left','M239 965 C420 1080 640 1010 ${x-26} ${y+20}'),
  'yichang':(8,('湖北','宜昌'),'wave','#1a6f86','#d9323c','#2458b0','right','M1525 614 C1440 730 1400 742 1330 752 S1150 872 ${x+30} ${y+12}'),
  'changsha':(9,('湖南','长沙'),'stripe','#c2410f','#d8303a','#ffffff','right','M1529 712 C1470 862 1300 800 ${x+32} ${y-6}'),
