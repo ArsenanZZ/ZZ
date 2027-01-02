@@ -17,7 +17,7 @@ b.TEXT='tools/data/ordos-plain.txt'
 b.SIZES='tools/data/ordos-plain-sizes.json'
 b.PREFIX='ORD-';b.EDITION='ordos-plain';b.DOC='zh238';b.SPLIT_PHOTO='0842'
 b.H1=20
-b.TITLE='RunCN #第5站｜内蒙古：鄂尔多斯马拉松｜为了西瓜跑到终点'
+b.TITLE='RunCN #第5站｜内蒙古：鄂尔多斯马拉松｜从天亮跑到天黑'
 b.DESCRIPTION='2017年8月，我从北京坐硬座去鄂尔多斯。下午五点起跑，跑过日落，跑到满城亮灯，二十八公里岔气撞墙，最后靠一块西瓜跑到终点。第二天还去响沙湾骑了骆驼。'
 b.COVER='https://zhennanzhang.com/assets/ordos-plain-20270203/cover.jpg'
 b.OFFICIAL={'1540','0010'}
