@@ -1942,14 +1942,14 @@
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/steel-tank-story-modern-rail.html?v=20261022-maps">
-            <img src="/assets/cover-medal-steel-tank-story.jpg?v=20260628-steel-v3" alt="RunCN #第1-6站｜钢铁战车的故事封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/harbin-marathon-2017-editorial.html?v=20270205-plain1">
+            <img src="/assets/harbin2017-plain-20270205/cover.jpg?v=20270205-plain1" data-photo="/run50/wechat-new/media/harbin2017/full-20270205/H17-0252.webp" alt="RunCN #第6站｜黑龙江：哈尔滨马拉松｜回家吃了四十二公里封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 01</span>
+              <span class="story-number">RunCN · 第6站</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第1-6站｜钢铁战车的故事</h3>
+              <h3>RunCN #第6站｜黑龙江：哈尔滨马拉松｜回家吃了四十二公里</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
-              <p class="desc">半年，6座城，3半马，3全马。从胖纸、足球后腰到跑马的人，钢铁战车的起点在这里。</p>
+              <p class="desc">2017年8月26日，鄂尔多斯跑完才七天，我回家乡跑哈马。红肠、马迭尔、格瓦斯，一路吃过去，爸妈在终点加油。净成绩4小时19分57秒，第一次从头跑到尾。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
@@ -2494,6 +2494,7 @@
         return mapLanguage() === 'en';
       }
       function storyHref(slug) {
+        if (slug === 'harbin-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/harbin-marathon-2017-editorial.html?v=20270205-plain1', location.href).href;
         if (slug === 'hefei-half-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/hefei-marathon-2017-editorial.html?v=20270204-plain1', location.href).href;
         if (slug === 'ordos-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/ordos-marathon-2017-editorial.html?v=20270203-plain2', location.href).href;
         if (slug === 'changzhi-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/changzhi-marathon-2017-editorial.html?v=20270202-plain2', location.href).href;

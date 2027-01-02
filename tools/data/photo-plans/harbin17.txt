@@ -1,0 +1,82 @@
+0003 h7:0003 0,0,.77,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.10 nwb=.12
+0009 h7:0009 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.15 up=.197,.62,.165,.86/.785,.50,.835,.96 yaw=0
+0006 h7:0006 0,.10,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.10 nwb=.12 rot=1
+0011 h7:0011 0,.14,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.10 nwb=.12
+0012 h7:0012 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.10 nwb=.12 rot=2
+0005 h7:0005 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.10 nwb=.12 up=.335,.12,.325,.45/.74,.33,.745,.6 yaw=0
+0017 h7:0017 0,.10,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20 rot=2
+0025 h7:0025 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20 rot=1
+0029 h7:0029 0,0,1,1 k=food tex=.7
+0044 h7:0044 0,0,1,1 k=food tex=.7
+0040 h7:0040 0,0,1,1 k=food tex=.7
+0038 h7:0038 0,0,1,1 k=food tex=.7
+0046 h7:0046 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20 rot=1
+0048 h7:0048 0,.08,1,1 k=sun tex=.35 shad=0 nmid=.56 nlift=.05 nvib=.15
+0050 h7:0050 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20
+0053 h7:0053 0,.05,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.10 nwb=.12 rot=1
+0059 h7:0059 0,.05,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20 rot=1
+0061 h7:0061 0,.10,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.10 nwb=.12 rot=-1
+0088 h7:0088 0,0,1,.97 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20 rot=1
+0077 h7:0077 0,.16,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20
+0070 h7:0070 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20 rot=2
+0079 h7:0079 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20
+0084 h7:0084 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20
+0096 h7:0096 0,.10,1,1 k=night tex=.5
+0102 h7:0102 0,.05,1,1 k=night tex=.5
+0127 h7:0127 0,.08,1,1 k=night tex=.5
+0104 h7:0104 0,0,1,1 k=night tex=.5
+0133 h7:0133 0,0,1,1 k=night tex=.5
+0140 h7:0140 0,.12,1,1 k=food tex=.7
+0144 h7:0144 0,.22,1,1 k=night tex=.5
+0146 h7:0146 0,0,1,1 k=night tex=.5
+0148 h7:0148 0,.08,1,1 k=night tex=.5
+0153 h7:0153 0,.05,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20 rot=1
+0152 h7:0152 0,.05,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.15 rot=2
+0159 h7:0159 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.15 rot=5
+0162 h7:0162 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20 rot=2
+0169 h7:0169 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20
+0175 h7:0175 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20
+0160 h7:0160 0,.05,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20
+0181 h7:0181 0,0,1,1 k=face tex=.45 rot=-9
+0182 h7:0182 0,0,1,1 k=face tex=.35
+0172 h7:0172 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.10 nwb=.12 rot=1
+0192 h7:0192 0,0,1,.92 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20
+0207 h7:0207 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20 rot=2
+0218 h7:0218 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.10 nwb=.12
+0221 h7:0221 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.10 nwb=.12 rot=2
+0224 h7:0224 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.05 nwb=.15 rot=3
+0241 h7:0241 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.05 nwb=.15 rot=1
+0243 h7:0243 0,0,1,.95 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.05 nwb=.15 rot=2
+0246 h7:0246 0,.08,1,.78 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.05 nwb=.15 rot=4
+0229 h7:0229 0,0,1,1 k=face tex=.45
+0239 h7:0239 0,0,1,1 k=face tex=.45 rot=-7
+0248 h7:0248 0,0,1,1 k=sun tex=.35 shad=0 nmid=.56 nlift=.05 nvib=.05 nwb=.15 rot=13
+0393 h7:0393 0,0,1,1 k=food tex=.7
+0395 h7:0395 0,0,1,1 k=food tex=.7
+0400 h7:0400 0,0,1,1 k=food tex=.7
+0399 h7:0399 0,0,1,1 k=food tex=.7
+0403 h7:0403 0,0,1,1 k=food tex=.7
+0397 h7:0397 0,0,1,1 k=food tex=.7
+0266 h7:0266 0,0,1,1 k=face tex=.45
+0252 h7:0252 0,0,1,.79 k=sun tex=.18 nvib=.1
+0263 h7:0263 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.05 nwb=.15 rot=1
+0258 h7:0258 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.05 nwb=.15
+0341 h7:0341 0,0,1,.855 k=sun tex=.18 nvib=.1
+0270 h7:0270 0,0,1,.80 k=sun tex=.18 nvib=.1
+0345 h7:0345 0,0,1,.84 k=sun tex=.18 nvib=.1
+0354 h7:0354 0,0,1,.83 k=sun tex=.18 nvib=.1
+0355 h7:0355 0,.12,1,.855 k=sun tex=.18 nvib=.1
+0398 h7:0398 0,.04,1,.70 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20 nwb=.12
+0357 h7:0357 0,0,1,.855 k=sun tex=.18 nvib=.1
+0329 h7:0329 0,0,.965,.795 k=sun tex=.18 nvib=.1
+0391 h7:0391 .01,0,.487,.495 k=paper
+0344 h7:0344 0,.115,1,.985 k=paper
+0301 h7:0301 0,0,1,1 k=food tex=.6
+0338 h7:0338 0,.05,1,.93 k=sun tex=.6 nvib=.15 dodge=.5,.35,.22,.18,.25
+0293 h7:0293 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20 rot=-1
+0289 h7:0289 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.20
+0282 h7:0282 0,0,1,1 k=sun tex=.55 shad=0 nmid=.52 nlift=.03 nvib=.15
+0297 h7:0297 0,0,1,1 k=sun tex=.35 shad=0 nmid=.56 nlift=.05 nvib=.20 rot=-1
+0313 h7:0313 0,.1,1,.84 k=sun tex=.35 shad=0 nmid=.56 nlift=.05 nvib=.20
+0318 h7:0318 .17,0,1,.64 k=sun tex=.35 shad=0 nmid=.56 nlift=.05 nvib=.20 rot=-1 sk=-1.3
+0337 h7:0337 0,0,1,1 k=food tex=.7

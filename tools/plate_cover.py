@@ -4,7 +4,7 @@ import sys
 import numpy as np, cv2
 from PIL import Image
 W,H=1600,1000;M=34;Rr=58
-SRC=dict(hefei17=('assets/hefei-plain-20270204/poster-map.jpg',(214,166,70)),ordos17=('assets/ordos-plain-20270203/poster-map.jpg',(214,166,70)),mississippi=('assets/mississippi-plain-20261226/poster-map.jpg',(214,166,70)),tulsa=('assets/tulsa-plain-20261231/poster-map.jpg',(206,210,216)),guangan=('assets/guangan-plain-20270128/poster-map.jpg',(214,166,70)),yichang=('assets/yichang-plain-20270129/poster-map.jpg',(206,210,216)),changzhi17=('assets/changzhi-plain-20270202/poster-map.jpg',(206,210,216)),wuhan17=('assets/wuhan2017-plain-20270201/poster-map.jpg',(206,210,216)),yuanan=('assets/yuanan-plain-20270131/poster-map.jpg',(214,166,70)),changsha=('assets/changsha-plain-20270130/poster-map.jpg',(206,210,216)))
+SRC=dict(harbin17=('assets/harbin2017-plain-20270205/poster-map.jpg',(214,166,70)),hefei17=('assets/hefei-plain-20270204/poster-map.jpg',(214,166,70)),ordos17=('assets/ordos-plain-20270203/poster-map.jpg',(214,166,70)),mississippi=('assets/mississippi-plain-20261226/poster-map.jpg',(214,166,70)),tulsa=('assets/tulsa-plain-20261231/poster-map.jpg',(206,210,216)),guangan=('assets/guangan-plain-20270128/poster-map.jpg',(214,166,70)),yichang=('assets/yichang-plain-20270129/poster-map.jpg',(206,210,216)),changzhi17=('assets/changzhi-plain-20270202/poster-map.jpg',(206,210,216)),wuhan17=('assets/wuhan2017-plain-20270201/poster-map.jpg',(206,210,216)),yuanan=('assets/yuanan-plain-20270131/poster-map.jpg',(214,166,70)),changsha=('assets/changsha-plain-20270130/poster-map.jpg',(206,210,216)))
 def rr(m,r):
     a=np.zeros((H,W),np.uint8);cv2.rectangle(a,(m+r,m),(W-1-m-r,H-1-m),255,-1);cv2.rectangle(a,(m,m+r),(W-1-m,H-1-m-r),255,-1)
     for x in(m+r,W-1-m-r):
@@ -20,19 +20,19 @@ def build(key):
     cream=(R>205)&(G>195)&(B>160);gold=(R>190)&(G>130)&(G<205)&(B<110);rail=int(H*.775)
     up=np.zeros((H,W),bool)
     if key=='tulsa':up=cream|gold
-    elif key in('guangan','yichang','changsha','yuanan','wuhan17','changzhi17','ordos17','hefei17'):
+    elif key in('guangan','yichang','changsha','yuanan','wuhan17','changzhi17','ordos17','hefei17','harbin17'):
         # the flat posters: cream shapes, the title and the city name, and one main shape stand up; everything else stays flat
         # key: (title colour, colour of the city name, [(colour of the main shape, x0, y0, x1, y1)])
         near=lambda c,d=58:np.abs(s-np.array(c)).sum(2)<d;y0=np.arange(H)[:,None];x0=np.arange(W)[None];box=lambda a,b,c,d:(x0>W*a)&(y0>H*b)&(x0<W*c)&(y0<H*d)
         PALE_,INK_,main={'yuanan':((250,240,214),(24,58,52),[]),'wuhan17':((244,238,222),(22,34,54),[((232,178,58),.5,0,1,.6)]),'changzhi17':((252,232,190),(44,26,28),[((246,190,86),.45,0,1,.75)]),
          'ordos17':((252,236,208),(20,20,46),[]),'guangan':((246,234,208),(30,26,32),[((30,26,32),.42,.2,.69,.64)]),'yichang':((250,242,220),(16,50,60),[((204,76,48),.5,.3,.72,.72)]),
-         'changsha':((250,242,222),(32,52,56),[((232,118,36),.45,0,.9,.68),((62,112,74),.6,0,.9,.2)]),'hefei17':((250,240,216),(28,40,48),[((200,52,38),.5,0,.95,.6)])}[key]
-        up=near(PALE_,44)|(near(INK_,90)&box(0,0,.36,.37)&(key in('yuanan','yichang','changsha','hefei17')))|(near(INK_,90)&box(.26,.79,.7,1))
+         'changsha':((250,242,222),(32,52,56),[((232,118,36),.45,0,.9,.68),((62,112,74),.6,0,.9,.2)]),'harbin17':((252,240,222),(20,58,54),[]),'hefei17':((250,240,216),(28,40,48),[((200,52,38),.5,0,.95,.6)])}[key]
+        up=near(PALE_,44)|(near(INK_,90)&box(0,0,.36,.37)&(key in('yuanan','yichang','changsha','hefei17','harbin17')))|(near(INK_,90)&box(.26,.79,.7,1))
         for c_,*b_ in main:
             w_=near(c_,80)&box(*b_)
             if key=='guangan':w_=cv2.morphologyEx(w_.astype(np.uint8),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)))>0 # the wood grain leaves pinholes in the black cat
             up|=w_
-        if key in('hefei17','yichang','changsha'):up[rail:]=near(PALE_,70)[rail:] # pale city name on a coloured panel
+        if key in('hefei17','yichang','changsha','harbin17'):up[rail:]=near(PALE_,70)[rail:] # pale city name on a coloured panel
     else:
         dark=(R<70)&(G<125);up[:rail]=dark[:rail]|gold[:rail];up[rail:]=cream[rail:]
         mid=(np.arange(W)>W*.25)&(np.arange(W)<W*.71);up[rail:,mid]=dark[rail:,mid]

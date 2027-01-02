@@ -263,6 +263,21 @@ def hefei17(): # 2017: a pewter bunch of grapes from Dawei, three cloud arches o
     arc=lambda d,c,w:L(d,w+15,K_)+L(d,w,c)
     b+=arc('M430 786 C330 800 300 900 366 940 C420 964 450 900 410 866 C388 852 360 866 352 890',gr,24)+arc('M500 800 C462 840 466 928 520 938 C574 940 594 850 556 806 C540 790 516 790 500 800',bl,24)+arc('M404 866 C440 876 438 920 408 946',yl,15)
     return b+f'<text x="{X}" y="1004" text-anchor="middle" font-size="58" font-weight="900" font-family="Impact" fill="#fff" stroke="{K_}" stroke-width="12" paint-order="stroke">21K</text>'
+@O('harbin17',900,1060)
+def harbin17(): # 2017: a gold crown with two open handles, a silver snowflake with a clear stone on top, the flood memorial tower on a red oval, a low colonnade and red waves below; red ribbon
+    X=450;gd,hi,dk,rd,tl='#e9b53a','#ffdc74','#b07c14','#e0262c','#12706a'
+    b=P('M356 14 H544 V236 H356Z',rd,14)+L('M356 40 H544',8,'#fff')
+    for q in(-1,1):
+        x=lambda v:X+q*v
+        b+=P(f'M{x(190)} 452 C{x(270)} 388 {x(392)} 420 {x(396)} 560 C{x(398)} 690 {x(330)} 760 {x(262)} 812 L{x(224)} 760 C{x(290)} 706 {x(334)} 650 {x(332)} 566 C{x(330)} 484 {x(262)} 470 {x(206)} 514Z',gd,15)
+    b+=f'<ellipse cx="{X}" cy="584" rx="214" ry="262" fill="{gd}" stroke="{K}" stroke-width="17"/><ellipse cx="{X}" cy="584" rx="166" ry="214" fill="{rd}" stroke="{K}" stroke-width="11"/>'
+    b+=P('M414 800 L422 566 H478 L486 800Z',hi,10)+L('M440 580 L436 790 M460 580 L464 790',6,dk)+B(412,548,76,26,tl,9,3)+P('M428 546 C420 520 424 500 414 476 L434 496 C436 464 444 444 452 420 C458 446 468 466 468 496 L486 474 C476 500 482 522 474 546Z',hi,9)
+    b+=P('M168 806 C250 752 330 768 372 790 H528 C570 768 650 752 732 806 L744 968 C590 1010 310 1010 156 968Z',gd,16)+B(390,776,120,40,tl,10,3)
+    b+=''.join(B(x,822,26,70,rd,7,0) for x in(196,240,284,328,372,502,546,590,634,678))
+    b+=f'<text x="{X}" y="890" text-anchor="middle" font-size="64" font-weight="900" font-family="Impact" fill="#fff" stroke="{K}" stroke-width="12" paint-order="stroke">2017</text>'
+    b+=''.join(f'<path d="M{x-44} 966 A44 44 0 0 1 {x+44} 966Z" fill="{rd}" stroke="{K}" stroke-width="10"/><path d="M{x-20} 966 A20 20 0 0 1 {x+20} 966" fill="none" stroke="{hi}" stroke-width="8"/>' for x in(210,290,370,450,530,610,690))
+    f=''.join(f'<g transform="rotate({i*60} {X} 268)"><path d="M{X} 268 V134 M{X} 196 L{X-36} 160 M{X} 196 L{X+36} 160" fill="none" stroke="{K}" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></g>' for i in range(6))
+    return b+f+f.replace(K,hi).replace('width="42"','width="27"')+f.replace(K,'#f2f7fb').replace('width="42"','width="13"')+C(X,268,32,hi,9)+C(X,268,18,'#bfe6fa',6)
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':
