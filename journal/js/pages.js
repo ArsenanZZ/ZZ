@@ -43,7 +43,8 @@ const allIds=arr=>arr.map((_,i)=>i)
 const order=[45,44,43,69,68,67,66,65,42,41,40,39,38,37,36,73,35,64,63,62,72,34,33,32,31,30,29,28,27,26,25,24,23,22,21,20,19,18,17,16,15,14,13,12,11,10,9,8,7,6,5,4,3,2,1,0,61,60,59,58,57,56,55,54,53,52,51,50,49,48,47,46,71,70]
 function titlebar(name,sub=''){return `<div class="titlebar"><h1>${name}</h1>${sub}</div>`}
 function tabs(list,sel){return `<div class="tabs">${list.map(([k,t])=>link(k,t,sel===k?'selected':'')).join('')}</div>`}
-const morebtn=(max,n=page)=>n<max?`<button class="morebtn" data-action="expand">${tr('Show more','查看更多')} ${ico('down',16)}</button>`:''
+// Long lists carry on by themselves: this empty mark sits under the cards and growList() in nav.js adds the next ones as it comes near.
+const listEnd=max=>page<max?'<div class="listend"></div>':''
 function archiveCard(i){
  const a=A[i]
  return link('story/'+i,heroimg(picMode==='medals'?(cn?a.zhCover:ROOT+a.medal):i,place(i),picMode==='medals'?'medal':'')+`<div class="meta"><span>${cn?esc(a.zhNumber):a.series+' / '+place(i)}</span>${viewLabel(i)}</div><h3>${cn?cardTitle(i):headline(i)}</h3>${cn?'<p class="zh-deck">'+esc(a.desc)+'</p>':''}`,'tile')
@@ -64,7 +65,7 @@ function archive(){
  const extra=k=>cn?[...new Set((data.splits||[]).map(s=>s.parent))].filter(i=>k==='stories'||A[i].series.toLowerCase()===k).reduce((n,i)=>n+splitsOf(i).length-(keepsCard(i)?0:1),0):0
  return `<div class="wrap inside">${titlebar(dirs()[route],`<button data-action="artwork" class="switch">${picMode==='medals'?tr('Show photos','实拍照片'):tr('Medal covers','勋章封面')} ${ico('right',14)}</button>`)}
  ${tabs(['stories','run50','runcn','runworld'].map((k,i)=>[k,dirs()[k]+' '+([74,46,24,4][i]+extra(k)+freshStories.filter(s=>i===0||s.series.toLowerCase()===k).length)]),route)}
- ${sectionMeter()}<div class="row3 archive">${additions.map(s=>newsCard(s)).join('')}${cards.slice(0,page).join('')}</div>${morebtn(cards.length)}</div>`
+ ${sectionMeter()}<div class="row3 archive">${additions.map(s=>newsCard(s)).join('')}${cards.slice(0,page).join('')}</div>${listEnd(cards.length)}</div>`
 }
 function biliDirectory(){
  const vertical=route==='vertical'
@@ -72,7 +73,7 @@ function biliDirectory(){
  const videos=biliList(topic,vertical?true:null)
  const categories=[['','全部'],['run','跑步'],['life','生活与旅行']]
  const cards=videos.length
-  ? `<div class="${vertical?'vgrid':'row3'} archive">${videos.slice(0,page).map(v=>biliCard(v)).join('')}</div>${morebtn(videos.length)}`
+  ? `<div class="${vertical?'vgrid':'row3'} archive">${videos.slice(0,page).map(v=>biliCard(v)).join('')}</div>${listEnd(videos.length)}`
   : '<p>此分类暂无已收录的 B 站视频。</p>'
  return `<div class="wrap inside">${titlebar(dirs().watch,biliChannel('阿森男的 B 站空间 '+ico('external',14),'ytdir'))}
  ${tabs([['watch','全部视频 · '+biliList().length],['vertical','竖屏视频 · '+biliList('',true).length]],route)}
@@ -89,7 +90,7 @@ function watch(){
  ${tabs([['watch',tr('Landscape','横屏')+' · '+V.filter(v=>!v.vertical&&!v.unknown).length],['vertical',tr('Portrait','竖屏')+' · '+V.filter(v=>v.vertical).length]],route)}
  ${!vert&&!param?newVideos.filter(i=>V[i].unknown).map(i=>vlink(i,label('New on YouTube','YouTube 新片')+esc(vtitle(i)),'textlink')).join(''):''}
  <div class="cat">${[[c,''],[r,'run'],[l,'life']].map(([t,p])=>link(route+(p?'/'+p:''),t,p===param?'sel':'')).join('')}</div>
- <div class="${vert?'vgrid':'row3'} archive">${ids.slice(0,page).map(i=>vcard(i)).join('')}</div>${morebtn(ids.length)}
+ <div class="${vert?'vgrid':'row3'} archive">${ids.slice(0,page).map(i=>vcard(i)).join('')}</div>${listEnd(ids.length)}
  ${ext(YT+(vert?'/shorts':'/videos'),tr('Browse on YouTube','去 YouTube 浏览全部')+ico('external',16),'solid')}</div>`
 }
 function life(){

@@ -49,7 +49,30 @@ function showSearch(q){
  groups.flatMap(g=>g[2]).forEach(([en,zh,p])=>{if(match([en,zh],q))results.push(ext(ROOT+'/'+p,label('Others','其他')+tr(en,zh),'textlink'))})
  $('#matches').innerHTML=(q?`<p>${results.length} ${tr('results','条结果')}</p>`:`<p>${tr('Explore','推荐阅读')}</p>`)+(results.length?results.slice(0,q?results.length:6).join(''):tr('Try a city or a different spelling.','换个城市名或关键词试试。'))
 }
-let stopStoryComments,stopLeadCarousel
+let stopStoryComments,stopLeadCarousel,listWatch
+const pageStep=()=>route==='vertical'?10:12
+const screens={home,stories:archive,run50:archive,runcn:archive,runworld:archive,watch,vertical:watch,life,voice:voices,others,maps,map:maps,reading}
+function growList(){
+ listWatch?.disconnect();listWatch=null
+ const end=$('.listend')
+ if(!end)return
+ const add=()=>{
+  page+=pageStep()
+  const next=document.createElement('template'),list=$('.archive')
+  next.innerHTML=screens[route]()
+  const cards=[...next.content.querySelectorAll('.archive>*')].slice(list.children.length)
+  list.append(...cards)
+  if(!next.content.querySelector('.listend')){listWatch?.disconnect();listWatch=null;end.remove()}
+  return cards.length
+ }
+ if(!('IntersectionObserver' in window)){while(end.isConnected)add();return}
+ listWatch=new IntersectionObserver(entries=>{
+  if(!entries.some(e=>e.isIntersecting))return
+  add()
+  if(listWatch){listWatch.unobserve(end);listWatch.observe(end)}
+ },{rootMargin:'900px 0px'})
+ listWatch.observe(end)
+}
 function render(keep=false){
  stopLeadCarousel?.();stopLeadCarousel=null
  stopStoryComments?.();stopStoryComments=null
@@ -61,13 +84,12 @@ function render(keep=false){
  const [name,...rest]=routeHere().split('/')
  route=name||'home';param=rest.join('/')
  noteNavigation()
- if(!keep)page=route==='vertical'?10:12
+ if(!keep)page=pageStep()
  document.documentElement.lang=cn?'zh-CN':'en'
  $('main').dataset.zone=zoneFor(route+'/'+param)
  shell()
  $('footer .copyright').insertAdjacentHTML('beforeend',journalAnalytics.settingsButton())
  const i=Number(rest[0]), alt=Number(rest[1])
- const screens={home,stories:archive,run50:archive,runcn:archive,runworld:archive,watch,vertical:watch,life,voice:voices,others,maps,map:maps,reading}
  let markup
  if(route==='story'&&A[i]){markup=cn?originalStory(i,data.cnEditions[alt]?alt:i):story(i)}
  else if(route==='script'&&S[i])markup=script(i)
@@ -81,6 +103,7 @@ function render(keep=false){
  if($('.map-space'))startMap()
  if($('.readership'))startReadership()
  if($('#voice-source'))mountVoices()
+ growList()
  if(!keep)window.scrollTo(0,0)
 }
 document.addEventListener('click',e=>{
@@ -99,7 +122,6 @@ document.addEventListener('click',e=>{
  switch(el.dataset.action){
  case 'journal-privacy':journalAnalytics.settings();break
  case 'language':changeLanguage();break
- case 'expand':page+=route==='vertical'?10:12;render(true);break
  case 'zminus':case 'zplus':case 'zreset':mapMagnify(el.dataset.action);break
  case 'artwork':picMode=picMode==='photos'?'medals':'photos';render(true);break
  case 'search':openPanel(true);break

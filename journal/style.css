@@ -103,7 +103,7 @@ a:hover .photo:not(.medal,.cropped) img{transform:scale(1.025)}
 .mapFeature{border-top:3px solid #111;padding-top:25px;align-items:center;grid-template-columns:1.25fr 1fr}
 .mapFeature>section{padding:15px}
 .mapFeature h2{font-size:clamp(30px,4vw,50px);margin-top:8px}
-.solid,.morebtn{display:inline-flex;background:#141414;color:white;padding:12px 18px;border-radius:4px;margin-top:24px}.solid:hover{color:white;background:#333}
+.solid{display:inline-flex;background:#141414;color:white;padding:12px 18px;border-radius:4px;margin-top:24px}.solid:hover{color:white;background:#333}
 footer{margin-top:64px}
 .ftop{padding:24px 0}
 .footlinks,.menulist{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;font-weight:bold}
@@ -120,7 +120,7 @@ footer{margin-top:64px}
 .archive .meta{color:var(--red);margin-top:14px}
 .archive h3{margin-top:7px}
 .medal{background:white}.medal img{object-fit:contain}
-.morebtn{display:flex;margin:35px auto 0;gap:8px;font-weight:bold}
+.listend{height:1px}
 .vnote p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;line-height:1.7}
 .vnote{border-bottom:1px solid var(--line);padding-bottom:20px}
 .reader{margin:35px auto;width:min(850px,92%)}
@@ -259,7 +259,7 @@ nav.mobile{display:none}
  nav.mobile{display:flex;gap:0;justify-content:space-between}
  nav.mobile button{white-space:nowrap;font-size:15px;font-weight:bold}
  .focus{mask-image:linear-gradient(to right,#000 92%,transparent)}
- .morebtn,.switch,.readtools>*{min-height:36px}
+ .switch,.readtools>*{min-height:36px}
  .archive .meta{font-size:11px}
  .mapping aside{max-height:none}
  .cities{max-height:330px;overflow:auto}
@@ -497,8 +497,8 @@ header nav.mobile a.on:after{background:var(--accent)}
 .mini-score .meter{background:#0001}
 .map-caption h3 svg,.mrow b svg{color:var(--ink)}
 .map-caption h3,.mrow b,.mrow strong,.map-caption b{color:#13181f}
-.solid,.morebtn{background:var(--mark);color:white}
-.solid:hover,.morebtn:hover{background:#25272c}
+.solid{background:var(--mark);color:white}
+.solid:hover{background:#25272c}
 #panel .menulist a svg{color:var(--accent)}
 @media(max-width:700px){
  .rightcol .bar{border-color:var(--coral)}

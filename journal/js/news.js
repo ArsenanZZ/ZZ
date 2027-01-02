@@ -66,6 +66,6 @@ async function loadNews(){
   for(const s of fresh)s.en=en.find(e=>normalizePath(e.url)===normalizePath(s.url))
   freshStories=fresh.reverse().sort((a,b)=>b.date.localeCompare(a.date))
   if(route==='home'&&$('#front-news'))$('#front-news').innerHTML=latestFront()
-  if(['stories','run50','runcn','runworld'].includes(route)&&!$('.archive .tile:focus'))$('main').innerHTML=archive()
+  if(['stories','run50','runcn','runworld'].includes(route)&&!$('.archive .tile:focus')){$('main').innerHTML=archive();growList()}
  }catch{}
 }
