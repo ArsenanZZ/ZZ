@@ -12,7 +12,7 @@ NAME='run50/wechat/lhasa-half-marathon-'
 b.SERIES='RunCN'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'editorial.html',NAME+'editorial-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/lhasa/full-20270110/' # /assets photos are recompressed on publish
-b.VERSION='20270110-plain'
+b.VERSION='20270110-plain2'
 b.ART=b.SHARED='/assets/lhasa-plain-20270110/' # runner wears the dark green Arsenal shirt, a pink raincoat at the start
 b.TEXT='tools/data/lhasa-plain.txt'
 b.SIZES='tools/data/lhasa-plain-sizes.json'

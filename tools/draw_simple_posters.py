@@ -48,8 +48,8 @@ The layout never changes; each state gets its own colours and surface.
   xiamen         storm blue, rippled sea silk: the twin sail towers in rain over the strait, the swallow-tail roofs of the university in coral in front; flat silhouettes, no outlines, no runners
   harbin17       dusk pink, wet paving: Saint Sophia Cathedral in one dark green shape on a pale sun, given back by the wet square; flat silhouettes, no outlines, no runners
   harbin26       lilac river ice: snowflake wheel, opera house, old iron bridge, a red sausage and a mug of kvass
-  xining         sunset-yellow salt print: a mirror lake, pink train, salt camel, wide hat and red shoe covers
-  lhasa          cobalt limewash: the Potala under prayer flags, a green train and somebody wiping its window
+  xining         jade-green salt print: a yak on the shore of Qinghai Lake, a low red sun
+  lhasa          dusk-blue limewash: the Potala in front of a big gold sun
   chuxiong       flame red cross-stitch: the golden bird before a ten-rayed sun, a green and white caterpillar in a visor
   liupanshui     deep teal batik with wax cracks: the Beipanjiang bridge tower in the clouds over karst peaks, a horse, a torch
   baton-rouge    LSU purple, still swamp water: a tiger holding up a beer can, bald cypresses with moss, a white car on the highway over the water
@@ -551,76 +551,39 @@ elif state=='harbin26':
         o+=rb([(X-56,Y+22),(X-116,Y+70),(X-150,Y+20)],34,28,jr)
         o+=f'<rect x="{X-232}" y="{Y-70}" width="86" height="116" rx="12" fill="{br}"/><rect x="{X-238}" y="{Y-92}" width="98" height="40" rx="20" fill="{p}"/><path d="M{X-232} {Y-34} h-22 a14 14 0 0 0 -14 14 v24 a14 14 0 0 0 14 14 h22" fill="none" stroke="{br}" stroke-width="14"/><circle cx="{X-148}" cy="{Y+12}" r="20" fill="{p}"/>'
         return o
-elif state=='xining':
-    BG,INK,PALE=(250,194,64),(28,34,78),(255,249,234);RED,TEA,PNK=(222,46,52),(18,132,142),(240,120,160);b,k,p,r_,t_,pk=map(h,(BG,INK,PALE,RED,TEA,PNK));m1,m2,lk,sk,sh_=h((92,112,176)),h((60,76,138)),h((255,222,138)),h((206,128,62)),h((222,206,190))
+elif state=='xining': # flat silhouettes like the Hefei and Ordos posters (user 2027-01-02: the last one still looked like a comic)
+    BG,INK,PALE=(168,198,190),(18,42,52),(255,249,234);RED,LAKE,FAR=(206,70,44),(34,104,116),(104,150,150);b,k,p,r_,l_,f_=map(h,(BG,INK,PALE,RED,LAKE,FAR))
     TITLE=('青海',(54,54,470,290),INK,26);CITY,YEAR,NO=('西宁',(520,814,1014,964),110),'2026','RUNCN 30'
-    PANELS=[(TEA,PALE),(INK,PALE),(RED,PALE)];BAND,LINE=INK,PALE
+    PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
-        rb=lambda q,w0,w1,c:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),c);H0=520
-        flip=lambda s,y,o=.55:s+f'<g transform="translate(0 {2*y}) scale(1 -1)" opacity="{o}">{s}</g>'
-        o=path(rect(0,H0,1600,800),lk)
-        # low sun, clouds and the mountains, all twice: the salt lake is a mirror
-        s=f'<circle cx="1010" cy="430" r="120" fill="{r_}"/>'
-        s+=path(P((0,430),(160,350),(300,440),(470,430),(640,450),(820,372),(980,470),(1160,380),(1330,440),(1480,360),(1600,420),(1600,H0),(0,H0)),m1)+path(P((820,372),(870,400),(826,408),(772,394)),p)+path(P((160,350),(212,380),(164,388),(112,376)),p)+path(P((1160,380),(1214,400),(1166,412),(1120,404)),p)+path(P((1480,360),(1530,386),(1480,398),(1436,384)),p)
-        s+=path('M0 470 C260 430 480 500 760 470 C1040 444 1300 500 1600 462 V520 H0Z',m2)
-        cl=lambda x,y,z:path(f'M{x-100*z} {y} C{x-112*z} {y-34*z} {x-66*z} {y-50*z} {x-46*z} {y-36*z} C{x-28*z} {y-80*z} {x+38*z} {y-78*z} {x+48*z} {y-38*z} C{x+84*z} {y-54*z} {x+116*z} {y-26*z} {x+100*z} {y}Z',p)
-        s+=cl(690,190,1.05)+cl(1130,130,.8)+cl(1440,230,1.1)
-        o+=s+f'<g transform="translate(0 {2*H0}) scale(1 -1)">'+s.replace(m1,h((178,168,208))).replace(m2,h((132,128,188))).replace(r_,h((248,142,104)))+'</g>'
-        # the little pink train on its causeway
-        t=path(rect(560,510,1600,524),k)
-        for x in(840,990,1140,1290,1440):t+=f'<rect x="{x}" y="448" width="136" height="58" rx="10" fill="{pk}"/>'+''.join(path(rect(x+14+i*40,460,x+40+i*40,484),p) for i in range(3))+''.join(f'<circle cx="{x+c}" cy="508" r="12" fill="{k}"/>' for c in(30,106))
-        t+=path(P((700,470),(780,470),(780,430),(824,430),(824,506),(700,506)),pk)+path(rect(774,420,832,434),r_)+path(P((716,470),(740,470),(746,436),(710,436)),k)+path(rect(788,442,814,464),p)+path(P((700,506),(680,506),(700,486)),k)+''.join(f'<circle cx="{c}" cy="508" r="14" fill="{k}"/>' for c in(722,760,802))
-        o+=flip(t,524,.5)
-        # a camel made of salt
-        c=path('M196 640 L204 540 C178 520 176 486 196 470 C214 430 246 430 262 464 C276 478 292 478 304 462 C322 430 354 430 368 468 C384 486 398 480 408 458 C420 420 424 400 438 384 C456 372 486 378 494 394 L486 408 L458 412 C452 450 444 500 412 524 L398 540 L404 640 H380 L366 556 H258 L232 556 L220 640Z',p)
-        c=rb([(246,540),(252,590),(250,640)],24,18,sh_)+rb([(352,540),(348,590),(352,640)],24,18,sh_)+c
-        o+=flip(c,640,.5)
-        # him, wide hat and red shoe covers
-        X,Y=1230,470;f=rb([(X-16,Y+120),(X-20,Y+170),(X-22,Y+206)],28,24,k)+rb([(X+18,Y+120),(X+24,Y+170),(X+28,Y+206)],28,24,k)
-        for q in(-22,28):f+=f'<rect x="{X+q-18}" y="{Y+176}" width="36" height="50" rx="10" fill="{r_}"/>'+f'<rect x="{X+q-18}" y="{Y+204}" width="56" height="24" rx="11" fill="{r_}"/>'
-        f+=rb([(X-34,Y+30),(X-88,Y+4),(X-118,Y-46)],24,20,t_)+rb([(X+34,Y+30),(X+88,Y+4),(X+118,Y-46)],24,20,t_)+''.join(f'<circle cx="{X+q*120}" cy="{Y-54}" r="14" fill="{p}"/>' for q in(-1,1))
-        f+=f'<rect x="{X-46}" y="{Y+4}" width="92" height="130" rx="22" fill="{t_}"/>'+path(rect(X-3,Y+20,X+3,Y+126),h((244,120,60)))
-        f+=f'<rect x="{X-46}" y="{Y-84}" width="92" height="88" rx="20" fill="{p}"/>'+path(f'M{X-44} {Y-62} C{X-44} {Y-140} {X-14} {Y-140} {X} {Y-122} C{X+14} {Y-140} {X+44} {Y-140} {X+44} {Y-62}Z',sk)+path(rect(X-44,Y-82,X+44,Y-68),k)+f'<ellipse cx="{X}" cy="{Y-62}" rx="92" ry="15" fill="{sk}"/>'
-        for x in(X-18,X+20):f+=f'<rect x="{x-16}" y="{Y-42}" width="32" height="22" rx="7" fill="{k}"/>'
-        f+=path(rect(X-4,Y-36,X+6,Y-30),k)
-        o+=flip(f,Y+230,.5)
-        return o
-elif state=='lhasa':
-    BG,INK,PALE=(28,84,168),(22,26,52),(255,250,236);GLD,RED,MAR=(250,190,50),(212,48,44),(134,30,42);b,k,p,u,r_,mr=map(h,(BG,INK,PALE,GLD,RED,MAR));m1,m2,g,sh,nv=h((74,128,200)),h((52,100,120)),h((92,148,78)),h((222,226,236)),h((20,52,120))
+        # a yak on the shore of Qinghai Lake, in front of a low sun
+        SX,SY,L=1130,330,560
+        o=f'<circle cx="{SX}" cy="{SY}" r="262" fill="{r_}"/>'
+        o+=path('M0 800 V476 C120 452 210 420 330 436 C450 452 520 492 660 500 C820 510 960 520 1120 508 C1290 494 1400 440 1600 452 V800Z',f_)+path(rect(0,L,1600,800),l_)
+        o+=''.join(dash(x,y,w,p,7) for x,y,w in((200,590,230),(470,616,150),(300,646,110)))
+        o+=path('M0 800 V742 C260 744 480 716 700 690 C900 668 1100 660 1280 664 C1420 668 1520 650 1600 636 V800Z',k)
+        y_=''.join(rbn(q,30,w,k) for q,w in(([(-112,-80),(-116,-34),(-112,4)],22),([(-62,-80),(-62,-34),(-70,4)],22),([(112,-80),(122,-36),(114,4)],22),([(160,-80),(168,-36),(172,4)],22)))
+        y_+=path('M196 -222 C150 -246 70 -236 6 -246 C-40 -254 -66 -292 -108 -292 C-150 -290 -178 -256 -206 -236 C-236 -218 -250 -182 -268 -150 C-278 -128 -268 -112 -248 -112 C-234 -112 -226 -122 -212 -124 C-204 -104 -196 -92 -186 -78 C-182 -96 -176 -104 -168 -108 L-160 -44 L-142 -62 L-128 -30 L-108 -54 L-88 -26 L-66 -52 L-40 -24 L-16 -50 L12 -24 L36 -50 L62 -26 L88 -52 L112 -28 L132 -54 L156 -32 L172 -62 L190 -44 C204 -90 222 -130 218 -176 C216 -198 210 -212 196 -222Z',k)
+        y_+=path('M196 -218 C232 -214 244 -176 246 -132 C250 -100 262 -74 252 -40 L240 -58 L230 -28 L218 -56 L206 -40 C202 -80 214 -120 208 -160Z',k)
+        y_+=rbn([(-216,-226),(-252,-236),(-276,-268),(-268,-312)],20,4,k)+rbn([(-200,-236),(-214,-266),(-206,-302),(-182,-326)],18,4,k)
+        return o+f'<g transform="translate(1150 668) scale(1.16)">{y_}</g>'
+elif state=='lhasa': # flat silhouettes like the Hefei and Minnesota posters (user 2027-01-02: the last one still looked like a comic)
+    BG,INK,PALE=(36,70,104),(16,26,44),(255,250,236);GLD,MAR,FAR=(232,172,70),(132,36,38),(64,102,134);b,k,p,u,mr,f_=map(h,(BG,INK,PALE,GLD,MAR,FAR))
     TITLE=('西藏',(54,54,470,290),PALE,26);CITY,YEAR,NO=('拉萨',(520,814,1014,964),110),'2026','RUNCN 29'
-    PANELS=[(RED,PALE),(INK,PALE),(GLD,INK)];BAND,LINE=INK,PALE
+    PANELS=[(INK,PALE),(MAR,PALE),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
-        rb=lambda q,w0,w1,c:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),c)
-        # snow peaks
-        o=path(P((0,470),(150,330),(300,430),(470,300),(640,470),(820,360),(1000,450),(1200,290),(1380,400),(1500,330),(1600,420),(1600,700),(0,700)),m1)+path(P((470,300),(528,358),(500,352),(470,376),(444,350),(414,346)),p)+path(P((1200,290),(1262,342),(1230,340),(1202,366),(1172,340),(1136,338)),p)+path(P((150,330),(196,362),(150,372),(112,366)),p)
-        # the palace on its hill
-        o+=path('M330 700 C420 560 560 500 700 470 H1260 C1380 500 1500 580 1600 690 V720 H330Z',m2)
-        w=lambda x0,x1,y0,y1,s:P((x0+s,y0),(x1-s,y0),(x1,y1),(x0,y1))
-        def win(xs,ys,c,z=1):return ''.join(path(rect(x-9*z,y,x+9*z,y+22*z)+' '+rect(x-13*z,y-5*z,x+13*z,y),c) for x in xs for y in ys)
-        o+=path(w(560,800,330,560,14),p)+path(w(1130,1400,350,560,14),p)+path(w(760,1180,290,590,18),p)
-        o+=path(rect(570,318,792,336)+' '+rect(1140,338,1390,356),mr)+path(rect(780,276,1162,294),mr)
-        o+=win(range(604,780,36),(360,410,460),k)+win(range(1216,1390,36),(380,430,480),k)
-        o+=path(w(846,1110,176,470,16),mr)+path(rect(852,164,1104,184),k)+win(range(888,1090,34),(208,254,300,346,392),p,.8)
-        for x,z in((906,1),(980,1.25),(1054,1)):o+=path(P((x-44*z,166),(x+44*z,166),(x+26*z,166-26*z),(x-26*z,166-26*z)),u)+path(P((x-5*z,166-24*z),(x+5*z,166-24*z),(x,166-58*z)),u)
-        for x in(620,740,1190,1340):o+=path(P((x-26,(318 if x<800 else 338)),(x+26,(318 if x<800 else 338)),(x+14,(300 if x<800 else 320)),(x-14,(300 if x<800 else 320))),u)
-        # zigzag stairs
-        for a,c in(((690,650),(980,552)),((1270,650),(980,552)),((980,560),(980,470))):o+=path(ribbon(np.array([a,c],float),np.full(2,34)),p)+path(ribbon(np.array([a,c],float),np.full(2,6)),mr)
-        o+=path('M0 640 C300 612 700 640 1000 632 C1300 626 1500 640 1600 632 V800 H0Z',g)
-        # prayer flags from the title to the far side
-        q=spline([(506,30),(800,60),(1200,60),(1600,24)]);o+=path(ribbon(q,np.full(len(q),4)),p);n=len(q)
-        for i in range(17):
-            x,y=q[int((i+.5)*n/17)];o+=path(P((x-25,y+2),(x+25,y+2),(x+22,y+46),(x-27,y+42)),(nv,p,r_,g,u)[i%5])
-        # the train, and somebody outside wiping a window
-        o+=path(rect(0,764,1600,772),k)+''.join(path(rect(x,772,x+34,782),k) for x in range(0,1600,70))
-        o+=path(P((0,650),(1120,650),(1230,676),(1262,740),(1262,752),(0,752)),h((24,92,72)))+path(rect(0,722,1256,734),u)+path(rect(0,650,1130,658),u)
-        for x in range(60,1060,170):o+=f'<rect x="{x}" y="672" width="104" height="42" rx="8" fill="{p}"/><rect x="{x+6}" y="678" width="92" height="30" rx="5" fill="{b}"/>'
-        o+=path(P((1130,668),(1190,680),(1216,712),(1130,712)),b)
-        for x in range(90,1240,110):o+=f'<circle cx="{x}" cy="758" r="13" fill="{k}"/>'
-        X,Y=330,640;jk=h((40,176,226))
-        o+=rb([(X-14,716),(X-18,752),(X-20,784)],24,20,k)+rb([(X+16,716),(X+20,752),(X+22,784)],24,20,k)+f'<rect x="{X-36}" y="{Y+6}" width="72" height="84" rx="18" fill="{jk}"/>'+rb([(X+26,Y+28),(X+66,Y+34),(X+92,Y+54)],20,16,jk)+f'<rect x="{X+80}" y="{Y+40}" width="40" height="26" rx="6" fill="{u}"/>'+rb([(X-28,Y+28),(X-50,Y+56),(X-34,Y+78)],20,16,jk)
-        o+=f'<rect x="{X-40}" y="{Y-66}" width="80" height="74" rx="18" fill="{p}"/>'+path(f'M{X-44} {Y-40} C{X-44} {Y-92} {X+44} {Y-92} {X+44} {Y-40}Z',k)+path(rect(X+20,Y-48,X+74,Y-38),k)
-        for x in(X+2,X+30):o+=f'<rect x="{x-14}" y="{Y-32}" width="26" height="20" rx="6" fill="none" stroke="{k}" stroke-width="6"/>'
-        return o
+        # the Potala in front of a big sun: the city of sunlight
+        o=f'<circle cx="1040" cy="318" r="268" fill="{u}"/>'
+        o+=path('M0 800 V470 L170 372 L300 450 L452 356 L640 500 L800 540 H1260 L1400 420 L1490 470 L1600 380 V800Z',f_)
+        w=lambda x0,x1,y0,y1,s,c:path(P((x0+s,y0),(x1-s,y0),(x1,y1),(x0,y1)),c)
+        cap=lambda x0,x1,y:path(rect(x0-5,y-12,x1+5,y+3),k)
+        o+=w(560,780,452,690,18,p)+cap(578,762,452)+w(1300,1500,466,690,18,p)+cap(1318,1482,466)
+        o+=w(740,930,392,690,18,p)+cap(758,912,392)+w(1150,1340,408,690,18,p)+cap(1168,1322,408)
+        o+=w(880,1200,470,700,10,p)+w(896,1184,238,520,22,mr)+cap(918,1162,238)
+        for x,z in((962,.8),(1040,1.15),(1118,.8)):o+=path(P((x-34*z,230),(x-40*z,210),(x-20*z,204),(x-12*z,230-50*z),(x+12*z,230-50*z),(x+20*z,204),(x+40*z,210),(x+34*z,230)),k)+path(P((x-4,232-50*z),(x+4,232-50*z),(x,230-74*z)),k)
+        for xs,ys in(((622,672,722),(506,)),((796,846),(450,)),((1236,1286),(466,)),((1366,1414,1462),(520,))):o+=''.join(path(rect(x-7,y,x+7,y+34),k) for x in xs for y in ys)
+        o+=''.join(path(rect(x-7,y,x+7,y+38),p) for x in(980,1040,1100) for y in(300,396))
+        return o+path('M0 800 V724 C200 716 380 690 560 636 C700 596 840 570 1040 566 C1220 568 1380 600 1500 640 C1540 654 1570 668 1600 676 V800Z',k)
 elif state=='chuxiong':
     BG,INK,PALE=(206,58,38),(44,20,30),(255,240,210);GLD,GRN,TEA=(252,190,48),(24,104,76),(40,178,160);b,k,p,u,g,tl=map(h,(BG,INK,PALE,GLD,GRN,TEA));d1,d2,or_,sl=h((160,36,34)),h((120,26,34)),h((240,120,36)),h((226,206,170))
     TITLE=('云南',(54,54,470,290),PALE,26);CITY,YEAR,NO=('楚雄',(520,814,1014,964),110),'2026','RUNCN 28'

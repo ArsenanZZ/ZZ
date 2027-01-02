@@ -12,7 +12,7 @@ NAME='run50/wechat/qinghai-xining-marathon-'
 b.SERIES='RunCN'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'editorial.html',NAME+'editorial-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/xining/full-20270111/' # /assets photos are recompressed on publish
-b.VERSION='20270111-plain'
+b.VERSION='20270111-plain2'
 b.ART=b.SHARED='/assets/xining-plain-20270111/' # runner wears the red University of Louisville shirt, cap then headband
 b.TEXT='tools/data/xining-plain.txt'
 b.SIZES='tools/data/xining-plain-sizes.json'
