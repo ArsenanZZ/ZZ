@@ -34,6 +34,7 @@ The layout never changes; each state gets its own colours and surface.
   keene          slate blue, dry leaf veins: a man in a red cape with his fist up, maples, the white church, headstones
   yuanan         spring sky blue, silk threads: one long orange silk comes down from the hills and turns into the road through the rapeseed, a striped balloon; no runners
   wuhan17        cobalt, wet steel plate: one huge yellow umbrella over the Yellow Crane Tower, the TV tower and the truss bridge, rain all round; no runners
+  changzhi17     race-shirt lime, sun-baked clay cells: the Shangdang gate before a huge orange sun, a loaded horse cart on the long climb, an ice lolly melting; no runners
   guangan        lacquer red, rough woodblock: a black cat and a white cat on a wall before the misty hills
   yichang        mint green, river ripples: the painted Qingjiang boat between gorge walls, the Yangtze bridge behind
   changsha       rainy violet, drops on glass: a huge orange over Orange Isle and the Xiang river bridge
@@ -72,7 +73,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"cincinnati":1104,"xiangyang":2424,"guilin":2525,"hongkong":2626,"yuanan":101,"wuhan17":202,"guangan":707,"yichang":808,"changsha":909,"louisville24":1103,"derby25":2505,"derby24":2404,"derby23":2303,"derby21":2101,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"cincinnati":1104,"xiangyang":2424,"guilin":2525,"hongkong":2626,"yuanan":101,"wuhan17":202,"changzhi17":404,"guangan":707,"yichang":808,"changsha":909,"louisville24":1103,"derby25":2505,"derby24":2404,"derby23":2303,"derby21":2101,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -249,6 +250,51 @@ elif state=='wuhan17':
         for x,c,z in((66,rd,1),(150,y_,.84),(226,aq,1),(470,y_,1),(1556,rd,.9)):
             o+=path(rect(x-4,540,x+4,616),k)+path(f'M{x-46*z} 566 C{x-38*z} {566-52*z} {x-12*z} {566-62*z} {x} {566-64*z} C{x+12*z} {566-62*z} {x+38*z} {566-52*z} {x+46*z} 566 Q{x+31*z} {566-15*z} {x+16*z} 566 Q{x} {566-15*z} {x-16*z} 566 Q{x-31*z} {566-15*z} {x-46*z} 566Z',k)+path(f'M{x-34*z} {566-14*z} C{x-28*z} {566-42*z} {x-10*z} {566-52*z} {x} {566-54*z} C{x+10*z} {566-52*z} {x+28*z} {566-42*z} {x+34*z} {566-14*z} Q{x} {566-24*z} {x-34*z} {566-14*z}Z',c)
         for x0,x1,y in((120,270,748),(430,580,770),(700,860,736),(980,1160,768),(1230,1370,742),(1470,1590,772)):o+=ln((x0,y),(x1,y),8,far)
+        return o
+elif state=='changzhi17':
+    BG,INK,PALE=(206,226,64),(46,32,30),(255,248,224);ORG,BRK,TEA=(250,124,26),(164,158,146),(22,112,100);b,k,p,og,bk,te=map(h,(BG,INK,PALE,ORG,BRK,TEA));yl,bd,hl,aq,a2,ry=h((255,206,54)),h((112,106,100)),h((150,176,44)),h((120,214,226)),h((70,176,200)),h((228,160,70))
+    TITLE=('山西',(54,54,470,290),INK,26);CITY,YEAR,NO=('长治',(552,814,982,964),90),'2017','RUNCN 4'
+    PANELS=[(ORG,INK),(INK,BG),(TEA,PALE)];BAND,LINE=INK,PALE
+    def art():
+        ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
+        rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f);X,Y=985,330
+        # the sun with its rays
+        R_=lambda r,a:(X+r*math.sin(a),Y-r*math.cos(a));n=26
+        o=path(P(*[R_(372 if i%2 else 288,math.pi*i/n) for i in range(2*n)]),og)+f'<circle cx="{X}" cy="{Y}" r="262" fill="{yl}"/><circle cx="{X}" cy="{Y}" r="232" fill="{p}"/>'
+        # the Taihang hills and the long climb
+        o+=path('M0 800 V560 C140 500 240 540 360 500 C470 462 560 520 700 500 C900 470 1180 520 1300 452 C1400 400 1500 420 1600 384 V800Z',hl)
+        # the gate: brick platform with its arch, two storeys with turned-up roofs
+        o+=path(P((X-268,690),(X-238,446),(X+238,446),(X+268,690)),k)+path(P((X-252,690),(X-224,462),(X+224,462),(X+252,690)),bk)
+        for j in range(8):
+            y=484+j*26;o+=path(rect(X-226-j*3,y,X+226+j*3,y+4),bd)+''.join(path(rect(x+(j%2)*22,y-22,x+(j%2)*22+4,y),bd) for x in range(X-206,X+190,44))
+        o+=''.join(path(rect(x,426,x+30,452),k)+path(rect(x+7,433,x+23,452),bk) for x in range(X-242,X+230,50))+path(arch(X,70,560,700),k)+path(arch(X,54,562,700),h((90,40,34)))+path(rect(X-74,486,X+74,526),k)+path(rect(X-66,493,X+66,519),yl)
+        for w,y in((170,426),(122,326)):
+            o+=path(rect(X-w*.8,y-62,X+w*.8,y),k)+path(rect(X-w*.8+9,y-54,X+w*.8-9,y-6),h((206,52,48)))+''.join(path(rect(X+u*w*.3-8,y-62,X+u*w*.3+8,y),k) for u in(-2,-1,0,1,2))
+            o+=path(f'M{X-w-46} {y-88} C{X-w-10} {y-70} {X-w*.8} {y-76} {X-w*.56} {y-112} H{X+w*.56} C{X+w*.8} {y-76} {X+w+10} {y-70} {X+w+46} {y-88} C{X+w+20} {y-46} {X+w*.8} {y-50} {X+w*.7} {y-50} H{X-w*.7} C{X-w*.8} {y-50} {X-w-20} {y-46} {X-w-46} {y-88}Z',k)
+            o+=path(f'M{X-w-18} {y-71} C{X-w*.9} {y-62} {X-w*.74} {y-70} {X-w*.5} {y-103} H{X+w*.5} C{X+w*.74} {y-70} {X+w*.9} {y-62} {X+w+18} {y-71} C{X+w} {y-57} {X+w*.8} {y-58} {X+w*.7} {y-58} H{X-w*.7} C{X-w*.8} {y-58} {X-w} {y-57} {X-w-18} {y-71}Z',te)
+        o+=path(rect(X-62,202,X+62,222),k)+path(P((X-10,206),(X+10,206),(X,170)),k)
+        # the road that only goes up
+        up=lambda x:756-x*.098
+        o+=path(P((0,up(0)-22),(1600,up(1600)-22),(1600,800),(0,800)),k)+path(P((0,up(0)),(1600,up(1600)),(1600,800),(0,800)),h((120,86,70)))
+        o+=''.join(path(P((x,up(x)+34),(x+84,up(x+84)+34),(x+84,up(x+84)+44),(x,up(x)+44)),yl) for x in range(30,1600,170) if up(x)+40<790)
+        # the horse cart of the medal
+        def horse(x,y,z,c,e):
+            L=[[(-60,-8),(-76,40),(-58,82)],[(-38,-6),(-32,44),(-50,84)],[(46,-8),(78,26),(64,66)],[(32,-6),(26,40),(40,82)]]
+            s=''.join(rb(q,30,22,k) for q in L)+''.join(rb(q,17,10,c) for q in L)+rb([(-78,-40),(-112,-26),(-112,20)],24,10,k)+rb([(-78,-40),(-108,-24),(-110,10)],10,5,e)
+            d_='M-86 -18 C-86 -52 -50 -56 -10 -48 C20 -44 36 -54 52 -82 C62 -102 76 -112 88 -126 L96 -106 C118 -96 134 -78 142 -62 C136 -46 118 -48 100 -58 C94 -44 90 -18 74 8 C60 26 -56 30 -74 12 C-84 4 -86 -8 -86 -18Z'
+            s+=f'<path d="{d_}" fill="{c}" stroke="{k}" stroke-width="13" stroke-linejoin="round"/>'+rb([(84,-112),(56,-84),(36,-54),(14,-48)],18,10,e)+f'<circle cx="104" cy="-84" r="6.5" fill="{k}"/>'
+            return f'<g transform="translate({x} {y}) rotate(-5.6) scale({z})">{s}</g>'
+        cx=210;cy=up(cx)-22;c_=f'<path d="M-132 -66 C-160 -142 -96 -208 -6 -206 C84 -208 136 -142 116 -66Z" fill="{ry}" stroke="{k}" stroke-width="13"/>'
+        c_+=''.join(rb(q,9,9,k) for q in([(-74,-192),(-92,-130),(-84,-70)],[(-4,-204),(0,-136),(-2,-70)],[(66,-186),(86,-130),(78,-70)],[(-140,-122),(-10,-134),(122,-122)]))
+        c_+=f'<rect x="-150" y="-72" width="290" height="30" rx="7" fill="{bk}" stroke="{k}" stroke-width="12"/>'+ln((136,-58),(500,-62),15,k)+f'<circle cx="-20" cy="-50" r="58" fill="{p}" stroke="{k}" stroke-width="14"/>'+''.join(ln((-20-50*math.cos(v),-50-50*math.sin(v)),(-20+50*math.cos(v),-50+50*math.sin(v)),9,k) for v in(0,math.pi/4,math.pi/2,3*math.pi/4))+f'<circle cx="-20" cy="-50" r="13" fill="{k}"/>'
+        o+=f'<g transform="translate({cx} {cy}) rotate(-5.6)">{c_}</g>'+horse(576,up(576)-98,.98,h((120,62,44)),k)+horse(452,up(452)-100,1.04,p,ry)
+        # an ice lolly that did not survive the heat
+        lx,ly=1440,up(1440)-16
+        o+=f'<path d="M{lx-130} {ly+6} C{lx-140} {ly-26} {lx-60} {ly-34} {lx} {ly-30} C{lx+70} {ly-36} {lx+140} {ly-24} {lx+126} {ly+4} C{lx+80} {ly+26} {lx-80} {ly+28} {lx-130} {ly+6}Z" fill="{aq}" stroke="{k}" stroke-width="12"/>'
+        z=f'<rect x="-17" y="-120" width="34" height="126" rx="15" fill="{ry}" stroke="{k}" stroke-width="12"/><path d="M-84 -116 V-330 C-84 -430 84 -430 84 -330 V-96 C84 -70 56 -70 56 -96 C56 -120 30 -120 30 -92 V-64 C30 -40 2 -40 2 -64 V-96 C2 -116 -22 -116 -24 -96 C-26 -74 -52 -74 -54 -98 C-56 -118 -84 -96 -84 -116Z" fill="{aq}" stroke="{k}" stroke-width="14" stroke-linejoin="round"/>'
+        z+=path('M77 -330 C77 -380 50 -400 22 -404 C50 -380 48 -300 48 -116 C60 -116 66 -92 77 -96Z',a2)+rb([(-52,-320),(-50,-360),(-28,-382)],20,14,p)+f'<path d="M0 -24 C-16 -4 -13 12 0 12 C13 12 16 -4 0 -24Z" transform="translate(44 -6)" fill="{aq}" stroke="{k}" stroke-width="8"/>'
+        o+=f'<g transform="translate({lx} {ly-16}) rotate(5)">{z}</g>'
+        for x0,x1,y in((560,670,560),(1288,1360,300),(1496,1572,250)):pass
         return o
 elif state=='guangan':
     BG,INK,PALE=(196,36,42),(30,26,34),(255,243,220);GOLD,GREEN=(250,190,70),(60,120,92);b,k,p,g_,gr=map(h,(BG,INK,PALE,GOLD,GREEN));far,mid,dk=h((226,92,70)),h((150,24,38)),h((34,78,64))
@@ -1770,6 +1816,13 @@ elif state=='keene': # dry leaves: fine branching veins on rough paper
     n=rnd.normal(0,1,a.shape[:2]).astype('float32');v=np.abs(noise(26));a+=(np.clip(.06-v,0,None)*150+cv2.GaussianBlur(n,(0,0),1.1)*7+noise(70)*1.8)[...,None]
 elif state=='wuhan17': # a wet steel plate: fine brushing one way, and long runs of water
     n=rnd.normal(0,1,a.shape[:2]).astype('float32');a+=(cv2.GaussianBlur(n,(0,0),sigmaX=26*Q/4,sigmaY=.6)*16+np.clip(cv2.GaussianBlur(rnd.normal(0,1,a.shape[:2]).astype('float32'),(0,0),sigmaX=1.1*Q,sigmaY=42*Q)*26-1.1,0,2.2)*5+noise(90)*2.2)[...,None]
+elif state=='changzhi17': # clay baked dry by the sun: cells with fine cracks between them
+    hh,ww=a.shape[0]//2,a.shape[1]//2;s_=23*Q/2;gy,gx=np.mgrid[:hh,:ww].astype('float32');c1=np.full((hh,ww),1e9,'float32');c2=c1.copy();ci=np.zeros((hh,ww),'float32')
+    jx,jy,jt=(rnd.uniform(0,1,(200,300)).astype('float32') for _ in range(3));iy,ix=(gy//(3*s_)).astype(int),(gx//(3*s_)).astype(int)
+    for v in(-1,0,1):
+        for u in(-1,0,1):
+            r_,q_=(iy+v)%200,(ix+u)%300;d_=np.hypot((ix+u+jx[r_,q_])*3*s_-gx,(iy+v+jy[r_,q_])*3*s_-gy);n_=d_<c1;c2=np.where(n_,c1,np.minimum(c2,d_));ci=np.where(n_,jt[r_,q_],ci);c1=np.where(n_,d_,c1)
+    a+=(cv2.resize((ci-.5)*7-11*(c2-c1<1.5*Q/2),(a.shape[1],a.shape[0]),interpolation=cv2.INTER_LINEAR)+noise(1)*2.4+noise(60)*2)[...,None]
 elif state=='yuanan': # silk: fine slanting threads with a slow sheen
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]].astype('float32');s_=np.sin((xx*.5+yy)/(330*Q)*6.28+noise(120)*.5);a+=(np.sin((xx+yy*2.6)*2*np.pi/(5*Q))*2.6+np.sin((xx*2.6-yy)*2*np.pi/(6*Q))*1.5+s_*4.5+noise(.9)*1.8)[...,None]
 elif state=='guangan': # a woodblock print: long uneven grain and dry ink

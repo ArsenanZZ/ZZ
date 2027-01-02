@@ -29,12 +29,12 @@ def fit(a):
     Y=np.clip(a@W,0,1)[...,None];d=a-Y;u=np.maximum(np.maximum(d[...,0],d[...,1]),d[...,2])[...,None];v=-np.minimum(np.minimum(d[...,0],d[...,1]),d[...,2])[...,None]
     k=np.minimum(1,np.minimum((1-Y)/np.maximum(u,1e-4),Y/np.maximum(v,1e-4)));return Y+d*k
 def level(m,o):
-    r,v=float(o.get('rot',0)),float(o.get('vk',0))
-    if not(r or v):return m
+    r,v,s0=float(o.get('rot',0)),float(o.get('vk',0)),float(o.get('sk',0))   # sk: level a facade seen from the side (deg, + when it falls to the right)
+    if not(r or v or s0):return m
     a=np.asarray(m);h,w=a.shape[:2];c,s=np.cos(np.radians(r)),np.sin(np.radians(r));cx,cy=w/2,h/2
     R=np.array([[1,0,cx],[0,1,cy],[0,0,1.]])@np.array([[c,s,0],[-s,c,0],[0,0,1.]])@np.array([[1,0,-cx],[0,1,-cy],[0,0,1.]])
     p=np.radians(v)/w;P=np.array([[1,0,cx],[0,1,cy],[0,0,1.]])@np.array([[1,0,0],[0,1,0],[0,-p,1.]])@np.array([[1,0,-cx],[0,1,-cy],[0,0,1.]])
-    H=P@R;out=cv2.warpPerspective(a,H,(w,h),flags=cv2.INTER_LANCZOS4);mask=cv2.erode(cv2.warpPerspective(np.full((h,w),255,np.uint8),H,(w,h),flags=cv2.INTER_NEAREST),np.ones((3,3)))
+    K0=np.array([[1,0,cx],[0,1,cy],[0,0,1.]])@np.array([[1,0,0],[-np.tan(np.radians(s0)),1,0],[0,0,1.]])@np.array([[1,0,-cx],[0,1,-cy],[0,0,1.]]);H=K0@P@R;out=cv2.warpPerspective(a,H,(w,h),flags=cv2.INTER_LANCZOS4);mask=cv2.erode(cv2.warpPerspective(np.full((h,w),255,np.uint8),H,(w,h),flags=cv2.INTER_NEAREST),np.ones((3,3)))
     for k in np.linspace(0,.30,121):                      # largest centred window without empty corners
         x0,y0=int(w*k)+2,int(h*k)+2
         if min(mask[y0,x0:w-x0].min(),mask[h-y0-1,x0:w-x0].min(),mask[y0:h-y0,x0].min(),mask[y0:h-y0,w-x0-1].min())>0:break
@@ -53,6 +53,12 @@ def look(m,o):
     md=float(np.median(N));G=float(np.clip(np.log(f('mid'))/np.log(np.clip(md,.05,.9)),.55,1.20));N=N**G
     b=gf(N.astype(np.float32),N.astype(np.float32),R//20,.02);N=N*(1+f('lift')*S(1-b,.60,.95)*S(N,.02,.18)) # only large dark areas, and pure black stays
     c=f('con');N=N+c*.34*(N-.5)*4*N*(1-N)*.5                                  # one global S curve: no halos, texture as shot
+    tx=float(o.get('tex',0))
+    if tx:                                                                    # body: real blacks instead of a grey veil, then relief at the scale of bricks, tiles and cloth; edges are kept, so no halos
+        p3=float(np.percentile(N[::2,::2],3));k=np.clip(p3-.035,0,.17)*min(tx,1);N=np.clip((N-k)/(1-k),0,1)
+        N=np.clip(N,0,1)**float(np.clip(np.log(f('mid')-.015)/np.log(np.clip(float(np.median(N)),.05,.9)),.80,1.10))
+        b1=gf(N.astype(np.float32),N.astype(np.float32),max(2,R//36),.012);b2=gf(N.astype(np.float32),N.astype(np.float32),max(2,R//160),.004)
+        w_=S(N,.02,.16)*(1-S(N,.84,.98));N=N+tx*w_*(np.clip(N-b1,-.14,.14)*.34+np.clip(N-b2,-.08,.08)*.30)
     N=np.clip(N,0,1);r=(N/np.maximum(L,.012))[...,None];r=np.clip(r,0,3.2);x=a*r
     Y=(x@W)[...,None];C=x-Y;k=np.maximum(r,1)**(-.28 if o.get('k')!='field' else -.08);x=fit(Y+(N[...,None]-Y)+C*k)          # brighter must not mean louder
     mx,mn=x.max(2),x.min(2);sat=(mx-mn)/(mx+.03);red=S(x[...,0]-np.maximum(x[...,1],x[...,2]),.22,.5)

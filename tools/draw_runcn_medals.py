@@ -211,6 +211,22 @@ def wuhan17(): # 2017: dark silver, blue and yellow swirl like the two rivers, t
     for x,y,z in((X+206,Y-238,1),(X+286,Y-176,.74)): # plum blossoms
         b+=G(f'translate({x} {y}) scale({z})',''.join(C(36*math.sin(math.radians(a)),-36*math.cos(math.radians(a)),30,'#ffffff',12) for a in range(0,360,72))+C(0,0,36,'#ffffff',0)+''.join(P(f'M0 0 L{26*math.sin(math.radians(a)):.1f} {-26*math.cos(math.radians(a)):.1f}','none',6) for a in range(36,396,72))+C(0,0,10,'#ffd21f',7))
     return b
+@O('changzhi17',900,1060)
+def changzhi17(): # 2017: antique bronze with a flat foot, the centre cut in zigzag cliffs, five stars, a loaded cart pulled uphill by two horses; white, purple and green ribbon
+    X,Y=450,600;K_='#17202C';br,hi,lo='#b98d52','#dcb983','#8a6232'
+    b=P('M300 14 H600 V190 H300Z','#f6f3fb',14)+P('M300 60 C380 20 420 120 500 80 C550 56 580 70 600 90 V150 H300Z','#b9a2dc',0)+P('M300 120 H600 V190 H300Z','#2f9a4e',0)+P('M300 14 H600 V190 H300Z','none',14)+P('M318 138 H582','none',5)
+    b+=P('M256 176 H644 L676 330 H224Z',br,17)+B(292,196,316,40,'#2f9a4e',18,12)
+    b+=P(f'M{X-262} {Y+340} A428 428 0 1 1 {X+262} {Y+340}Z',br,18)+P(f'M{X-236} {Y+316} A394 394 0 1 1 {X+236} {Y+316}Z','none',7)
+    b+=P(f'M{X-214} {Y+250} A332 332 0 1 1 {X+214} {Y+250}Z','#2d4a38',14)
+    b+=P(f'M{X-60} {Y-332} L{X+60} {Y-332} L{X+96} {Y-196} L{X+150} {Y-226} L{X+150} {Y-110} L{X+212} {Y-136} L{X+206} {Y-16} L{X+270} {Y-36} L{X+262} {Y+90} H{X-262} L{X-270} {Y-36} L{X-206} {Y-16} L{X-212} {Y-136} L{X-150} {Y-110} L{X-150} {Y-226} L{X-96} {Y-196}Z',hi,13)
+    b+=f'<text x="{X}" y="{Y-206}" text-anchor="middle" font-size="62" font-weight="900" font-family="Microsoft YaHei,SimHei,sans-serif" fill="{K_}">2017</text>'+f'<text x="{X}" y="{Y-76}" text-anchor="middle" font-size="128" font-weight="900" font-family="Microsoft YaHei,SimHei,sans-serif" fill="#8a3a1c" stroke="#fff0cf" stroke-width="12" paint-order="stroke">长治</text>'
+    b+=''.join(P(pts([(x+(r_ if i%2==0 else r_*.42)*math.sin(math.pi*i/5),Y+6-j*3-(r_ if i%2==0 else r_*.42)*math.cos(math.pi*i/5)) for i in range(10)]),'#ffd66b',7) for j,(x,r_) in enumerate(((X-122,34),(X-56,31),(X+6,28),(X+62,25),(X+111,22))))
+    # the slope, the cart and its load, two horses
+    b+=P(f'M{X-340} {Y+262} L{X+348} {Y+170} L{X+262} {Y+340} H{X-262}Z',lo,13)
+    b+=G(f'translate({X-150} {Y+150}) rotate(-7.6)',P('M-128 20 C-150 -50 -96 -104 -10 -102 C76 -104 122 -50 104 20Z','#ecc98e',13)+P('M-66 -92 C-84 -40 -84 -10 -76 18 M0 -102 V18 M62 -88 C78 -40 78 -10 70 18 M-130 -22 H108','none',8)+B(-140,16,268,26,br,6,12)+C(-30,62,54,hi,13)+C(-30,62,13,K_,0)+P('M-30 12 V112 M-80 62 H20 M-66 26 L6 98 M6 26 L-66 98','none',8))
+    horse=lambda x,y,z,c:G(f'translate({x} {y}) rotate(-9) scale({z})',P('M-82 -34 C-112 -30 -116 8 -106 34','none',18)+P('M-58 10 L-74 52 L-60 88 M-36 14 L-30 56 L-46 88 M44 12 L74 40 L62 76 M30 14 L26 54 L38 88','none',25)+P('M-58 10 L-74 52 L-60 88 M-36 14 L-30 56 L-46 88 M44 12 L74 40 L62 76 M30 14 L26 54 L38 88','none',11).replace(K,c)+P('M-84 -12 C-84 -44 -50 -48 -10 -40 C20 -36 36 -46 52 -74 C62 -94 76 -104 88 -116 L94 -98 C116 -88 132 -70 138 -56 C132 -42 116 -44 100 -52 C94 -40 90 -14 74 12 C60 30 -56 34 -74 16 C-82 8 -84 0 -84 -12Z',c,12)+P('M52 -74 C40 -66 34 -54 22 -42','none',15)+C(102,-78,6,K_,0))
+    b+=P(f'M{X-28} {Y+150} L{X+210} {Y+108}','none',10)+horse(X+214,Y+92,1,lo)+horse(X+118,Y+112,1.06,'#e2bd80')
+    return b+f'<text x="{X}" y="{Y+318}" text-anchor="middle" font-size="58" font-weight="900" font-family="Impact" letter-spacing="3" fill="#fff0cf" stroke="{K_}" stroke-width="9" paint-order="stroke">42.195 KM</text>'
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':

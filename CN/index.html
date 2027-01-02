@@ -1883,7 +1883,7 @@
             <div class="eyebrow">RunCN · 中国站点</div>
             <h2>中国马拉松系列</h2>
           </div>
-          <p>28 篇 · 按站点与年份整理</p>
+          <p>29 篇 · 按站点与年份整理</p>
         </div>
 
         <div class="stories" aria-label="RunCN 中国马拉松微信公众号故事">
@@ -1906,6 +1906,17 @@
               <h3>RunCN #第2站｜湖北：武汉半马｜大雨里跑过长江大桥</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
               <p class="desc">2017年的汉马，满城都是黄衣服。从江汉路起跑，到长江大桥上下起了大雨，江城的人打着伞，一路喊着加油。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/changzhi-marathon-2017-editorial.html?v=20270202-plain1">
+            <img src="/assets/changzhi-plain-20270202/cover.jpg?v=20270202-plain1" data-photo="/run50/wechat-new/media/changzhi/full-20270202/CZH-335.webp" alt="RunCN #第4站｜山西：长治马拉松｜首个全马，越跑越黑封面">
+            <div class="story-body">
+              <span class="story-number">RunCN · 第4站</span>
+              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
+              <h3>RunCN #第4站｜山西：长治马拉松｜首个全马，越跑越黑</h3>
+              <div class="meta">RunCN · 中国跑马故事</div>
+              <p class="desc">2017年7月，我以为山西凉快，就把第一个全马放在了长治。逛了上党门和城隍庙，二十一公里以后大太阳、大上坡，撞了墙，走走跑跑到了终点。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
@@ -2459,6 +2470,7 @@
         return mapLanguage() === 'en';
       }
       function storyHref(slug) {
+        if (slug === 'changzhi-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/changzhi-marathon-2017-editorial.html?v=20270202-plain1', location.href).href;
         if (slug === 'wuhan-half-marathon-2017') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/wuhan-half-marathon-2017-editorial.html?v=20270201-plain1', location.href).href;
         if (slug === 'yuanan-marathon') return isEnglishMap() ? storyHref('steel-tank-story') : new URL('/run50/wechat/yuanan-marathon-editorial.html?v=20270131-plain2', location.href).href;
         if (slug === 'guangan-marathon') return isEnglishMap() ? storyHref('three-city-pilgrimage') : new URL('/run50/wechat/guangan-marathon-editorial.html?v=20270128-plain12', location.href).href;
@@ -2547,7 +2559,7 @@
         cn_hubei: storyHref('wuhan-marathon-2018'),
         cn_sichuan: storyHref('guangan-marathon'),
         cn_innermongolia: storyHref('steel-tank-story'),
-        cn_shanxi: storyHref('steel-tank-story'),
+        cn_shanxi: storyHref('changzhi-marathon-2017'),
         cn_hunan: storyHref('changsha-marathon'),
         cn_fujian: storyHref('xiamen-marathon'),
         cn_gansu: storyHref('lanzhou-marathon'),
@@ -2584,7 +2596,7 @@
         ['楚雄', 'cn_yunnan', 25.0329, 101.5458, storyHref('chuxiong-marathon')],
         ['哈尔滨', 'cn_heilongjiang', 45.8038, 126.5350, storyHref('harbin-marathon-2026')],
         ['鄂尔多斯', 'cn_innermongolia', 39.6086, 109.7813, storyHref('steel-tank-story')],
-        ['长治', 'cn_shanxi', 36.1954, 113.1163, storyHref('steel-tank-story')],
+        ['长治', 'cn_shanxi', 36.1954, 113.1163, storyHref('changzhi-marathon-2017')],
         ['武汉', 'cn_hubei', 30.5928, 114.3055, storyHref('wuhan-marathon-2018')],
         ['远安', 'cn_hubei', 31.0600, 111.6400, storyHref('yuanan-marathon')],
         ['宜昌', 'cn_hubei', 30.6919, 111.2865, storyHref('yichang-marathon')],

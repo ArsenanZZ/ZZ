@@ -1,0 +1,67 @@
+038 cz:0038 0,.10,1,1 k=sun tex=1
+053 cz:0053 0,0,1,1 k=face tex=0.45
+057 cz:0057 0,0,1,1 k=sun rot=3 vk=-14 sk=-4 tex=1
+061 cz:0061 0,.02,1,.80 k=rain tex=1
+067 cz:0067 0,.05,1,.95 k=rain tex=1
+069 cz:0069 0,0,1,1 k=rain rot=-3 tex=1
+072 cz:0072 0,.05,1,.95 k=rain rot=-1.2 tex=1
+074 cz:0074 .02,.08,.98,.90 k=paper
+079 cz:0079 0,.06,1,.96 k=food tex=0.7
+085 cz:0085 0,0,1,1 k=indoor tex=0.8
+090 cz:0090 0,.04,1,.95 k=food tex=0.7
+100 cz:0100 0,0,1,.84 k=sun rot=-1 tex=1 nmid=.50
+105 cz:0105 0,0,1,1 k=sun rot=1.5 tex=1
+110 cz:0110 0,.10,1,1 k=sun tex=1
+112 cz:0112 0,0,1,1 k=sun tex=1
+116 cz:0116 0,.05,1,1 k=sun haze=.8 tex=1
+120 cz:0120 0,0,1,1 k=sun rot=1 tex=1
+122 cz:0122 0,.08,1,1 k=sun haze=.9 tex=1
+129 cz:0129 0,.02,1,1 k=sun rot=1 tex=1
+133 cz:0133 0,0,1,1 k=sun tex=1
+135 cz:0135 0,.05,1,1 k=face flip=1 tex=0.45
+143 cz:0143 0,.03,1,1 k=sun rot=-1 tex=1
+149 cz:0149 0,0,1,1 k=sun tex=1
+155 cz:0155 0,0,1,.95 k=sun tex=1
+168 cz:0168 0,0,1,1 k=sun haze=.9 rot=3 sk=-10 tex=1
+170 cz:0170 0,.10,1,1 k=sun tex=1
+172 cz:0172 0,.12,1,1 k=sun tex=1
+176 cz:0176 0,.05,1,1 k=sun tex=1
+190 cz:0190 0,.05,1,1 k=food tex=0.7
+195 cz:0195 0,.10,1,1 k=sun rot=1.5 tex=1
+205 cz:0205 0,0,1,1 k=sun rot=1 tex=1
+213 cz:0213 0,0,1,1 k=sun haze=.7 tex=1
+217 cz:0217 .0,0,1,1 k=indoor tex=0.8
+226 cz:0226 0,0,1,.96 k=sun haze=.8 rot=1 tex=1
+228 cz:0228 0,.03,1,1 k=sun haze=.9 tex=1
+230 cz:0230 0,.05,1,.95 k=sun nmid=.47 tex=1
+238 cz:0238 0,0,1,1 k=sun rot=1 tex=1
+252 cz:0252 0,.12,1,1 k=face tex=0.45
+260 cz:0260 0,0,1,1 k=sun haze=.9 rot=2 vk=-14 sk=-8 tex=1
+263 cz:0263 0,0,1,1 k=sun vk=-8 tex=1
+278 cz:0278 0,0,1,1 k=sun tex=1
+281 cz:0281 0,0,1,1 k=sun tex=1
+283 cz:0283 0,0,1,1 k=sun tex=1
+289 cz:0289 0,0,1,.95 k=sun tex=1
+291 cz:0291 0,0,1,1 k=sun nmid=.44 tex=1
+295 cz:0295 0,0,1,.97 k=sun rot=3.2 tex=1
+309 cz:0309 0,.06,1,.80 k=sun tex=1
+312 cz:0312 0,.10,1,1 k=sun rot=-1 tex=1
+314 cz:0314 0,.03,1,1 k=sun tex=1
+316 cz:0316 0,.08,1,1 k=night nmid=.33 tex=0.5
+326 cz:0326 0,0,.76,1 k=rain tex=1
+329 cz:0329 0,0,1,1 k=rain tex=1
+330 cz:0330 0,0,1,1 k=rain tex=1
+335 cz:0335 0,.12,1,1 k=rain tex=1
+338 cz:0338 0,0,1,1 k=rain tex=1
+340 cz:0340 0,0,1,1 k=rain tex=1
+342 cz:0342 0,0,1,1 k=face flip=1 tex=0.45
+351 cz:0351 0,.22,1,.92 k=rain rot=-2 tex=1
+353 cz:0353 0,.15,1,.97 k=paper
+364 cz:0364 0,.10,1,.95 k=paper
+365 cz:0365 0,0,1,1 k=indoor tex=0.8
+366 cz:0366 0,0,1,1 k=indoor tex=0.8
+369 cz:0369 0,.08,1,1 k=food tex=0.7
+374 cz:0374 0,.06,1,.93 k=paper
+400 cz:0400 0,0,1,.90 k=rain tex=1
+413 cz:0413 0,0,1,1 k=indoor tex=0.8
+901 cz:0901 0,0,1,1 k=paper

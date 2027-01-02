@@ -4,7 +4,7 @@ import sys
 import numpy as np, cv2
 from PIL import Image
 W,H=1600,1000;M=34;Rr=58
-SRC=dict(mississippi=('assets/mississippi-plain-20261226/poster-map.jpg',(214,166,70)),tulsa=('assets/tulsa-plain-20261231/poster-map.jpg',(206,210,216)),guangan=('assets/guangan-plain-20270128/poster-map.jpg',(214,166,70)),yichang=('assets/yichang-plain-20270129/poster-map.jpg',(206,210,216)),wuhan17=('assets/wuhan2017-plain-20270201/poster-map.jpg',(206,210,216)),yuanan=('assets/yuanan-plain-20270131/poster-map.jpg',(214,166,70)),changsha=('assets/changsha-plain-20270130/poster-map.jpg',(206,210,216)))
+SRC=dict(mississippi=('assets/mississippi-plain-20261226/poster-map.jpg',(214,166,70)),tulsa=('assets/tulsa-plain-20261231/poster-map.jpg',(206,210,216)),guangan=('assets/guangan-plain-20270128/poster-map.jpg',(214,166,70)),yichang=('assets/yichang-plain-20270129/poster-map.jpg',(206,210,216)),changzhi17=('assets/changzhi-plain-20270202/poster-map.jpg',(206,210,216)),wuhan17=('assets/wuhan2017-plain-20270201/poster-map.jpg',(206,210,216)),yuanan=('assets/yuanan-plain-20270131/poster-map.jpg',(214,166,70)),changsha=('assets/changsha-plain-20270130/poster-map.jpg',(206,210,216)))
 def rr(m,r):
     a=np.zeros((H,W),np.uint8);cv2.rectangle(a,(m+r,m),(W-1-m-r,H-1-m),255,-1);cv2.rectangle(a,(m,m+r),(W-1-m,H-1-m-r),255,-1)
     for x in(m+r,W-1-m-r):
@@ -20,12 +20,14 @@ def build(key):
     cream=(R>205)&(G>195)&(B>160);gold=(R>190)&(G>130)&(G<205)&(B<110);rail=int(H*.775)
     up=np.zeros((H,W),bool)
     if key=='tulsa':up=cream|gold
-    elif key in('guangan','yichang','changsha','yuanan','wuhan17'):
+    elif key in('guangan','yichang','changsha','yuanan','wuhan17','changzhi17'):
         up=cream|gold;k=(R<60)&(G<70)&(B<80)
         if key=='yichang':up[:rail,:int(W*.34)]|=k[:rail,:int(W*.34)];up[rail:,:int(W*.25)]|=k[rail:,:int(W*.25)]
         if key=='yuanan':up=cream|((R>215)&(G<120));up[rail:]|=((R>190)&(G>130)&(B<120))[rail:]&(np.arange(W)>W*.26)[None];up[rail:,int(W*.7):]&=cream[rail:,int(W*.7):];up[:rail,:int(W*.31)]|=k[:rail,:int(W*.31)];up[rail:,:int(W*.25)]|=k[rail:,:int(W*.25)]
         if key=='wuhan17': # title, canopy, pagoda roofs and bridge; the panel of the year and its dark figures are told apart by place
             x0=np.arange(W)[None];up=(cream&((G<235)|(B<238)))|((R>205)&(G>140)&(B<110));up[:int(H*.64),int(W*.3):int(W*.96)]&=~((B>225)&(R<215))[:int(H*.64),int(W*.3):int(W*.96)];up[rail:,:int(W*.25)]=((R<90)&(B<150))[rail:,:int(W*.25)]
+        if key=='changzhi17': # dark title and year, the roofs, the pale sun, the lime city name
+            w0=np.arange(W)[None];up=cream|((R<80)&(G>80)&(G<150)&(B>70)&(B<140));up[:rail,:int(W*.31)]|=((R<85)&(G<75))[:rail,:int(W*.31)];up[int(H*.33):rail,:int(W*.455)]=False;up[:int(H*.06)]&=(w0>W*.4);up[rail:]=cream[rail:]&(w0>W*.7);up[rail:,:int(W*.25)]|=((R<110)&(G<90))[rail:,:int(W*.25)];up[rail:]|=((R>150)&(G>170)&(B<130))[rail:]&(w0>W*.25)&(w0<W*.71)
         if key=='guangan':up[:rail]|=k[:rail]
         if key=='changsha':up|=(R>225)&(G>110)&(G<175)&(B<90)
     else:
