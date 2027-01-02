@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter
 R=Path(__file__).resolve().parents[1];Q=3;W,H=300,360;N=84;OL=(28,32,48)
 NAVY,ORANGE,BLUE=(38,52,110),(240,130,40),(40,120,210);# finish poses copied from his own finish photos: both arms up, arms spread, one fist up, the football held overhead
-POSES={**dict.fromkeys(('gl','ls','cx','lps','al','ak','wuh','kyl24','kyd21','ks','va','nh','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('yua','hk','xn','wi','nd','vt','kyh','kyd24','kyd25','oh23','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'gan':('one',68,N),'hb':('one',68,N),'la':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
+POSES={**dict.fromkeys(('gl','ls','cx','lps','al','ak','wuh','kyl24','kyd21','ks','va','nh','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('xm','yua','hk','xn','wi','nd','vt','kyh','kyd24','kyd25','oh23','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'gan':('one',68,N),'hb':('one',68,N),'la':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
 ramp=lambda t,a,b:min(1,max(0,(t-a)/(b-a)));mix=lambda a,b,t:tuple(round(x+(y-x)*t) for x,y in zip(a,b))
 # key: asset folder, start and end colour, what comes off (jacket, cap), sky parts as (name, first frame, last frame)
 RACES={
@@ -24,6 +24,7 @@ RACES={
  'yua':('yuanan-plain-20270131',(214,150,0),(40,140,84),dict(days=((0,'race'),),word='RunCN'),[('clouds',0,84),('petals',0,84)]),
  'wuh':('wuhan2017-plain-20270201',(206,44,54),(28,92,208),dict(days=((0,'trip'),(20,'race')),word='RunCN'),[('clouds',0,84),('rain',34,84)]),
  'cz':('changzhi-plain-20270202',(206,44,54),(240,120,20),dict(days=((0,'trip'),(20,'race'),(38,'warm'),(52,'tan'),(66,'dark')),word='RunCN'),[('clouds',0,42),('sunarc2',34,84)]),
+ 'xm':('xiamen-plain-20270206',(24,110,190),(224,44,58),dict(days=((0,'day'),(16,'coat'),(40,'race')),word='RunCN'),[('clouds',0,98),('rain',12,98)]),
  'h17':('harbin2017-plain-20270205',(20,140,130),(214,44,48),dict(days=((0,'day'),(18,'race')),word='RunCN'),[('clouds',0,54),('sunarc2',40,98)]),
  'hy':('hefei-plain-20270204',(70,160,50),(214,44,48),dict(days=((0,'day'),(22,'race'),(76,'whu')),word='RunCN'),[('sunarc2',0,58),('clouds',54,98)]),
  'ee':('ordos-plain-20270203',(240,120,30),(64,84,190),dict(days=((0,'race'),(44,'night')),word='RunCN'),[('sundown',0,50),('moon',48,98)]),

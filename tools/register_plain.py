@@ -14,14 +14,14 @@ def main(slug,mod,kind='modern-rail',folder='wechat'):
     D=ROOT/'journal/js/data.js';b=D.read_bytes().decode('utf8')
     i=b.index(f'"cn":"https://zhennanzhang.com/{page}');k=b.rindex('{"t":[',0,i);e=b.index('{"t":[',i) if '{"t":[' in b[i:] else len(b);o=b[k:e]
     old=re.search(r'"zhTitle":"([^"]*)"',o)[1];n=o.replace(old,title);n=re.sub(rf'({re.escape(page)})\?v=[\w-]+',rf'\1?v={ver}',n);n=re.sub(r'"desc":"[^"]*"',lambda _:f'"desc":{json.dumps(desc,ensure_ascii=False)}',n,count=1);b=b[:k]+n+b[e:]
-    P=ROOT/'journal/js/paths.js';p=P.read_bytes().decode('utf8');last=max((tuple(map(int,x)) for x in re.findall(r'"zh/story/(\d+)/(\d+)"',p)),key=lambda q:q[1]);num=last[1]+1
+    P=ROOT/'journal/js/paths.js';p=P.read_bytes().decode('utf8');last=max((tuple(map(int,x)) for x in re.findall(r'"zh/story/(\d+)/(\d+)"',p)),key=lambda q:q[1]);PA=eval(re.search(r'oldParents=(\[.*?\])',(ROOT/'tools/journal/routes.py').read_text('utf8'))[1]);num=148+len(PA) # split articles took numbers of their own, and only routes.py lists them
     assert not (ROOT/f'journal/reader/zh{num}.bin').exists(),num
     lp=re.search(rf'"zh/story/{last[0]}/{last[1]}":"[^"]*"',p)[0];route=re.search(rf'"zh/story/{idx}":"([^"]*)"',p)[1]
     label=next(l for l in('classic','magazine','magazine-2') if f'"{route}editions/{l}/"' not in p) # a story may already have a "classic" edition
-    p=p.replace(lp,lp+f',"zh/story/{idx}/{num}":"{route}editions/{label}/"',1);p=re.sub(r'(ZZParents=\[[\d,null]*)\]',rf'\g<1>,{idx}]',p,count=1)
+    p=p.replace(lp,lp+f',"zh/story/{idx}/{num}":"{route}editions/{label}/"',1);p=re.sub(r'ZZParents=\[[\d,null]*\]','ZZParents='+json.dumps(PA+[idx],separators=(',',':')),p,count=1)
     R=ROOT/'tools/journal/routes.py';r=R.read_bytes().decode('utf8');r=re.sub(r'(oldParents=\[[^\]]*)\]',rf'\g<1>,{idx}]',r,count=1);r=re.sub(r'(altLabels=\[[^\]]*)\]',rf"\g<1>,'{label}']",r,count=1)
-    a=re.search(r'"path":"/run50/wechat(?:-new)?/[\w-]+-classic\.html","title":"[^"]*"\}(?=\],"readership")',b);assert a,'classic list'
-    b=b[:a.end()]+f',{{"path":"/{page.replace(".html","-classic.html")}","title":"{old}"}}'+b[a.end():]
+    a=re.search(r'"path":"/run50/wechat(?:-new)?/[\w-]+\.html","title":"[^"]*"\}(?=\],"(?:splits|readership)")',b);assert a,'classic list'
+    b=b[:a.end()]+f',{{"path":"/{page.replace(".html","-classic.html")}","title":"{old}"}}'+b[a.end():];assert len(json.loads(b.split('const data=',1)[1].split(',images=',1)[0])['cnEditions'])==num+1
     b=re.sub(rf'("path":"/{re.escape(page)}","title":")[^"]*',lambda m:m[1]+title,b) # the edition list names the browser tab
     O=ROOT/'journal/js/originals.js';t=O.read_bytes().decode('utf8');q=re.search(r'\[([\d,]+)\](?=\.includes\(i\)\?\'素白版\')',t);ids=sorted({*map(int,q[1].split(',')),idx});t=t[:q.start()]+'['+','.join(map(str,ids))+']'+t[q.end():]
     C=ROOT/'CN/index.html';c=C.read_bytes().decode('utf8');i=c.index(page);e=c.index('</a>',i);s=c[i:e].replace(old,title);s=re.sub(r'\?v=[\w-]+',f'?v={ver}',s,count=1);s=re.sub(r'<p class="desc">.*?</p>',lambda _:f'<p class="desc">{desc}</p>',s,flags=re.S);c=c[:i]+s+c[e:]

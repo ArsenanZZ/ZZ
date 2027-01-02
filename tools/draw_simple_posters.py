@@ -43,6 +43,7 @@ The layout never changes; each state gets its own colours and surface.
   hongkong       neon pink, subway mosaic tiles: a red-sailed junk crossing Victoria Harbour, a big yellow moon, skyline and wheel; no runners
   guilin         tomato red, split-bamboo strips: Elephant Trunk Hill drinking from the river, a pagoda on its back, an egg-yolk sun and a raft; no runners
   xiangyang      jade green, old city-wall brick: a swordsman in a wide hat and red cape on his box, the gate tower; no runners
+  xiamen         storm blue, rippled sea silk: the twin sail towers in rain over the strait, the swallow-tail roofs of the university in coral in front; flat silhouettes, no outlines, no runners
   harbin17       dusk pink, wet paving: Saint Sophia Cathedral in one dark green shape on a pale sun, given back by the wet square; flat silhouettes, no outlines, no runners
   harbin26       lilac river ice: snowflake wheel, opera house, old iron bridge, a red sausage and a mug of kvass
   xining         sunset-yellow salt print: a mirror lake, pink train, salt camel, wide hat and red shoe covers
@@ -76,7 +77,7 @@ P=lambda *p:'M'+' L'.join('%.1f %.1f'%tuple(q) for q in p)+'Z'
 rect=lambda x0,y0,x1,y1:P((x0,y0),(x1,y0),(x1,y1),(x0,y1))
 arch=lambda x,w,top,bot:f'M{x-w} {bot} L{x-w} {top} A{w} {w} 0 0 1 {x+w} {top} L{x+w} {bot}Z'
 path=lambda d,f,x='':f'<path d="{d}" fill="{f}" {x}/>'
-state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"cincinnati":1104,"xiangyang":2424,"guilin":2525,"hongkong":2626,"yuanan":101,"wuhan17":202,"changzhi17":404,"ordos17":505,"hefei17":303,"harbin17":606,"guangan":707,"yichang":808,"changsha":909,"louisville24":1103,"derby25":2505,"derby24":2404,"derby23":2303,"derby21":2101,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
+state,out=sys.argv[1:3];rnd=np.random.default_rng({"san-antonio":14,"miami":1528,"oak-island":1616,"little-rock":1717,"greer":1818,"cincinnati":1104,"xiangyang":2424,"guilin":2525,"hongkong":2626,"yuanan":101,"wuhan17":202,"changzhi17":404,"ordos17":505,"hefei17":303,"harbin17":606,"xiamen":1010,"guangan":707,"yichang":808,"changsha":909,"louisville24":1103,"derby25":2505,"derby24":2404,"derby23":2303,"derby21":2101,"hatfield":101,"mad-river":2727,"el-dorado":2626,"fargo":2525,"roanoke":2424,"baton-rouge":2323,"keene":2222,"liupanshui":2727,"chuxiong":2828,"lhasa":2929,"xining":3030,"harbin26":3131,"grand-rapids":2121,"green-bay":2020,"pittsburgh":1919,"orlando":15,"huntsville":28,"tulsa":39,"buckeye":29,"nashville":12,"chicago":11,"st-joseph":10,"anchorage":9,"denver":8,"atlanta":7,"honolulu":6,"indianapolis":5,"san-francisco":4,"new-york":3,"cleveland":2,"delaware":21,"connecticut":22,"massachusetts":23,"minnesota":24,"rhode-island":25,"atlantic-city":26,"louisville":27,"omaha":36,"maine":35}.get(state,13))
 def ribbon(p,w):
     d=np.gradient(p,axis=0);d/=np.linalg.norm(d,axis=1)[:,None]+1e-9;n=np.stack([-d[:,1],d[:,0]],1)*np.asarray(w)[:,None]/2
     return P(*(p+n),*(p-n)[::-1])
@@ -223,6 +224,29 @@ elif state=='changzhi17':
         o+=''.join(path(rect(x-9,352,x+9,400),s_) for x in range(X-84,X+85,42))+''.join(path(rect(x-8,254,x+8,284),s_) for x in range(X-57,X+58,38))
         # the long climb
         return o+path('M0 800 V742 C360 720 760 668 1090 630 C1300 606 1460 590 1600 560 V800Z',k)+''.join(path(ribbon(np.array([[x,800-(x/1600)*196-4],[x+96,800-((x+96)/1600)*200-6]]),np.array([7,7])),s_) for x in range(250,1600,190))
+elif state=='xiamen':
+    BG,INK,PALE=(126,156,178),(22,38,70),(246,241,226);COR,SEA,FAR=(232,90,70),(66,106,136),(98,132,158);b,k,p,c_,se,fr_=map(h,(BG,INK,PALE,COR,SEA,FAR))
+    TITLE=('福建',(48,52,470,308),INK,20);CITY,YEAR,NO=('厦门',(552,814,982,964),90),'2018','RUNCN 10'
+    PANELS=[(INK,PALE),(COR,PALE),(INK,PALE)];BAND,LINE=INK,PALE
+    def art():
+        ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f);o=''
+        for i in range(44):x=520+(i*331)%1120;y=20+(i*197)%560;o+=ln((x,y),(x-24,y+72),5,fr_)      # slanting rain over the strait
+        for i in range(12):x=30+(i*131)%470;y=330+(i*97)%170;o+=ln((x,y),(x-24,y+72),5,fr_)
+        o+=path('M0 560 C60 540 120 500 190 486 C226 430 300 424 336 476 C420 492 520 540 640 560Z',fr_)+path('M860 560 C960 528 1060 520 1160 500 C1290 470 1440 500 1600 470 V560Z',fr_)
+        # the twin sail towers by the university, one plain shape each
+        for x,t_,f in((1186,92,1),(1328,128,-1)):
+            s=lambda v:x+f*v
+            o+=path(f'M{s(-46)} 580 C{s(-58)} 420 {s(-60)} 250 {s(-26)} {t_+34} C{s(-8)} {t_+14} {s(18)} {t_+4} {s(44)} {t_} C{s(30)} {t_+96} {s(70)} 300 {s(62)} 580Z',k)+path(ribbon(spline([(s(16),t_+62),(s(-4),t_+190),(s(24),400),(s(10),572)]),np.linspace(4,13,121)),p)
+        o+=path('M940 580 V536 H986 V508 H1040 V540 H1090 V500 H1130 V580Z M1400 580 V520 H1452 V492 H1500 V540 H1560 V512 H1600 V580Z',k)
+        o+=path(rect(0,556,1600,800),se)+path('M700 572 C900 556 1300 552 1600 566 V590 C1300 582 960 584 700 572Z',k)
+        for x,y,w in((180,596,190),(470,620,150),(1180,612,230),(1440,640,180),(820,602,140)):o+=dash(x,y,w,p,7)
+        # the swallow-tail roofs of Xiamen University in front, coral over one dark wall
+        X=440
+        def roof(y0,r,y1,e):return path(f'M{X-r-46} {y0-44} C{X-r-20} {y0-8} {X-r+30} {y0+6} {X-r+90} {y0+6} H{X+r-90} C{X+r-30} {y0+6} {X+r+20} {y0-8} {X+r+46} {y0-44} C{X+r+34} {y0+10} {X+e-50} {y1-56} {X+e+26} {y1-40} C{X+e} {y1-10} {X+e-40} {y1} {X+e-90} {y1} H{X-e+90} C{X-e+40} {y1} {X-e} {y1-10} {X-e-26} {y1-40} C{X-e+50} {y1-56} {X-r-34} {y0+10} {X-r-46} {y0-44}Z',c_)
+        o+=path(rect(X-400,640,X+400,800),k)+path(rect(X-190,520,X+190,580),k)+roof(560,330,656,440)+roof(430,140,528,236)
+        o+=path(rect(X-210,566,X+210,574),p)+path(rect(X-60,434,X+60,441),p)
+        o+=''.join(path(arch(X+j*104,26,712,800),p if j%2 else c_) for j in range(-3,4))+''.join(path(rect(X+j*64-11,538,X+j*64+11,560),p) for j in range(-2,3))
+        return o
 elif state=='harbin17':
     BG,INK,PALE=(230,164,152),(20,58,54),(252,240,222);RED,FAR,WET=(190,52,46),(204,122,118),(52,98,92);b,k,p,rd,fr_,we=map(h,(BG,INK,PALE,RED,FAR,WET))
     TITLE=('黑龙江',(54,54,652,268),INK,26);CITY,YEAR,NO=('哈尔滨',(508,820,1026,958),80),'2017','RUNCN 6'
@@ -1781,6 +1805,9 @@ elif state=='changzhi17': # clay baked dry by the sun: cells with fine cracks be
         for u in(-1,0,1):
             r_,q_=(iy+v)%200,(ix+u)%300;d_=np.hypot((ix+u+jx[r_,q_])*3*s_-gx,(iy+v+jy[r_,q_])*3*s_-gy);n_=d_<c1;c2=np.where(n_,c1,np.minimum(c2,d_));ci=np.where(n_,jt[r_,q_],ci);c1=np.where(n_,d_,c1)
     a+=(cv2.resize((ci-.5)*7-11*(c2-c1<1.5*Q/2),(a.shape[1],a.shape[0]),interpolation=cv2.INTER_LINEAR)+noise(1)*2.4+noise(60)*2)[...,None]
+elif state=='xiamen': # sea silk: long soft ripples
+    yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]/Q
+    a+=(3.4*np.sin(yy/5.2+2.2*np.sin(xx/90)+1.6*noise(30))+noise(1.2)*2.6+noise(50)*2.6)[...,None]
 elif state=='harbin17': # cobbles of Central Street: a very soft grid of small rounded stones
     yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]/Q;rw=np.floor(yy/21);u=np.minimum(np.abs((xx+rw%2*17)%34-17),17);v=np.abs(yy%21-10.5)
     a+=((-5*(u>14.6)-5*(v>8.6))*(.5+.5*(noise(18)>0))+noise(1.3)*2.4+noise(44)*2.6)[...,None]

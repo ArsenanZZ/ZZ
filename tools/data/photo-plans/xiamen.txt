@@ -1,0 +1,80 @@
+0082 xm:0082 0,0,1,1 k=night tex=.5
+0084 xm:0084 0,.1,1,.86 k=night tex=.5
+0085 xm:0085 0,0,1,1 k=night tex=.5 hz=0,.195,1,.35/0,.555,1,.585
+0094 xm:0094 0,0,1,1 k=night tex=.5
+0372 xm:0372 .25,.05,1,.62 k=night tex=.5
+0399 xm:0399 0,0,1,1 k=night tex=.5
+0424 xm:0424 0,0,1,1 k=night tex=.5
+0552 xm:0552 0,0,1,1 k=night tex=.5 nmid=.30
+0563 xm:0563 0,0,1,1 k=night tex=.5
+0569 xm:0569 0,0,1,1 k=night tex=.5
+0578 xm:0578 0,0,1,1 k=night tex=.5
+0585 xm:0585 0,0,1,1 k=night tex=.5
+0595 xm:0595 0,0,1,1 k=night tex=.5
+0613 xm:0613 0,0,1,1 k=night tex=.5
+0099 xm:0099 0,0,1,1 k=food tex=.6
+0102 xm:0102 0,0,1,1 k=food tex=.6
+0104 xm:0104 0,0,1,1 k=food tex=.6
+0106 xm:0106 0,0,1,1 k=food tex=.6
+0199 xm:0199 0,0,1,1 k=food tex=.6
+0223 xm:0223 0,0,1,1 k=food tex=.6
+0385 xm:0385 0,0,1,1 k=food tex=.6
+0388 xm:0388 0,0,1,1 k=food tex=.6
+0494 xm:0494 0,0,1,1 k=food tex=.6
+0491 xm:0491 0,0,1,1 k=food tex=.6
+0583 xm:0583 0,0,1,1 k=food tex=.6
+0110 xm:0110 0,0,1,1 k=rain tex=.5 shad=0 nmid=.52 nlift=.03 nvib=.18
+0126 xm:0126 0,.12,1,1 k=rain tex=.45 shad=0 nmid=.60 nlift=.25 nvib=.18
+0122 xm:0122 0,.1,1,1 k=rain tex=.45 shad=0 nmid=.54 nlift=.06 nvib=.18
+0139 xm:0139 0,0,1,1 k=rain tex=.5 shad=0 nmid=.52 nlift=.03 nvib=.18
+0131 xm:0131 0,0,1,1 k=rain tex=.45 shad=0 nmid=.54 nlift=.06 nvib=.18 rot=3.2
+0152 xm:0152 0,.18,.94,1 k=rain tex=.45 shad=0 nmid=.54 nlift=.06 nvib=.18 rot=-1.5
+0190 xm:0190 0,.15,1,1 k=rain tex=.45 shad=0 nmid=.54 nlift=.06 nvib=.18 rot=1
+0238 xm:0238 0,0,1,1 k=rain tex=.45 shad=0 nmid=.54 nlift=.06 nvib=.18
+0239 xm:0239 0,0,1,1 k=rain tex=.45 shad=0 nmid=.54 nlift=.06 nvib=.18
+0263 xm:0263 0,0,1,1 k=rain tex=.45 shad=0 nmid=.54 nlift=.06 nvib=.18
+0273 xm:0273 0,0,1,1 k=rain tex=.5 shad=0 nmid=.52 nlift=.03 nvib=.18
+0281 xm:0281 0,0,1,1 k=rain tex=.5 shad=0 nmid=.52 nlift=.03 nvib=.18
+0166 xm:0166 0,0,1,1 k=indoor tex=.4 nmid=.52 nvib=.12
+0174 xm:0174 0,0,1,1 k=indoor tex=.4 nmid=.52 nvib=.12 hz=.06,.337,1,.235/.06,.70,1,.79
+0311 xm:0311 0,0,1,1 k=indoor tex=.4 nmid=.52 nvib=.12
+0317 xm:0317 0,0,1,1 k=indoor tex=.4 nmid=.52 nvib=.12
+0349 xm:0349 0,0,1,1 k=indoor tex=.4 nmid=.52 nvib=.12 rot=2
+0362 xm:0362 0,0,1,1 k=indoor tex=.4 nmid=.52 nvib=.12
+0356 xm:0356 0,0,1,1 k=indoor tex=.4 nmid=.52 nvib=.12
+0340 xm:0340 0,0,1,1 k=indoor tex=.4 nmid=.52 nvib=.12 hz=0,.195,1,.07/0,.74,.95,.91
+0358 xm:0358 0,0,1,1 k=indoor tex=.4 nmid=.52 nvib=.12
+0630 xm:0630 0,0,1,1 k=indoor tex=.4 nmid=.52 nvib=.12
+0377 xm:0377 0,0,1,1 k=indoor tex=.4
+0381 xm:0381 0,0,1,1 k=indoor tex=.4
+0408 xm:0408 0,0,1,.82 k=indoor tex=.4
+0195 xm:0195 0,.12,1,.95 k=face tex=.35 flip=1
+0445 xm:0445 0,.15,1,1 k=face tex=.35 nwb=.8
+0463 xm:0463 0,.2,1,1 k=face tex=.35 nwb=.8
+0304 xm:0304 .1,.1,.9,1 k=night tex=.4 nmid=.36
+0504 xm:0504 0,0,1,1 k=food tex=.6
+0660 xm:0660 .1,.2,1,.95 k=paper tex=.2
+0617 xm:0617 0,0,1,1 k=paper tex=.2
+0526 xm:0526 0,0,1,1 k=paper tex=.2
+0550 xm:0550 0,.25,1,1 k=rain tex=.3 nmid=.42 nlift=.5
+0484 xm:0484 0,.09,1,.735 k=rain tex=.18 nmid=.50 nvib=.16
+0488 xm:0488 .2,0,1,.735 k=rain tex=.18 nmid=.50 nvib=.16
+0486 xm:0486 0,.09,1,.735 k=rain tex=.18 nmid=.50 nvib=.16
+0474 xm:0474 0,.08,1,.82 k=rain tex=.18 nmid=.50 nvib=.16
+0482 xm:0482 0,.08,1,.82 k=rain tex=.18 nmid=.50 nvib=.16
+0483 xm:0483 0,.08,1,.82 k=rain tex=.18 nmid=.50 nvib=.16
+0477 xm:0477 0,.08,1,.82 k=rain tex=.18 nmid=.50 nvib=.16
+0742 xm:0742 .2,.09,.86,.72 k=rain tex=.18 nmid=.50 nvib=.16
+0490 xm:0490 .21,0,1,.74 k=rain tex=.18 nmid=.50 nvib=.16
+0762 xm:0762 0,0,1,1 k=rain tex=.18 nmid=.50 nvib=.16
+0773 xm:0773 0,0,1,1 k=rain tex=.18 nmid=.50 nvib=.16
+0687 xm:0687 0,.15,.72,.86 k=rain tex=.18 nmid=.50 nvib=.16
+0523 xm:0523 .02,.15,.74,.86 k=rain tex=.18 nmid=.50 nvib=.16
+0606 xm:0606 0,.1,1,.84 k=rain tex=.18 nmid=.50 nvib=.16
+0615 xm:0615 0,.085,1,.84 k=rain tex=.18 nmid=.50 nvib=.16
+0640 xm:0640 0,.1,1,.84 k=rain tex=.18 nmid=.50 nvib=.16
+0651 xm:0651 0,.1,1,.84 k=rain tex=.18 nmid=.50 nvib=.16
+0475 xm:0475 0,.08,1,.79 k=rain tex=.18 nmid=.50 nvib=.16
+0243 xm:0243 0,.1,1,.95 k=rain tex=.4 nmid=.42 nlift=.1 nvib=.12
+0416 xm:0416 0,.15,1,1 k=face tex=.3 rot=-4
+0090 xm:0090 0,0,1,1 k=food tex=.5

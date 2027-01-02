@@ -278,6 +278,20 @@ def harbin17(): # 2017: a gold crown with two open handles, a silver snowflake w
     b+=''.join(f'<path d="M{x-44} 966 A44 44 0 0 1 {x+44} 966Z" fill="{rd}" stroke="{K}" stroke-width="10"/><path d="M{x-20} 966 A20 20 0 0 1 {x+20} 966" fill="none" stroke="{hi}" stroke-width="8"/>' for x in(210,290,370,450,530,610,690))
     f=''.join(f'<g transform="rotate({i*60} {X} 268)"><path d="M{X} 268 V134 M{X} 196 L{X-36} 160 M{X} 196 L{X+36} 160" fill="none" stroke="{K}" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></g>' for i in range(6))
     return b+f+f.replace(K,hi).replace('width="42"','width="27"')+f.replace(K,'#f2f7fb').replace('width="42"','width="13"')+C(X,268,32,hi,9)+C(X,268,18,'#bfe6fa',6)
+@O('xiamen',900,1060)
+def xiamen(): # 2018: all gold, rings like a running track, the swallow-tail roof of the university on top, Koxinga's statue, the twin sail towers and a pier around a plain disc with the runner sign; sea-blue ribbon
+    X,Y=450,640;gd,hi,dk='#e9b32e','#ffdb6a','#a8740e'
+    b=P('M322 14 H578 V214 H322Z','#3a9fd0',14)+P('M322 14 H470 L400 84 L322 40Z','#f29a2c',8)+P('M578 60 L470 14 H578Z','#e23a3c',8)+L('M322 40 L400 84 L470 14',8,'#fff')
+    b+=P('M246 196 C330 214 570 214 654 196 C646 232 622 254 590 260 L612 300 H288 L310 260 C278 254 254 232 246 196Z',gd,15)
+    b+=P('M288 292 C240 300 200 322 142 372 L196 480 H704 L758 372 C700 322 660 300 612 292Z',gd,16)+L('M206 372 L262 336 H300 M694 372 L638 336 H600',9,dk)
+    b+=P('M262 756 L96 902 L120 964 L300 812Z',hi,14)+P('M330 806 L196 968 L226 1028 L384 850Z',hi,14)+L('M272 790 L122 928 M352 836 L222 994',7,dk)
+    b+=C(X,Y,306,gd,17)+''.join(f'<circle cx="{X}" cy="{Y}" r="{r}" fill="none" stroke="{c}" stroke-width="{w}"/>' for r,c,w in((276,hi,12),(252,dk,7),(232,hi,12),(210,dk,7)))
+    b+=P('M262 612 C220 596 190 588 150 592 L78 604 C60 610 56 652 76 662 L160 676 C196 678 226 672 262 664Z',hi,13)+L('M98 622 L190 612 M100 646 L196 650',7,dk)
+    b+=P('M626 560 L742 540 L746 582 L634 604Z M632 640 L750 636 L750 678 L634 690Z',hi,12)+''.join(C(x,y,21,hi,11)+C(x,y,7,dk,0) for x,y in((778,592),(820,582),(784,636),(826,628)))
+    b+=P('M604 838 L760 742 L780 784 L628 882Z',hi,12)
+    b+=C(X,Y,184,'#f4c84a',15)+f'<circle cx="{X}" cy="{Y}" r="164" fill="none" stroke="{dk}" stroke-width="5"/>'
+    b+=C(462,540,25,dk,0)+L('M402 572 C440 604 490 602 536 566',30,dk)+L('M466 604 C452 650 416 690 372 712 M464 640 C512 634 520 668 476 690',28,dk)
+    return b+f'<text x="{X}" y="786" text-anchor="middle" font-size="62" font-weight="900" font-family="Impact" fill="#fff" stroke="{K}" stroke-width="12" paint-order="stroke">2018</text>'
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':
