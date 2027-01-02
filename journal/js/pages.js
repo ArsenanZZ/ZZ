@@ -62,7 +62,13 @@ function splitCard(s,small=false){
 }
 // RunCN holds finished full marathons and Lhasa; the races marked "travel" (halves, a night run, a tower) are listed on the travel page instead.
 const homeOf=(i,doc)=>(doc!=null&&(data.splits||[]).find(s=>s.doc===+doc)||A[i]).travel?'life':A[i].series.toLowerCase()
+// RunWorld counts countries. China and the United States stand there with the first city I raced in; those two cards open the same articles as in RunCN and Run50.
+function firstCard(f){
+ const s=f.doc&&cn?data.splits.find(s=>s.doc===f.doc):null,html=s?splitCard(s):archiveCard(f.art)
+ return html.replace(/(<div class="meta"><span>)[^<]*/,(_,a)=>a+(cn?'RunWorld · 第'+f.country+'国':'RunWorld / '+(f.art===46?'China':place(f.art)))).replace(/<h3>.*?<\/h3>/,h=>cn?'<h3>'+esc(f.title).replace(/^(.+?｜)/,'<span class="seriesStart">$1</span>')+'</h3>':h)
+}
 function listed(section){
+ if(section==='runworld')return [...A.flatMap((a,i)=>a.series==='RunWorld'?[[a.n,()=>archiveCard(i)]]:[]),...(data.firsts||[]).map(f=>[f.country,()=>firstCard(f)])].sort((x,y)=>y[0]-x[0]).map(x=>x[1])
  const fits=(i,doc)=>section==='stories'||homeOf(i,doc)===section
  return order.flatMap(i=>[
   ...((!cn||!splitsOf(i).length||keepsCard(i))&&fits(i)?[()=>archiveCard(i)]:[]),

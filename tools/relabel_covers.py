@@ -20,6 +20,10 @@ ITEMS=[(M%'dalian-trail',J(250,10,578,145),'RUNCN 11'),(M%'guilin',J(210,30,572,
  (H%'wuhan-marathon-2018',E(236,146,306,165),'RUNCN 8'),(H%'xian-city-wall-marathon',E(237,146,305,166),'TRAVEL'),(H%'lanzhou-marathon',E(237,145,308,167),'RUNCN 9'),(H%'guiyang-marathon-climb',E(240,149,308,170),'RUNCN 10'),
  (H%'haikou-marathon',E(232,151,308,172),'TRAVEL'),(H%'wuhan-han-marathon',E(240,141,306,163),'RUNCN 8'),(H%'dalian-trail',E(240,143,308,166),'RUNCN 11'),(H%'wuhan-graduation',E(243,149,308,171),'TRAVEL'),
  (H%'harbin-marathon',E(238,147,310,170),'RUNCN 3'),(H%'west-lake-half-marathon',E(241,146,308,169),'TRAVEL'),(H%'xiangyang-marathon-faithful-v2',E(234,136,294,155),'RUNCN 8')]
+# RunWorld counts countries (user 2027-01-02)
+for n,z,jb,eb in(('singapore-sundown-marathon',2,(185,55,578,165),(219,140,306,165)),('bangkok-marathon',3,(165,60,585,165),(231,146,310,168)),('mexico',5,(212,52,572,160),(229,142,306,164)),('pisa',6,(180,42,560,150),(228,143,309,165))):
+    s='RUN WORLD 0%d'%z if n=='pisa' else 'RUNWORLD 0%d'%z;h=n if n.endswith('marathon') else n+'-marathon'
+    ITEMS+=[(M%n,J(*jb),s),(M%('en-'+n),J(*jb),s),(H%h,E(*eb),s)]
 def relabel(name,box,text):
     im=Image.open(io.BytesIO(subprocess.run(['git','show',f'{BASE}:assets/{name}'],cwd=R,capture_output=True,check=True).stdout)).convert('RGB');W,Ht=im.size;kind,b=box
     if kind=='j':k=.38*W/630;x0,y0,x1,y1=[int(v) for v in(.62*W+b[0]*k,.76*Ht+b[1]*k,.62*W+b[2]*k,.76*Ht+b[3]*k)]

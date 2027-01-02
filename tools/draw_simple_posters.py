@@ -3,11 +3,11 @@
 The layout never changes; each state gets its own colours and surface.
   san-antonio    terracotta like dry adobe: the Alamo under a full moon
   west-virginia  layers of cut green paper: one country road through the hills
-  chicago        lake blue in coarse print dots: the Bean under the Hancock tower, four red stars
+  chicago        lake blue in coarse print dots: Willis Tower and the Hancock tower over the lake, four red stars
   st-joseph      mustard kraft envelope with a postmark: the Pony Express rider under a pale sun
   anchorage      ice white with frost: a black bear under a snow peak, orange sun
   denver         dusty pink sandstone: seats between the slabs of Red Rocks
-  cleveland      steel grey, brushed like metal: an orange guitar standing up out of the lakefront skyline
+  cleveland      steel grey, brushed like metal: the orange glass pyramid of the Rock Hall on the lakefront
   delaware       dusk purple with plank grain: the boardwalk bending through the marsh
   connecticut    cream leather: Harkness Tower, a basketball sun, the ducks by the greenway
   massachusetts  cobalt rag paper: the first volleyball over a Holyoke mill
@@ -15,7 +15,7 @@ The layout never changes; each state gets its own colours and surface.
   rhode-island   sea blue sailcloth: one leaning sailboat
   atlantic-city  card-table green: the pier wheel and Lucy the elephant
   louisville     bourbon-orange oak: a thoroughbred at the white plank fence
-  new-york       black night in a grid of lamps: the Statue of Liberty before a taxi-yellow moon
+  new-york       black night: the Statue of Liberty as one flat shape, the harbour and a low skyline
   san-francisco  fog aqua: an orange Golden Gate tower above rolling fog
   indianapolis   autumn gold: the Monument Circle column, statehouse dome and a chequered line
   honolulu       sunset coral: the rainbow over Diamond Head, sea and a palm
@@ -28,7 +28,7 @@ The layout never changes; each state gets its own colours and surface.
   huntsville     olive rocket-plate metal with seams and rivets: the Saturn V before a red sun, smoke like cotton
   orlando        lavender with orange-peel dimples: a storybook castle before a sliced orange, rockets going up
   oak-island     shell pink, wet-in-wet salt blooms: the green octopus of the medal holding the three-band lighthouse
-  pittsburgh     steel charcoal, brushed scratches: the yellow bridge between stone towers, a pickle running over it, the red incline
+  pittsburgh     steel charcoal tread plate: the yellow bridge, the skyline as one flat shape
   green-bay      grass green, mown stripes: a cow with the cheese hat holding a football inside the stadium
   grand-rapids   maroon before dawn, ember sparks: a runner rising from the alchemy furnace, the blue bridge behind
   keene          slate blue, dry leaf veins: a man in a red cape with his fist up, maples, the white church, headstones
@@ -40,10 +40,10 @@ The layout never changes; each state gets its own colours and surface.
   guangan        crimson wood: a black cat and a white cat from behind on a roof ridge; flat silhouettes, no outlines, no runners
   yichang        pale green to deep teal: cliffs of the gorge one behind another, one red sail; flat silhouettes, no outlines, no runners
   changsha       oat and teal: an orange for a sun behind Orange Island; flat silhouettes, no outlines, no runners
-  hongkong       neon pink, subway mosaic tiles: a red-sailed junk crossing Victoria Harbour, a big yellow moon, skyline and wheel; no runners
+  hongkong       neon pink, subway mosaic tiles: a cream-sailed junk, one hill and one line of towers
   guilin         tomato red, split-bamboo strips: Elephant Trunk Hill drinking from the river, a pagoda on its back, an egg-yolk sun and a raft; no runners
   xiangyang      jade green, old city-wall brick: a swordsman in a wide hat and red cape on his box, the gate tower; no runners
-  wuhan18        race-shirt yellow and royal blue, knitted sports cloth: the Chu City gate over East Lake before a red sun, three kayaks on the water; flat silhouettes, no outlines, no runners
+  wuhan18        race-shirt yellow and royal blue, knitted sports cloth: the Chu City gate over East Lake, lotus in front; no boats
   xian           plum night, laid wall bricks: the Big Wild Goose Pagoda in gold before a big moon, the city wall and a row of red lanterns; flat silhouettes, no outlines, no runners
   lanzhou        loess sand, wind-laid dust: one big Yellow River water wheel before a pale sun, the old iron bridge and the white pagoda; flat silhouettes, no outlines, no runners
   wuxi           pale jade, loose silk weave: an old three-sailed Taihu boat and the arched bridge of Turtle Head Isle under pink cherry boughs; flat silhouettes, no outlines, no runners
@@ -54,15 +54,15 @@ The layout never changes; each state gets its own colours and surface.
   lhasa          dusk-blue limewash: the Potala in front of a big gold sun
   chuxiong       flame red cross-stitch: the golden bird before a ten-rayed sun, a green and white caterpillar in a visor
   liupanshui     deep teal batik with wax cracks: the Beipanjiang bridge tower in the clouds over karst peaks, a horse, a torch
-  baton-rouge    LSU purple, still swamp water: a tiger holding up a beer can, bald cypresses with moss, a white car on the highway over the water
+  baton-rouge    LSU purple, still swamp water: a pelican, bald cypresses with moss, the highway over the water
   roanoke        dawn orange, trail-map contour lines: blue ridges, the Roanoke Star on its scaffold, a winding road, a goat in a flowered shirt and yellow sunglasses
   fargo          hazy pink, soft flannel bands: wind turbines on flat land, the Fargo theatre sign, a cross-looking ear of corn waving
   el-dorado      tornado-sky mint, loose gravel: a twister carrying off a farmhouse and red shoes, a huge sunflower, a turtle by the straight white road
   mad-river      pear green, patchwork quilt with stitches: a red covered bridge over the river, the medal rooster, a watermelon rising behind the mountains
   hatfield       misty periwinkle, feed-sack weave: a pink pig on the swinging bridge, a bearded man of each family on either bank
   derby21        lemon yellow, rain rings: a bay horse in the zigzag club vest, visor and dark glasses, red arch bridge and Louisville in the rain
-  derby23        turf green, hoofprints: Churchill Downs with a giant pink Derby hat hung on one of the twin spires, runners on the infield
-  derby24        turquoise, slanted ripstop cloth: a hot-air balloon that is the red rose of the medal, a cream car chasing it past Louisville
+  derby23        turf green, hoofprints: the Twin Spires of Churchill Downs, a row of roses
+  derby24        turquoise, slanted ripstop cloth: one striped balloon over the Ohio river
   derby25        bright orange, cake crumb texture: a two-tier cake with fifty in candles, runners crossing the Big Four Bridge at sunset
   louisville24   wheat tan, parchment texture: the red mile 26 sign wearing a doctoral tam, a tall railway bridge at first light and red berries
   cincinnati     storm indigo, rain on a window: a golden winged pig in goggles and snorkel leaping over the blue Roebling bridge
@@ -114,25 +114,32 @@ if state=='san-antonio':
         f+=path(arch(1150,26,322,384),b)
         f+=path(' '.join(rect(x-24,440,x+24,506) for x in(856,1444)),b)
         return o+f'<g transform="translate(1168 740) scale(1.06) translate(-1150 -640)">{f}</g>'+path(' '.join([wave(757,60,620,0,7),wave(768,430,980,2,5),wave(757,980,1540,1,7)]),p)
+elif state in('baltimore','mississippi'): # the two linocuts keep their drawing; frame, panels and lettering are the shared ones (user 2027-01-02: "纹路和边框还是要统一")
+    from pathlib import Path as _F
+    src=(_F(__file__).parent/f'draw_{state}_poster.py').read_text('utf8').split('im=Image.open(',1)[0];ns={'sys':sys};exec(compile(src,state,'exec'),ns)
+    inner=ns['svg'].split('filter="url(#cut)">',1)[1].rsplit('</g></g></svg>',1)[0];art=lambda:inner
+    if state=='baltimore':
+        BG,INK,PALE=(247,229,196),(12,42,70),(255,244,220);b,k,p=map(h,(BG,INK,PALE));TITLE=('马里兰',(48,52,652,308),INK,26);CITY,YEAR,NO=('巴尔的摩',(480,824,1054,954),40),'2026','RUN50 37';PANELS=[(INK,PALE),((200,52,38),PALE),(INK,PALE)]
+    else:
+        BG,INK,PALE=(248,236,208),(8,74,82),(255,246,224);b,k,p=map(h,(BG,INK,PALE));TITLE=('密西西比',(48,52,868,308),INK,34);CITY,YEAR,NO=('比洛克西',(452,814,1082,964),60),'2026','RUN50 40';PANELS=[(INK,PALE),((232,164,44),INK),(INK,PALE)]
+    BAND,LINE=INK,PALE
 elif state=='pittsburgh':
     BG,INK,PALE=(44,48,58),(22,24,30),(255,242,206);GLD,RIV,STL=(246,190,36),(70,126,176),(132,146,160);b,k,p,g,rv,sl=map(h,(BG,INK,PALE,GLD,RIV,STL));pk,lg,hl=h((118,168,62)),h((176,208,104)),h((62,100,78))
     TITLE=('宾州',(54,54,610,318),GLD,34);CITY,YEAR,NO=('匹兹堡',(498,814,1036,964),90),'2024','RUN50 19'
     PANELS=[(GLD,INK),(INK,PALE),(RIV,PALE)];BAND,LINE=INK,PALE
-    def art():
-        rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f)
-        o=''
-        for x,w,t in((690,70,330),(770,90,210),(870,64,290),(942,100,150),(1052,70,260),(1130,88,330)):o+=path(rect(x,t,x+w,600),sl)+''.join(path(rect(x+12+c*(w-24)/3,y,x+12+c*(w-24)/3+(w-24)/3-8,y+14),b) for c in range(3) for y in range(t+24,560,38))
-        o+=path(P((942,152),(992,84),(1042,152)),sl)
-        o+=f'<path d="M1180 640 C1260 420 1400 300 1600 250 V640Z" fill="{hl}"/>'+rb([(1250,610),(1400,450),(1600,300)],12,12,p)
-        o+=f'<g transform="translate(1420 424) rotate(-39)">'+path(rect(-62,-66,62,-4),h((206,62,46)))+path(rect(-46,-54,-18,-28)+' '+rect(-12,-54,14,-28)+' '+rect(20,-54,46,-28),p)+'</g>'
-        o+=f'<path d="M0 610 H1600 V800 H0Z" fill="{rv}"/>'+''.join(path(wave(y,x0,x1,q,7),p) for y,x0,x1,q in((690,40,420,1),(742,520,980,2),(700,1180,1560,3),(760,120,360,4),(764,1120,1420,5)))
-        # the yellow bridge between its stone towers
-        T=np.linspace(0,1,15);X=250+T*900;top=560-250*np.sin(np.pi*T);bot=560-170*np.sin(np.pi*T)
-        o+=path(ribbon(np.stack([X,top],1),np.full(15,24)),g)+path(ribbon(np.stack([X,bot],1),np.full(15,18)),g)
-        for i in range(1,14):o+=path(ribbon(np.array([[X[i],top[i]],[X[i],590]]),np.full(2,9)),g)
-        for i in range(1,13):o+=path(ribbon(np.array([[X[i],top[i]],[X[i+1],bot[i+1]]]) if i<7 else np.array([[X[i],bot[i]],[X[i+1],top[i+1]]]),np.full(2,8)),g)
-        o+=path(rect(0,576,1300,610),g)+path(rect(0,610,1300,620),k)
-        for x in(200,1160):o+=path(P((x-54,760),(x+54,760),(x+44,380),(x-44,380)),p)+path(rect(x-62,362,x+62,390)+' '+rect(x-64,560,x+64,584),p)+path(arch(x,18,452,540),b)+f'<circle cx="{x}" cy="338" r="24" fill="{g}"/>'
+    def art(): # the golden Three Sisters bridge across the Allegheny, the Steel Tower and the glass spires behind as one flat shape
+        o=path('M-20 800 V500 C80 470 180 470 300 500 V460 H372 V520 H410 V380 H480 V470 H520 V330 L548 290 L576 330 V470 H610 V420 H690 V200 H836 V440 H868 V250 L882 196 L896 250 L914 170 L932 250 L950 150 L968 250 L986 170 L1004 250 L1018 196 L1032 250 V460 H1080 V350 H1160 V480 H1200 V300 L1246 262 L1292 300 V490 H1330 V400 H1400 V500 C1480 440 1540 400 1620 380 V800Z',h((84,94,110)))
+        o+=path(rect(-20,640,1620,800),rv)
+        # two towers, hanging chains, deck
+        X=np.linspace(-20,1620,120);T1,T2=380,1220
+        def chain(x):return np.where(x<T1,404+(600-404)*((T1-x)/400)**1.5,np.where(x>T2,404+(600-404)*((x-T2)/400)**1.5,404+174*(1-((x-800)/420)**2)))
+        Y=chain(X);o+=path(ribbon(np.stack([X,Y],1),np.full(len(X),22)),g)
+        for x in range(20,1620,60):
+            y=float(chain(np.array([x]))[0])
+            if y<590 and abs(x-T1)>30 and abs(x-T2)>30:o+=path(rect(x-4,y,x+4,610),g)
+        for x in(T1,T2):o+=path(P((x-30,700),(x-24,384),(x+24,384),(x+30,700)),g)+path(rect(x-38,368,x+38,392),g)+path(P((x-62,800),(x-50,690),(x+50,690),(x+62,800)),p)
+        o+=path(rect(-20,602,1620,640),g)+path(rect(-20,616,1620,624),h((178,128,14)))+path(rect(-20,640,1620,654),k)
+        for x,y,w,c in((170,700,240,p),(800,690,420,g),(700,724,260,g),(900,752,180,g),(1450,710,220,p),(560,764,150,p),(1060,768,170,p)):o+=dash(x,y,w,c,8)
         return o
 elif state=='green-bay':
     BG,INK,PALE=(150,196,110),(18,56,44),(255,246,222);CHE,GRN,RED=(252,196,44),(28,92,66),(226,84,52);b,k,p,c,g,rd=map(h,(BG,INK,PALE,CHE,GRN,RED));dc,br,sk=h((226,154,24)),h((150,76,38)),h((255,214,172))
@@ -289,7 +296,7 @@ elif state=='ningbo': # a bicycle stopped by Dongqian lake
         return o+path('M930 296 C970 270 1030 276 1070 290 C1060 306 1010 308 980 316 C950 318 930 312 930 296Z',u)+rbn([(1244,274),(1300,250),(1350,262),(1344,310),(1300,318)],16,14,u)
 elif state=='singapore': # giant supertrees of the bay, the three towers and their long roof small behind
     BG,INK,PALE=(92,56,128),(30,18,58),(255,240,222);C1,C2,C3=(250,128,96),(54,150,140),(132,88,160);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('新加坡',(54,54,652,290),PALE,26);CITY,YEAR,NO=('日落马',(500,820,1034,958),70),'2018','WORLD 1'
+    TITLE=('新加坡',(54,54,652,290),PALE,26);CITY,YEAR,NO=('日落马',(500,820,1034,958),70),'2018','WORLD 2'
     PANELS=[(INK,PALE),(C1,INK),(INK,PALE)];BAND,LINE=INK,PALE
     def art():
         o=''.join(path(P((x,700),(x+14,380),(x+64,380),(x+92,700)),w_) for x in(430,560,690))+path('M392 380 C500 350 740 340 850 356 C830 376 800 386 770 388 H410Z',w_)
@@ -301,7 +308,7 @@ elif state=='singapore': # giant supertrees of the bay, the three towers and the
         return o+tree(1440,330,.9,v_)+tree(930,430,.72,v_)+tree(1180,170,1.16,u)
 elif state=='bangkok': # temple roofs, one over another, each with its curled golden tip
     BG,INK,PALE=(24,110,120),(14,38,56),(255,246,222);C1,C2,C3=(250,186,60),(216,76,48),(40,142,142);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('泰国',(54,54,470,290),PALE,26);CITY,YEAR,NO=('曼谷',(520,814,1014,964),110),'2019','WORLD 2'
+    TITLE=('泰国',(54,54,470,290),PALE,26);CITY,YEAR,NO=('曼谷',(520,814,1014,964),110),'2019','WORLD 3'
     PANELS=[(C2,PALE),(INK,PALE),(C1,INK)];BAND,LINE=INK,PALE
     def art():
         o=path('M610 800 C640 690 650 620 660 560 C676 480 690 420 700 300 L706 190 L712 300 C722 420 736 480 752 560 C762 620 772 690 802 800Z',u)+''.join(path(rect(706-w,y,706+w,y+9),k) for y,w in((470,30),(540,46),(620,54),(700,72)))
@@ -315,7 +322,7 @@ elif state=='bangkok': # temple roofs, one over another, each with its curled go
         return o+path(rect(0,764,1600,800),k)
 elif state=='mexico': # the stepped Pyramid of the Sun and a string of cut-paper flags
     BG,INK,PALE=(244,176,52),(58,22,46),(255,244,218);C1,C2,C3=(214,48,88),(24,142,132),(226,110,40);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('墨西哥',(54,54,652,290),INK,26);CITY,YEAR,NO=('墨西哥城',(480,824,1054,954),40),'2025','WORLD 3'
+    TITLE=('墨西哥',(54,54,652,290),INK,26);CITY,YEAR,NO=('墨西哥城',(480,824,1054,954),40),'2025','WORLD 5'
     PANELS=[(C1,PALE),(INK,PALE),(C2,PALE)];BAND,LINE=INK,PALE
     def art():
         o=path('M0 800 V660 C200 600 420 620 600 660 H1600 V800Z',w_)
@@ -327,7 +334,7 @@ elif state=='mexico': # the stepped Pyramid of the Sun and a string of cut-paper
         return o
 elif state=='pisa': # the Leaning Tower, leaning
     BG,INK,PALE=(132,178,206),(30,44,72),(255,250,238);C1,C2,C3=(206,86,60),(104,150,88),(168,202,220);b,k,p,u,v_,w_=map(h,(BG,INK,PALE,C1,C2,C3))
-    TITLE=('意大利',(54,54,652,290),INK,26);CITY,YEAR,NO=('比萨',(520,814,1014,964),110),'2025','WORLD 4'
+    TITLE=('意大利',(54,54,652,290),INK,26);CITY,YEAR,NO=('比萨',(520,814,1014,964),110),'2025','WORLD 6'
     PANELS=[(C2,INK),(INK,PALE),(C1,PALE)];BAND,LINE=INK,PALE
     def art():
         o=path('M0 800 V650 C240 610 500 640 760 660 C1000 640 1300 640 1600 650 V800Z',v_)
@@ -383,25 +390,22 @@ elif state=='wuhan18':
     BG,INK,PALE=(250,206,62),(22,40,104),(255,246,214);RED,LAKE,HILL=(228,82,46),(52,104,186),(236,170,40);b,k,p,r_,la,hl=map(h,(BG,INK,PALE,RED,LAKE,HILL))
     TITLE=('湖北',(48,52,470,308),INK,20);CITY,YEAR,NO=('武汉',(552,814,982,964),90),'2018','RUNCN 8'
     PANELS=[(INK,PALE),(RED,PALE),(INK,PALE)];BAND,LINE=INK,PALE
-    def art():
-        # the Chu City gate above East Lake at sunset, and the students' kayaks lined up in a fan on the water
-        o=''.join(f'<rect x="{x}" y="{y}" width="{w}" height="34" rx="17" fill="{p}"/>' for x,y,w in((620,150,330),(700,184,360),(560,300,200),(620,334,230),(1000,84,230),(1290,210,0)) if w)+path('M0 800 V520 C160 470 330 486 520 524 C700 556 900 560 1060 540 C1260 500 1440 430 1600 420 V800Z',hl)+path(rect(0,574,1600,800),la)
-        def tower(x,y,z):
-            q=path(rect(x-46*z,y-96*z,x+46*z,y),k)+eave(x,y-92*z,92*z,40*z,k)+path(rect(x-34*z,y-176*z,x+34*z,y-120*z),k)+eave(x,y-168*z,78*z,38*z,k)
-            return q+path(f'M{x-34*z} {y-200*z} L{x} {y-262*z} L{x+34*z} {y-200*z}Z',k)+path(rect(x-3*z,y-290*z,x+3*z,y-250*z),k)+''.join(path(rect(x+v*z-7*z,y-166*z,x+v*z+7*z,y-132*z),b) for v in(-18,0,18))
-        # wall, gate and the small corner tower standing in the lake
-        o+=path('M1060 574 L1076 438 H1600 V574Z',k)+path(arch(1330,40,506,574),b)+path('M700 574 L716 470 H836 L852 574Z',k)+path('M836 574 V496 H1070 V574Z',k)
-        o+=''.join(path(rect(x,424,x+20,442),k) for x in range(1078,1600,36))+''.join(path(rect(x,482,x+16,498),k) for x in range(846,1060,32))+''.join(path(rect(x,456,x+16,472),k) for x in range(718,830,30))
-        o+=path(rect(1176,372,1484,440),k)+eave(1330,384,214,54,k)+''.join(path(rect(x,396,x+22,426),b) for x in range(1200,1470,42))
-        o+=tower(1206,340,.84)+tower(1454,340,.84)+path(rect(748,420,804,472),k)+eave(776,424,74,34,k)+path('M748 396 L776 346 L804 396Z',k)+path(rect(774,322,778,352),k)
-        for x in(930,984,1038):o+=path(rect(x,430,x+5,500),k)+path(f'M{x+5} 432 L{x+36} 444 L{x+5} 458Z',p)
-        for x,y,w in((1180,640,230),(1420,690,190),(1010,620,150),(1300,742,260),(900,700,150),(80,620,170)):o+=dash(x,y,w,p,7)
-        for x,y,w in((900,596,210),(884,624,130)):o+=dash(x,y,w,r_,9)
-        # three kayaks crossing the lake
-        for x,y,z,c in((300,700,1.0,r_),(560,646,.72,p),(640,752,1.1,b)):
-            o+=path(f'M{x-118*z} {y-10*z} C{x-60*z} {y+2*z} {x+60*z} {y+2*z} {x+118*z} {y-10*z} C{x+92*z} {y+20*z} {x+50*z} {y+24*z} {x} {y+24*z} C{x-50*z} {y+24*z} {x-92*z} {y+20*z} {x-118*z} {y-10*z}Z',c)
-            o+=path(f'M{x-20*z} {y} C{x-22*z} {y-34*z} {x-12*z} {y-44*z} {x+2*z} {y-44*z} C{x+16*z} {y-44*z} {x+22*z} {y-30*z} {x+20*z} {y}Z',k)+f'<circle cx="{x+4*z:.0f}" cy="{y-60*z:.0f}" r="{13*z:.1f}" fill="{k}"/>'
-            o+=rbn([(x-62*z,y+14*z),(x+4*z,y-26*z),(x+70*z,y-64*z)],5*z,5*z,k)+''.join(f'<ellipse cx="{x+v*z:.0f}" cy="{y+w*z:.0f}" rx="{19*z:.0f}" ry="{7*z:.0f}" transform="rotate(-30 {x+v*z:.0f} {y+w*z:.0f})" fill="{k}"/>' for v,w in((-68,18),(76,-67)))+dash(x-10*z,y+38*z,200*z,p,5)
+    def art(): # the Chu City gate standing quietly over East Lake, lotus leaves in front; no boats, level roofs (user 2027-01-02)
+        o=''.join(f'<rect x="{x}" y="{y}" width="{w}" height="30" rx="15" fill="{p}"/>' for x,y,w in((600,150,300),(690,180,330),(560,296,170)))
+        o+=path('M-20 800 V540 C160 480 340 500 520 530 C700 560 900 540 1060 520 C1260 480 1440 450 1620 440 V800Z',hl)+path(rect(-20,610,1620,800),la)
+        # a hipped Chu roof: heavy ridge, straight slopes, only a small lift at the corners
+        def roof(x,y,w,u,r):return path(f'M{x-w} {y-9} C{x-w*.84} {y-7} {x-w*.74} {y-u*.28} {x-r} {y-u} H{x+r} C{x+w*.74} {y-u*.28} {x+w*.84} {y-7} {x+w} {y-9} L{x+w-6} {y+5} H{x-w+6}Z',k)+path(rect(x-r-5,y-u-11,x+r+5,y-u+5),k)
+        cx=1150
+        o+=path(P((cx-400,622),(cx-380,470),(cx+380,470),(cx+400,622)),k)+path(arch(cx,50,540,622),b)
+        o+=''.join(path(rect(x,456,x+22,474),k) for x in range(cx-378,cx+370,40))
+        o+=path(rect(cx-236,386,cx+236,470),k)+''.join(path(rect(x,402,x+26,440),b) for x in range(cx-214,cx+200,46))+roof(cx,388,300,62,196)
+        o+=path(rect(cx-150,286,cx+150,330),k)+''.join(path(rect(x,296,x+22,322),b) for x in range(cx-130,cx+120,40))+roof(cx,286,206,68,112)
+        for x in(cx-322,cx+322):o+=path(rect(x-44,410,x+44,470),k)+path(rect(x-26,420,x+26,444),b)+roof(x,410,74,40,30)
+        for x,y,w,c in((1150,650,560,k),(1130,676,420,k),(1170,702,280,k),(1150,728,150,k),(300,660,260,p),(560,700,200,p),(1520,690,130,p)):o+=dash(x,y,w,c,10)
+        for x,y,w in((110,742,120),(300,772,140),(500,752,92),(1420,764,130),(1570,742,90)):
+            o+=path(f'M{x} {y} L{x+w*.96:.0f} {y-w*.1:.0f} A{w} {w*.26:.0f} 0 1 1 {x+w*.7:.0f} {y-w*.19:.0f}Z',h((20,120,96)))
+        for x,y in((206,716),(1490,726)):
+            o+=path(rect(x-4,y,x+4,y+50),h((20,120,96)))+''.join(path(f'M{x} {y+8} C{x+v*34-14} {y-16} {x+v*30-4} {y-44} {x+v*26} {y-56+abs(v)*18} C{x+v*30+12} {y-34} {x+v*20+10} {y-6} {x} {y+8}Z',r_) for v in(-1,1,-.5,.5,0))
         return o
 elif state=='xian': # flat silhouettes: the Big Wild Goose Pagoda before a big moon, the city wall with its battlements, a row of red lanterns
     BG,INK,PALE=(66,40,78),(26,18,36),(255,244,220);GOLD,RED,FAR,MOON=(226,162,58),(206,58,44),(92,58,98),(246,226,184);b,k,p,g_,r_,f_,m_=map(h,(BG,INK,PALE,GOLD,RED,FAR,MOON))
@@ -629,37 +633,18 @@ elif state=='hongkong':
     BG,INK,PALE=(238,72,124),(28,24,62),(255,243,226);GOLD,TEAL,RED=(255,204,70),(18,150,166),(206,30,40);b,k,p,g_,tl,rd=map(h,(BG,INK,PALE,GOLD,TEAL,RED));far,hi,dk=h((176,44,118)),h((64,196,204)),h((140,18,40))
     TITLE=('香港',(48,52,470,308),PALE,20);CITY,YEAR,NO=('街马',(552,814,982,964),90),'2025','RUNCN 14'
     PANELS=[(GOLD,INK),(INK,GOLD),(TEAL,PALE)];BAND,LINE=INK,PALE
-    def art():
+    def art(): # one junk, one hill, one line of towers: fewer colours behind the sails (user 2027-01-02)
         ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f)
-        o=path('M740 640 C800 560 830 470 900 430 C940 400 960 300 1010 262 C1030 220 1070 150 1130 138 C1180 130 1200 166 1228 176 C1262 150 1310 156 1330 200 C1356 250 1420 262 1450 330 C1490 410 1560 440 1600 520 V640Z',g_)  # the Lion Rock behind the junk
-        # the Peak behind, then the skyline
-        o+=path('M0 640 V520 C120 470 200 420 330 430 C460 446 520 500 640 480 C780 440 860 430 980 470 C1120 520 1280 440 1420 450 C1500 456 1560 500 1600 520 V640Z',far)
-        for x0,x1,y in((0,66,500),(74,140,452),(420,478,470),(486,560,420),(640,706,452),(712,760,506),(770,836,440),(1390,1446,470),(1454,1520,404),(1528,1600,486)):o+=path(rect(x0,y,x1,640),k)
-        o+=path('M570 640 V400 L580 372 L590 350 L600 372 L614 350 L624 372 L632 400 V640Z',k)+path('M310 640 V430 L352 352 L396 430 V640Z',k)+ln((353,352),(353,310),7,k)+ln((312,636),(394,432),6,p)+ln((394,636),(312,432),6,p)
-        for x,y in((20,530),(42,566),(90,486),(114,520),(92,560),(436,500),(456,540),(504,452),(532,486),(508,530),(590,430),(610,470),(592,520),(656,484),(684,520),(788,474),(812,510),(790,552),(1470,440),(1496,480),(1472,530),(1544,520),(1574,556),(1410,510)):o+=path(rect(x,y,x+13,y+17),g_)
-        # the wheel by the harbour
-        o+=f'<circle cx="222" cy="520" r="92" fill="none" stroke="{p}" stroke-width="13"/>'
-        for a in range(0,180,30):
-            c,s=92*np.cos(np.radians(a)),92*np.sin(np.radians(a));o+=ln((222-c,520-s),(222+c,520+s),5,p)
-        for a in range(0,360,30):o+=f'<circle cx="{222+92*np.cos(np.radians(a)):.0f}" cy="{520+92*np.sin(np.radians(a)):.0f}" r="10" fill="{hi}"/>'
-        o+=ln((222,520),(174,640),11,p)+ln((222,520),(270,640),11,p)
-        # harbour
-        o+=path(rect(0,630,1600,800),tl)
-        # the junk: three battened sails on a dark hull
-        def sail(x,y,q,z=1):
-            s=f'M{x-60*q} {y} C{x+40*q} {y+14*q} {x+150*q} {y+70*q} {x+176*q} {y+190*q} C{x+190*q} {y+290*q} {x+176*q} {y+370*q} {x+140*q} {y+430*q} L{x-96*q} {y+430*q} C{x-60*q} {y+300*q} {x-44*q} {y+150*q} {x-60*q} {y}Z'
-            u=path(s,rd)
-            for v,l,w in((84,-50,118),(162,-50,160),(240,-58,180),(318,-68,180)):u+=ln((x+l*q,y+v*q+10*q),(x+w*q,y+v*q-8*q),max(6,10*q),dk)
+        o=path('M-20 660 V500 C100 470 190 400 300 410 C440 424 540 470 660 440 C800 404 900 300 1040 290 C1200 280 1330 380 1450 430 C1530 462 1590 470 1620 480 V660Z',far)
+        o+=path('M-20 660 V540 H60 V480 H120 V560 H150 V450 H196 V520 H240 V400 L282 340 L324 400 V540 H360 V490 H430 V450 H470 V540 H510 V400 L522 360 L534 330 L546 360 L558 400 V520 H604 V470 H664 V550 H704 V510 H760 V660Z',k)
+        o+=path('M1470 660 V520 H1512 V460 H1560 V540 H1620 V660Z',k)+path(rect(-20,640,1620,800),tl)
+        def sail(x,y,q):
+            u=path(f'M{x-60*q} {y} C{x+40*q} {y+14*q} {x+150*q} {y+70*q} {x+176*q} {y+190*q} C{x+190*q} {y+290*q} {x+176*q} {y+370*q} {x+140*q} {y+430*q} L{x-96*q} {y+430*q} C{x-60*q} {y+300*q} {x-44*q} {y+150*q} {x-60*q} {y}Z',p)
+            for v,l,w in((84,-50,118),(162,-50,160),(240,-58,180),(318,-68,180)):u+=ln((x+l*q,y+v*q+10*q),(x+w*q,y+v*q-8*q),max(5,8*q),b)
             return u
-        o+=ln((1120,70),(1120,640),14,k)+ln((910,250),(896,640),11,k)+ln((1372,300),(1384,640),10,k)
-        o+=sail(1100,112,1.08)+sail(912,268,.68)+sail(1366,320,.56)
-        o+=path(P((1120,70),(1190,92),(1120,112)),p)
+        o+=ln((1120,70),(1120,640),13,k)+ln((910,250),(896,640),10,k)+ln((1372,300),(1384,640),9,k)+sail(1100,112,1.08)+sail(912,268,.68)+sail(1366,320,.56)
         o+=path('M800 560 C830 604 880 616 960 620 H1380 C1430 616 1460 590 1480 540 L1528 544 C1520 630 1480 690 1430 716 H930 C860 696 810 640 800 560Z',k)+path('M846 640 C880 654 920 656 960 656 H1390 C1440 652 1470 636 1490 620 L1482 640 C1460 664 1430 674 1390 676 H960 C910 674 870 664 846 640Z',g_)
-        for x in range(980,1400,70):o+=f'<circle cx="{x}" cy="696" r="9" fill="{g_}"/>'
-        for x in(1010,1180,1330):o+=path(f'M{x-17} 578 C{x-26} 592 {x-26} 606 {x-17} 618 H{x+17} C{x+26} 606 {x+26} 592 {x+17} 578Z',g_)
-        # reflections
-        o+=path('M900 716 H1450 L1420 734 H1300 L1280 752 H1060 L1040 734 H930Z',h((10,92,112)))
-        for x0,x1,y,f in((40,210,672,hi),(300,470,700,hi),(120,300,736,hi),(540,720,668,hi),(620,800,722,hi),(430,560,760,hi),(1010,1180,756,rd),(1220,1360,770,rd),(1500,1580,692,hi),(1470,1560,750,hi),(820,960,764,hi)):o+=ln((x0,y),(x1,y),8,f)
+        for x,y,w,c in((1180,742,420,k),(1160,766,240,k),(200,690,300,p),(500,730,260,p),(90,752,150,p),(690,690,130,p),(1550,742,90,p)):o+=dash(x,y,w,c,8)
         return o
 elif state=='guilin':
     BG,INK,PALE=(232,82,54),(14,44,54),(255,244,218);GOLD,TEAL,LEAF=(255,206,58),(22,120,118),(52,140,92);b,k,p,g_,tl,lf=map(h,(BG,INK,PALE,GOLD,TEAL,LEAF));w1,w2,far,mid=h((30,138,138)),h((130,204,190)),h((242,138,92)),h((176,66,62))
@@ -863,9 +848,8 @@ elif state=='baton-rouge':
         rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f)
         o=f''+path('M0 560 C160 520 300 540 460 520 C640 540 820 510 1000 530 C1200 510 1400 540 1600 520 V640 H0Z',dk)
         o+=f'<path d="M0 600 H1600 V800 H0Z" fill="{wt}"/>'+''.join(path(wave(y,x0,x1,q,9),c) for y,x0,x1,q,c in((640,600,780,1,og),(672,630,750,2,og),(704,655,725,3,og),(770,40,240,4,p),(752,560,860,5,p),(660,20,120,2,p)))
-        # the highway on its posts, with the white car
+        # the highway on its posts (user 2027-01-02: no car)
         o+=''.join(path(rect(x-9,560,x+9,700-(x-20)*.03),dk) for x in range(30,1600,118))+path(P((0,520),(1600,520),(1600,566),(0,566)),h((150,140,182)))+path(rect(0,512,1600,522),p)
-        o+=path('M600 512 C602 486 622 482 640 480 L668 448 C690 440 744 440 764 450 L794 480 C824 484 834 492 834 512Z',p)+path('M662 480 L682 456 H712 V480Z M722 456 H754 L776 480 H722Z',dk)+''.join(f'<circle cx="{x}" cy="512" r="19" fill="{k}"/><circle cx="{x}" cy="512" r="8" fill="{p}"/>' for x in(650,784))
         # bald cypresses with hanging moss
         for x,z in((170,1.0),(430,.78)):
             y=760 if z==1 else 726;T=lambda a,c:(x+a*z,y+c*z)
@@ -994,65 +978,36 @@ elif state=='derby23':
     BG,INK,PALE=(54,158,104),(44,20,54),(255,246,226);PINK,DPINK,GOLD,ROOF=(246,120,166),(206,62,118),(255,204,76),(104,112,128);b,k,p,pk,dp,g,rf=map(h,(BG,INK,PALE,PINK,DPINK,GOLD,ROOF))
     TITLE=('肯塔基',(54,54,690,300),PALE,16);CITY,YEAR,NO=('路易斯维尔',(446,824,1088,954),40),'2023','RUN50 1'
     PANELS=[(PINK,INK),(INK,PALE),(GOLD,INK)];BAND,LINE=INK,PALE
-    def art():
-        rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f);ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f);el=lambda x,y,a,c,f:f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{c}" fill="{f}"/>'
-        o=''
-        def spire(x,w,top,base): # octagonal lantern with a tall slate cone
-            q=path(rect(x-w*.62,base-96,x+w*.62,base+10),p)+''.join(path(rect(x+u*w-w*.1,base-72,x+u*w+w*.1,base-6),k) for u in(-.38,0,.38))+path(rect(x-w*.74,base-112,x+w*.74,base-92),p)
-            return q+path(P((x-w*.66,base-110),(x-w*.3,base-190),(x,top),(x+w*.3,base-190),(x+w*.66,base-110)),rf)+path(P((x,top),(x+w*.3,base-190),(x+w*.66,base-110),(x+w*.12,base-110)),k)+ln((x,top+6),(x,top-56),7,k)
-        # the grandstand of Churchill Downs
-        o+=path(P((-20,470),(60,424),(1620,424),(1620,470)),rf)+path(rect(-20,466,1620,690),p)+''.join(path(rect(30+i*112,500,104+i*112,560),k)+path(rect(30+i*112,588,104+i*112,632),k) for i in range(15))+path(rect(-20,570,1620,580),dp)
-        o+=spire(852,104,150,430)+spire(1310,150,116,430)
-        # turf course with its white rail
-        o+=path(rect(-20,652,1620,800),h((36,118,76)))+path(rect(-20,712,1620,724),p)+''.join(path(rect(40+i*150,712,52+i*150,800),p) for i in range(11))
-        # a Derby hat the size of a house, hung on the right-hand spire
-        T_=lambda q:f'<g transform="rotate(-11 1310 330)">{q}</g>'
-        hat=el(1310,352,296,70,k)+el(1310,338,290,62,pk)+el(1310,330,196,36,dp)+path('M1158 326 C1150 196 1216 148 1310 148 C1404 148 1470 196 1462 326 C1420 352 1200 352 1158 326Z',pk)+path('M1156 282 C1220 312 1400 312 1464 282 L1462 328 C1420 354 1200 354 1158 328Z',k)
-        for x,y,a,c,t_ in((1150,200,26,104,-34),(1106,232,24,96,-58),(1196,172,22,96,-12)):hat+=f'<g transform="rotate({t_} {x} {y})">{el(x,y,a,c,p)}{ln((x,y-84),(x,y+90),5,g)}</g>'
-        def rose(x,y,z,c0,c1):return el(x,y,z,z*.94,c1)+el(x-z*.14,y-z*.1,z*.74,z*.68,c0)+rb([(x-z*.42,y),(x-z*.05,y-z*.44),(x+z*.36,y-z*.08),(x,y+z*.3),(x-z*.16,y-z*.02)],z*.1,z*.1,c1)
-        for x,y in((1122,306),(1288,262),(1230,350)):hat+=path(P((x-34,y),(x,y-22),(x+34,y),(x,y+22)),h((36,118,76)))
-        hat+=rose(1166,278,50,h((240,60,70)),h((150,22,54)))+rose(1244,312,42,g,h((214,128,30)))+rose(1118,326,34,p,dp)
-        o+=T_(hat)
-        # four runners on the infield path
-        def run(x,y,c,z):
-            L=lambda q,w,f:path(ribbon(np.array([(x+u*z,y+v*z) for u,v in q],float),np.full(len(q),w*z)),f)
-            return L([(0,0),(16,26),(-4,48)],11,k)+L([(0,0),(-14,26),(-40,30)],11,k)+L([(4,-44),(-16,-26),(-6,-10)],9,k)+L([(4,-46),(24,-26),(38,-40)],9,k)+L([(6,-44),(0,0)],24,c)+el(x+10*z,y-66*z,13*z,14*z,k)
-        for x,c in((120,g),(390,pk),(660,h((92,184,232))),(930,p),(1200,g),(1470,pk)):o+=run(x,736,c,.95)
+    def art(): # the Twin Spires of Churchill Downs, roses along the rail; no hat, no runners (user 2027-01-02)
+        rs,gd=h((246,120,166)),h((255,204,76));dg=h((34,104,70))
+        o=path(rect(-20,470,1620,800),p)+path(P((-20,470),(-20,420),(1620,420),(1620,470)),k)+path(P((880,424),(1145,330),(1410,424)),k)
+        def spire(x):
+            q=path(rect(x-66,250,x+66,424),p)+path(rect(x-78,236,x+78,256),k)+path(rect(x-78,404,x+78,424),k)
+            q+=''.join(path(arch(x+v,15,300,392),k) for v in(-40,0,40))
+            return q+path(f'M{x-76} 238 C{x-40} 206 {x-18} 140 {x-5} 60 H{x+5} C{x+18} 140 {x+40} 206 {x+76} 238Z',k)+f'<circle cx="{x}" cy="54" r="12" fill="{gd}"/>'+path(rect(x-3,24,x+3,54),gd)
+        o+=spire(900)+spire(1390)
+        o+=''.join(path(arch(x,34,540,640),k) for x in range(40,1620,104))+path(rect(-20,486,1620,496),b)
+        o+=path(rect(-20,640,1620,800),dg)+path(rect(-20,668,1620,680),p)+''.join(path(rect(x-5,668,x+5,760),p) for x in range(60,1620,150))
+        g=np.random.default_rng(23)
+        for x in range(-10,1620,46):
+            y=752+g.integers(-12,13);r=int(g.integers(24,33));o+=f'<circle cx="{x}" cy="{y}" r="{r}" fill="{rs}"/>'+path(f'M{x-r*.5:.0f} {y+2} C{x-r*.3:.0f} {y-r*.7:.0f} {x+r*.5:.0f} {y-r*.5:.0f} {x+r*.3:.0f} {y+r*.2:.0f} C{x+r*.1:.0f} {y+r*.5:.0f} {x-r*.2:.0f} {y+r*.3:.0f} {x-r*.1:.0f} {y}','none',f'stroke="{h((206,62,116))}" stroke-width="5" stroke-linecap="round"')
         return o
 elif state=='derby24':
     BG,INK,PALE=(38,172,186),(18,32,66),(255,247,228);RED,DRED,GOLD,GRASS,LGR=(226,44,58),(150,18,46),(252,188,62),(30,112,92),(94,178,104);b,k,p,rd,dr,g,gr,lg=map(h,(BG,INK,PALE,RED,DRED,GOLD,GRASS,LGR))
     TITLE=('肯塔基',(54,54,690,300),INK,16);CITY,YEAR,NO=('路易斯维尔',(446,824,1088,954),40),'2024','RUN50 1'
     PANELS=[(RED,PALE),(INK,PALE),(GOLD,INK)];BAND,LINE=INK,PALE
-    def art():
-        rb=lambda q,w0,w1,f:path(ribbon(spline(q),np.linspace(w0,w1,len(spline(q)))),f);ln=lambda a,c,w,f:path(ribbon(np.array([a,c],float),np.full(2,w)),f);el=lambda x,y,a,c,f:f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{c}" fill="{f}"/>'
-        o=''
-        # low skyline of Louisville
-        for x,w,t in((60,70,560),(140,54,520),(204,76,586),(290,62,490),(362,70,548),(442,50,516),(502,84,572),(596,58,500),(664,70,560)):o+=path(rect(x,t,x+w,700),k)+''.join(path(rect(x+12+u*20,t+18+v*34,x+20+u*20,t+32+v*34),g) for u in range(int((w-14)//20)) for v in range(2) if (u+v+x)%3)
-        # bluegrass hills and the road
-        o+=path('M-20 660 C260 600 560 640 840 668 C1120 696 1380 620 1620 650 V820 H-20Z',lg)+path('M-20 716 C360 680 700 742 1040 716 C1300 698 1460 700 1620 716 V820 H-20Z',gr)
-        # two small balloons far off
-        def small(x,y,z,c0,c1):return path(f'M{x-58*z} {y} C{x-58*z} {y-84*z} {x+58*z} {y-84*z} {x+58*z} {y} C{x+52*z} {y+40*z} {x+18*z} {y+66*z} {x+14*z} {y+80*z} H{x-14*z} C{x-18*z} {y+66*z} {x-52*z} {y+40*z} {x-58*z} {y}Z',c0)+path(f'M{x-20*z} {y-62*z} C{x-30*z} {y-10*z} {x-16*z} {y+40*z} {x-7*z} {y+80*z} H{x+7*z} C{x+16*z} {y+40*z} {x+30*z} {y-10*z} {x+20*z} {y-62*z} Z',c1)+ln((x-12*z,y+80*z),(x-9*z,y+100*z),3,k)+ln((x+12*z,y+80*z),(x+9*z,y+100*z),3,k)+path(rect(x-12*z,y+100*z,x+12*z,y+118*z),k)
-        o+=small(842,190,.95,g,p)+small(960,420,.62,p,rd)
-        # the big one is the rose of the medal
-        X,Y_=1268,266
-        o+=path('M1024 262 C1018 96 1136 22 1268 22 C1400 22 1518 96 1512 262 C1506 384 1374 470 1334 548 H1202 C1162 470 1030 384 1024 262Z',k)+path('M1040 262 C1034 110 1146 38 1268 38 C1390 38 1502 110 1496 262 C1490 376 1362 458 1324 534 H1212 C1174 458 1046 376 1040 262Z',rd)
-        for q in('M1040 262 C1034 150 1104 78 1184 52 C1096 130 1090 360 1236 534 H1212 C1174 458 1046 376 1040 262Z','M1496 262 C1502 150 1432 78 1352 52 C1440 130 1446 360 1300 534 H1324 C1362 458 1490 376 1496 262Z'):o+=path(q,dr)
-        # the medal's rose on a cream disc
-        o+=el(1268,246,138,138,g)+el(1268,246,128,128,p)
-        for x,y in((1190,268),(1346,268)):o+=el(x,y,52,44,k)+el(x,y,44,36,rd)
-        for x,y in((1216,206),(1320,206)):o+=el(x,y,52,44,k)+el(x,y,44,36,rd)
-        o+=el(1268,178,58,38,k)+el(1268,178,50,30,rd)+el(1268,262,80,84,k)+el(1268,262,71,75,rd)+rb([(1204,232),(1268,262),(1332,232)],8,8,k)+rb([(1268,300),(1244,282),(1254,254),(1290,258),(1296,292),(1266,318),(1228,300)],10,8,g)+path('M1176 318 C1206 300 1232 312 1244 336 C1216 346 1188 340 1176 318Z',gr)+path('M1360 318 C1330 300 1304 312 1292 336 C1320 346 1348 340 1360 318Z',gr)
-        for a,c in((1206,1222),(1330,1314),(1248,1252),(1288,1284)):o+=ln((a,546),(c,604),5,k)
-        o+=path(rect(1206,600,1330,668),h((176,112,58)))+path(rect(1198,594,1338,610),k)+''.join(ln((1206+i*31,612),(1206+i*31,668),5,h((120,70,40))) for i in range(5))+path(rect(1196,538,1340,554),g)
-        # two people waving from the basket
-        for x,c in((1242,h((60,92,200))),(1296,h((250,140,176)))):o+=path(rect(x-15,566,x+15,600),c)+el(x,554,13,14,k)
-        # the car that chased it: Siqi and me inside
-        o+=path(rect(-20,742,1620,790),k)+''.join(path(rect(30+i*150,762,100+i*150,769),g) for i in range(11))
-        c_=560
-        o+=path(f'M{c_} 752 V704 C{c_} 692 {c_+40} 690 {c_+56} 686 L{c_+92} 640 H{c_+212} L{c_+254} 686 C{c_+300} 690 {c_+316} 700 {c_+316} 718 V752Z',p)+path(P((c_+74,686),(c_+104,652),(c_+148,652),(c_+148,686)),b)+path(P((c_+160,686),(c_+160,652),(c_+204,652),(c_+234,686)),b)+el(c_+122,674,10,12,k)+el(c_+188,674,10,12,k)+ln((c_,722),(c_+316,722),7,rd)+el(c_+310,710,9,8,g)
-        for x in(c_+64,c_+252):o+=el(x,754,30,29,k)+el(x,754,13,13,p)
-        for y,l in((690,90),(716,130),(740,80)):o+=ln((c_-34,y),(c_-34-l,y),6,p)
-        return o
+    def art(): # one striped balloon of the Derby festival over the Ohio river; no people, no car (user 2027-01-02)
+        rd,gd,dr=h((226,44,58)),h((252,188,62)),h((170,24,44));gr=h((22,110,118))
+        o=path('M-20 800 V560 C180 520 360 540 560 560 C800 590 1040 540 1240 556 C1400 566 1520 540 1620 530 V800Z',gr)
+        o+=path('M40 566 V500 H84 V450 H130 V520 H160 V420 H176 L196 384 L216 420 H232 V500 H262 V440 H320 V520 H352 V470 H410 V400 H456 V520 H490 V480 H540 V572 C380 540 200 540 40 566Z',k)
+        o+=path('M1620 584 C1420 590 1200 596 1060 614 C900 634 880 652 980 672 C1120 700 1080 740 860 800 H1300 C1400 740 1380 700 1240 672 C1130 650 1160 634 1300 624 C1420 616 1520 612 1620 612Z',p)
+        cx,cy,R_=1190,290,236
+        def bal(cx,cy,R_,cs):
+            q=''
+            for w,c in cs:q+=path(f'M{cx} {cy-R_} C{cx-w*R_*1.32:.1f} {cy-R_} {cx-w*R_*1.32:.1f} {cy+R_*.34:.1f} {cx-w*R_*.18:.1f} {cy+R_*1.1:.1f} H{cx+w*R_*.18:.1f} C{cx+w*R_*1.32:.1f} {cy+R_*.34:.1f} {cx+w*R_*1.32:.1f} {cy-R_} {cx} {cy-R_}Z',c)
+            return q+path(P((cx-R_*.13,cy+R_*1.14),(cx-R_*.1,cy+R_*1.34),(cx-R_*.08,cy+R_*1.34),(cx-R_*.1,cy+R_*1.14)),k)+path(P((cx+R_*.13,cy+R_*1.14),(cx+R_*.1,cy+R_*1.34),(cx+R_*.08,cy+R_*1.34),(cx+R_*.1,cy+R_*1.14)),k)+path(P((cx-R_*.13,cy+R_*1.32),(cx+R_*.13,cy+R_*1.32),(cx+R_*.1,cy+R_*1.52),(cx-R_*.1,cy+R_*1.52)),k)
+        o+=bal(cx,cy,R_,((1,dr),(.82,p),(.6,rd),(.36,p),(.14,dr)))
+        return o+bal(772,420,38,((1,gd),))+bal(1496,420,28,((1,p),))
 elif state=='derby25':
     BG,INK,PALE=(250,132,58),(28,34,92),(255,246,226);BLUE,PINK,GOLD,TEAL,SKYL=(44,112,214),(255,164,186),(255,216,92),(30,140,150),(255,178,104);b,k,p,bl,pk,g,te,sk=map(h,(BG,INK,PALE,BLUE,PINK,GOLD,TEAL,SKYL))
     TITLE=('肯塔基',(54,54,690,300),INK,16);CITY,YEAR,NO=('路易斯维尔',(446,824,1088,954),40),'2025','RUN50 1'
@@ -1359,23 +1314,17 @@ elif state=='chicago':
     TITLE=('伊利诺伊',(48,52,868,308),INK,34);CITY,YEAR,NO=('芝加哥',(498,814,1036,964),90),'2023','RUN50 11'
     PANELS=[(INK,PALE),(RED,PALE),(PALE,INK)];BAND,LINE=INK,PALE
     def star(x,y,R):return P(*[(x+(R if i%2==0 else R*.42)*np.sin(i*np.pi/6),y-(R if i%2==0 else R*.42)*np.cos(i*np.pi/6)) for i in range(12)])
-    def art():
-        o=path(' '.join(star(x,412,52) for x in(110,250,390,530)),r_)
-        o+=path(' '.join(rect(x0,y,x1,760) for x0,x1,y in((760,826,560),(832,900,486),(906,960,540),(966,1046,410),(1052,1112,470),(1118,1204,318),(1420,1496,356),(1502,1600,452))),k)
-        o+=path('M1238 760 L1266 210 L1366 210 L1394 760Z',k)+path(rect(1284,92,1291,212)+' '+rect(1341,92,1348,212),k)
-        for i in range(4): # the Hancock's crossed braces
-            y0,y1=226+i*108,226+(i+1)*108;e=lambda y:(1266-28*(y-210)/550+9,1366+28*(y-210)/550-9)
-            (a0,a1),(c0,c1)=e(y0),e(y1);o+=f'<path d="M{a0} {y0} L{c1} {y1} M{a1} {y0} L{c0} {y1} M{c0} {y1} L{c1} {y1}" stroke="{b}" stroke-width="5" fill="none"/>'
-        o+=path(rect(-20,716,1620,800),k)
-        o+=path(rect(800,640,1080,760),k)
-        B='M640 690 C612 540 716 432 900 424 C1096 416 1226 520 1232 656 C1236 726 1186 748 1130 736 C1064 720 1036 646 936 646 C836 646 812 724 746 742 C690 754 648 734 640 690Z'
-        o+=f'<clipPath id="bean"><path d="{B}"/></clipPath>'+path(B,p,f'stroke="{k}" stroke-width="9"')
-        g='';xs=np.linspace(668,1196,19);hs=[30,52,40,78,58,96,70,120,84,150,92,110,64,98,50,76,44,56,30]
-        for x,v in zip(xs,hs):
-            t=(x-932)/300;y=640-62*(1-t*t);g+=f'<g transform="translate({x:.1f} {y:.1f}) rotate({t*26:.1f})">'+path(rect(-12,-v,12,70),k)+'</g>'
-        g+=f'<path d="M640 742 C700 590 820 578 936 578 C1052 578 1170 590 1236 742 L1236 800 L640 800Z" fill="{b}"/><path d="M668 640 C690 520 770 462 880 452" stroke="{b}" stroke-width="13" stroke-linecap="round" fill="none"/>'
-        o+=f'<g clip-path="url(#bean)">{g}</g>'+f'<path d="{B}" fill="none" stroke="{k}" stroke-width="9"/>'
-        return o+path(' '.join([wave(764,60,560,0,6),wave(768,980,1540,1,6)]),b)
+    def art(): # Willis Tower over the lakefront, four red stars of the city flag
+        md=h((58,112,168))
+        o=path('M-20 800 V590 H60 V540 H130 V600 H190 V500 H250 V560 H320 V610 H380 V520 H450 V470 H500 V590 H560 V540 H640 V480 H700 V600 H760 V440 H830 V560 H1620 V800Z',md)
+        o+=path(P((852,800),(880,300),(1000,300),(1028,800)),h((30,66,118)))+''.join(path(rect(x-4,210,x+4,302),h((30,66,118))) for x in(912,968))
+        o+=path(' '.join(rect(*r) for r in((1130,470,1390,800),(1130,340,1310,800),(1174,210,1390,480),(1174,150,1300,480))),k)
+        o+=''.join(path(rect(x-5,44,x+5,152),k)+path(rect(x-2,20,x+2,60),k) for x in(1204,1270))
+        o+=''.join(path(rect(1130,y,1390,y+9),md) for y in(560,) )+path(rect(1174,262,1390,270),md)+path(rect(1130,392,1390,400),md)
+        o+=path('M1430 800 V520 L1480 470 L1530 520 V800Z',h((30,66,118)))+path(rect(1544,600,1620,800),k)
+        o+=path(rect(-20,676,1620,800),k)+''.join(dash(x,y,w,c,8) for x,y,w,c in((260,712,360,p),(700,736,260,b),(1180,716,340,b),(1450,752,220,p),(480,764,200,b),(980,764,160,p)))
+        star=lambda x,y,r:path(P(*[(x+(r if i%2==0 else r*.5)*math.sin(i*math.pi/6),y-(r if i%2==0 else r*.5)*math.cos(i*math.pi/6)) for i in range(12)]),h((204,34,48)))
+        return o+''.join(star(x,394,44) for x in(106,246,386,526))
 elif state=='st-joseph':
     BG,INK,PALE=(232,172,58),(20,58,46),(250,238,206);RED,MID=(176,38,44),(204,140,34);b,k,p,r_,m=map(h,(BG,INK,PALE,RED,MID))
     TITLE=('密苏里',(48,52,672,308),INK,34);CITY,YEAR,NO=('圣约瑟夫',(472,814,1062,964),64),'2023','RUN50 10'
@@ -1649,58 +1598,35 @@ elif state=='cleveland':
     BG,INK,PALE=(164,176,186),(24,32,50),(242,240,230);AMP,STEEL=(238,106,28),(112,128,146);b,k,p,s_,m=map(h,(BG,INK,PALE,AMP,STEEL))
     TITLE=('俄亥俄',(48,52,672,308),INK,34);CITY,YEAR,NO=('克利夫兰',(472,814,1062,964),64),'2021','RUN50 2'
     PANELS=[(INK,PALE),(AMP,INK),(INK,PALE)];BAND,LINE=INK,PALE
-    def art():
-        S=f'stroke="{k}" stroke-width="12" stroke-linejoin="round"';o=''
-        # the guitar: neck up to the right, body behind the towers
-        g=path('M-26 20 H26 V-520 H-26Z',k)+''.join(path(rect(-26,-90-i*46,26,-84-i*46),p) for i in range(9))
-        g+=path('M-30 -516 C-46 -560 -40 -640 -18 -690 C10 -720 52 -706 44 -668 C36 -640 44 -600 34 -516Z',s_,S)+''.join(f'<circle cx="{-50+i*1.5}" cy="{-560-i*26}" r="10" fill="{k}"/>' for i in range(5))
-        g+=path('M-34 -60 C-60 -150 -150 -150 -170 -70 C-182 -10 -132 30 -150 96 C-190 190 -120 300 0 300 C120 300 196 196 152 96 C132 34 178 0 164 -56 C146 -132 70 -120 34 -56 L34 -20 H-34Z',s_,S)
-        g+=path('M-40 -10 C-90 10 -90 80 -104 130 C-100 190 -30 180 20 196 C90 204 110 150 96 100 C70 60 70 10 44 -10Z',p,S)
-        g+=''.join(path(rect(-46,y,46,y+22),k) for y in(20,78,136))+path(rect(-52,196,52,226),k)+''.join(f'<path d="M{x} -500 V205" stroke="{k if abs(x)>99 else m}" stroke-width="3"/>' for x in(-15,-5,5,15))
-        g+=''.join(f'<circle cx="{x}" cy="{y}" r="14" fill="{k}"/>' for x,y in((92,170),(104,214)))
-        o+=f'<g transform="translate(1076 512) rotate(28) scale(.76)">{g}</g>'
-        # lakefront: Key Tower, Terminal Tower, the glass pyramid of the Rock Hall
-        o+=path(P((-20,800),(-20,640),(70,640),(70,590),(150,590),(150,660),(214,660),(214,470),(236,440),(262,380),(268,330),(274,380),(300,440),(322,470),(322,660),(392,660),(392,610),(476,610),(476,690),(560,690),(560,560),(578,560),(578,500),(592,500),(600,440),(606,392),(612,440),(620,500),(634,500),(634,560),(652,560),(652,680),(740,680),(740,630),(836,630),(836,700),(1620,700),(1620,800)),k)
-        o+=path(P((1240,704),(1400,470),(1560,704)),p,S)+f'<path d="M1400 470 L1400 700 M1294 625 H1506 M1347 548 H1453 M1347 548 L1455 700 M1453 548 L1345 700 M1294 625 L1345 700 M1506 625 L1455 700" fill="none" stroke="{k}" stroke-width="6"/>'
-        for x0,x1,y0 in((232,306,490),(572,642,580),(90,136,612),(410,462,632)):
-            for yy in range(y0,770,30):o+=''.join(path(rect(xx,yy,xx+8,yy+14),s_ if (xx*7+yy*3)%5==0 else p) for xx in range(x0,x1,20))
-        return o+path(' '.join(wave(y,x0,x1,q,6) for y,x0,x1,q in((736,860,1240,1),(752,1180,1580,4),(764,820,1100,2))),p)
+    def art(): # the glass pyramid of the Rock Hall on the lakefront, Terminal Tower far behind
+        s=h((238,106,28));dk,lt=h((188,74,16)),h((252,150,70))
+        o=path('M-20 800 V600 H70 V560 H150 V610 H210 V520 H262 V450 H276 V420 L300 340 L324 420 V450 H338 V520 H390 V600 H450 V550 H520 V500 H574 V600 H640 V570 H720 V800Z',h((112,126,140)))
+        o+=path(rect(930,210,1030,640),p)+path(rect(1030,300,1100,640),h((214,212,200)))
+        o+=path(P((760,640),(1120,150),(1230,640)),s)+path(P((1120,150),(1230,640),(1500,640)),dk)
+        for i in range(1,6):
+            t=i/6;L=lambda A,B,u:(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u);T_,A_,B_,C_=(1120,150),(760,640),(1230,640),(1500,640)
+            o+=path(ribbon(np.array([L(T_,A_,t),L(T_,B_,t)]),np.full(2,5)),p)+path(ribbon(np.array([L(T_,B_,t),L(T_,C_,t)]),np.full(2,5)),lt)
+            o+=path(ribbon(np.array([L(T_,A_,t),L(B_,A_,t)]),np.full(2,5)),p)+path(ribbon(np.array([L(T_,C_,t),L(B_,C_,t)]),np.full(2,5)),lt)
+        o+=path(rect(-20,632,1620,800),k)+path(rect(700,620,1560,636),p)
+        for x,y,w,c in((1100,668,420,s),(1180,700,300,s),(1070,732,210,s),(1190,762,120,s),(240,690,300,p),(520,740,240,p),(90,758,150,p),(1500,720,150,p)):o+=dash(x,y,w,c,8)
+        return o
 elif state=='new-york':
     BG,INK,PALE=(26,28,38),(12,13,20),(250,238,206);TAXI,JADE=(248,190,36),(104,186,158);b,k,p,s_,j=map(h,(BG,INK,PALE,TAXI,JADE))
     TITLE=('纽约',(48,52,470,308),TAXI,34);CITY,YEAR,NO=('纽约市',(540,814,994,964),90),'2021','RUN50 3'
     PANELS=[(TAXI,INK),(JADE,INK),(TAXI,INK)];BAND,LINE=INK,PALE
-    def art():
-        o=''.join(path(P((1010,150),(a,-20),(c,-20)),s_) for a,c in((420,560),(690,790),(900,970),(1060,1130),(1230,1340)))  # the torch lights the sky
-        # midtown: Chrysler, Empire State, the needle towers, One World Trade
-        B=[(-20,70,600),(76,150,540),(262,330,570),(470,540,520),(546,620,590),(700,770,560),(776,850,620),(1370,1440,600),(1446,1500,540),(1506,1620,580)]
-        o+=path(' '.join(rect(x0,y,x1,800) for x0,x1,y in B),p)
-        o+=path(P((156,800),(156,500),(176,500),(176,450),(190,430),(204,370),(218,430),(232,450),(232,500),(252,500),(252,800)),p)
-        o+=path(P((340,800),(340,520),(360,520),(360,440),(382,440),(382,400),(396,400),(400,330),(404,400),(418,400),(418,440),(440,440),(440,520),(462,520),(462,800)),p)
-        o+=path(P((628,800),(628,470),(655,400),(660,340),(665,400),(692,470),(692,800)),p)
-        g=np.random.default_rng(3)
-        for x0,x1,y in B+[(340,462,530),(156,252,510),(628,692,480)]:
-            for yy in range(y+22,770,30):
-                for xx in range(x0+12,x1-14,20):
-                    if g.random()<.62:o+=path(rect(xx,yy,xx+9,yy+14),b if g.random()<.8 else s_)
-        S=f'stroke="{k}" stroke-width="9" stroke-linejoin="round"';F=f'fill="none" stroke="{k}" stroke-width="7" stroke-linecap="round"'
-        # torch and raised arm
-        o+=path('M968 172 C930 130 958 96 978 44 C1010 84 1032 122 1000 172Z',s_,S)+path(P((934,170),(1036,170),(1022,200),(948,200)),j,S)+path(P((966,200),(1002,200),(998,262),(976,262)),j,S)
-        o+=path('M946 262 C946 240 1022 240 1022 262 L1030 300 L1082 470 L1120 560 L1010 590 C990 500 960 380 950 310Z',j,S)
-        o+=f'<path d="M976 330 C990 400 1010 470 1034 540 M1006 316 C1020 380 1046 450 1074 520" {F}/>'
-        # robe
-        o+=path('M1044 520 C1070 458 1120 440 1180 440 C1262 440 1318 470 1338 540 L1392 820 L972 820 C980 700 1006 600 1044 520Z',j,S)
-        o+=f'<path d="M1100 470 C1090 580 1056 700 1040 800 M1150 520 C1140 620 1116 720 1108 800 M1208 480 C1196 600 1176 700 1174 800 M1096 466 C1140 540 1220 560 1300 500" {F}/>'
-        # tablet on the left arm
-        o+=f'<g transform="rotate(14 1326 600)">'+path(rect(1262,500,1392,690),j,S)+f'<path d="M1288 548 H1366 M1288 580 H1366 M1288 612 H1340" {F}/></g>'
-        o+=path('M1330 520 C1380 580 1398 660 1376 712 L1250 716 C1236 700 1246 676 1270 674 L1320 668Z',j,S)
-        # neck, head, hair, crown
-        o+=path(rect(1146,380,1216,456),j,S)+path('M1112 270 C1108 350 1130 416 1180 420 C1230 416 1252 350 1248 270Z',j,S)
-        o+=path('M1106 262 C1086 320 1094 380 1122 410 C1122 360 1124 320 1132 290Z M1254 262 C1274 320 1266 380 1238 410 C1238 360 1236 320 1228 290Z',j,S)
-        for a in(-66,-44,-22,0,22,44,66):
-            q=np.radians(a);c=np.array([1180,276]);d=np.array([np.sin(q),-np.cos(q)]);n=np.array([d[1],-d[0]]);o+=path(P(c+d*58+n*13,c+d*172,c+d*58-n*13),j,S)
-        o+=path('M1092 280 C1092 180 1268 180 1268 280 L1262 300 C1230 276 1130 276 1098 300Z',j,S)
-        for v in range(-3,4):o+=path(rect(1180+v*21-5,238+abs(v)*3,1180+v*21+5,254+abs(v)*3),k)
-        o+=f'<path d="M1138 318 H1162 M1198 318 H1222 M1180 324 V356 L1190 360 M1164 384 H1198" {F}/>'
+    def art(): # the Statue of Liberty as one flat shape (user 2027-01-02: the face was strange), the harbour and a low skyline
+        o=path('M-20 800 V640 H40 V590 H96 V640 H130 V560 H176 V610 H214 V520 H236 L240 470 L252 400 L264 470 L268 520 H292 V600 H330 V560 H372 V470 H388 V430 H400 L408 360 L416 430 H428 V470 H444 V560 H486 V610 H520 V570 H566 V620 H600 V540 L622 430 L628 380 L634 430 L656 540 V610 H700 V580 H742 V630 H790 V600 H830 V650 H1620 V800Z',p)
+        o+=path(rect(-20,700,1620,800),h((34,44,66)))+''.join(dash(x,y,w,s_,7) for x,y,w in((200,728,260),(560,748,340),(860,724,180),(420,770,160),(1420,736,200),(1540,764,120)))
+        # star-shaped base, pedestal
+        o+=path(P((990,800),(1010,716),(1398,716),(1418,800)),j)+path(P((1094,716),(1110,560),(1298,560),(1314,716)),h((74,146,124)))+path(rect(1094,548,1314,572),j)
+        # robe, raised arm, tablet, head
+        o+=path('M1120 552 C1124 470 1136 400 1150 336 C1154 300 1164 284 1180 276 L1116 166 L1142 152 L1222 262 C1254 268 1274 286 1280 320 L1290 430 C1296 480 1300 520 1302 552Z',j)
+        o+=f'<g transform="rotate(14 1290 372)">{path(rect(1262,312,1322,420),j)}</g>'
+        o+=f'<ellipse cx="1214" cy="226" rx="29" ry="36" fill="{j}"/>'+path(rect(1196,246,1232,284),j)+path('M1178 212 C1186 192 1242 192 1250 212 L1248 224 H1180Z',j)
+        for a in range(-72,73,24):
+            r=np.radians(a);c,s=np.sin(r),np.cos(r);o+=path(P((1214+c*30-s*5,212-s*26-c*5),(1214+c*82,212-s*74),(1214+c*30+s*5,212-s*26+c*5)),j)
+        for q in([(1178,552),(1184,460),(1204,360)],[(1230,552),(1232,470),(1246,380)],[(1268,552),(1266,500),(1262,456)]):o+=rbn(q,9,3,h((58,122,104)))
+        o+=path(P((1096,150),(1154,122),(1158,136),(1102,164)),j)+path('M1116 138 C1084 104 1098 76 1108 40 C1140 64 1156 96 1140 126Z',s_)
         return o
 elif state=='san-francisco':
     BG,INK,PALE=(122,186,190),(22,48,70),(246,240,224);RED,MID=(214,70,34),(84,150,160);b,k,p,r_,m=map(h,(BG,INK,PALE,RED,MID))
@@ -1811,6 +1737,18 @@ noise=lambda sx,sy=None:(lambda n:(n-n.mean())/n.std())(cv2.GaussianBlur(rnd.ran
 a0=a.copy()
 if state=='san-antonio': # dry adobe: blotches, grit and worn ink
     a+=(noise(38)*5+noise(9)*3.5)[...,None];g=noise(1.9);sp=np.clip((g-2.35)*2,0,.75);a=a*(1-sp[...,None])+np.array(PALE)*sp[...,None];a+=(noise(1.2)*4)[...,None]
+elif state=='baltimore': # the wire of a crab pot: six-sided mesh, each wire lit on one side
+    yy,xx=np.mgrid[:a.shape[0],:a.shape[1]].astype('float32');z=17*Q;u_,v_=xx/z,yy/z;best=np.full(u_.shape,9,'float32');snd=best.copy()
+    for ox,oy in((0,0),(.866,1.5)):
+        cx_=np.round((u_-ox)/1.732)*1.732+ox;cy_=np.round((v_-oy)/3)*3+oy
+        for dx in(-1.732,0,1.732):
+            d_=np.hypot(u_-cx_-dx,v_-cy_);snd=np.where(d_<best,best,np.minimum(snd,d_));best=np.minimum(best,d_)
+    e_=np.clip(1-(snd-best)/.16,0,1);a+=(-e_*13+np.roll(e_,(2*Q,2*Q),(0,1))*9+noise(1.2)*2)[...,None]
+elif state=='mississippi': # sand driven by the gale: single grains, each dragging a short tail
+    g=np.zeros(a.shape[:2],'float32');r_=np.random.default_rng(40)
+    for _ in range(5200):
+        x,y,l=int(r_.integers(0,W*Q)),int(r_.integers(0,H*Q)),int(r_.integers(14,52))*Q//2;s_=1 if r_.random()<.55 else -1;cv2.line(g,(x,y),(x-l,y+l//5),s_*.45,2);cv2.circle(g,(x,y),int(r_.integers(2,5)),s_*1.,-1)
+    a+=(cv2.GaussianBlur(g,(0,0),.8)*15+noise(1.2)*1.6)[...,None]
 elif state=='nashville': # record grooves round the pick, fine press grain
     yy,xx=np.mgrid[0:782*Q,0:W*Q];r=np.hypot(xx/Q-C[0],yy/Q-C[1]);g=np.sin(r*2*np.pi/7)*3.4+np.sin(r*2*np.pi/61)*2.6
     g*=.55+.9*np.abs(np.cos(np.arctan2(yy/Q-C[1],xx/Q-C[0])*2+.5))**3;a[:782*Q]+=g[...,None]*1.25;a+=(noise(1.3)*2.4+noise(30)*2)[...,None]
