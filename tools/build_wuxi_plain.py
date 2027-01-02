@@ -12,7 +12,7 @@ NAME='run50/wechat/wuhan-wuxi-marathon-notes-'
 b.SERIES='RunCN'
 b.PAGE,b.CLASSIC,b.STORY=NAME+'modern-rail.html',NAME+'modern-rail-classic.html',NAME+'story.html'
 b.PHOTOS='run50/wechat-new/media/wuxi/full-20270212/' # /assets photos are recompressed on publish
-b.VERSION='20270212-plain3'
+b.VERSION='20270213-plain4'
 b.ART=b.SHARED='/assets/wuxi-plain-20270212/' # runner goes from a blue hoodie to the bright green race shirt, clouds giving way to sun
 b.TEXT='tools/data/wuxi-plain.txt'
 b.SIZES='tools/data/wuxi-plain-sizes.json'
@@ -23,7 +23,7 @@ b.DESCRIPTION='从武汉坐火车到无锡，陪学姐跑完全马。穿过鼋�
 b.COVER='https://zhennanzhang.com/assets/cover-medal-wuhan-wuxi-marathon-notes.jpg?v=20260628-gpd-v1-lanzhou-wuxi'
 b.OFFICIAL=set()
 b.SIQI=set()
-b.STRANGER={'0106','0253','0379','0410','0037','0482'}
+b.STRANGER={'0106','0253','0379','0408','0037','0482'}
 b.UNCREDITED=set()
 b.CREDITS={**dict.fromkeys(('0535','0539'),'摄影 / 跑步维生素'),**dict.fromkeys(('0474','0473','0478','0479'),'摄影 / Arsenan、童哥'),'0536':'摄影 / 陈默','0538':'摄影 / 宋志国'}
 
