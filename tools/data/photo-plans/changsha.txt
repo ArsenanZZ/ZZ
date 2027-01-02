@@ -1,0 +1,90 @@
+001 cs17:013 0,.06,1,1 rot=-1 k=rain ev=.46 sky=.25
+042 csn:001 .05,.15,.95,.95 k=rain ev=.48 sky=.2
+002 cs17:014 .02,.06,.98,.94 turn=270 k=paper ev=.44
+038 cs17:012 0,.1,1,.92 k=rain ev=.44 sky=.15
+056 cs3:097 .05,.05,.97,1 k=rain ev=.60 haze=.1 nmid=.74 ncon=.1 nveil=0 nwb=.2 nlift=0
+057 cs3:086 .1,.05,.95,1 k=rain ev=.54 haze=.1 nmid=.74 ncon=.1 nveil=0 nwb=.2 nlift=0
+058 cs3:088 .05,.08,1,1 k=rain ev=.60 haze=.1 nmid=.74 ncon=.1 nveil=0 nwb=.2 nlift=0
+059 cs3:093 .15,.05,1,.95 k=rain ev=.60 haze=.1 nmid=.74 ncon=.1 nveil=0 nwb=.2 nlift=0
+065 cs3:003 0,.12,1,.95 rot=1 k=rain ev=.48 sky=.2
+066 cs3:022 .08,.05,1,.95 rot=2 k=indoor ev=.48
+003 cs17:015 .1,.05,1,1 rot=2 k=night ev=.30
+004 cs17:019 .02,.1,.98,.95 k=face ev=.40 haze=.05
+062 csn:003 0,.08,.96,.9 k=face ev=.40 haze=.05 dn=4
+007 cs17:025 .08,.05,.95,.97 k=food ev=.38
+005 cs17:020 .05,.06,1,.96 k=food ev=.42
+006 cs17:023 .1,0,1,1 k=face ev=.40 haze=.05
+044 csn:004 .08,.06,1,.94 rot=-.5 k=paper ev=.46
+008 cs17:029 .1,.08,.95,.97 k=indoor ev=.42
+045 cs17:027 .05,.1,1,.98 k=indoor ev=.42
+009 cs17:032 0,0,1,1 rot=2 k=night ev=.30
+010 cs17:033 0,.3,1,1 k=paper ev=.34
+011 cs17:035 0,.12,.9,1 k=rain ev=.46 dn=3
+041 csn:011 .25,.06,1,.98 rot=2 k=night ev=.34
+012 cs17:036 .2,0,1,1 rot=1.5 k=rain ev=.46
+014 cs17:039 .1,0,1,1 k=rain ev=.46 sky=.15
+046 cs17:038 0,.2,.75,1 rot=1 k=rain ev=.48 sky=.2
+013 cs17:037 .2,.14,.98,1 rot=3 k=rain ev=.46
+047 csn:010 .1,.2,1,1 k=rain ev=.46
+016 cs17:043 0,.08,1,1 rot=-.6 k=rain ev=.44
+048 csn:012 0,0,1,1 rot=-.5 k=rain ev=.44
+049 cs17:051 0,.22,1,1 k=face
+063 cs17:046 0,.30,1,1 k=face
+017 cs17:044 0,0,1,.98 rot=-1.3 k=rain ev=.48
+015 cs17:041 0,.1,1,1 k=indoor ev=.38 dn=3
+064 cs17:054 0,.15,1,.97 k=face
+019 cs17:059 0,.18,1,1 k=face
+020 cs17:053 0,.03,1,1 rot=-.8 k=indoor ev=.46
+021 cs17:061 0,.15,1,.97 k=rain ev=.46 sky=.2
+074 csn:034 0,0,1,1 k=rain ev=.46
+024 cs17:104 0,.03,1,.80 k=rain ev=.52 haze=.1
+025 cs17:110 .08,.05,.95,.78 k=rain ev=.56 haze=.35
+040 csn:038 0,.13,1,.72 k=rain ev=.48
+022 cs17:063 .2,.08,1,.96 rot=1.5 k=rain ev=.50 sky=.2 nmid=.54 nlift=.6
+023 cs17:065 .35,.05,1,.95 k=rain ev=.52 haze=.5 sky=.25 nmid=.54 nlift=.6
+052 cs17:064 .1,.12,1,1 rot=-2 k=rain ev=.52 haze=.5 sky=.2 nmid=.54 nlift=.6
+030 cs17:004 .05,.02,1,.95 k=rain ev=.50
+027 cs17:099 0,.03,1,.81 rot=1.2 k=rain ev=.50
+053 cs17:098 0,.03,1,.81 rot=2.5 k=rain ev=.50
+028 cs17:093 .05,.05,1,.83 k=rain ev=.34
+026 cs17:086 .05,.06,.97,.82 k=rain ev=.56 haze=.1
+029 cs17:081 .1,0,.95,.76 rot=1 k=rain ev=.50 haze=.2
+031 cs17:108 0,.09,1,.81 k=rain ev=.50
+078 cs3:106 0,0,1,1 k=paper ev=.50 haze=.1
+039 csn:036 0,.06,1,.94 k=paper ev=.44
+079 cs3:900 0,.15,1,.86 k=paper ev=.20 haze=0 wb=0 sharp=.3
+032 cs17:066 0,.18,1,1 rot=2.5 k=rain ev=.50
+033 cs17:071 0,.08,1,1 k=rain ev=.46
+054 cs17:072 0,0,1,1 rot=-1.5 k=rain ev=.46
+034 cs17:069 0,0,1,1 k=face
+036 cs17:073 0,.04,1,.9 rot=3 k=rain ev=.48
+037 cs17:074 0,0,1,1 k=night ev=.34
+081 csn:028 .04,.1,1,1 k=indoor ev=.48 nlift=.7
+060 cs3:087 .15,.08,1,.98 k=rain ev=.60 haze=.1 nmid=.74 ncon=.1 nveil=0 nwb=.2 nlift=0
+061 cs3:012 0,.1,1,.95 k=indoor ev=.48
+067 cs3:013 0,.1,1,.95 k=indoor ev=.46
+068 cs17:076 .03,.02,.97,.98 k=food ev=.46
+069 cs3:020 .02,.02,.98,.95 k=food ev=.46
+070 cs17:100 .05,.1,.97,.82 k=rain ev=.50
+071 cs17:083 .05,.06,1,.82 k=rain ev=.56 haze=.1
+072 cs3:901 .01,.02,.97,1 k=paper ev=.66 haze=0 wb=0 sharp=.3
+073 cs3:027 .02,0,.95,.72 k=paper ev=.44
+
+101 cs17:091 .12,.06,1,.82 k=rain
+102 csn:026 .08,.14,.98,.84 k=rain
+103 cs17:103 0,0,1,.80 k=rain
+104 cs3:028 0,.06,1,1 k=rain nmid=.74 ncon=.1 nveil=0 nwb=.2 nlift=0
+105 csn:010 0,.1,1,.95 k=rain
+106 csn:013 0,0,1,.95 k=indoor
+107 cs17:040 0,.08,1,1 k=indoor nmid=.36
+108 cs17:048 0,.2,1,1 k=face
+109 cs17:070 0,0,1,1 k=rain
+110 cs3:007 0,0,1,.95 k=paper
+111 cs3:009 .05,.05,1,.95 k=food
+112 cs3:024 0,.1,1,.95 k=indoor
+113 cs3:002 0,.1,1,.92 k=rain
+114 cs3:005 0,0,1,1 k=rain
+115 cs3:033 .17,0,.88,.37 k=paper
+116 add:ticket k=paper
+117 cs3:126 k=paper
+118 cs3:029 0,0,1,1 k=night nmid=.34

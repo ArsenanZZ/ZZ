@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter
 R=Path(__file__).resolve().parents[1];Q=3;W,H=300,360;N=84;OL=(28,32,48)
 NAVY,ORANGE,BLUE=(38,52,110),(240,130,40),(40,120,210);# finish poses copied from his own finish photos: both arms up, arms spread, one fist up, the football held overhead
-POSES={**dict.fromkeys(('gl','ls','cx','lps','al','ak','kyl24','kyd21','ks','va','nh','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('hk','xn','wi','nd','vt','kyh','kyd24','kyd25','oh23','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'hb':('one',68,N),'la':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
+POSES={**dict.fromkeys(('gl','ls','cx','lps','al','ak','kyl24','kyd21','ks','va','nh','mw','sc','ga','de','co','tx','sf','tn'),('up',68,N)),**dict.fromkeys(('hk','xn','wi','nd','vt','kyh','kyd24','kyd25','oh23','om','ct','ma','mo','ba','fl','mi','nc','ar'),('wide',68,N)),'ny':('wide',44,61),'pa':('one',68,N),'gan':('one',68,N),'hb':('one',68,N),'la':('one',68,N),'ac':('one',68,N),'wv':('one',66,N)}
 ramp=lambda t,a,b:min(1,max(0,(t-a)/(b-a)));mix=lambda a,b,t:tuple(round(x+(y-x)*t) for x,y in zip(a,b))
 # key: asset folder, start and end colour, what comes off (jacket, cap), sky parts as (name, first frame, last frame)
 RACES={
@@ -21,6 +21,9 @@ RACES={
  'wi':('green-bay-plain-20270105',(28,110,76),(214,148,12),dict(days=((0,'cap'),(56,'race'))),[('sunarc2',0,84)]),
  'mw':('grand-rapids-plain-20270106',(70,84,160),(240,100,30),dict(days=((0,'night'),(30,'race'))),[('moon',0,26),('sunarc2',16,84)]),
  'nh':('keene-plain-20270107',(206,46,58),(30,124,78),dict(days=((0,'red'),(26,'race'))),[('clouds',0,84),('leaves',0,84)]),
+ 'gan':('guangan-plain-20270128',(206,40,50),(44,120,86),dict(days=((0,'race'),),word='RunCN'),[('clouds',0,84)]),
+ 'yic':('yichang-plain-20270129',(40,70,150),(18,140,126),dict(days=((0,'race'),),word='RunCN'),[('moon',0,22),('sunarc2',16,84)]),
+ 'csh':('changsha-plain-20270130',(84,80,160),(236,118,30),dict(days=((0,'visor'),(40,'race')),word='RunCN'),[('rain',0,84),('clouds',0,84)]),
  'hk':('hongkong-plain-20270127',(44,76,170),(224,50,88),dict(days=((0,'clear'),(40,'race')),word='RunCN'),[('moon',0,22),('sunarc2',36,84)]),
  'gl':('guilin-plain-20270126',(24,130,132),(228,60,44),dict(days=((0,'race'),),word='RunCN'),[('sunarc2',0,84),('spray',44,66)]),
  'xy':('xiangyang-plain-20270125',(206,40,50),(214,150,10),dict(days=((0,'race'),(58,'late')),jacket=((40,42,52),(40,42,52),False),off=16,word='RunCN'),[('clouds',0,68),('sunarc2',52,84)]),

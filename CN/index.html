@@ -1883,7 +1883,7 @@
             <div class="eyebrow">RunCN · 中国站点</div>
             <h2>中国马拉松系列</h2>
           </div>
-          <p>24 篇 · 按站点与年份整理</p>
+          <p>26 篇 · 按站点与年份整理</p>
         </div>
 
         <div class="stories" aria-label="RunCN 中国马拉松微信公众号故事">
@@ -1898,14 +1898,36 @@
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
-          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/three-city-pilgrimage-modern-rail.html?v=20261022-maps">
-            <img src="/assets/cover-medal-three-city-pilgrimage.jpg?v=20260628-threecity-v4" alt="RunCN #第7-9站｜鲜衣怒马，烈焰红花：三座城的朝圣之旅封面">
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/guangan-marathon-editorial.html?v=20270128-plain12">
+            <img src="/assets/guangan-plain-20270128/cover.jpg?v=20270128-plain12" data-photo="/run50/wechat-new/media/guangan/full-20270128/GAN-042.webp" alt="RunCN #第7站｜四川：广安马拉松｜小平老家发了只猫封面">
             <div class="story-body">
-              <span class="story-number">RunCN · 02</span>
+              <span class="story-number">RunCN · 第7站</span>
               <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
-              <h3>RunCN #第7-9站｜鲜衣怒马，烈焰红花：三座城的朝圣之旅</h3>
+              <h3>RunCN #第7站｜四川：广安马拉松｜小平老家发了只猫</h3>
               <div class="meta">RunCN · 中国跑马故事</div>
-              <p class="desc">广安、宜昌、长沙，三座城，三场跑，一路红花，把科研间隙里的热血和朝圣都写进 2017。</p>
+              <p class="desc">写论文写不下去，我一个人坐火车去了广安。下着小雨，起点就在邓小平故里门口，参赛包里有块猫形的牌子，跟着四小时的兔子跑了一个红色马拉松。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/yichang-marathon-editorial.html?v=20270129-plain12">
+            <img src="/assets/yichang-plain-20270129/cover.jpg?v=20270129-plain12" data-photo="/run50/wechat-new/media/yichang/full-20270129/YIC-297.webp" alt="RunCN #第8站｜湖北：宜昌半马｜导师老家桥真多封面">
+            <div class="story-body">
+              <span class="story-number">RunCN · 第8站</span>
+              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
+              <h3>RunCN #第8站｜湖北：宜昌半马｜导师老家桥真多</h3>
+              <div class="meta">RunCN · 中国跑马故事</div>
+              <p class="desc">去研究生导师的老家，陪朋友跑人生第一个半马。长江上的大桥一座接一座，第二天坐船去了清江画廊。</p>
+              <div class="open">Open Chinese Story →</div>
+            </div>
+          </a>
+          <a class="story-card" href="https://zhennanzhang.com/run50/wechat/changsha-marathon-editorial.html?v=20270130-plain12">
+            <img src="/assets/changsha-plain-20270130/cover.jpg?v=20270130-plain12" data-photo="/run50/wechat-new/media/changsha/full-20270130/CSH-025.webp" alt="RunCN #第9站｜湖南：长沙马拉松｜橘子洲头断了腰包封面">
+            <div class="story-body">
+              <span class="story-number">RunCN · 第9站</span>
+              <div class="eyebrow">RUN50 DISPATCH · RUNCN</div>
+              <h3>RunCN #第9站｜湖南：长沙马拉松｜橘子洲头断了腰包</h3>
+              <div class="meta">RunCN · 中国跑马故事</div>
+              <p class="desc">第一次去长沙跑马拉松，赶上大风大雨。松哥骑着小电动来接我，橘子洲头断了腰包，手表上还是又破了四。</p>
               <div class="open">Open Chinese Story →</div>
             </div>
           </a>
@@ -2415,6 +2437,9 @@
         return mapLanguage() === 'en';
       }
       function storyHref(slug) {
+        if (slug === 'guangan-marathon') return isEnglishMap() ? storyHref('three-city-pilgrimage') : new URL('/run50/wechat/guangan-marathon-editorial.html?v=20270128-plain12', location.href).href;
+        if (slug === 'yichang-marathon') return isEnglishMap() ? storyHref('three-city-pilgrimage') : new URL('/run50/wechat/yichang-marathon-editorial.html?v=20270129-plain12', location.href).href;
+        if (slug === 'changsha-marathon') return isEnglishMap() ? storyHref('three-city-pilgrimage') : new URL('/run50/wechat/changsha-marathon-editorial.html?v=20270130-plain12', location.href).href;
         if (slug === 'harbin-marathon-2026') return new URL('/run50/wechat/harbin-marathon-2026-editorial.html?v=20261118-story', location.href).href;
         if (slug === 'qinghai-xining-marathon') return new URL('/run50/wechat/qinghai-xining-marathon-editorial.html?v=20261103-voice', location.href).href;
         if (slug === 'lhasa-half-marathon') return new URL('/run50/wechat/lhasa-half-marathon-editorial.html?v=20261027-interleaved', location.href).href;
@@ -2496,10 +2521,10 @@
         cn_yunnan: storyHref('chuxiong-marathon'),
         cn_heilongjiang: storyHref('harbin-marathon-2026'),
         cn_hubei: storyHref('wuhan-marathon-2018'),
-        cn_sichuan: storyHref('three-city-pilgrimage'),
+        cn_sichuan: storyHref('guangan-marathon'),
         cn_innermongolia: storyHref('steel-tank-story'),
         cn_shanxi: storyHref('steel-tank-story'),
-        cn_hunan: storyHref('three-city-pilgrimage'),
+        cn_hunan: storyHref('changsha-marathon'),
         cn_fujian: storyHref('xiamen-marathon'),
         cn_gansu: storyHref('lanzhou-marathon'),
         cn_jiangsu: storyHref('wuhan-wuxi-marathon-notes'),
@@ -2518,7 +2543,7 @@
         cn_guizhou: ['guiyang-marathon-climb', 'liupanshui-marathon'],
         cn_hubei: [
           'wuhan-marathon-2018',
-          'three-city-pilgrimage',
+          'yichang-marathon',
           'xiangyang-marathon',
           'wuhan-han-marathon'
         ],
@@ -2536,10 +2561,10 @@
         ['鄂尔多斯', 'cn_innermongolia', 39.6086, 109.7813, storyHref('steel-tank-story')],
         ['长治', 'cn_shanxi', 36.1954, 113.1163, storyHref('steel-tank-story')],
         ['武汉', 'cn_hubei', 30.5928, 114.3055, storyHref('wuhan-marathon-2018')],
-        ['宜昌', 'cn_hubei', 30.6919, 111.2865, storyHref('three-city-pilgrimage')],
+        ['宜昌', 'cn_hubei', 30.6919, 111.2865, storyHref('yichang-marathon')],
         ['襄阳', 'cn_hubei', 32.0090, 112.1224, storyHref('xiangyang-marathon')],
-        ['广安', 'cn_sichuan', 30.4564, 106.6332, storyHref('three-city-pilgrimage')],
-        ['长沙', 'cn_hunan', 28.2282, 112.9388, storyHref('three-city-pilgrimage')],
+        ['广安', 'cn_sichuan', 30.4564, 106.6332, storyHref('guangan-marathon')],
+        ['长沙', 'cn_hunan', 28.2282, 112.9388, storyHref('changsha-marathon')],
         ['厦门', 'cn_fujian', 24.4798, 118.0894, storyHref('xiamen-marathon')],
         ['兰州', 'cn_gansu', 36.0611, 103.8343, storyHref('lanzhou-marathon')],
         ['无锡', 'cn_jiangsu', 31.4912, 120.3119, storyHref('wuhan-wuxi-marathon-notes')],

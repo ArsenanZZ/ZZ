@@ -29,7 +29,7 @@ function maps(){
  <section class="mapping ${i===2&&!d?'world-wide':''}">
  <div>${mapTools(i===2)}${mapContent}${i===0?'<p class="credit">'+tr('The Tulsa and Biloxi films document states 39 and 40.','塔尔萨和比洛克西的视频记录了第 39 州和第 40 州。')+'</p>':''}</div>
  <aside id="map-cities"><div class="index-count">${stat}</div>${d?`<div class="chosen">${link('map/'+areaNames[i],ico('back')+tr('Cities','城市目录'))}<h2>${pair(d.city)}</h2>${pair(d.region)}${d.area===0?' · #'+d.n:''}
- ${d.ids.map((id,j)=>typeof id==='string'?mapVideoCard(+id.slice(1)):j===0?archiveCard(id):textStory(id)).join('')}
+ ${d.ids.map((id,j)=>cn&&(data.splits||[]).some(s=>s.parent===id&&s.dot===idx)?splitCard(data.splits.find(s=>s.parent===id&&s.dot===idx)):typeof id==='string'?mapVideoCard(+id.slice(1)):j===0?archiveCard(id):textStory(id)).join('')}
  ${d.ids.filter(id=>A[id]?.v!=null).map(id=>mapStoryVideo(A[id].v)).join('')}</div>`:`<input id="cities" type="search" placeholder="${tr('Find a city or region','查找城市或地区')}" aria-label="${tr('Search map','搜索地图')}">
  <div class="cities">${items.map(([k,t])=>link('map/'+areaNames[i]+'/'+k,`<span>${pair(t.city)}</span><small>${pair(t.region)} ${ico('right',12)}</small>`,'city')).join('')}<p id="noCity" hidden>${tr('No matching cities','未找到城市')}</p></div>`}</aside></section></div>`
 }

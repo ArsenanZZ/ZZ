@@ -48,12 +48,21 @@ function archiveCard(i){
  const a=A[i]
  return link('story/'+i,heroimg(picMode==='medals'?(cn?a.zhCover:ROOT+a.medal):i,place(i),picMode==='medals'?'medal':'')+`<div class="meta"><span>${cn?esc(a.zhNumber):a.series+' / '+place(i)}</span>${viewLabel(i)}</div><h3>${cn?cardTitle(i):headline(i)}</h3>${cn?'<p class="zh-deck">'+esc(a.desc)+'</p>':''}`,'tile')
 }
+// Combined stories that now have one Chinese article per race: the lists show those articles, the combined page stays at its address.
+const splitsOf=i=>(data.splits||[]).filter(s=>s.parent===i)
+function splitCard(s,small=false){
+ const title=esc(s.title).replace(/^(.+?｜)/,'<span class="seriesStart">$1</span>'),to='story/'+s.parent+'/'+s.doc
+ if(small)return link(to,title,'textlink')
+ return link(to,heroimg(picMode==='medals'?s.cover:s.photo,s.city,picMode==='medals'?'medal':'')+`<div class="meta"><span>${esc(s.number)}</span></div><h3>${title}</h3><p class="zh-deck">${esc(s.desc)}</p>`,'tile')
+}
+const storyCardsFor=i=>cn&&splitsOf(i).length?splitsOf(i).slice().reverse().map(s=>splitCard(s)):[archiveCard(i)]
 function archive(){
  const additions=freshStories.filter(s=>route==='stories'||s.series.toLowerCase()===route)
- const ids=order.filter(i=>route==='stories'||A[i].series.toLowerCase()===route)
+ const cards=order.filter(i=>route==='stories'||A[i].series.toLowerCase()===route).flatMap(storyCardsFor)
+ const extra=k=>cn?[...new Set((data.splits||[]).map(s=>s.parent))].filter(i=>k==='stories'||A[i].series.toLowerCase()===k).reduce((n,i)=>n+splitsOf(i).length-1,0):0
  return `<div class="wrap inside">${titlebar(dirs()[route],`<button data-action="artwork" class="switch">${picMode==='medals'?tr('Show photos','实拍照片'):tr('Medal covers','勋章封面')} ${ico('right',14)}</button>`)}
- ${tabs(['stories','run50','runcn','runworld'].map((k,i)=>[k,dirs()[k]+' '+([74,46,24,4][i]+freshStories.filter(s=>i===0||s.series.toLowerCase()===k).length)]),route)}
- ${sectionMeter()}<div class="row3 archive">${additions.map(s=>newsCard(s)).join('')}${ids.slice(0,page).map(archiveCard).join('')}</div>${morebtn(ids.length)}</div>`
+ ${tabs(['stories','run50','runcn','runworld'].map((k,i)=>[k,dirs()[k]+' '+([74,46,24,4][i]+extra(k)+freshStories.filter(s=>i===0||s.series.toLowerCase()===k).length)]),route)}
+ ${sectionMeter()}<div class="row3 archive">${additions.map(s=>newsCard(s)).join('')}${cards.slice(0,page).join('')}</div>${morebtn(cards.length)}</div>`
 }
 function biliDirectory(){
  const vertical=route==='vertical'

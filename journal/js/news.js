@@ -50,7 +50,7 @@ function storyCards(text,base){
  })
 }
 async function loadNews(){
- const known=new Set(A.map(a=>normalizePath(a.cn)))
+ const known=new Set([...A.map(a=>normalizePath(a.cn)),...(data.splits||[]).map(s=>normalizePath(ROOT+s.path))])
  async function cards(path){
   const url=ROOT+path
   const response=await fetch(url,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000)})

@@ -1,10 +1,10 @@
 """Homepage cover from the in-article poster: same scene and words, embossed like a metal licence plate with a round rim.
-Usage: python tools/plate_cover.py <mississippi|tulsa> out.jpg"""
+Usage: python tools/plate_cover.py <mississippi|tulsa|guangan|yichang|changsha> out.jpg"""
 import sys
 import numpy as np, cv2
 from PIL import Image
 W,H=1600,1000;M=34;Rr=58
-SRC=dict(mississippi=('assets/mississippi-plain-20261226/poster-map.jpg',(214,166,70)),tulsa=('assets/tulsa-plain-20261231/poster-map.jpg',(206,210,216)))
+SRC=dict(mississippi=('assets/mississippi-plain-20261226/poster-map.jpg',(214,166,70)),tulsa=('assets/tulsa-plain-20261231/poster-map.jpg',(206,210,216)),guangan=('assets/guangan-plain-20270128/poster-map.jpg',(214,166,70)),yichang=('assets/yichang-plain-20270129/poster-map.jpg',(206,210,216)),changsha=('assets/changsha-plain-20270130/poster-map.jpg',(206,210,216)))
 def rr(m,r):
     a=np.zeros((H,W),np.uint8);cv2.rectangle(a,(m+r,m),(W-1-m-r,H-1-m),255,-1);cv2.rectangle(a,(m,m+r),(W-1-m,H-1-m-r),255,-1)
     for x in(m+r,W-1-m-r):
@@ -20,6 +20,11 @@ def build(key):
     cream=(R>205)&(G>195)&(B>160);gold=(R>190)&(G>130)&(G<205)&(B<110);rail=int(H*.775)
     up=np.zeros((H,W),bool)
     if key=='tulsa':up=cream|gold
+    elif key in('guangan','yichang','changsha'):
+        up=cream|gold;k=(R<60)&(G<70)&(B<80)
+        if key=='yichang':up[:rail,:int(W*.34)]|=k[:rail,:int(W*.34)];up[rail:,:int(W*.25)]|=k[rail:,:int(W*.25)]
+        if key=='guangan':up[:rail]|=k[:rail]
+        if key=='changsha':up|=(R>225)&(G>110)&(G<175)&(B<90)
     else:
         dark=(R<70)&(G<125);up[:rail]=dark[:rail]|gold[:rail];up[rail:]=cream[rail:]
         mid=(np.arange(W)>W*.25)&(np.arange(W)<W*.71);up[rail:,mid]=dark[rail:,mid]

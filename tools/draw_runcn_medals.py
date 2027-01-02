@@ -135,6 +135,35 @@ def hongkong(): # 2025: a golden zebra galloping through the open middle, a blue
     b+=P('M506 540 C500 500 510 474 524 462 L508 448 C482 470 472 510 474 548Z',K,0)+C(566,508,6,K,0)
     b+=P('M352 556 Q340 594 356 640 M384 550 Q372 596 390 648 M416 552 Q408 596 424 642 M450 556 Q444 598 458 646 M484 556 Q482 602 494 650 M516 540 Q522 590 528 640 M524 512 L552 536','none',st)+'</g>'
     return b
+@O('guangan',1000,980)
+def guangan(): # 2017: two pieces on yellow ribbons, a white enamel cat handed out before the race and a gold plate for the finish, each with the running red character
+    b=P('M196 14 H330 V250 H196Z','#f7c52e',14)+P('M640 14 H790 V250 H640Z','#f7c52e',14)+P('M180 236 H348 V288 H180Z','#c98a4c',12)+P('M622 232 H806 V284 H622Z','#b98a45',12)
+    b+=P('M70 330 L104 292 L196 372 H340 L430 292 L464 330 L470 520 C520 640 470 800 400 838 C310 872 220 872 132 838 C62 800 10 640 62 520Z','#c98a4c',17)+P('M102 372 L190 416 H346 L432 372 L436 526 C478 640 436 766 380 798 C300 826 232 826 152 798 C96 766 54 640 98 526Z','#f7f9fb',9)
+    b+=P('M524 300 L606 312 Q714 326 822 312 L904 300 L860 872 L790 862 Q714 850 638 862 L568 872Z','#b98a45',17)+P('M560 346 Q714 372 868 346 L832 826 Q714 806 596 826Z','#d9ae62',9)
+    red=lambda x,y,z:f'<text x="{x}" y="{y}" text-anchor="middle" font-size="{z}" font-weight="900" font-family="Microsoft YaHei,SimHei,sans-serif" fill="#dd2431" stroke="{K}" stroke-width="10" paint-order="stroke" transform="translate({x} {y}) skewX(-14) translate({-x} {-y})">红</text>'
+    b+=red(266,656,236)+red(714,640,206)
+    return b+P('M150 716 H382 M178 752 H354','none',9).replace('#17202C','#c98a4c')+P('M626 700 H802 M638 738 H790 M650 776 H778','none',9).replace('#17202C','#8a6128')
+@O('yichang',920,1060)
+def yichang(): # 2017 half marathon: a silver ring of old bronze patterns, blue water inside with two sturgeons chasing round a silver sun; the top bar is a river bridge
+    X,Y=460,640;b=P('M300 14 H620 V150 H300Z','#d9323c',14)+P('M392 14 H528 V150 H392Z','#2d9a62',0)+P('M210 120 H710 V166 H210Z','#b9c1ca',13)+P('M262 166 H304 V330 H262Z M616 166 H658 V330 H616Z M210 210 H710 V240 H210Z','#dfe4ea',11)+''.join(P(f'M{x} 166 L460 250','none',7) for x in(340,400,520,580))
+    b+=C(X,Y,386,'#b9c1ca',17)+C(X,Y,352,'#dfe4ea',8)
+    for i in range(24):b+=G(f'translate({X} {Y}) rotate({15*i})',P('M-32 -338 H32 V-292 H-14 V-314 H10','none',8))
+    b+=C(X,Y,276,'#8d98a5',13)+C(X,Y,248,'#1f7fb0',10)
+    b+=''.join(f'<path d="M{X-210} {Y+v} q35 -26 70 0 t70 0 t70 0 t70 0 t70 0 t70 0" fill="none" stroke="#69b9dc" stroke-width="8"/>' for v in(-70,0,70))+C(X,Y,248,'none',10)
+    fish=P('M-206 34 C-214 -76 -124 -190 22 -206 C92 -212 150 -188 196 -146 L170 -132 C150 -112 118 -98 84 -100 C-10 -108 -84 -56 -106 30 L-76 92 L-136 66 L-186 112Z','#e9edf2',13)+P('M-70 -176 L-92 -226 L-20 -204Z M20 -104 L40 -58 L78 -98Z','#c4ccd5',10)+P('M-176 20 C-170 -74 -96 -152 16 -168','none',8)+C(138,-158,9,K,0)+P('M-142 -70 L-112 -52 M-96 -124 L-74 -98 M-36 -154 L-26 -124','none',8)
+    b+=G(f'translate({X} {Y})',fish)+G(f'translate({X} {Y}) rotate(180)',fish)
+    return b+C(X,Y,72,'#dfe4ea',12)+P(f'M{X-44} {Y+34} C{X-10} {Y+10} {X+4} {Y-20} {X+6} {Y-46} L{X+30} {Y-34} C{X+30} {Y-4} {X+16} {Y+18} {X-4} {Y+34}Z','#1f7fb0',7)+P(f'M{X+2} {Y+42} L{X+48} {Y+22}','none',10)
+@O('changsha',900,1040)
+def changsha(): # 2017: antique gold, sun rays, the great stone head of Orange Isle on its hill, four red characters; red ribbon with white lines
+    X,Y=450,640;b=P('M330 14 H570 V270 H330Z','#d8303a',14)+P('M362 14 H384 V262 H362Z M516 14 H538 V262 H516Z','#ffffff',0)+P('M352 236 H548 V288 H352Z','#a8843a',13)
+    b+=C(X,Y,372,'#a8843a',17)+C(X,Y,338,'#d8b45c',9)+C(X,Y,292,'#c79f48',10)
+    b+=''.join(G(f'translate({X} {Y+60}) rotate({a})',P('M-9 -120 L-26 -336 H26 L9 -120Z','#e9cd84',0)) for a in range(-100,101,20))+f'<circle cx="{X}" cy="{Y}" r="314" fill="none" stroke="#d8b45c" stroke-width="42"/>'+C(X,Y,292,'none',10)+C(X,Y,338,'none',9)
+    b+=P('M176 744 C240 690 300 712 350 690 C410 672 500 676 556 694 C620 690 670 716 724 744 C690 860 560 926 450 926 C340 926 210 860 176 744Z','#8d6c2c',11)+P('M212 806 C300 770 380 800 450 782 C530 766 610 800 690 802','none',9)
+    b+=P('M318 728 C330 690 372 676 388 640 C360 612 340 560 356 470 H552 C556 580 540 616 512 642 C528 678 572 690 590 728 C520 746 390 746 318 728Z','#f0d896',13)
+    b+=P('M350 590 C300 560 296 486 334 448 C350 396 410 372 458 388 C520 372 572 410 578 462 C608 500 592 560 552 588 C558 552 548 528 528 508 C492 520 446 510 424 484 C408 512 378 522 362 548 C356 562 352 576 350 590Z','#a8843a',12)
+    b+=P('M384 560 Q404 546 426 556 M476 556 Q498 546 518 560','none',9)+C(408,578,7,K,0)+C(496,578,7,K,0)+P('M452 566 V600 Q442 608 434 604 M428 626 Q452 636 476 626','none',8)+P('M388 692 L450 730 L512 692','none',9)
+    for x,y,c in((626,470,'继'),(640,548,'往'),(636,626,'开'),(606,700,'来')):b+=f'<text x="{x}" y="{y+24}" text-anchor="middle" font-size="74" font-weight="900" font-family="KaiTi,STKaiti,serif" fill="#d8242f" stroke="#fff3cf" stroke-width="7" paint-order="stroke">{c}</text>'
+    return b+star(176,640,26,'#d8242f') if False else b+''.join(G(f'translate({x} {Y})',P(pts([((24 if i%2==0 else 10)*math.sin(math.pi*i/5),-(24 if i%2==0 else 10)*math.cos(math.pi*i/5)) for i in range(10)]),'#d8242f',6)) for x in(136,764))
 def draw(k):
     f,o,w,h=M[k];save(f(),w,h,o)
 if __name__=='__main__':

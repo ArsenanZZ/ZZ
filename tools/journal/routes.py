@@ -43,8 +43,8 @@ def build(root):
  ('map/pair','maps/compare','United States and China maps','中美跑步地图'),
  ('others','others','Others','其他'),
  ('reading','readership','Readership','阅读统计')]
- oldParents=[39,42,41,40,None,30,30,39,32,63,33,64,31,29,29,28,34,72,26,26,26,26,26,26,26,26,26,73,35,62,37,38,39,40,41,42,43,44,45,15,16,14,13,12,11,10,7,6,5,4,3,2,0,36,35,17,18,19,20,21,23,24,26,65,66,67,68,69,27,29,30,32,33,34,25,1,8,22,31,28,9,62,63,64]
- altLabels=['original','original','original','original','yearbook','magazine','colors','editorial','magazine','magazine','magazine','magazine','magazine','magazine','colors','rail','magazine','magazine','badge','stamp','timeline','modern','colors','original','titles','versions','classic','magazine','magazine','magazine','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','magazine','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic']
+ oldParents=[39,42,41,40,None,30,30,39,32,63,33,64,31,29,29,28,34,72,26,26,26,26,26,26,26,26,26,73,35,62,37,38,39,40,41,42,43,44,45,15,16,14,13,12,11,10,7,6,5,4,3,2,0,36,35,17,18,19,20,21,23,24,26,65,66,67,68,69,27,29,30,32,33,34,25,1,8,22,31,28,9,62,63,64,47,47,47]
+ altLabels=['original','original','original','original','yearbook','magazine','colors','editorial','magazine','magazine','magazine','magazine','magazine','magazine','colors','rail','magazine','magazine','badge','stamp','timeline','modern','colors','original','titles','versions','classic','magazine','magazine','magazine','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','magazine','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','classic','split','split','split']
  for lang in ['en','zh']:
   cn=lang=='zh'
   base='/zh/' if cn else '/'
@@ -63,7 +63,9 @@ def build(root):
   if cn:
    for j,i in enumerate(oldParents):
     if i is None:continue
-    a=arts[i]
+    a=arts[i];split=next((s for s in data.get('splits',[]) if s['doc']==j+148),None)
+    if split: # an article of its own, split from a combined story
+     add('story/'+str(i)+'/'+str(j+148),a['series'].lower()+'/'+split['slug'],split['title'],split['desc'],split['cover']);continue
     add('story/'+str(i)+'/'+str(j+148),a['series'].lower()+'/'+names[i]+'/editions/'+altLabels[j],data['cnEditions'][148+j]['title'],cover=i,index=False)
   for i,d in enumerate(data['geo']['dots']):
    city=slug(d['city'][0])
@@ -94,7 +96,7 @@ def build(root):
  for path,rec in pages.items():
   key=rec['key'];lang,route=key.split('/',1);cn=lang=='zh'
   title=rec['title']+('' if route=='home' else ' | Arsenan ZZ')
-  image=pics[str(rec['cover'] if rec['cover']!=None else 18)]
+  image=rec['cover'] if isinstance(rec['cover'],str) else pics[str(rec['cover'] if rec['cover']!=None else 18)]
   image=origin+image if image.startswith('/') else image
   desc=rec['desc'] or ('阿森男的跑步故事、旅行照片、赛事视频和中文口播。' if cn else 'Race reports, travel photos, videos and voiceovers by Zhennan Zhang.')
   url=origin+path
